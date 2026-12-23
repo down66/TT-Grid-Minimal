@@ -331,7 +331,6 @@ body {
   .character_select,
   .group_select,
   .recentChat,
-  #user_avatar_block .avatar-container,
   #show_more_messages
 ):active {
   transform: scale(0.968) !important;
@@ -486,7 +485,7 @@ body {
 }
 .mes:not(.smallSysMes) {
   display: grid !important;
-  grid-template-columns: calc(var(--avatar-size, 40px) + 4px) auto auto auto 1fr !important;
+  grid-template-columns: calc(var(--avatar-size, 40px) + 4px) auto auto auto minmax(0, 1fr) !important;
   grid-auto-rows: auto !important;
   align-items: start !important;
   gap: 0 !important;
@@ -1660,7 +1659,7 @@ input[type='checkbox']:not(.sr-only, [hidden]):active {
   padding: 7px 11px !important;
   min-height: 32px !important;
 }
-:is(.menu_button, .interactable, [role='button']):active:not(:disabled) {
+:is(.menu_button, .interactable, [role='button']):active:not(:disabled, .avatar-container) {
   background: var(--gray-700) !important;
   color: var(--text-primary) !important;
 }
@@ -1777,10 +1776,10 @@ input[type='checkbox']:not(.sr-only, [hidden]):active {
   padding: 0 !important;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
 }
 #extensionsMenu {
-  gap: 2px;
+  gap: 0;
 }
 #options .options-content hr {
   margin: 4px 8px !important;
@@ -1796,16 +1795,17 @@ input[type='checkbox']:not(.sr-only, [hidden]):active {
 ):not(.displayNone, [hidden], [style*='display: none'], [style*='display:none']) {
   display: flex !important;
   align-items: center !important;
-  column-gap: 11px !important;
-  padding: 9px 12px !important;
-  min-height: 38px !important;
+  column-gap: 9px !important;
+  padding: 6px 9px !important;
+  min-height: 34px !important;
+  flex: 0 0 auto;
   border-radius: 11px !important;
   background: transparent !important;
   border: none !important;
   color: var(--text-primary) !important;
   opacity: 1 !important;
-  font-size: 13.5px !important;
-  font-weight: 500 !important;
+  font-size: 13px !important;
+  font-weight: 450 !important;
   line-height: 1.35 !important;
   text-decoration: none !important;
   box-sizing: border-box !important;
@@ -2038,8 +2038,7 @@ input[type='range']::-webkit-slider-thumb {
 .recentChat::after {
   display: none !important;
 }
-.recentChat:active,
-#user_avatar_block .avatar-container:active {
+.recentChat:active {
   background: var(--gray-600) !important;
 }
 #user_avatar_block .avatar-container {
@@ -3050,4 +3049,900 @@ html[data-grid-mode='day'] body #sheld::after {
 }
 html[data-grid-motion='quiet'] body #top-settings-holder .drawer-content.openDrawer {
   animation: none !important;
+}
+
+/* Keep both gutters even when a theme sets the bubble width to the viewport. */
+html[data-grid-mode] body #sheld {
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+html[data-grid-mode] body #sheld #chat {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding-inline: 0 !important;
+}
+html[data-grid-mode] body #sheld #chat > .mes {
+  width: calc(100% - 2 * clamp(9px, 2.6vw, 18px)) !important;
+  max-width: 880px !important;
+  min-width: 0 !important;
+  align-self: center !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+#chat
+  > .mes
+  .mes_block
+  > :is(
+    .mes_text,
+    .mes_reasoning,
+    .mes_file_wrapper,
+    .mes_media_wrapper,
+    .mes_tool_calls,
+    .mes-code-preview,
+    .edit_textarea
+  ),
+#chat > .mes .mes_header_info > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere;
+}
+#chat > .mes .mes_text {
+  margin-inline: 0 !important;
+}
+#chat > .mes .mes_text :is(p, figure, pre, iframe, img, video, canvas, svg, object, embed) {
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+#chat > .mes .mes_text :is(a, p, q, code) {
+  overflow-wrap: anywhere;
+}
+#chat > .mes .mes_text :is(pre, table) {
+  max-width: 100% !important;
+  overflow-x: auto;
+}
+#chat > .mes .mes_text table {
+  display: block;
+}
+#chat > .mes .mes_text > div {
+  min-width: 0;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+html[data-grid-mode]
+  body
+  :is(
+    .avatar,
+    .avatar img,
+    .avatar > div,
+    .group_avatar,
+    .group_avatar img,
+    #avatar_div_div,
+    #avatar_div_div img,
+    #avatar_div > .avatar img,
+    .zoomed_avatar img,
+    #avatar_load_preview,
+    .avatar-container .avatar,
+    .mesAvatarWrapper .avatar img,
+    .character_select .avatar img
+  ) {
+  box-shadow: none !important;
+  filter: none !important;
+}
+html[data-grid-mode]
+  body
+  :is(
+    #top-settings-holder .drawer-content *,
+    #chat .mes .ch_name *,
+    #options *,
+    #extensionsMenu *,
+    .select2-dropdown *
+  ) {
+  text-shadow: none !important;
+}
+html[data-grid-mode] body #top-settings-holder :is(.inline-drawer-header, .standoutHeader, h4.title_restorable),
+html[data-grid-mode]
+  body
+  #top-settings-holder
+  :is(.inline-drawer-header, .standoutHeader, h4.title_restorable)
+  :is(b, strong, span:not([class*='fa-'])) {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+}
+html[data-grid-mode] body #top-settings-holder .inline-drawer-toggle.inline-drawer-header {
+  min-height: 39px;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+}
+html[data-grid-mode] #top-settings-holder .inline-drawer-icon.fa-solid {
+  font-size: 14px !important;
+  color: var(--text-secondary) !important;
+}
+#top-settings-holder :is(#WorldInfo, #user-settings-block, #rm_extensions_block) {
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+}
+#top-settings-holder :is(#WorldInfo, #user-settings-block, #rm_extensions_block, #PersonaManagement) h3 {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+}
+#top-settings-holder
+  :is(#WorldInfo, #user-settings-block, #rm_extensions_block)
+  :is(select, input[type='search'], input[type='text'], input[type='number'], #settingsSearch):not(
+    .select2-hidden-accessible,
+    .select2-search__field
+  ) {
+  box-sizing: border-box !important;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 9px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  background: var(--gray-700) !important;
+  border: 1px solid var(--divider) !important;
+}
+@media (pointer: coarse) {
+  #top-settings-holder
+    :is(#WorldInfo, #user-settings-block, #rm_extensions_block)
+    :is(input[type='search'], input[type='text'], input[type='number'], #settingsSearch):not(
+      .select2-search__field
+    ) {
+    font-size: 16px !important;
+  }
+}
+#top-settings-holder :is(#WorldInfo, #user-settings-block, #rm_extensions_block) :is(input, textarea)::placeholder,
+#PersonaManagement #persona_search_bar::placeholder {
+  font-size: 13px !important;
+}
+#top-settings-holder
+  :is(#WorldInfo, #user-settings-block, #rm_extensions_block)
+  :is(.menu_button.fa-solid, .menu_button i.fa-solid) {
+  font-size: 14px !important;
+}
+
+/* Select2's search box lives outside the drawer. */
+.select2-dropdown .select2-search__field {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-size: 16px !important;
+  padding: 6px 9px !important;
+  min-height: 36px;
+  border-radius: 10px !important;
+  background: var(--gray-700) !important;
+}
+.select2-dropdown .select2-results__option {
+  font-size: 14px !important;
+  font-weight: 400;
+  padding: 9px 12px 9px 32px !important;
+  line-height: 1.4;
+}
+.select2-dropdown .select2-results__option[role='group'] {
+  padding: 0 5px 4px !important;
+}
+.select2-dropdown .select2-results__group {
+  color: var(--text-secondary) !important;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 8px 10px;
+}
+.select2-dropdown .select2-results__option[aria-selected='true'],
+.select2-dropdown .select2-results__option--highlighted {
+  background: var(--gray-700) !important;
+  border-radius: 8px;
+}
+.select2-dropdown .select2-results__option--selectable {
+  opacity: 1;
+}
+.select2-dropdown .select2-results__option--selectable::before {
+  left: 9px;
+  border: 1px solid var(--divider-strong);
+  border-radius: 50%;
+  background: transparent;
+}
+.select2-dropdown .select2-results__option--selected::before {
+  background: var(--text-primary);
+  color: var(--bubble-bg);
+  font-size: 11px;
+}
+#WorldInfo #WI_panel_pin {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  clip-path: inset(50%);
+}
+#WorldInfo #wi-holder {
+  margin: 6px 0 !important;
+}
+#WorldInfo #wiTopBlock .range-block {
+  min-width: 0;
+  gap: 5px;
+  align-items: stretch !important;
+}
+#WorldInfo #wiTopBlock :is(.range-block-range, .inline-drawer, .inline-drawer-header) {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+#WorldInfo .select2-selection {
+  background: var(--gray-700) !important;
+  border: 1px solid var(--divider) !important;
+  border-radius: 10px !important;
+  min-height: 36px !important;
+}
+#WorldInfo .select2-selection--single :is(.select2-selection__rendered, .select2-selection__arrow) {
+  height: 34px !important;
+  line-height: 34px !important;
+}
+#WorldInfo .select2-selection__arrow b {
+  border-top-color: var(--text-secondary) !important;
+}
+#WorldInfo #WIMultiSelector .select2-selection--multiple {
+  height: auto !important;
+  padding: 3px 6px !important;
+}
+#WorldInfo #WIMultiSelector .select2-search__field {
+  background: transparent !important;
+  padding: 0 4px !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  margin: 0 !important;
+  font-size: 16px !important;
+  border: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+}
+#WorldInfo #world_popup > .inline-drawer > .inline-drawer-content,
+#WorldInfo
+  .inline-drawer-content:has(
+    input:is([placeholder*='查找'], [placeholder*='替换'], [placeholder*='Find' i], [placeholder*='Replace' i])
+  ) {
+  background: var(--bubble-bg) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--divider) !important;
+  margin-top: 5px;
+  border-radius: 12px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+#WorldInfo
+  .inline-drawer-content:has(
+    input:is([placeholder*='查找'], [placeholder*='替换'], [placeholder*='Find' i], [placeholder*='Replace' i])
+  )
+  :is(div, fieldset),
+#WorldInfo #world_popup > .inline-drawer > .inline-drawer-content > div {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  min-width: 0;
+}
+#WorldInfo
+  .inline-drawer-content:has(
+    input:is([placeholder*='查找'], [placeholder*='替换'], [placeholder*='Find' i], [placeholder*='Replace' i])
+  )
+  :is(input[type='text'], input.text_pole, button) {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border-radius: 9px !important;
+}
+#WorldInfo
+  .inline-drawer-content:has(
+    input:is([placeholder*='查找'], [placeholder*='替换'], [placeholder*='Find' i], [placeholder*='Replace' i])
+  )
+  label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+}
+#WorldInfo
+  .inline-drawer-content:has(
+    input:is([placeholder*='查找'], [placeholder*='替换'], [placeholder*='Find' i], [placeholder*='Replace' i])
+  )
+  button {
+  background: var(--gray-700) !important;
+  border: 0;
+  color: var(--text-primary);
+  min-height: 34px;
+}
+#WorldInfo
+  .inline-drawer-content:has(
+    input:is([placeholder*='查找'], [placeholder*='替换'], [placeholder*='Find' i], [placeholder*='Replace' i])
+  )
+  button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 700px) {
+  #WorldInfo #wiTopBlock {
+    flex-direction: column;
+    gap: 10px;
+  }
+  #WorldInfo #wiTopBlock > .range-block {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+  #WorldInfo #world_popup > .flex-container {
+    gap: 5px;
+    flex-wrap: wrap !important;
+    margin-block: 6px;
+  }
+  #WorldInfo
+    #world_popup
+    > .flex-container
+    > :is(#world_editor_select:not(.select2-hidden-accessible), #world_editor_select + .select2) {
+    order: -1;
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    min-width: 0;
+  }
+  #WorldInfo #world_popup > .flex-container > .menu_button {
+    flex: 1 0 30px;
+    padding: 6px !important;
+    min-width: 30px;
+    margin: 0 !important;
+  }
+  #WorldInfo #world_popup #world_create_button {
+    flex-basis: auto;
+  }
+  #WorldInfo #world_create_button + small {
+    display: none;
+  }
+  #WorldInfo #world_popup #world_info_search {
+    flex: 1 1 80px;
+    width: 0;
+    margin: 0;
+  }
+  #WorldInfo #world_popup #world_info_sort_order {
+    flex: 1 1 75%;
+    margin: 0;
+  }
+}
+
+/* Persona navigation */
+#PersonaManagement > div:first-child > div:first-child {
+  flex-wrap: wrap;
+  align-items: center !important;
+  gap: 8px !important;
+}
+#PersonaManagement > div:first-child > div:first-child > div:first-child {
+  flex: 1 0 auto !important;
+}
+#PersonaManagement h3:has(#persona_management_title) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+#PersonaManagement #persona_management_title {
+  font-size: 16px;
+}
+#PersonaManagement #persona_management_title_docs span {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+}
+#PersonaManagement > div:first-child > div:first-child > div:last-child {
+  background: var(--bubble-bg);
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  overflow: hidden;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+#PersonaManagement > div:first-child > div:first-child > div:last-child :is(.user_stats_button, #personas_backup, #personas_restore) {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  min-width: 38px;
+  padding: 5px 9px !important;
+  gap: 5px;
+}
+#PersonaManagement > div:first-child > div:first-child > div:last-child :is(#personas_backup, #personas_restore) {
+  border-left: 1px solid var(--divider) !important;
+}
+#PersonaManagement > div:first-child > div:first-child .menu_button i {
+  font-size: 13px !important;
+}
+#PersonaManagement > div:first-child > div:first-child > div:last-child :is(.user_stats_button, #personas_backup, #personas_restore):active {
+  background: var(--gray-600) !important;
+}
+#PersonaManagement .persona_management_left_column > div:first-child {
+  grid-template-columns: auto minmax(0, 1fr) 59px 36px;
+  row-gap: 9px !important;
+}
+#PersonaManagement #create_dummy_persona {
+  background: var(--text-primary) !important;
+  color: var(--bubble-bg) !important;
+  gap: 4px;
+}
+#PersonaManagement #create_dummy_persona i {
+  color: inherit !important;
+  font-size: 14px !important;
+}
+#PersonaManagement :is(#persona_search_bar, #persona_sort_order, #persona_grid_toggle) {
+  background: var(--bubble-bg) !important;
+  border: 1px solid var(--divider) !important;
+}
+#PersonaManagement #persona_grid_toggle[aria-pressed='true'] {
+  background: var(--gray-600) !important;
+}
+#PersonaManagement #persona_pagination_container .paginationjs {
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+#PersonaManagement #persona_pagination_container .paginationjs-nav {
+  font-size: 12px;
+  color: var(--text-secondary) !important;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+  flex: none;
+  font-weight: 450;
+  min-width: 0;
+}
+#PersonaManagement #persona_pagination_container ul {
+  margin: 0;
+  gap: 2px;
+  background: var(--bubble-bg);
+  border: 1px solid var(--divider);
+  border-radius: 11px;
+}
+#PersonaManagement #persona_pagination_container li a {
+  display: grid;
+  place-items: center;
+  min-width: clamp(29px, 8.8vw, 36px);
+  height: 33px;
+  padding: 0;
+  border: none;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+#PersonaManagement #persona_pagination_container li:not(.disabled):active {
+  background: var(--gray-600);
+  border-radius: 10px;
+}
+#PersonaManagement #persona_pagination_container select {
+  height: 34px;
+  padding: 0 7px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  background: var(--bubble-bg) !important;
+}
+#PersonaManagement #user_avatar_block .avatar-container {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+@media (max-width: 420px) {
+  #PersonaManagement > div:first-child > div:first-child .menu_button i {
+    display: none;
+  }
+  #PersonaManagement > div:first-child > div:first-child .menu_button span {
+    display: block;
+  }
+}
+@media (max-width: 359px) {
+  #PersonaManagement > div:first-child > div:first-child .menu_button i {
+    display: block;
+  }
+  #PersonaManagement > div:first-child > div:first-child .menu_button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  #PersonaManagement #create_dummy_persona i {
+    display: none;
+  }
+}
+
+/* TT settings */
+#user-settings-block [name='userSettingsRowOne'] {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+  width: 100%;
+}
+#user-settings-block #version_display {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 11px;
+  color: var(--text-secondary) !important;
+  text-align: right;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+#user-settings-block #UI-language-block {
+  grid-column: 1/-1;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  font-size: 13px;
+}
+#user-settings-block #UI-language-block span {
+  min-width: 5.5em;
+}
+#user-settings-block [name='UserSettingsRowTwo'] {
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+#user-settings-block #tauritavern_settings_button {
+  padding: 5px 8px !important;
+  font-size: 13px !important;
+  border: 1px solid var(--divider) !important;
+  background: var(--bubble-bg) !important;
+  gap: 6px;
+  white-space: nowrap;
+}
+#user-settings-block #settingsSearch {
+  height: 35px !important;
+  margin: 0 !important;
+  resize: none;
+}
+html[data-grid-mode] body #top-settings-holder #user-settings-block h4.title_restorable {
+  padding: 4px 10px !important;
+  min-height: 38px;
+  margin: 8px 0 5px !important;
+  align-items: center;
+  background: var(--bubble-bg) !important;
+  border-radius: 11px !important;
+}
+#user-settings-block #UI-presets-block .menu_button {
+  padding: 6px !important;
+  min-width: 33px;
+}
+#user-settings-block #theme_bindings {
+  font-size: 13px;
+  gap: 6px;
+  align-items: center;
+}
+#user-settings-block #theme_bindings button {
+  font-size: 13px !important;
+  padding: 4px 10px !important;
+  background: var(--gray-700) !important;
+}
+#user-settings-block [name='AvatarAndChatDisplay'] {
+  gap: 6px !important;
+  margin: 5px 0 10px;
+}
+#user-settings-block [name='AvatarAndChatDisplay'] > div {
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+#user-settings-block [name='AvatarAndChatDisplay'] > div > span {
+  flex: 0 0 5.5em;
+  font-size: 13px;
+  color: var(--text-secondary) !important;
+}
+#user-settings-block [name='AvatarAndChatDisplay'] select {
+  width: 0;
+  flex: 1 1 0;
+}
+#user-settings-block #UI-Theme-Block div:has(> input.neo-range-slider) {
+  gap: 6px !important;
+  box-sizing: border-box;
+  background: var(--bubble-bg);
+  border: 1px solid var(--divider);
+  padding: 9px;
+  border-radius: 12px;
+  min-width: 0;
+}
+#user-settings-block #UI-Theme-Block input.neo-range-slider {
+  margin: 0 !important;
+  height: 22px !important;
+  background: linear-gradient(var(--divider-strong), var(--divider-strong)) center / 100% 4px no-repeat !important;
+  filter: none !important;
+  max-width: 100%;
+  box-shadow: none !important;
+}
+#user-settings-block #UI-Theme-Block input.neo-range-input {
+  height: 32px !important;
+  min-height: 32px;
+  border-radius: 9px !important;
+  width: 100%;
+  margin: 0 !important;
+}
+#user-settings-block .checkbox_label {
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 30px;
+}
+#user-settings-block :is(#UI-Theme-Block, #user-settings-block-content) {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 700px) {
+  #user-settings-block [name='userSettingsRowOne'] h3 {
+    white-space: nowrap;
+  }
+  #user-settings-block #version_display {
+    max-width: 100%;
+    width: auto;
+    justify-self: end;
+  }
+  #user-settings-block #UI-Theme-Block div:has(> div > input#font_scale) {
+    gap: 7px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+#user-settings-block #UI-Theme-Block input.neo-range-slider::-webkit-slider-thumb {
+  background: var(--text-primary);
+  border: none;
+  box-shadow: none;
+}
+/* Quick Reply and Regex */
+#rm_extensions_block :is(#qr--settings, .regex_settings) .inline-drawer-content {
+  padding: 10px !important;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#rm_extensions_block :is(#qr--settings, .regex_settings) hr {
+  background: var(--divider) !important;
+  border: 0;
+  height: 1px;
+  margin: 9px 0 !important;
+}
+#rm_extensions_block :is(#qr--settings, .regex_settings) :is(.qr--title, strong) {
+  font-weight: 500 !important;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+#rm_extensions_block :is(#qr--settings, .regex_settings) .menu_button {
+  padding: 5px !important;
+  min-width: 0;
+  min-height: 34px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  background: var(--gray-700) !important;
+  color: var(--text-primary) !important;
+  gap: 5px;
+  box-sizing: border-box;
+}
+#rm_extensions_block :is(#qr--settings, .regex_settings) .menu_button:active {
+  background: var(--gray-600) !important;
+}
+#rm_extensions_block
+  :is(#qr--settings, .regex_settings)
+  :is(.qr--del, .delete_regex, #regex_preset_delete, #bulk_delete_regex, .delete_regex i, #bulk_delete_regex i) {
+  color: var(--danger) !important;
+}
+#rm_extensions_block #qr--settings label.flex-container {
+  flex-wrap: nowrap;
+  gap: 9px;
+  margin: 0;
+  padding: 5px 2px;
+  align-items: flex-start;
+  min-height: 30px;
+}
+#rm_extensions_block #qr--settings input[type='checkbox'] {
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+#rm_extensions_block #qr--settings .qr--head {
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#rm_extensions_block #qr--settings .qr--setListAdd {
+  width: 34px;
+}
+#rm_extensions_block #qr--settings .qr--setList > .qr--item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto 34px 34px;
+  padding: 0;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0;
+}
+#rm_extensions_block #qr--settings .qr--item :is(.drag-handle, .qr--visible) {
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+#rm_extensions_block #qr--settings :is(.qr--item select, #qr--set) {
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  text-overflow: ellipsis;
+}
+#rm_extensions_block #qr--editor > .qr--head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-block: 12px 6px;
+}
+#rm_extensions_block #qr--editor > .qr--head .qr--actions {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+#rm_extensions_block #qr--editor #qr--set {
+  grid-column: 1/-1;
+}
+#rm_extensions_block #qr--editor .qr--head .menu_button {
+  width: 100%;
+}
+#rm_extensions_block #qr--set-settings {
+  overflow-wrap: anywhere;
+}
+#rm_extensions_block .regex_settings .inline-drawer-content > .flex-container:first-child {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+#rm_extensions_block .regex_settings .inline-drawer-content > .flex-container:first-child .menu_button {
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  font-size: 13px;
+}
+#rm_extensions_block .regex_settings .menu_button small {
+  font-size: 12px;
+  white-space: normal;
+}
+#rm_extensions_block .regex_settings .regex_bulk_operations {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#rm_extensions_block .regex_settings .regex_bulk_operations .menu_button {
+  flex: 1 1 auto;
+}
+#rm_extensions_block .regex_settings label:has(#regex_bulk_edit:checked) {
+  background: var(--gray-600) !important;
+  outline: 1px solid var(--divider-strong);
+}
+#rm_extensions_block .regex_settings .inline-drawer-content > div > small {
+  font-size: 12px;
+  color: var(--text-secondary) !important;
+}
+#rm_extensions_block #regex_presets_block .flex-container:has(#regex_presets) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(4, 33px);
+  gap: 5px;
+  align-items: center;
+}
+#rm_extensions_block #regex_presets {
+  width: 100%;
+  margin: 0 !important;
+}
+#rm_extensions_block .regex_settings .regex-script-label {
+  align-items: center;
+  padding: 5px 7px !important;
+  border: 1px solid var(--divider);
+  gap: 6px;
+  min-width: 0;
+}
+#rm_extensions_block .regex_settings .regex_script_name {
+  font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-overflow: clip;
+}
+#rm_extensions_block .regex_settings .regex-script-label > div:last-child {
+  align-items: center;
+  gap: 5px;
+}
+#rm_extensions_block .regex_settings .regex-script-label:has(input[name='regex_expand']:checked) {
+  flex-wrap: wrap !important;
+}
+#rm_extensions_block .regex_settings .regex-script-label:has(input[name='regex_expand']:checked) > div:last-child {
+  width: 100%;
+  justify-content: space-between;
+}
+#rm_extensions_block .regex_settings .regex_script_buttons {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#rm_extensions_block .regex_settings .regex-script-label .menu_button {
+  min-width: 32px;
+  background: var(--bubble-bg) !important;
+}
+@media (max-width: 359px) {
+  #rm_extensions_block #qr--settings .qr--setList > .qr--item {
+    grid-template-columns: 18px minmax(0, 1fr) auto 32px 32px;
+    gap: 3px;
+  }
+  #rm_extensions_block #qr--settings .qr--item select {
+    padding: 4px !important;
+    font-size: 13px !important;
+  }
+  #rm_extensions_block .regex_settings .inline-drawer-content > .flex-container:first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+html body :is(#options, #extensionsMenu) {
+  min-width: 0 !important;
+  width: min(178px, calc(100vw - 28px)) !important;
+  max-height: min(59dvh, 448px) !important;
+  box-sizing: border-box !important;
+  padding: 5px !important;
+  border-radius: 15px !important;
+  overflow: hidden auto !important;
+  overscroll-behavior: contain;
+  gap: 0 !important;
+}
+#options .options-content > a,
+#extensionsMenu > .list-group-item,
+#extensionsMenu .extension_container > .list-group-item {
+  flex-wrap: nowrap !important;
+}
+#extensionsMenu .list-group-item > span {
+  min-width: 0;
+}
+#rm_extensions_block #qr--settings .qr--item > .menu_button,
+#rm_extensions_block #regex_presets_block .menu_button {
+  width: 100% !important;
+  justify-content: center;
+}
+#rm_extensions_block #qr--settings .qr--set-qrListActions .menu_button {
+  width: 38px;
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--set-item .qr--content {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--divider);
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--content .drag-handle {
+  padding: 4px;
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--content .qr--set-itemLabel {
+  width: 100%;
+  min-width: 0;
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--content .tt-codemirror-editor {
+  grid-column: 1/-1;
+  min-width: 0;
+  max-width: 100%;
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--content .qr--set-itemMessage {
+  grid-column: 1/-1;
+  width: 100%;
+  height: auto;
+  min-height: 60px;
+  margin: 0;
+  font-size: 16px;
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--content .qr--actions {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--content .qr--action {
+  width: 100%;
+}
+#rm_extensions_block #qr--settings #qr--set-qrList .qr--content .qr--action.fa-trash-can {
+  color: var(--danger) !important;
+}
+#options .options-content,
+#extensionsMenu > .extension_container {
+  width: 100% !important;
+  flex: none;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+html body :is(#options a, #extensionsMenu .list-group-item) > span:not([class*='fa-']) {
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }

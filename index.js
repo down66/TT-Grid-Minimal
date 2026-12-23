@@ -270,7 +270,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #bar.expanded::after{content:"";position:absolute;bottom:0;left:14px;right:14px;height:1px;background:var(--line)}
 #bar #pair{padding-left:min(7vw,34px)}
 #bar .names{flex:0 1 auto}
-#bar .face{border:1px solid var(--line);box-shadow:0 1px 3px var(--line)}
+#bar .face{border:1px solid var(--line)}
 #library{position:fixed;inset:0 auto auto 0;height:var(--doc-height,100dvh);width:100vw;overflow:hidden;overscroll-behavior:none}
 #library[open] .book{animation:edgeIn .22s var(--ease) both}
 #library[leaving] .book{animation:edgeOut .16s ease-in both}
@@ -600,6 +600,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       bar.classList.toggle('expanded', expanded);
       toolsBtn.setAttribute('aria-expanded', String(expanded));
     }
+    let dismissAfterClose = false;
     function drawerState() {
       const visible = !!holder?.querySelector('.drawer-content.openDrawer,.drawer-icon.openIcon');
       if (visible) {
@@ -618,7 +619,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (next?.isConnected && !next.querySelector('.openIcon')) next.click();
       } else if (root.hasAttribute('data-grid-panel')) {
         // TT closes the previous panel before opening the next. Keep a solid surface during its delay.
-        if (!switchingPanel) root.removeAttribute('data-grid-panel');
+        if (!switchingPanel) {
+          root.removeAttribute('data-grid-panel');
+          if (dismissAfterClose) setTools(false);
+          dismissAfterClose = false;
+        }
       }
     }
     let switchingPanel = false,
@@ -629,6 +634,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       previous = null;
     }
     function beforeToggle(e) {
+      dismissAfterClose = false;
       const toggle = e.target.closest?.('.drawer-toggle');
       if (!toggle || !holder?.contains(toggle)) return;
       if (switchingPanel && previous?.parentElement === toggle.parentElement && !e.isTrusted) return;
@@ -656,6 +662,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
     }
     function closeNative() {
+      dismissAfterClose = false;
       if (!holder) return;
       queuedToggle = switchingPanel ? 'close' : null;
       switchingPanel = false;
@@ -672,8 +679,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (!open) closeNative();
       setTools(open);
     }
+    const floatingPicker = '.select2-dropdown,.ui-autocomplete,[role="listbox"],[role="menu"],dialog[open]';
+    const popupTargets = floatingPicker + ',.select2-container,.popup,.ui-widget,' +
+      '[data-popper-placement],#toast-container,#shadow_popup,#world_popup,.text_pole';
     function onEscape(e) {
-      if (e.key === 'Escape' && expanded && !lib.open) {
+      if (e.key === 'Escape' && expanded && !lib.open && !e.defaultPrevented &&
+          !e.target.closest?.('.select2-container,.select2-dropdown,dialog,.popup,[role="listbox"]') &&
+          !d.querySelector('.select2-container--open,dialog[open],[aria-expanded="true"][aria-haspopup="listbox"]')) {
         closeNative();
         setTools(false);
       }
@@ -806,12 +818,39 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     if (holder) changed.observe(holder, { childList: true });
     toolsBtn.onclick = toggleTools;
     function outside(e) {
-      if (expanded && !e.composedPath().includes(host) && !holder?.contains(e.target)) {
-        if (switchingPanel) closeNative();
-        if (!holder?.querySelector('.openDrawer.pinnedOpen')) setTools(false);
+      dismissAfterClose = false;
+      if (!expanded || e.composedPath().includes(host) || holder?.contains(e.target) ||
+          e.target.closest?.(popupTargets)) return;
+      if (switchingPanel) closeNative();
+      // TT decides whether an outside press closes a drawer. Never hide a live panel.
+      if (holder?.querySelector('.drawer-content.openDrawer')) {
+        dismissAfterClose = !holder.querySelector('.openDrawer.pinnedOpen');
+      } else {
+        setTools(false);
       }
     }
     d.addEventListener('pointerdown', outside, true);
+    // Select2 mounts under body. TT's html handler exempts results, but misses the search field.
+    // Keep native focus, scrolling, clicks and Select2's result handlers intact.
+    function protectPicker(e) {
+      if (!root.hasAttribute('data-grid-panel') || holder?.contains(e.target)) return;
+      if (e.target.closest?.(floatingPicker) && !e.target.closest('.select2-results,.popup,.ui-widget')) {
+        e.stopPropagation();
+      }
+    }
+    for (const type of ['touchstart', 'mousedown']) {
+      d.body.addEventListener(type, protectPicker, { passive: true });
+      unsub.push(() => d.body.removeEventListener(type, protectPicker));
+    }
+    // A native click is delivered after a tap or keyboard activation, never during a pan.
+    function personaTap(e) {
+      const tile = e.target.closest?.('#user_avatar_block .avatar-container');
+      if (!tile || quiet() || e.target.closest('button,input,a,[draggable="true"]:not(img)')) return;
+      tile.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(.974)', offset: .36 },
+        { transform: 'scale(1)' }], { duration: 185, easing: 'ease-out' });
+    }
+    holder?.addEventListener('click', personaTap, true);
+    unsub.push(() => holder?.removeEventListener('click', personaTap, true));
     function clearance() {
       if (dead || frame) return;
       frame = w.requestAnimationFrame(() => {
@@ -1445,7 +1484,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       item.className = 'list-group-item flex-container flexGap5 interactable';
       item.tabIndex = 0;
       item.innerHTML =
-        '<div class="fa-solid fa-sliders extensionsMenuExtensionButton"></div><span>Grid Minimal · 外观与排版</span>';
+        '<div class="fa-solid fa-sliders extensionsMenuExtensionButton"></div><span>Grid 外观与排版</span>';
       item.addEventListener('click', (e) => {
         e.stopPropagation();
         menu.style.display = 'none';
