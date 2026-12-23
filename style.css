@@ -3084,6 +3084,13 @@ html[data-grid-mode] body #sheld #chat > .mes {
 #chat > .mes .mes_text {
   margin-inline: 0 !important;
 }
+/* 对齐普通正文，保留短句、手动换行及自定义排版。 */
+#chat > .mes:not(.smallSysMes, [is_system="true"]) .mes_text > p:not([align], [style*="text-align" i]) {
+  text-align: justify;
+  text-align-last: start;
+  text-justify: inter-character;
+  line-break: auto;
+}
 #chat > .mes .mes_text :is(p, figure, pre, iframe, img, video, canvas, svg, object, embed) {
   max-width: 100% !important;
   box-sizing: border-box;
