@@ -1,0 +1,12 @@
+{
+  "display_name": "Grid Minimal · TT",
+  "loading_order": 99,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "down66",
+  "version": "1.0.0",
+  "homePage": "https://github.com/down66/TT-Grid-Minimal",
+  "auto_update": false
+}
