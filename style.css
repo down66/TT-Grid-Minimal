@@ -911,8 +911,8 @@ body {
 :root[data-grid-input='dock'] #form_sheld {
   position: relative !important;
   bottom: auto !important;
-  background: var(--gray-900) !important;
-  border-top: 1px solid var(--divider) !important;
+  background: transparent !important;
+  border-top: none !important;
   padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
   pointer-events: auto !important;
 }
@@ -2463,10 +2463,6 @@ html[data-grid-tools] {
   --topBarBlockSize: 100px !important;
   --grid-edge: var(--gray-900);
 }
-html[data-grid-mode='day'] {
-  --grid-edge: #fff;
-  --gray-900: #f6f6f8;
-}
 html[data-grid-header='plain'] {
   --topBarBlockSize: 54px !important;
   --grid-top: 54px;
@@ -3043,9 +3039,6 @@ html[data-grid-panel] body #top-settings-holder::after {
 }
 html[data-grid-panel] body #sheld::before {
   height: calc(var(--topBarBlockSize) + 1px);
-}
-html[data-grid-mode='day'] body #sheld::after {
-  background: linear-gradient(transparent, #fff 95%);
 }
 html[data-grid-motion='quiet'] body #top-settings-holder .drawer-content.openDrawer {
   animation: none !important;
@@ -3945,4 +3938,161 @@ html body :is(#options a, #extensionsMenu .list-group-item) > span:not([class*='
   font-weight: 450 !important;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* Match the body color sampled by TT for the native window strips. Keep #bg1's
+   inline URL and fitting untouched, including wallpapers locked to a chat. */
+html[data-grid-wallpaper] {
+  --grid-glass-color: rgba(33, 33, 36, var(--grid-glass-opacity, .78));
+}
+html[data-grid-wallpaper][data-grid-mode='day'] {
+  --grid-glass-color: rgba(255, 255, 255, var(--grid-glass-opacity, .78));
+}
+html[data-grid-wallpaper]:not(.tt-oled-background),
+html[data-grid-wallpaper]:not(.tt-oled-background) body {
+  background: var(--gray-900) !important;
+}
+html[data-grid-wallpaper] body {
+  isolation: isolate;
+}
+html[data-grid-wallpaper='grid'] body #bg1 {
+  visibility: hidden !important;
+  background-image: none !important;
+}
+html[data-grid-wallpaper] body #sheld,
+html[data-grid-wallpaper] body #sheld #chat,
+html[data-grid-wallpaper] body #sheld #form_sheld {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: none !important;
+}
+html[data-grid-wallpaper='tt']:not([data-grid-panel]) body #sheld::before,
+html[data-grid-wallpaper='tt'] body #sheld::after {
+  background: none;
+}
+html.tt-oled-background[data-grid-wallpaper] { --grid-edge: #000; }
+html[data-grid-material='glass'] body #sheld #chat > .mes:not(.selected) {
+  background: var(--grid-glass-color) !important;
+}
+html[data-grid-material='glass'] #chat .mes_buttons:not(:has(.extraMesButtons.visible)) {
+  background: transparent !important;
+}
+html[data-grid-material='glass'] #chat .mes :is(.timestamp, .mesIDDisplay, .mes_button) {
+  color: var(--text-secondary) !important;
+}
+html[data-grid-wallpaper='tt'][data-grid-material='glass']:not(.tt-oled-background)
+  body #sheld #chat > .mes:not(.selected) {
+  -webkit-backdrop-filter: var(--grid-blur, none) !important;
+  backdrop-filter: var(--grid-blur, none) !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-grid-material='glass'] body #sheld #chat > .mes:not(.selected) {
+    background: var(--bubble-bg) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* TT paints black30a behind standout headers. Use one card for the activation settings. */
+#WorldInfo #wiTopBlock .inline-drawer > .inline-drawer-content {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-top: 6px;
+}
+#WorldInfo #wiActivationSettings {
+  padding: 12px;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px !important;
+}
+#WorldInfo #wiSliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 10px;
+}
+#WorldInfo #wiSliders > div { min-width: 0; }
+#WorldInfo #wiSliders > div:has(#world_info_character_strategy) { grid-column: 1/-1; }
+#WorldInfo #wiSliders .neo-range-slider {
+  height: 22px !important;
+  margin: 0 !important;
+  background: linear-gradient(var(--divider-strong), var(--divider-strong)) center / 100% 4px no-repeat !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+#WorldInfo #wiSliders .neo-range-slider::-webkit-slider-thumb {
+  background: var(--text-primary);
+  box-shadow: none;
+  border: none;
+}
+#WorldInfo #wiSliders :is(.neo-range-input,select) {
+  width: 100%;
+  margin: 0 !important;
+}
+#WorldInfo #wiCheckboxes { gap: 2px; }
+#WorldInfo #wiCheckboxes label { align-items: center; min-height: 30px; gap: 6px; margin: 0; }
+
+/* Tavern Helper 4.13: its active tabs and dialog headers borrow the quote color.
+   Scope contrast corrections to its UI, leaving chat quotes and other plugins alone. */
+@media (max-width: 500px) {
+  #rm_extensions_block .extensions_block > div:has(> #extensions_details) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  #rm_extensions_block :is(#extensions_details, #third_party_extension_button) {
+    width: 100%;
+    margin: 0;
+    background: var(--bubble-bg) !important;
+    justify-content: center;
+  }
+  #rm_extensions_block label[for='extensions_notify_updates'] {
+    font-size: 12px;
+    align-items: center;
+  }
+}
+html[data-grid-mode] body .TH-custom-tailwind {
+  --grey50: var(--text-secondary);
+  --grey5020a: var(--gray-700);
+  --grey5050a: var(--divider);
+  --mainTextColor: var(--text-primary);
+}
+#rm_extensions_block .TH-custom-tailwind [class*='border-x-(--SmartThemeQuoteColor)'] {
+  border: none !important;
+  border-radius: 11px;
+  padding: 3px;
+  background: var(--gray-700);
+  gap: 2px;
+}
+#rm_extensions_block .TH-custom-tailwind [class*='border-x-(--SmartThemeQuoteColor)'] > .cursor-pointer {
+  min-height: 32px;
+  border-radius: 9px;
+  color: var(--text-secondary) !important;
+}
+#rm_extensions_block .TH-custom-tailwind [class*='border-x-(--SmartThemeQuoteColor)'] > [class*='bg-[color-mix'] {
+  background: var(--bubble-bg) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 1px 4px var(--divider);
+}
+#rm_extensions_block .TH-custom-tailwind [class*='border-x-(--SmartThemeQuoteColor)'] > .cursor-pointer :is(div, span, i) {
+  color: inherit !important;
+  font-size: clamp(11px, 3.4vw, 13px) !important;
+}
+html[data-grid-mode] body .TH-custom-tailwind[role='dialog'] > [class*='bg-(--SmartThemeQuoteColor)'] {
+  background: var(--bubble-bg) !important;
+  border-bottom: 1px solid var(--divider);
+  padding: 5px 12px;
+}
+html[data-grid-mode] body .TH-custom-tailwind[role='dialog'] > [class*='bg-(--SmartThemeQuoteColor)'] > div,
+html[data-grid-mode] body .TH-custom-tailwind[role='dialog'] > [class*='bg-(--SmartThemeQuoteColor)'] i {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
+html[data-grid-mode] body .TH-custom-tailwind[role='dialog'] [class*='bg-(--grey5020a)'] {
+  border-radius: 10px;
+  background: var(--bubble-bg) !important;
 }

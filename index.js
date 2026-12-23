@@ -20,6 +20,10 @@
     avatarStyle: 'threads',
     avatarSize: 40,
     inputStyle: 'float',
+    wallpaper: 'grid',
+    material: 'solid',
+    glassOpacity: 78,
+    glassBlur: 12,
     entryMode: 'menu',
     fabX: 1,
     fabY: 0.22,
@@ -65,6 +69,10 @@
           avatarStyle: ['threads', 'ins', 'circle', 'square'].includes(r.avatarStyle) ? r.avatarStyle : 'threads',
           avatarSize: clamp(r.avatarSize ?? 40, 34, 48),
           inputStyle: r.inputStyle === 'dock' ? 'dock' : 'float',
+          wallpaper: r.wallpaper === 'tt' ? 'tt' : 'grid',
+          material: r.material === 'glass' ? 'glass' : 'solid',
+          glassOpacity: clamp(r.glassOpacity ?? 78, 40, 96),
+          glassBlur: clamp(r.glassBlur ?? 12, 0, 24),
           entryMode: ['float', 'menu'].includes(r.entryMode) ? r.entryMode : 'menu',
           chatSize: clamp(r.chatSize ?? 16, 12, 22),
           chatLh: clamp(r.chatLh ?? 1.72, 1.4, 2.2),
@@ -343,13 +351,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .switch[aria-checked=true]:after{transform:translateX(17px)}
 .switch:disabled{opacity:.45}
 #reset-all{margin:2px auto 8px;height:36px;padding:0 16px}
+#material-demo{padding:10px;border-radius:12px;background:radial-gradient(ellipse at 15% 0%,#bdcfe3 10%,transparent 60%),linear-gradient(120deg,#6684a5 30%,#425176 31%,#b6b0cd 68%,#ebd2bd 69%)}
+#material-demo>div{padding:10px 12px;border-radius:10px;color:var(--ink);background:var(--grid-glass-color);-webkit-backdrop-filter:var(--grid-blur);backdrop-filter:var(--grid-blur);font-size:13px;line-height:1.5}
+#glass-controls{display:grid;gap:8px}
+#glass-controls input{width:100%;margin:0}
+#glass-controls label{font-size:13px}
+#glass-controls output{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 @media(max-width:355px){.book{width:86vw;padding-inline:9px}.book .group{padding:10px}#appearance .tabs{gap:4px}#appearance .tab{font-size:12px}#appearance .swatches{gap:5px}#appearance .seg button{font-size:11.5px}#bar #pair{gap:5px;padding-left:0}}
 @media(max-height:480px){.book{padding-top:5px;gap:5px}.book>header{min-height:34px}.preview-wrap{display:none}}
 :host([quiet]) *, :host([quiet]) *::before,:host([quiet]) *::after,:host([quiet]) dialog::backdrop{transition:none!important;animation:none!important}
 
 </style>
 <nav id="bar" aria-label="Grid 悬浮顶栏">
-<button id="archive" aria-label="档案和聊天记录" title="档案和聊天记录"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></svg></button>
+<button id="archive" aria-label="继续浏览侧栏" title="继续浏览侧栏"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></svg></button>
 <button id="pair" title="聊天记录"><span class="face char"></span><span class="names"><b id="pairname"></b><small id="clock"></small></span><span class="face user"></span></button>
 <button id="studio" title="外观与排版" aria-label="外观与排版"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/></svg></button>
 <button id="tools" aria-expanded="false" title="展开或收起 TT 工具栏" aria-label="TT 工具栏"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
@@ -374,6 +388,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 <div class="body">
 <div class="pane active" data-pane="ui">
 <div class="group"><div class="lbl">主题日夜模式 <span class="sub">APPEARANCE</span></div><div class="seg" data-bind="mode"><button type="button" data-val="night">夜间</button><button type="button" data-val="day">日间</button><button type="button" data-val="auto">自动</button></div></div>
+<div class="group">
+<div class="lbl">聊天背景</div>
+<div class="seg" data-bind="wallpaper"><button type="button" data-val="grid">跟随日夜</button><button type="button" data-val="tt">酒馆壁纸</button></div>
+<div class="sub" id="wallpaper-note"></div>
+</div>
+<div class="group">
+<div class="lbl">消息卡片</div>
+<div class="seg" data-bind="material"><button type="button" data-val="solid">纯色</button><button type="button" data-val="glass">毛玻璃</button></div>
+<div id="glass-controls">
+<div id="material-demo"><div>薄雾散去，远处的灯塔亮了。</div></div>
+<label class="row" for="rng-glassOpacity">底色浓度<output id="val-glassOpacity"></output></label>
+<input id="rng-glassOpacity" type="range" min="40" max="96" step="1">
+<label class="row" for="rng-glassBlur">模糊强度<output id="val-glassBlur"></output></label>
+<input id="rng-glassBlur" type="range" min="0" max="24" step="1">
+<div class="sub" id="glass-note"></div>
+</div></div>
 <div class="group"><div class="lbl">头像处理方式 <span class="sub">INS / THREADS</span></div><div class="seg" data-bind="avatarStyle"><button type="button" data-val="threads">Threads</button><button type="button" data-val="ins">故事环</button><button type="button" data-val="circle">极简纯圆</button><button type="button" data-val="square">圆角方标</button></div><div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div><input type="range" id="rng-avatarSize" min="34" max="48" step="1"/></div>
 <div class="group"><div class="lbl">底部输入框样式 <span class="sub">COMPOSER</span></div><div class="seg" data-bind="inputStyle"><button type="button" data-val="float">悬浮胶囊</button><button type="button" data-val="dock">底部贴合</button></div></div>
 <div class="group controls"><div class="row"><span>双头像顶栏</span><button role="switch" class="switch" aria-label="双头像顶栏" data-option="header"></button></div><div class="row"><span>档案与记录</span><button role="switch" class="switch" aria-label="档案与记录" data-option="archive"></button></div><div class="row"><span>发送气泡动画</span><button role="switch" class="switch" aria-label="发送气泡动画" data-option="bubble"></button></div><div class="row"><span>减少动效</span><button role="switch" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div><div class="row"><span>省电模式</span><button role="switch" class="switch" aria-label="省电模式" data-option="lowPower"></button></div><span class="sub">省电模式会暂停时钟和动效，群聊仅按需读取摘要。</span></div>
@@ -520,6 +550,34 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       put('clock', new Date().toTimeString().slice(0, 5));
       minuteTimer = w.setTimeout(clockTick, 60020 - (Date.now() % 60000));
     }
+    // TT samples body and #bg1 for the native window beyond the WebView.
+    // Keep its original image, fitting and per-chat locks intact.
+    let backdropModule, backdropKey = '';
+    function syncBackdrop() {
+      const key = resolveMode() + '/' + cfg.wallpaper;
+      if (backdropKey === key || !d.getElementById('bg1')) return;
+      backdropKey = key;
+      backdropModule ??= import('/scripts/window-backdrop.js').catch(() => null);
+      backdropModule.then((mod) => {
+        if (!dead && key === backdropKey) mod?.applyWindowBackdrop?.();
+      });
+    }
+    function syncMaterial() {
+      const glass = cfg.material === 'glass';
+      const blur = cfg.lowPower ? 0 : cfg.glassBlur;
+      root.style.setProperty('--grid-glass-opacity', String(cfg.glassOpacity / 100));
+      root.style.setProperty('--grid-blur', blur && glass ? 'blur(' + blur + 'px)' : 'none');
+      $('#glass-controls').hidden = !glass;
+      $('#rng-glassBlur').disabled = cfg.lowPower;
+      for (const key of ['glassBlur', 'glassOpacity']) {
+        $('#rng-' + key).value = cfg[key];
+        put('val-' + key, key === 'glassBlur' ? blur + ' px' : cfg[key] + '%');
+      }
+      put('wallpaper-note', cfg.wallpaper === 'grid' ? '自动切换浅灰和深灰底色。' :
+        root.classList.contains('tt-oled-background') ? '请先在 TT 关闭 OLED 纯黑背景。' : '使用酒馆背景页选中的图片，保留聊天锁定。');
+      put('glass-note', cfg.lowPower ? '省电模式下仅保留透明度。' : cfg.wallpaper === 'grid' ?
+        '示例使用渐变底图。选择酒馆壁纸后，聊天里能看到模糊效果。' : '底色越浓，文字越清晰。模糊设为 0 可只保留透明度。');
+    }
     function updateOptions() {
       root.dataset.gridHeader = cfg.header ? 'floating' : 'plain';
       root.dataset.gridMotion = quiet() ? 'quiet' : 'normal';
@@ -539,7 +597,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (btn.disabled) btn.setAttribute('aria-checked', 'false');
       }
       const meta = d.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = resolveMode() === 'day' ? '#ffffff' : '#161618';
+      const tint = resolveMode() === 'day' ? '#f5f5f7' : '#161618';
+      if (meta && meta.content !== tint) meta.content = tint;
+      syncMaterial();
+      syncBackdrop();
       setTools(expanded);
       clockTick();
     }
@@ -690,7 +751,40 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         setTools(false);
       }
     }
+    // Only store neutral UI positions. Keep the query and conversation context in memory.
+    const navKey = 'grid.sidebar.v1';
+    let resumePage = 'profile', pageShown = '', bookKey = '', search = '', pageLimit = 50;
+    const offsets = { profile: 0, history: 0, ui: 0, text: 0, extra: 0 };
+    try {
+      const nav = JSON.parse(w.sessionStorage.getItem(navKey));
+      if (['profile', 'history', 'appearance'].includes(nav?.page)) resumePage = nav.page;
+      if (['ui', 'text', 'extra'].includes(nav?.tab)) activeTab = nav.tab;
+      for (const key of ['ui', 'text', 'extra']) offsets[key] = clamp(nav?.[key], 0, 100000);
+    } catch {}
+    function rememberPage() {
+      if (!lib.open || !pageShown) return;
+      const key = pageShown === 'appearance' ? activeTab : pageShown;
+      if (key !== 'history' || !loading) offsets[key] = Math.max(0, $('#' + pageShown).scrollTop);
+      if (pageShown === 'history') search = $('#find').value;
+      try {
+        const { ui, text, extra } = offsets;
+        w.sessionStorage.setItem(navKey, JSON.stringify({ page: pageShown, tab: activeTab, ui, text, extra }));
+      } catch {}
+    }
+    function restorePage() {
+      if (!pageShown || !lib.open) return;
+      const key = pageShown === 'appearance' ? activeTab : pageShown;
+      $('#' + pageShown).scrollTop = offsets[key];
+    }
+    function selectPane(tab) {
+      activeTab = tab;
+      shadow.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === tab));
+      shadow.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === tab));
+    }
+    selectPane(activeTab);
     function fadeTab(page) {
+      rememberPage();
+      resumePage = pageShown = page;
       const appearance = page === 'appearance',
         profile = page === 'profile';
       $('#profile').hidden = !profile;
@@ -708,17 +802,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       if (!appearance && (!model || model.token !== current().token)) loadBook();
       if (appearance) syncSheetUI();
+      restorePage();
     }
     function openSidebar(page) {
       if (dead) return;
       if (!cfg.archive) page = 'appearance';
+      if (lib.hasAttribute('leaving')) closeBook();
       if (!lib.open) {
         closeNative();
         setTools(false);
         refreshBar();
         lib.removeAttribute('leaving');
         lib.showModal();
-        $('#appearance').scrollTop = 0;
       }
       fadeTab(page);
     }
@@ -944,6 +1039,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       controller = null;
     }
     function closeBook() {
+      rememberPage();
+      pageShown = '';
       w.clearTimeout(closeTimer);
       w.clearTimeout(searchTimer);
       lib.removeAttribute('leaving');
@@ -966,7 +1063,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       closeBook();
       btn.click();
     }
-    $('#archive').onclick = () => openBook(true);
+    $('#archive').onclick = () => openSidebar(resumePage);
     $('#pair').onclick = () => (cfg.archive && current().key ? openBook(false) : openSheet());
     $('#studio').onclick = () => openSheet();
 
@@ -979,6 +1076,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     shadow.querySelectorAll('.manage').forEach((b) => (b.onclick = () => nativeAction('option_select_chat')));
     $('#refresh').onclick = () => loadBook();
     $('#find').oninput = () => {
+      offsets.history = 0;
+      pageLimit = 50;
+      $('#history').scrollTop = 0;
       w.clearTimeout(searchTimer);
       searchTimer = w.setTimeout(renderList, 90);
     };
@@ -1035,6 +1135,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     async function loadBook(all = false) {
       if (!cfg.archive || d.hidden || !lib.open) return;
+      if (model && model.key === current().key) rememberPage();
       $('#groupMore').hidden = true;
       stopRead();
       const version = pending,
@@ -1048,8 +1149,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       put('notice', x.key ? '正在读取对话列表…' : '请先打开角色或群聊');
       days.clear();
       pins = new Set();
-      month = new Date();
-      $('#history').scrollTop = $('#profile').scrollTop = 0;
+      if (bookKey !== x.key) {
+        bookKey = x.key;
+        offsets.profile = offsets.history = 0;
+        search = '';
+        pageLimit = 50;
+        month = new Date();
+      }
+      $('#find').value = search;
       $('#newchat').disabled = !x.key;
       $('#scan').disabled = true;
       detail = x.key ? '相伴天数和日历暂按当前对话统计' : '请先打开角色或群聊';
@@ -1121,6 +1228,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (model.complete) restoreCalendar();
       renderList();
       stats();
+      if (pageShown === 'history') restorePage();
     }
     function renderList() {
       const list = $('#entries'),
@@ -1132,7 +1240,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       put('hint', loading || rows.length || !model?.key ? '' : query ? '没有匹配的记录' : '还没有对话');
       let cursor = 0;
       function more() {
-        const batch = rows.slice(cursor, cursor + 50);
+        const batch = rows.slice(cursor, cursor + (cursor ? 50 : pageLimit));
         cursor += batch.length;
         for (const r of batch) {
           const line = d.createElement('div');
@@ -1172,6 +1280,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           btn.textContent = '显示更多';
           btn.onclick = () => {
             btn.remove();
+            pageLimit = cursor + 50;
             more();
           };
           list.append(btn);
@@ -1504,6 +1613,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       rootEl.setAttribute('data-grid-mode', effMode);
       rootEl.setAttribute('data-grid-avatar', cfg.avatarStyle);
       rootEl.setAttribute('data-grid-input', cfg.inputStyle);
+      rootEl.dataset.gridWallpaper = cfg.wallpaper;
+      rootEl.dataset.gridMaterial = cfg.material;
       let st = d.getElementById(STYLE_ID);
       if (!st) {
         st = d.createElement('style');
@@ -1519,10 +1630,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     shadow.querySelectorAll('.tab').forEach((btn) =>
       btn.addEventListener('click', () => {
-        activeTab = btn.dataset.tab;
-        $('#appearance').scrollTop = 0;
-        shadow.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === btn));
-        shadow.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === activeTab));
+        rememberPage();
+        selectPane(btn.dataset.tab);
+        restorePage();
       }),
     );
     $('#quick-toggle').addEventListener('click', () => {
@@ -1551,6 +1661,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }),
     );
     const RANGES = {
+      glassOpacity: [40, 96],
+      glassBlur: [0, 24],
       avatarSize: [34, 48],
       chatSize: [12, 22],
       chatLh: [1.4, 2.2],
@@ -1560,8 +1672,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     };
     Object.keys(RANGES).forEach((k) => {
       const rng = $('#rng-' + k);
+      if (k === 'glassOpacity' || k === 'glassBlur') rng.addEventListener('change', saveCfg);
       rng?.addEventListener('input', () => {
         cfg[k] = Number(Number(rng.value).toFixed(2));
+        if (k === 'glassOpacity' || k === 'glassBlur') {
+          syncMaterial();
+          return;
+        }
         saveCfg();
         applyTheme();
       });
@@ -1651,6 +1768,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       host.remove();
       d.getElementById(STYLE_ID)?.remove();
       d.getElementById(EXT_ITEM_ID)?.remove();
+      root.style.removeProperty('--grid-glass-opacity');
+      root.style.removeProperty('--grid-blur');
+      root.removeAttribute('data-grid-material');
+      root.removeAttribute('data-grid-wallpaper');
+      backdropModule?.then((mod) => mod?.applyWindowBackdrop?.());
       ['data-grid-mode', 'data-grid-avatar', 'data-grid-input'].forEach((a) => d.documentElement.removeAttribute(a));
       d.removeEventListener('pointerdown', onDocDown, true);
       sysLightMq.removeEventListener?.('change', onSysScheme);
