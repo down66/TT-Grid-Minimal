@@ -12,6 +12,11 @@
   } catch (_) {}
   const DEFAULTS = {
     mode: 'night',
+    header: true,
+    archive: true,
+    bubble: true,
+    lowPower: false,
+    reduceMotion: false,
     avatarStyle: 'threads',
     avatarSize: 40,
     inputStyle: 'float',
@@ -148,11 +153,7 @@ dialog{border:none;padding:0;margin:0;background:transparent;max-width:none;max-
 dialog::backdrop{background:rgba(0,0,0,.46);animation:fadeIn 180ms var(--ease) both}
 :host([light]) dialog::backdrop{background:rgba(15,16,20,.26)}
 dialog[leaving]::backdrop{animation:fadeOut 180ms var(--ease) both}
-.wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
-.sheet{width:min(430px,100%);max-height:min(86dvh,720px);background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;animation:sheetIn 240ms var(--spring) both}
-:host([light]) .sheet{box-shadow:0 20px 56px rgba(20,22,26,.16)}
-dialog[leaving] .sheet{animation:sheetOut 175ms var(--ease) both}
-.grab{width:36px;height:4px;border-radius:99px;background:var(--surf2);margin:8px auto 0;flex-shrink:0;display:none}
+
 .hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px 10px;flex-shrink:0}
 .title-box{display:flex;align-items:center;gap:8px}
 .title{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
@@ -210,11 +211,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .color-pick input{position:absolute;inset:-6px;width:38px;height:38px;opacity:0;cursor:pointer}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes fadeOut{from{opacity:1}to{opacity:0}}
-@keyframes sheetIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.97)}to{opacity:1;transform:none}}
-@keyframes sheetOut{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(0,10px,0) scale(.975)}}
-@keyframes upMobile{from{transform:translate3d(0,100%,0)}to{transform:none}}
-@keyframes downMobile{from{transform:none}to{transform:translate3d(0,100%,0)}}
-@media(max-width:600px){.wrap{align-items:flex-end;padding:0}.sheet{width:100%;max-height:88dvh;border-radius:24px 24px 0 0;border-bottom:none;padding-bottom:env(safe-area-inset-bottom,0px);animation:upMobile 260ms var(--spring) both}dialog[leaving] .sheet{animation:downMobile 195ms var(--ease) both}.grab{display:block}}
+
 </style>
 <style>
 :host{z-index:3004;text-shadow:none!important;--gwide:min(880px,calc(var(--sheldWidth,100vw) - 24px))}
@@ -266,13 +263,90 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .pin{color:var(--sub);font-size:11px;padding:9px 6px;background:var(--surf);border-radius:10px}
 .pin[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg)}
 .book button:active{opacity:.65}
-#dlg{position:fixed;top:0;left:0;height:var(--doc-height,100dvh)}
-.sheet{max-height:min(90dvh,740px)}
-.preview-wrap{min-height:0;max-height:29dvh;overflow:auto;overscroll-behavior:contain}
-.pane{flex:none}
-@media(prefers-reduced-motion:reduce){.sheet,dialog[leaving] .sheet,dialog::backdrop{animation-duration:1ms!important}}
-@media(max-height:560px){.preview-wrap{display:none}.sheet{max-height:97dvh}#bar{top:4px}.book{gap:6px;padding-top:5px}}
-@media(max-width:374px){.tag,.group .lbl>.sub{display:none}.seg{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.seg button{font-size:11.5px;padding-inline:1px}.row{flex-wrap:wrap}.title{font-size:14px}.tabs .tab{font-size:11px}}
+#bar{top:6px;z-index:2;isolation:isolate;background:none;border:none;box-shadow:none}
+#bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--float-input-bg,var(--card));border-radius:24px;
+ border:1px solid var(--float-input-border,var(--line));box-shadow:var(--grid-shadow);transition:bottom .19s var(--ease)}
+#bar.expanded::before{bottom:-44px}
+#bar.expanded::after{content:"";position:absolute;bottom:0;left:14px;right:14px;height:1px;background:var(--line)}
+#bar #pair{padding-left:min(7vw,34px)}
+#bar .names{flex:0 1 auto}
+#bar .face{border:1px solid var(--line);box-shadow:0 1px 3px var(--line)}
+#library{position:fixed;inset:0 auto auto 0;height:var(--doc-height,100dvh);width:100vw;overflow:hidden;overscroll-behavior:none}
+#library[open] .book{animation:edgeIn .22s var(--ease) both}
+#library[leaving] .book{animation:edgeOut .16s ease-in both}
+@keyframes edgeIn{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes edgeOut{from{transform:none}to{transform:translateX(-100%)}}
+@keyframes tabIn{from{opacity:.35;transform:translateX(-4px)}to{opacity:1;transform:none}}
+.book{
+ width:min(338px,82vw);height:100%;max-height:100%;padding:12px 12px 0;gap:10px;border-radius:0 21px 21px 0;
+ overflow:hidden;overscroll-behavior:none;box-shadow:9px 0 40px rgba(0,0,0,.14);background:var(--bg)
+}
+.book>header{flex:none;min-height:38px;padding:0 1px 0 3px}
+.book header strong{font-size:17px;font-weight:690;letter-spacing:-.04em;padding:0}
+.book header .sq{height:34px;width:34px;background:var(--surf2);color:var(--sub);font-size:13px}
+.book>header .tools-row{gap:6px}
+.book header #quick-toggle{flex:none;width:34px;height:34px;padding:0;border-radius:50%;background:var(--surf2);color:var(--ink)}
+.book header #quick-toggle svg{width:17px;height:17px}
+.book>.seg{gap:2px;background:var(--surf2);border-radius:13px;padding:3px}
+.book>.seg button{height:36px;font-weight:600;font-size:14px;border-radius:10px}
+.book>.seg button.active{box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.scroller{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;min-height:0;touch-action:pan-y pinch-zoom;scrollbar-width:none;padding:0 0 18px}
+.scroller:not([hidden]),.pane.active{animation:tabIn .16s var(--ease)}
+.scroller::-webkit-scrollbar{display:none}
+.book .group{padding:12px;gap:11px;margin-bottom:10px;border-radius:16px}
+.identity{padding:6px 0;gap:9px;font-size:14px}
+.identity .face{height:37px;width:37px}
+.stats b{font-size:16px}
+#since{font-size:14px;line-height:20px}
+.book .tools-row button{height:38px}
+#days{gap:3px 0}
+#days span{height:27px;width:27px}
+#searchrow{flex:none;gap:5px}
+#searchrow input{font-size:16px}
+#searchrow input::placeholder{font-size:13px}
+#searchrow button{background:var(--card)}
+.history-line{margin-bottom:7px}
+.history-line.current{border-color:var(--muted)}
+#appearance .tabs{display:flex;gap:12px;justify-content:space-around;background:none;padding:0 0 1px;margin:0 0 10px;border-radius:0;border-bottom:1px solid var(--line)}
+#appearance .tab{border-radius:0;position:relative;flex:1;background:none;box-shadow:none;height:34px;font-weight:550;font-size:13px;white-space:nowrap}
+#appearance .tab.active:after{content:"";position:absolute;bottom:-1px;left:15%;right:15%;height:2px;background:var(--ink);border-radius:4px}
+.preview-wrap{padding:0 0 6px}
+.pv-card{padding:11px 12px;gap:0 9px}
+.pv-body{padding-top:4px}
+.pv-q:before,.pv-q:after{content:none}
+#appearance .body{padding:0;display:block;overflow:visible}
+#appearance .pane{gap:0}
+#appearance .seg{padding:3px;gap:2px}
+#appearance .seg button{font-size:12px;padding:0 3px;height:33px;font-weight:550}
+#appearance .seg .active{background:var(--ink);color:var(--ink-fg);box-shadow:none}
+#appearance .seg[data-bind=avatarStyle]{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+#appearance .seg[data-bind=qtPreset]{grid-template-columns:1fr 1fr;grid-auto-flow:row}
+#appearance .lbl{font-size:13.5px}
+#appearance .lbl .sub{display:none}
+#appearance .row{flex-wrap:wrap;gap:7px}
+#appearance .step-btn{width:30px;height:30px}
+#appearance .stepper{gap:4px;margin-left:auto}
+#appearance .chip{height:29px}
+#appearance .sub{font-size:12px;color:var(--sub);line-height:1.55}
+#appearance .swatches{gap:8px;flex-wrap:wrap}
+#appearance .sw{width:24px;height:24px}
+#appearance .group input[type=range]{height:26px;touch-action:pan-y}
+#appearance .row>.seg{margin-left:auto;max-width:100%}
+#appearance .row>.swatches{flex-basis:100%}
+#appearance .row:has(.stepper)>.lbl{min-width:0}
+#appearance .row:has(.stepper) .stepper{flex-wrap:wrap}
+#appearance .controls .row{height:34px;font-size:13px;flex-wrap:nowrap}
+#appearance .controls .row+ .row{height:41px;border-top:1px solid var(--line);padding-top:7px}
+.switch{width:42px;height:25px;background:var(--surf2);padding:3px;border-radius:16px}
+.switch:after{display:block;width:19px;height:19px;content:"";border-radius:50%;background:var(--card);transition:transform .17s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.switch[aria-checked=true]{background:var(--ink)}
+.switch[aria-checked=true]:after{transform:translateX(17px)}
+.switch:disabled{opacity:.45}
+#reset-all{margin:2px auto 8px;height:36px;padding:0 16px}
+@media(max-width:355px){.book{width:86vw;padding-inline:9px}.book .group{padding:10px}#appearance .tabs{gap:4px}#appearance .tab{font-size:12px}#appearance .swatches{gap:5px}#appearance .seg button{font-size:11.5px}#bar #pair{gap:5px;padding-left:0}}
+@media(max-height:480px){.book{padding-top:5px;gap:5px}.book>header{min-height:34px}.preview-wrap{display:none}}
+:host([quiet]) *, :host([quiet]) *::before,:host([quiet]) *::after,:host([quiet]) dialog::backdrop{transition:none!important;animation:none!important}
+
 </style>
 <nav id="bar" aria-label="Grid 悬浮顶栏">
 <button id="archive" aria-label="档案和聊天记录" title="档案和聊天记录"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></svg></button>
@@ -280,11 +354,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 <button id="studio" title="外观与排版" aria-label="外观与排版"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/></svg></button>
 <button id="tools" aria-expanded="false" title="展开或收起 TT 工具栏" aria-label="TT 工具栏"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
 </nav>
-<dialog id="library" aria-label="档案与记录">
+<dialog id="library" aria-label="Grid Minimal">
 <div class="book">
-<header><strong>Grid Minimal</strong><button class="sq" id="dismiss" aria-label="关闭">✕</button></header>
+<header><strong>Grid Minimal</strong><div class="tools-row"><button id="quick-toggle" class="sq" title="切换日夜"></button><button class="sq" id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
 <div class="seg"><button id="profileTab">档案</button><button id="historyTab">记录</button><button id="settingTab">外观</button></div>
-<div id="notice" role="status"></div>
+<button id="groupMore" class="icon-btn" hidden>读取全部群聊摘要</button><div id="notice" role="status"></div>
 <section id="profile" class="scroller">
 <div class="group"><div class="identity"><span class="face char"></span><strong class="cut" id="who"></strong><span class="face user"></span></div>
 <div class="stats"><div><b id="duration">—</b>相伴天数</div><div><b id="sessions">—</b>对话数</div><div><b id="since">—</b>最早消息</div><div><b id="total">—</b>累计消息</div></div>
@@ -294,20 +368,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 </section>
 <div id="searchrow" class="tools-row" hidden><input id="find" type="search" placeholder="搜索标题或末条消息" aria-label="搜索记录"><button id="refresh" style="flex:0 0 44px">刷新</button><button class="manage" style="flex:0 0 44px">管理</button></div>
 <section id="history" class="scroller" hidden><div id="hint"></div><div id="entries"></div></section>
-</div></dialog>
-
-<button id="fab" type="button" title="Grid 主题与排版设置" aria-label="打开主题设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.5"/></svg></button>
-<dialog id="dlg"><div class="wrap" id="backdrop-wrap"><div class="sheet" role="document">
-<div class="grab"></div>
-<div class="hdr"><div class="title-box"><span class="title">外观与排版</span><span class="tag" id="mode-badge">夜间</span></div><div class="hdr-btns"><button type="button" class="icon-btn" id="quick-toggle">☀️ 日间</button><button type="button" class="icon-btn" id="reset-all">重置</button><button type="button" class="icon-btn round" id="close-btn" aria-label="关闭">✕</button></div></div>
+<section id="appearance" class="scroller" hidden>
 <div class="preview-wrap"><div class="pv-card"><div class="pv-av" id="pv-av" data-av="threads"><span>林</span></div><div class="pv-head"><span class="pv-name">林川</span><span class="pv-meta">#101 · 实时预览</span></div><div class="pv-body" id="pv-body">沿着海岸走了很久，远处的灯塔终于亮了。<q class="pv-q" id="pv-q">“再走一会儿吧。”</q> <em id="pv-em">潮水快退了。</em><div class="pv-bq" id="pv-bq">夜色安静，窗外晚风轻拂。</div></div></div></div>
-<div class="tabs" role="tablist"><button type="button" class="tab active" data-tab="ui">外观界面</button><button type="button" class="tab" data-tab="text">正文与对话</button><button type="button" class="tab" data-tab="extra">斜体与引用</button></div>
+<div class="tabs" role="tablist"><button type="button" class="tab active" data-tab="ui">界面</button><button type="button" class="tab" data-tab="text">正文</button><button type="button" class="tab" data-tab="extra">引用</button></div>
 <div class="body">
 <div class="pane active" data-pane="ui">
-<div class="group"><div class="lbl">主题日夜模式 <span class="sub">APPEARANCE</span></div><div class="seg" data-bind="mode"><button type="button" data-val="night">🌙 夜间深色</button><button type="button" data-val="day">☀️ 日间浅色</button><button type="button" data-val="auto">◐ 跟随系统</button></div></div>
-<div class="group"><div class="lbl">头像处理方式 <span class="sub">INS / THREADS</span></div><div class="seg" data-bind="avatarStyle"><button type="button" data-val="threads">Threads (+)</button><button type="button" data-val="ins">INS 故事环</button><button type="button" data-val="circle">极简纯圆</button><button type="button" data-val="square">圆角方标</button></div><div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div><input type="range" id="rng-avatarSize" min="34" max="48" step="1"/></div>
-<div class="group"><div class="lbl">底部输入框样式 <span class="sub">COMPOSER</span></div><div class="seg" data-bind="inputStyle"><button type="button" data-val="float">悬浮胶囊 (Threads)</button><button type="button" data-val="dock">传统底部贴合</button></div></div>
-<div class="group"><div class="lbl">设置面板入口 <span class="sub">LAUNCHER</span></div><div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">顶栏 + 菜单</button></div><span class="sub">顶栏半圆和魔杖菜单始终可用。贴边按钮可拖动。</span></div>
+<div class="group"><div class="lbl">主题日夜模式 <span class="sub">APPEARANCE</span></div><div class="seg" data-bind="mode"><button type="button" data-val="night">夜间</button><button type="button" data-val="day">日间</button><button type="button" data-val="auto">自动</button></div></div>
+<div class="group"><div class="lbl">头像处理方式 <span class="sub">INS / THREADS</span></div><div class="seg" data-bind="avatarStyle"><button type="button" data-val="threads">Threads</button><button type="button" data-val="ins">故事环</button><button type="button" data-val="circle">极简纯圆</button><button type="button" data-val="square">圆角方标</button></div><div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div><input type="range" id="rng-avatarSize" min="34" max="48" step="1"/></div>
+<div class="group"><div class="lbl">底部输入框样式 <span class="sub">COMPOSER</span></div><div class="seg" data-bind="inputStyle"><button type="button" data-val="float">悬浮胶囊</button><button type="button" data-val="dock">底部贴合</button></div></div>
+<div class="group controls"><div class="row"><span>双头像顶栏</span><button role="switch" class="switch" aria-label="双头像顶栏" data-option="header"></button></div><div class="row"><span>档案与记录</span><button role="switch" class="switch" aria-label="档案与记录" data-option="archive"></button></div><div class="row"><span>发送气泡动画</span><button role="switch" class="switch" aria-label="发送气泡动画" data-option="bubble"></button></div><div class="row"><span>减少动效</span><button role="switch" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div><div class="row"><span>省电模式</span><button role="switch" class="switch" aria-label="省电模式" data-option="lowPower"></button></div><span class="sub">省电模式会暂停时钟和动效，群聊仅按需读取摘要。</span></div>
+<div class="group"><div class="lbl">设置面板入口 <span class="sub">LAUNCHER</span></div><div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">顶栏 + 菜单</button></div><span class="sub">可从扩展面板或魔杖菜单打开设置。</span></div>
 </div>
 <div class="pane" data-pane="text">
 <div class="group">
@@ -336,10 +406,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 <div class="row"><span class="sub">旁白字色</span><div class="swatches" id="sw-bqColor"><button type="button" class="chip" data-auto="bqColor">跟随默认</button><button type="button" class="sw" data-col="#98989f" style="background:#98989f"></button><button type="button" class="sw" data-col="#d1d1d6" style="background:#d1d1d6"></button><button type="button" class="sw" data-col="#5c5c66" style="background:#5c5c66"></button><label class="color-pick" title="自定义旁白颜色">+<input type="color" id="pick-bqColor"/></label></div></div>
 </div>
 </div>
-</div></div></div></dialog>`;
+</div><button type="button" class="icon-btn" id="reset-all">恢复默认外观</button></section></div></dialog>
+<button id="fab" type="button" title="Grid 主题与排版设置" aria-label="打开主题设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="8.5"/></svg></button>
+`;
     const $ = (sel) => shadow.querySelector(sel);
-    const fab = $('#fab'),
-      dlg = $('#dlg');
+    const fab = $('#fab');
     const root = d.documentElement,
       bar = $('#bar'),
       lib = $('#library'),
@@ -357,10 +428,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       detail = '',
       controller = null;
     const unsub = [];
-    // Keep only dates in memory for this run. Invalidate when the list changes.
-    const syncedDates = new Map();
-    const signature = (rows) =>
-      JSON.stringify(rows.map((r) => [r.id, r.count, r.ts]).sort((a, b) => a[0].localeCompare(b[0])));
+
     const put = (id, value) => {
       const n = $('#' + id);
       if (n.textContent !== String(value)) n.textContent = value;
@@ -405,14 +473,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
     }
     function refreshBar() {
-      if (dead) return;
+      if (dead || d.hidden) return;
       const x = current(),
         c = x.c;
       const name = x.key ? x.name + ' · ' + x.user : 'Grid Minimal';
       put('pairname', name);
       put('who', name);
-      const t = new Date();
-      put('clock', x.key ? t.toTimeString().slice(0, 5) : '外观与排版');
+      clockTick();
       let charSrc = '',
         userSrc = '';
       try {
@@ -429,22 +496,302 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       avatar('user', x.user, userSrc);
       if (lastKey !== x.token) {
         lastKey = x.token;
-        if (lib.open) {
+        if (lib.open && !lib.hasAttribute('leaving') && $('#appearance').hidden) {
           $('#find').value = '';
           loadBook();
         }
       }
     }
+    const motion = w.matchMedia('(prefers-reduced-motion: reduce)');
+    const quiet = () => cfg.lowPower || cfg.reduceMotion || motion.matches;
+    let minuteTimer = 0,
+      panelTimer = 0,
+      closeTimer = 0,
+      sendFrame = 0,
+      searchTimer = 0;
+    const played = new WeakSet();
+    function clockTick() {
+      w.clearTimeout(minuteTimer);
+      if (dead || d.hidden || !cfg.header || !current().key) return;
+      if (cfg.lowPower) {
+        put('clock', 'Grid Minimal');
+        return;
+      }
+      put('clock', new Date().toTimeString().slice(0, 5));
+      minuteTimer = w.setTimeout(clockTick, 60020 - (Date.now() % 60000));
+    }
+    function updateOptions() {
+      root.dataset.gridHeader = cfg.header ? 'floating' : 'plain';
+      root.dataset.gridMotion = quiet() ? 'quiet' : 'normal';
+      host.toggleAttribute('quiet', quiet());
+      bar.hidden = !cfg.header;
+      $('#archive').hidden = !cfg.archive;
+      $('#pair').title = cfg.archive ? '聊天记录' : '外观与排版';
+      $('#profileTab').hidden = $('#historyTab').hidden = !cfg.archive;
+      $('#settingTab').parentElement.hidden = !cfg.archive;
+      const panel = d.getElementById(PANEL_ID);
+      panel?.querySelectorAll('button').forEach((b, i) => {
+        if (i) b.hidden = !cfg.archive;
+      });
+      for (const btn of shadow.querySelectorAll('[data-option]')) {
+        btn.setAttribute('aria-checked', String(cfg[btn.dataset.option]));
+        btn.disabled = btn.dataset.option === 'bubble' && quiet();
+        if (btn.disabled) btn.setAttribute('aria-checked', 'false');
+      }
+      const meta = d.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = resolveMode() === 'day' ? '#ffffff' : '#161618';
+      setTools(expanded);
+      clockTick();
+    }
+    function configureOptions() {
+      shadow.querySelectorAll('[data-option]').forEach(
+        (btn) =>
+          (btn.onclick = () => {
+            const key = btn.dataset.option;
+            cfg[key] = !cfg[key];
+            if (key === 'archive' && !cfg.archive) {
+              stopRead();
+              model = null;
+              $('#entries').replaceChildren();
+            }
+            if (key === 'header') {
+              expanded = false;
+              drawerState();
+            }
+            saveCfg();
+            applyTheme();
+          }),
+      );
+    }
+    function animateSend(id) {
+      if (dead || d.hidden || !cfg.bubble || quiet() || !Number.isInteger(Number(id))) return;
+      const x = current(),
+        index = Number(id);
+      if (!x.c.chat?.[index]?.is_user || index !== x.c.chat.length - 1) return;
+      const chat = d.getElementById('chat');
+      if (!chat || chat.dataset.ttChatBootstrap === 'true') return;
+      const message = x.c.chat[index];
+      if (played.has(message)) return;
+      w.cancelAnimationFrame(sendFrame);
+      let left = 10;
+      function run() {
+        sendFrame = 0;
+        if (dead || d.hidden || quiet() || !cfg.bubble || current().token !== x.token || played.has(message)) return;
+        const node = chat.querySelector(':scope > .mes[mesid="' + index + '"]');
+        if (!node || chat.dataset.ttChatBootstrap === 'true') {
+          if (--left > 0) sendFrame = w.requestAnimationFrame(run);
+          return;
+        }
+        if (node.getAttribute('is_user') === 'false' || !node.animate) return;
+        played.add(message);
+        node.animate(
+          [
+            { transform: 'translateY(11px) scale(.985)', opacity: 0.25, transformOrigin: '50% 100%' },
+            { transform: 'translateY(0) scale(1)', opacity: 1, transformOrigin: '50% 100%' },
+          ],
+          { duration: 235, easing: 'cubic-bezier(.2,.78,.25,1)' },
+        );
+      }
+      sendFrame = w.requestAnimationFrame(run);
+    }
     function setTools(open) {
-      expanded = open;
-      root.dataset.gridTools = open ? 'on' : 'off';
-      toolsBtn.setAttribute('aria-expanded', String(open));
+      expanded = !!open;
+      root.dataset.gridTools = expanded || !cfg.header ? 'on' : 'off';
+      bar.classList.toggle('expanded', expanded);
+      toolsBtn.setAttribute('aria-expanded', String(expanded));
     }
     function drawerState() {
       const visible = !!holder?.querySelector('.drawer-content.openDrawer,.drawer-icon.openIcon');
-      bar.hidden = visible;
-      if (visible && expanded) setTools(false);
+      if (visible) {
+        switchingPanel = false;
+        freePrevious();
+        w.clearTimeout(panelTimer);
+        const next = queuedToggle;
+        queuedToggle = null;
+        if (next === 'close') {
+          closeNative();
+          setTools(false);
+          return;
+        }
+        root.setAttribute('data-grid-panel', '');
+        setTools(true);
+        if (next?.isConnected && !next.querySelector('.openIcon')) next.click();
+      } else if (root.hasAttribute('data-grid-panel')) {
+        // TT closes the previous panel before opening the next. Keep a solid surface during its delay.
+        if (!switchingPanel) root.removeAttribute('data-grid-panel');
+      }
     }
+    let switchingPanel = false,
+      queuedToggle = null,
+      previous = null;
+    function freePrevious() {
+      previous?.removeAttribute('data-grid-previous');
+      previous = null;
+    }
+    function beforeToggle(e) {
+      const toggle = e.target.closest?.('.drawer-toggle');
+      if (!toggle || !holder?.contains(toggle)) return;
+      if (switchingPanel && previous?.parentElement === toggle.parentElement && !e.isTrusted) return;
+      // TT awaits the old drawer's exit. Only forward the last tap when the new one is ready.
+      if (switchingPanel && e.isTrusted) {
+        queuedToggle = toggle;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+      const switching =
+        holder.querySelector('.drawer-content.openDrawer:not(.pinnedOpen)') && !toggle.querySelector('.openIcon');
+      switchingPanel = Boolean(switching);
+      freePrevious();
+      w.clearTimeout(panelTimer);
+      if (switchingPanel) {
+        previous = holder.querySelector('.drawer-content.openDrawer:not(.pinnedOpen)');
+        previous.setAttribute('data-grid-previous', w.getComputedStyle(previous).display);
+        panelTimer = w.setTimeout(() => {
+          switchingPanel = false;
+          queuedToggle = null;
+          freePrevious();
+          drawerState();
+        }, 550);
+      }
+    }
+    function closeNative() {
+      if (!holder) return;
+      queuedToggle = switchingPanel ? 'close' : null;
+      switchingPanel = false;
+      freePrevious();
+      w.clearTimeout(panelTimer);
+      if (queuedToggle === 'close') panelTimer = w.setTimeout(() => { queuedToggle = null; }, 600);
+      root.removeAttribute('data-grid-panel');
+      holder.querySelectorAll(':scope>.drawer>.drawer-content.openDrawer:not(.pinnedOpen)').forEach((panel) => {
+        panel.parentElement.querySelector(':scope>.drawer-toggle>.drawer-icon')?.click();
+      });
+    }
+    function toggleTools() {
+      const open = !expanded;
+      if (!open) closeNative();
+      setTools(open);
+    }
+    function onEscape(e) {
+      if (e.key === 'Escape' && expanded && !lib.open) {
+        closeNative();
+        setTools(false);
+      }
+    }
+    function fadeTab(page) {
+      const appearance = page === 'appearance',
+        profile = page === 'profile';
+      $('#profile').hidden = !profile;
+      $('#history').hidden = $('#searchrow').hidden = page !== 'history';
+      $('#appearance').hidden = !appearance;
+      $('#notice').hidden = appearance;
+      $('#groupMore').hidden = appearance || !model?.more;
+      for (const [id, name] of [
+        ['profileTab', 'profile'],
+        ['historyTab', 'history'],
+        ['settingTab', 'appearance'],
+      ]) {
+        $('#' + id).classList.toggle('active', name === page);
+        $('#' + id).setAttribute('aria-pressed', String(name === page));
+      }
+      if (!appearance && (!model || model.token !== current().token)) loadBook();
+      if (appearance) syncSheetUI();
+    }
+    function openSidebar(page) {
+      if (dead) return;
+      if (!cfg.archive) page = 'appearance';
+      if (!lib.open) {
+        closeNative();
+        setTools(false);
+        refreshBar();
+        lib.removeAttribute('leaving');
+        lib.showModal();
+        $('#appearance').scrollTop = 0;
+      }
+      fadeTab(page);
+    }
+    function closeSidebar() {
+      if (!lib.open || lib.hasAttribute('leaving')) return;
+      stopRead();
+      if (quiet()) {
+        closeBook();
+        return;
+      }
+      lib.setAttribute('leaving', '');
+      closeTimer = w.setTimeout(closeBook, 170);
+    }
+    function activity() {
+      if (d.hidden) {
+        w.clearTimeout(minuteTimer);
+        w.cancelAnimationFrame(sendFrame);
+        sendFrame = 0;
+        if (lib.open) closeBook();
+      } else {
+        refreshBar();
+        ensureExtMenuItem();
+        installPanel();
+      }
+    }
+    function bindEvents() {
+      const { c } = current(),
+        events = c.eventTypes || c.event_types;
+      for (const type of [
+        'CHAT_CHANGED',
+        'CHARACTER_EDITED',
+        'PERSONA_CHANGED',
+        'APP_READY',
+        'MESSAGE_SENT',
+        'USER_MESSAGE_RENDERED',
+      ]) {
+        const key = events?.[type];
+        const callback = type === 'MESSAGE_SENT' || type === 'USER_MESSAGE_RENDERED' ? animateSend : refreshBar;
+        if (key && c.eventSource?.on) {
+          c.eventSource.on(key, callback);
+          unsub.push(() => c.eventSource.removeListener?.(key, callback));
+        }
+      }
+    }
+    function initTT() {
+      installPanel();
+      configureOptions();
+      watchDrawers();
+      refreshBar();
+      clearance();
+      const meta = d.querySelector('meta[name="theme-color"]'),
+        old = meta?.content;
+      holder?.addEventListener('click', beforeToggle, true);
+      d.addEventListener('keydown', onEscape);
+      d.addEventListener('visibilitychange', activity);
+      motion.addEventListener?.('change', updateOptions);
+      unsub.push(() => {
+        freePrevious();
+        if (meta) meta.content = old;
+        w.clearTimeout(minuteTimer);
+        w.clearTimeout(panelTimer);
+        w.clearTimeout(closeTimer);
+        w.clearTimeout(searchTimer);
+        w.cancelAnimationFrame(sendFrame);
+        holder?.removeEventListener('click', beforeToggle, true);
+        d.removeEventListener('keydown', onEscape);
+        d.removeEventListener('visibilitychange', activity);
+        motion.removeEventListener?.('change', updateOptions);
+        ['data-grid-header', 'data-grid-motion', 'data-grid-panel'].forEach((k) => root.removeAttribute(k));
+      });
+      let attempts = 0,
+        timer;
+      function connect() {
+        if (dead) return;
+        if (current().c.eventSource?.on) {
+          bindEvents();
+          refreshBar();
+          return;
+        }
+        if (++attempts < 8) timer = w.setTimeout(connect, 500 * attempts);
+      }
+      connect();
+      unsub.push(() => w.clearTimeout(timer));
+    }
+
     const drawers = new w.MutationObserver(drawerState);
     function watchDrawers() {
       if (!holder) return;
@@ -457,9 +804,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     const changed = new w.MutationObserver(watchDrawers);
     if (holder) changed.observe(holder, { childList: true });
-    toolsBtn.onclick = () => setTools(!expanded);
+    toolsBtn.onclick = toggleTools;
     function outside(e) {
-      if (expanded && !e.composedPath().includes(host) && !holder?.contains(e.target)) setTools(false);
+      if (expanded && !e.composedPath().includes(host) && !holder?.contains(e.target)) {
+        if (switchingPanel) closeNative();
+        if (!holder?.querySelector('.openDrawer.pinnedOpen')) setTools(false);
+      }
     }
     d.addEventListener('pointerdown', outside, true);
     function clearance() {
@@ -504,10 +854,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const t = new Date(v);
       return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
     }
-    function addDays(messages) {
+    function addDays(messages, target = days) {
       for (const msg of messages || []) {
         const ts = stamp(msg?.send_date || msg?.timestamp || msg?.date);
-        if (ts > 0 && Number.isFinite(+new Date(ts))) days.add(ymd(ts));
+        if (ts > 0 && Number.isFinite(+new Date(ts))) target.add(ymd(ts));
       }
     }
     function calendar() {
@@ -548,18 +898,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       put('total', valid ? rows.reduce((n, r) => n + r.count, 0).toLocaleString() : '—');
       calendar();
     }
-    function tab(profile) {
-      $('#profile').hidden = !profile;
-      $('#history').hidden = $('#searchrow').hidden = profile;
-      $('#profileTab').classList.toggle('active', profile);
-      $('#historyTab').classList.toggle('active', !profile);
-    }
+
     function stopRead() {
       pending++;
       controller?.abort();
       controller = null;
     }
     function closeBook() {
+      w.clearTimeout(closeTimer);
+      w.clearTimeout(searchTimer);
+      lib.removeAttribute('leaving');
       stopRead();
       if (lib.open) lib.close();
       model = null;
@@ -568,12 +916,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       $('#find').value = '';
     }
     function openBook(profile) {
-      if (dead || lib.open) return;
-      setTools(false);
-      refreshBar();
-      tab(profile);
-      lib.showModal();
-      loadBook();
+      openSidebar(profile ? 'profile' : 'history');
     }
     function nativeAction(id) {
       const btn = d.getElementById(id);
@@ -585,19 +928,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       btn.click();
     }
     $('#archive').onclick = () => openBook(true);
-    $('#pair').onclick = () => (current().key ? openBook(false) : openSheet());
+    $('#pair').onclick = () => (cfg.archive && current().key ? openBook(false) : openSheet());
     $('#studio').onclick = () => openSheet();
-    $('#profileTab').onclick = () => tab(true);
-    $('#historyTab').onclick = () => tab(false);
-    $('#settingTab').onclick = () => {
-      closeBook();
-      openSheet();
-    };
-    $('#dismiss').onclick = closeBook;
+
+    $('#profileTab').onclick = () => fadeTab('profile');
+    $('#historyTab').onclick = () => fadeTab('history');
+    $('#settingTab').onclick = openSheet;
+    $('#dismiss').onclick = closeSidebar;
+    $('#groupMore').onclick = () => loadBook(true);
     $('#newchat').onclick = () => nativeAction('option_start_new_chat');
     shadow.querySelectorAll('.manage').forEach((b) => (b.onclick = () => nativeAction('option_select_chat')));
     $('#refresh').onclick = () => loadBook();
-    $('#find').oninput = () => renderList();
+    $('#find').oninput = () => {
+      w.clearTimeout(searchTimer);
+      searchTimer = w.setTimeout(renderList, 90);
+    };
     $('#prev').onclick = () => {
       month = new Date(month.getFullYear(), month.getMonth() - 1, 1);
       calendar();
@@ -612,10 +957,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     };
     lib.addEventListener('cancel', (e) => {
       e.preventDefault();
-      closeBook();
+      closeSidebar();
     });
     lib.onclick = (e) => {
-      if (e.target === lib) closeBook();
+      if (e.target === lib) closeSidebar();
     };
     async function post(path, body, x, signal) {
       const r = await w.fetch(path, {
@@ -649,13 +994,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         ts: stamp(last?.send_date) || stamp(raw.last_mes) || stamp(raw.date) || stamp(id),
       };
     }
-    async function loadBook() {
+    async function loadBook(all = false) {
+      if (!cfg.archive || d.hidden || !lib.open) return;
+      $('#groupMore').hidden = true;
       stopRead();
       const version = pending,
         x = current();
       controller = new w.AbortController();
       const signal = controller.signal;
       model = { ...x, rows: [], complete: false };
+      loading = !!x.key;
+      $('#entries').replaceChildren();
+      $('#hint').textContent = '';
+      put('notice', x.key ? '正在读取对话列表…' : '请先打开角色或群聊');
       days.clear();
       pins = new Set();
       month = new Date();
@@ -663,7 +1014,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       $('#newchat').disabled = !x.key;
       $('#scan').disabled = true;
       detail = x.key ? '相伴天数和日历暂按当前对话统计' : '请先打开角色或群聊';
-      addDays(x.key ? x.c.chat : []);
+      stats();
+      const messages = x.key ? x.c.chat || [] : [];
+      for (let k = 0; k < messages.length; k += 400) {
+        if (k) await new Promise((done) => w.setTimeout(done, 0));
+        if (!fresh(version, x)) return;
+        addDays(messages.slice(k, k + 400));
+      }
       stats();
       loading = !!x.key;
       renderList();
@@ -677,7 +1034,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         failed = 0;
       try {
         if (x.group) {
-          for (const id of x.subject.chats || []) {
+          const ids = [...new Set([x.id, ...[...(x.subject.chats || [])].reverse()].filter(Boolean))];
+          const limit = all ? ids.length : cfg.lowPower ? 0 : 10;
+          for (const [index, id] of ids.entries()) {
+            if (index >= limit) {
+              raw.push({ file_name: id });
+              continue;
+            }
             if (!fresh(version, x)) return;
             try {
               const r = await post('/api/chats/group/info', { id }, x, signal);
@@ -699,6 +1062,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
         if (!fresh(version, x)) return;
         model.complete = true;
+        $('#groupMore').hidden =
+          $('#appearance').hidden === false || !x.group || all || x.subject.chats?.length <= (cfg.lowPower ? 0 : 10);
+        model.more = x.group && !all && x.subject.chats?.length > (cfg.lowPower ? 0 : 10);
         put('notice', failed ? '部分群聊摘要暂不可用' : '');
       } catch {
         if (!fresh(version, x)) return;
@@ -713,12 +1079,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (x.id && !rows.has(x.id)) rows.set(x.id, formatRow({ file_name: x.id }, x));
       model.rows = [...rows.values()];
       loading = false;
-      const cached = syncedDates.get(model.key);
-      if (model.complete && cached && cached.signature === signature(model.rows)) {
-        cached.days.forEach((day) => days.add(day));
-        detail = '已同步 ' + days.size + ' 个聊天日';
-      }
-      $('#scan').disabled = !model.complete || !model.rows.length;
+      if (model.complete) restoreCalendar();
       renderList();
       stats();
     }
@@ -813,6 +1174,37 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         refreshBar();
       }
     }
+    const dateCache = new Map();
+    function archiveKey(x, r) {
+      return JSON.stringify([x.key, r.id]);
+    }
+    function revision(r) {
+      return r.ts && r.count != null ? String(r.ts) + '/' + r.count : '';
+    }
+    function getCached(x, r) {
+      const found = dateCache.get(archiveKey(x, r));
+      return found && found.version === revision(r) ? found.days : null;
+    }
+    function remember(x, r, values) {
+      const version = revision(r);
+      if (!version) return;
+      dateCache.set(archiveKey(x, r), { version, days: [...values] });
+      if (dateCache.size > 500) dateCache.delete(dateCache.keys().next().value);
+    }
+    function restoreCalendar() {
+      let missing = 0;
+      for (const r of model.rows) {
+        if (r.active && model.c.chat?.length) continue;
+        const values = getCached(model, r);
+        if (values) values.forEach((v) => days.add(v));
+        else missing++;
+      }
+      detail = missing
+        ? '已统计 ' + days.size + ' 个聊天日，还有 ' + missing + ' 个对话待同步'
+        : '已统计 ' + days.size + ' 个聊天日';
+      $('#scan').textContent = missing ? '同步剩余日期' : '日期已同步';
+      $('#scan').disabled = !missing;
+    }
     $('#scan').onclick = async () => {
       if (!model || loading || !model.complete || current().token !== model.token) return;
       const x = model,
@@ -822,30 +1214,34 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       let i = 0,
         failed = 0;
       for (const r of x.rows) {
-        if (!fresh(version, x)) return;
+        if (!fresh(version, x) || d.hidden) return;
         detail = '正在读取 ' + ++i + ' / ' + x.rows.length + '，关闭侧栏可停止';
         put('calinfo', detail);
-        if (r.active && x.c.chat?.length) continue;
+        if ((r.active && x.c.chat?.length) || getCached(x, r)) continue;
         try {
           const data = await (x.group
             ? post('/api/chats/group/get', { id: r.id }, x, signal)
             : post('/api/chats/get', { ch_name: x.name, avatar_url: x.subject.avatar, file_name: r.id }, x, signal));
           if (!fresh(version, x)) return;
           if (!Array.isArray(data)) throw Error('messages');
-          addDays(data);
+          const values = new Set();
+          for (let start = 0; start < data.length; start += 400) {
+            if (start) await new Promise((done) => w.setTimeout(done, 0));
+            if (!fresh(version, x) || d.hidden) return;
+            addDays(data.slice(start, start + 400), values);
+          }
+          values.forEach((v) => days.add(v));
+          remember(x, r, values);
         } catch {
           failed++;
         }
-        await new Promise((done) => w.setTimeout(done, 16));
+        await new Promise((done) => w.setTimeout(done, cfg.lowPower ? 64 : 16));
       }
       if (!fresh(version, x)) return;
-      if (!failed) {
-        syncedDates.set(x.key, { signature: signature(x.rows), days: [...days] });
-        if (syncedDates.size > 12) syncedDates.delete(syncedDates.keys().next().value);
-      }
-      detail = '已读到 ' + days.size + ' 个聊天日' + (failed ? '，' + failed + ' 个对话未能读取' : '');
+      detail = '已统计 ' + days.size + ' 个聊天日' + (failed ? '，' + failed + ' 个对话未能读取' : '');
       calendar();
-      $('#scan').disabled = false;
+      $('#scan').disabled = !failed;
+      $('#scan').textContent = failed ? '重试未读日期' : '日期已同步';
     };
 
     function installPanel() {
@@ -862,31 +1258,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       history.onclick = () => openBook(false);
       mountPoint.append(panel);
     }
-    function initTT() {
-      installPanel();
 
-      setTools(false);
-      watchDrawers();
-      refreshBar();
-      clearance();
-      const { c } = current(),
-        events = c.eventTypes || c.event_types;
-      for (const type of ['CHAT_CHANGED', 'CHARACTER_EDITED', 'PERSONA_CHANGED', 'APP_READY']) {
-        const key = events?.[type];
-        if (key && c.eventSource?.on) {
-          c.eventSource.on(key, refreshBar);
-          unsub.push(() => c.eventSource.removeListener?.(key, refreshBar));
-        }
-      }
-      const timer = w.setInterval(() => {
-        if (!d.hidden) {
-          refreshBar();
-          installPanel();
-          ensureExtMenuItem();
-        }
-      }, 10000);
-      unsub.push(() => w.clearInterval(timer));
-    }
     function cleanupTT() {
       closeBook();
       drawers.disconnect();
@@ -965,29 +1337,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       openSheet();
     });
     function openSheet() {
-      if (dead || dlg.open || lib.open) return;
-      setTools(false);
-      syncSheetUI();
-      dlg.removeAttribute('leaving');
-      dlg.showModal();
+      openSidebar('appearance');
     }
-    function closeSheet() {
-      if (!dlg.open || dlg.hasAttribute('leaving')) return;
-      dlg.setAttribute('leaving', '');
-      const finish = () => {
-        dlg.removeAttribute('leaving');
-        if (dlg.open) dlg.close();
-      };
-      w.setTimeout(finish, sysLightMq && w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 5 : 220);
-    }
-    $('#close-btn').addEventListener('click', closeSheet);
-    $('#backdrop-wrap').addEventListener('click', (e) => {
-      if (e.target.id === 'backdrop-wrap') closeSheet();
-    });
-    dlg.addEventListener('cancel', (e) => {
-      e.preventDefault();
-      closeSheet();
-    });
     function syncColorGroup(prefix, modeKey, dayKey, nightKey, isDay) {
       const box = $('#sw-' + prefix);
       if (!box) return;
@@ -1003,8 +1354,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function syncSheetUI() {
       const effMode = resolveMode(),
         isDay = effMode === 'day';
-      $('#mode-badge').textContent = cfg.mode === 'auto' ? `自动(${isDay ? '日' : '夜'})` : isDay ? '日间' : '夜间';
-      $('#quick-toggle').textContent = isDay ? '🌙 夜间' : '☀️ 日间';
+
+      const toggle = $('#quick-toggle');
+      toggle.setAttribute('aria-label', isDay ? '切到夜间' : '切到日间');
+      toggle.innerHTML =
+        '<svg viewBox="0 0 24 24">' +
+        (isDay
+          ? '<path d="M20 14A9 9 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>') +
+        '</svg>';
       shadow.querySelectorAll('.seg[data-bind]').forEach((seg) => {
         const val = String(cfg[seg.dataset.bind]);
         seg.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.val === val));
@@ -1116,13 +1474,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const nextCss = buildVarsCss(cfg, effMode).replace(':root{', ':root[data-grid-mode]{');
       if (st.textContent !== nextCss) st.textContent = nextCss;
       host.toggleAttribute('light', effMode === 'day');
+      updateOptions();
       syncEntryMode();
       syncSheetUI();
     }
     shadow.querySelectorAll('.tab').forEach((btn) =>
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.tab;
-        $('.body').scrollTop = 0;
+        $('#appearance').scrollTop = 0;
         shadow.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t === btn));
         shadow.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === activeTab));
       }),
@@ -1248,7 +1607,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       d.getElementById(PANEL_ID)?.remove();
       w.removeEventListener('pagehide', onHide);
       try {
-        if (dlg.open) dlg.close();
+        if (lib.open) lib.close();
       } catch (_) {}
       host.remove();
       d.getElementById(STYLE_ID)?.remove();
@@ -1260,7 +1619,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       w.visualViewport?.removeEventListener('resize', onResize);
       if (w.__gridThemeStudio === api) delete w.__gridThemeStudio;
     }
-    const api = { open: openSheet, close: closeSheet, destroy, apply: applyTheme };
+    const api = { open: openSheet, close: closeSidebar, destroy, apply: applyTheme };
     w.__gridThemeStudio = api;
     function onHide(event) {
       if (!event.persisted) destroy();

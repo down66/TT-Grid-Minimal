@@ -2375,80 +2375,38 @@ html
   -webkit-mask: var(--grid-icon) center/contain no-repeat !important;
   mask: var(--grid-icon) center/contain no-repeat !important;
 }
-html
-  body
-  #top-settings-holder
-  > .drawer:is(
-    #ai-config-button,
-    #sys-settings-button,
-    #advanced-formatting-button,
-    #WI-SP-button,
-    #user-settings-button,
-    #backgrounds-button,
-    #extensions-settings-button,
-    #persona-management-button,
-    #rightNavHolder
-  )
-  > .drawer-toggle
-  > .drawer-icon::after {
-  content: var(--grid-label) !important;
-  display: block;
-  font:
-    500 10px/1.1 system-ui,
-    sans-serif !important;
-  white-space: nowrap;
-}
-:root[data-grid-tools='off'] body #top-settings-holder:not(:has(.openDrawer, .openIcon)) {
-  visibility: hidden !important;
-}
-:root[data-grid-tools='on'] body #top-settings-holder:not(:has(.openDrawer, .openIcon)) {
-  top: 54px !important;
-}
+
 @media (min-width: 1001px) {
   html body #top-settings-holder {
     padding-inline: max(calc((100% - var(--sheldWidth, 100vw)) / 2 + 17px), calc((100% - 870px) / 2)) !important;
   }
 }
-@media (max-width: 1000px) {
-  html body #top-settings-holder .drawer-content {
-    top: var(--grid-top) !important;
-  }
-}
 
 #top-settings-holder > #ai-config-button {
-  --grid-label: '预设';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h4m4%200h10M3%2012h11m4%200h3M3%2018h4m4%200h10%20M7%204v4h4V4zM14%2010v4h4v-4zM7%2016v4h4v-4z%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #sys-settings-button {
-  --grid-label: 'API';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%203v6m8-6v6M5%209h14v2a7%207%200%200%201-14%200zM12%2018v3%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #advanced-formatting-button {
-  --grid-label: '格式';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%206V4h16v2M12%204v16M8%2020h8%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #WI-SP-button {
-  --grid-label: '世界';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%206Q8%203%202%205v14q5-2%2010%201%205-3%2010-1V5q-6-2-10%201v14%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #user-settings-button {
-  --grid-label: '设置';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202%2021%207v10l-9%205-9-5V7zM16%2012a4%204%200%201%201-8%200%204%204%200%201%201%208%200%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #backgrounds-button {
-  --grid-label: '背景';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%204h14q2%200%202%202v12q0%202-2%202H5q-2%200-2-2V6q0-2%202-2zM3%2016l5-5%205%205%203-3%205%205M16%208a1%201%200%201%200%20.01%200%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #extensions-settings-button {
-  --grid-label: '扩展';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h6a3%203%200%201%201%206%200h4v5a3%203%200%201%201%200%206v4H3v-5a3%203%200%201%200%200-6z%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #persona-management-button {
-  --grid-label: '人设';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2012a9%209%200%201%201-18%200%209%209%200%201%201%2018%200M8%2014q4%206%208%200M9%209v1m6-1v1%22%2F%3E%3C%2Fsvg%3E');
 }
 #top-settings-holder > #rightNavHolder {
-  --grid-label: '角色';
   --grid-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%208a4%204%200%201%201-8%200%204%204%200%201%201%208%200M4%2020a8%206%200%201%201%2016%200z%22%2F%3E%3C%2Fsvg%3E');
 }
 /* 在原生主题上运行，不改写 TT 保存的主题或聊天设置。 */
@@ -2498,4 +2456,598 @@ html[data-grid-mode]
   color: var(--text-primary);
   background: var(--gray-700);
   border-radius: 12px;
+}
+
+/* One fixed header with a second row. The panel can change without moving either row. */
+html[data-grid-tools] {
+  --grid-top: 62px;
+  --topBarBlockSize: 100px !important;
+  --grid-edge: var(--gray-900);
+}
+html[data-grid-mode='day'] {
+  --grid-edge: #fff;
+  --gray-900: #f6f6f8;
+}
+html[data-grid-header='plain'] {
+  --topBarBlockSize: 54px !important;
+  --grid-top: 54px;
+}
+html[data-grid-tools] body #sheld::before,
+html[data-grid-tools] body #sheld::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--grid-top);
+  z-index: 32;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--grid-edge), var(--grid-edge) 12%, transparent 95%);
+}
+html[data-grid-tools] body #sheld::after {
+  inset: auto 0 0;
+  height: 19px;
+  background: linear-gradient(transparent, var(--grid-edge) 90%);
+}
+html[data-grid-tools] body #top-settings-holder {
+  top: 54px !important;
+  height: 44px !important;
+  padding-block: 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-grid-tools] body #top-settings-holder::before {
+  display: none;
+}
+html[data-grid-header='plain'] body #top-settings-holder {
+  top: 5px !important;
+}
+html[data-grid-header='plain'] body #top-settings-holder::before {
+  display: block;
+  inset: 0;
+}
+html[data-grid-tools] body #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon::after {
+  content: none !important;
+  display: none !important;
+}
+html[data-grid-tools] body #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
+  border-radius: 14px !important;
+}
+html[data-grid-tools] body #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon.openIcon {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+html[data-grid-tools] body #top-settings-holder > .drawer > .drawer-toggle:has(.openIcon) {
+  background: var(--gray-700);
+  border-radius: 14px;
+}
+html[data-grid-tools='off'] body #top-settings-holder {
+  visibility: hidden !important;
+}
+html[data-grid-tools='on'] body #top-settings-holder > .drawer > .drawer-toggle {
+  animation: gridToolsIn 0.18s var(--cm-ease) both;
+}
+@keyframes gridToolsIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html[data-grid-tools] body #top-settings-holder .drawer-content.openDrawer {
+  animation: gridReveal 0.16s var(--cm-ease) backwards !important;
+  overscroll-behavior: contain;
+}
+html[data-grid-tools] body #top-settings-holder .drawer-content.closedDrawer[data-grid-previous] {
+  display: block !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html[data-grid-tools] body #top-settings-holder .drawer-content.closedDrawer[data-grid-previous='flex'] {
+  display: flex !important;
+}
+html[data-grid-tools] body #top-settings-holder .drawer-content.closedDrawer[data-grid-previous='grid'] {
+  display: grid !important;
+}
+@keyframes gridReveal {
+  from {
+    opacity: 0.65;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1000px) {
+  html[data-grid-tools] body #top-settings-holder .drawer-content {
+    position: fixed !important;
+    top: var(--topBarBlockSize) !important;
+    height: calc(var(--doc-height, 100dvh) - var(--topBarBlockSize)) !important;
+    max-height: calc(var(--doc-height, 100dvh) - var(--topBarBlockSize)) !important;
+    padding-bottom: 20px !important;
+  }
+  html[data-grid-panel] body #top-settings-holder::after {
+    content: '';
+    position: fixed;
+    inset: var(--topBarBlockSize) 0 0;
+    z-index: -2;
+    background: var(--gray-900);
+    pointer-events: none;
+  }
+  html[data-grid-tools] body #top-settings-holder :is(#right-nav-panel, #left-nav-panel) {
+    padding-bottom: 0 !important;
+  }
+}
+@media (min-width: 1001px) {
+  html[data-grid-tools] body #top-settings-holder .drawer-content:not(.fillLeft, .fillRight) {
+    position: fixed !important;
+    top: var(--topBarBlockSize) !important;
+  }
+}
+html[data-grid-motion='quiet'] body #top-settings-holder :is(.drawer-content.openDrawer, .drawer > .drawer-toggle),
+html[data-grid-motion='quiet'] body #top-settings-holder > .drawer > .drawer-toggle {
+  animation: none !important;
+}
+/* One workspace for the selected persona. Keep native buttons, file inputs and editor bindings. */
+#PersonaManagement {
+  --pm-gap: 12px;
+  --pm-line: 1px solid var(--divider);
+  --pm-tile: var(--gray-700);
+}
+#PersonaManagement > #persona_management_title,
+#PersonaManagement #persona_management_title {
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+#PersonaManagement > div:first-child {
+  max-width: 980px;
+  margin: auto;
+  gap: 12px !important;
+}
+#PersonaManagement > div:first-child > div:first-child {
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+}
+#PersonaManagement > div:first-child > div:first-child > div:last-child {
+  gap: 4px;
+}
+#PersonaManagement > div:first-child > div:first-child .menu_button {
+  padding: 7px 8px !important;
+  font-size: 12px !important;
+  min-height: 34px;
+  margin: 0 !important;
+}
+#PersonaManagement #persona-management-block {
+  align-items: stretch !important;
+  gap: 14px !important;
+  min-width: 0;
+}
+#PersonaManagement #persona-management-block > div {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+#PersonaManagement .persona_management_left_column > div:first-child {
+  display: grid !important;
+  grid-template-columns: auto minmax(65px, 1fr) 64px 36px;
+  align-items: center;
+  gap: 6px !important;
+  margin: 0 0 10px !important;
+}
+#PersonaManagement #persona_pagination_container {
+  grid-row: 2;
+  grid-column: 1/-1;
+  min-width: 0;
+  overflow-x: auto;
+}
+#PersonaManagement #persona_pagination_container:empty {
+  display: none;
+}
+#PersonaManagement .persona_management_left_column > div:first-child > :is(button, input, select) {
+  margin: 0 !important;
+  padding: 0 7px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 36px !important;
+  box-sizing: border-box !important;
+  font-size: 13px !important;
+  border-radius: 11px !important;
+}
+#PersonaManagement #persona_search_bar {
+  font-size: 16px !important;
+  width: 100%;
+}
+#PersonaManagement #persona_grid_toggle {
+  grid-column: 4;
+  grid-row: 1;
+}
+#PersonaManagement #user_avatar_block:not(.gridView) {
+  gap: 6px;
+  padding: 0;
+}
+#PersonaManagement #user_avatar_block:not(.gridView) .avatar-container {
+  width: 100% !important;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  min-height: 65px;
+}
+#PersonaManagement #user_avatar_block:not(.gridView) .avatar {
+  width: 40px !important;
+  height: 40px !important;
+  flex: none;
+}
+#PersonaManagement #user_avatar_block .avatar img {
+  box-shadow: none !important;
+  object-fit: cover;
+}
+#PersonaManagement #user_avatar_block:not(.gridView) .character_select_container {
+  min-width: 0;
+  flex: 1;
+  gap: 4px !important;
+}
+#PersonaManagement #user_avatar_block .character_name_block {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 6px;
+}
+#PersonaManagement #user_avatar_block .ch_description {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+#PersonaManagement #user_avatar_block .avatar-container.selected {
+  background: var(--bubble-bg) !important;
+  border-color: var(--text-muted) !important;
+}
+#PersonaManagement .persona_management_right_column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#PersonaManagement :is(.persona_management_current_persona, .persona_management_global_settings) {
+  padding: 14px;
+  background: var(--bubble-bg);
+  border: var(--pm-line);
+  border-radius: 19px;
+  min-width: 0;
+}
+#PersonaManagement .persona_management_current_persona {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 10px;
+}
+html[data-grid-mode] body #PersonaManagement .persona_management_right_column h4.standoutHeader {
+  color: var(--text-secondary) !important;
+  letter-spacing: 0.06em;
+  font-size: 12px !important;
+  background: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  line-height: 18px !important;
+}
+#PersonaManagement #persona_controls {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(90px, 32%);
+  gap: 12px !important;
+  grid-template-areas: 'name more' 'actions actions';
+  align-items: center;
+}
+#PersonaManagement #your_name {
+  grid-area: name;
+  min-width: 0;
+  opacity: 1;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#PersonaManagement #persona_controls label {
+  grid-area: more;
+  min-width: 0;
+  height: auto !important;
+}
+#PersonaManagement #persona-management-dropdown {
+  width: 100%;
+  height: 35px;
+  padding: 0 9px !important;
+  font-size: 13px !important;
+}
+#PersonaManagement #persona_controls .persona_controls_buttons_block {
+  grid-area: actions;
+  justify-content: stretch;
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: 100%;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+}
+#PersonaManagement #persona_controls .menu_button,
+#PersonaManagement #persona_connections_buttons .menu_button {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 40px !important;
+  border-radius: 11px !important;
+  border: 1px solid transparent !important;
+  background: var(--pm-tile) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  font-size: 15px !important;
+  opacity: 1 !important;
+}
+#PersonaManagement #persona_controls #persona_delete_button {
+  color: var(--danger) !important;
+  background: var(--danger-soft) !important;
+}
+#PersonaManagement #persona_controls :is(.menu_button:active, .menu_button.world_set) {
+  background: var(--gray-500) !important;
+}
+#PersonaManagement .persona_management_current_persona h4:not(.standoutHeader) {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 650;
+  margin: 0;
+  align-items: center;
+  justify-content: space-between;
+}
+#PersonaManagement #persona_controls + h4,
+#PersonaManagement .persona_management_description_position_container + h4 {
+  border-top: var(--pm-line);
+  margin-top: 4px;
+  padding-top: 12px;
+}
+#PersonaManagement #persona_description_expand {
+  padding: 6px 9px;
+  margin: -4px 0;
+  font-size: 14px !important;
+}
+#PersonaManagement :is(#persona_description, #persona_description_position, #persona-management-dropdown) {
+  border: 1px solid var(--divider) !important;
+  background: var(--pm-tile) !important;
+  box-sizing: border-box;
+  margin: 0 !important;
+  max-width: 100%;
+}
+#PersonaManagement #persona_description {
+  width: 100% !important;
+  line-height: 1.6 !important;
+  min-height: 128px;
+  height: clamp(152px, 23dvh, 260px);
+  padding: 12px !important;
+  border-radius: 13px !important;
+  font-size: 16px !important;
+  overflow: auto;
+  resize: vertical;
+  overscroll-behavior: contain;
+}
+#PersonaManagement #persona_description:focus {
+  border-color: var(--text-muted) !important;
+}
+#PersonaManagement #persona_description + .flex-container {
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3px;
+}
+#PersonaManagement #persona_description_token_count_description {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+#PersonaManagement #persona_description_position {
+  width: 100%;
+  height: 41px;
+  font-size: 14px;
+  padding: 0 10px !important;
+}
+#PersonaManagement #persona_connections_buttons {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+}
+#PersonaManagement #persona_connections_buttons .menu_button {
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px !important;
+  white-space: nowrap;
+}
+#PersonaManagement #persona_connections_buttons .menu_button:is(.locked, [aria-pressed='true']) {
+  background: var(--accentColor) !important;
+  color: var(--accent-fg) !important;
+}
+#PersonaManagement #persona_connections_buttons .menu_button :is(span, i) {
+  font-size: 13px !important;
+  color: inherit !important;
+}
+#PersonaManagement :is(#persona_connections_list, #persona_connections_info_block) {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  margin: 0 !important;
+  min-height: 0;
+}
+#PersonaManagement :is(#persona_connections_list, #persona_connections_info_block):empty {
+  display: none !important;
+}
+#PersonaManagement .persona_management_global_settings .range-block {
+  margin: 8px 0 0;
+  min-height: 31px;
+}
+#PersonaManagement .persona_management_global_settings .checkbox_label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (max-width: 365px) {
+  #PersonaManagement :is(.persona_management_current_persona, .persona_management_global_settings) {
+    padding: 11px;
+  }
+  #PersonaManagement > div:first-child > div:first-child .menu_button span {
+    display: none;
+  }
+  #PersonaManagement #persona_controls .persona_controls_buttons_block {
+    gap: 3px;
+  }
+}
+
+html[data-grid-panel] body #sheld::before {
+  height: var(--topBarBlockSize);
+  background: linear-gradient(var(--grid-edge), var(--gray-900) 50%);
+  z-index: 38;
+}
+#grid-minimal-extension-panel button[hidden] {
+  display: none !important;
+}
+
+#PersonaManagement #persona_rename_button {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016%2016%204q2-2%204%200t0%204L8%2020l-5%201zM14%206l4%204M4%2016l4%204%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #sync_name_button {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2011a8%208%200%200%201%2014-4l2%202m0-5v5h-5M20%2013a8%208%200%200%201-14%204l-2-2m0%205v-5h5%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_lore_button {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2012a9%209%200%201%201-18%200%209%209%200%201%201%2018%200M3%2012h18M12%203c-5%205-5%2013%200%2018%205-5%205-13%200-18%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_set_image_button {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%204h12q3%200%203%203v10q0%203-3%203H6q-3%200-3-3V7q0-3%203-3M3%2016l5-5%205%205%203-3%205%205M16%208a1%201%200%201%200%20.01%200%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_duplicate_button {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%208h9q2%200%202%202v9q0%202-2%202h-9q-2%200-2-2v-9q0-2%202-2M5%2016q-2%200-2-2V5q0-2%202-2h9q2%200%202%202%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_delete_button {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206h18M9%206V3h6v3M6%206l1%2013q0%202%202%202h6q2%200%202-2l1-13M10%2010v7m4-7v7%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_description_expand {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2010V4h6M4%204l6%206M20%2014v6h-6m6%200-6-6M14%204h6v6M4%2014v6h6%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_grid_toggle {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h6v6H4zM14%204h6v6h-6zM4%2014h6v6H4zM14%2014h6v6h-6z%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_management_title_docs {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2012a9%209%200%201%201-18%200%209%209%200%201%201%2018%200M9%209a3%203%200%201%201%205%202l-2%202v1M12%2017v.1%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #lock_persona_default {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%206l5%205%204-7%204%207%205-5-2%2012H5zM6%2021h12%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #lock_persona_to_char {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%208a4%204%200%201%201-8%200%204%204%200%201%201%208%200M4%2020c0-8%2016-8%2016%200%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #lock_user_name {
+  --pm-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22black%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019V8q0-4%204-4h9q4%200%204%204v6q0%204-4%204H9l-5%203zM8%2010h9M8%2014h5%22%2F%3E%3C%2Fsvg%3E');
+}
+#PersonaManagement #persona_controls .persona_controls_buttons_block > button,
+#PersonaManagement #persona_description_expand,
+#PersonaManagement #persona_grid_toggle {
+  display: grid;
+  place-items: center;
+}
+#PersonaManagement #persona_controls .persona_controls_buttons_block > button[id^='persona_']::before,
+#PersonaManagement #persona_controls #sync_name_button::before,
+#PersonaManagement #persona_connections_buttons .menu_button i.icon::before,
+#PersonaManagement #persona_description_expand::before,
+#PersonaManagement #persona_management_title_docs span::before,
+#PersonaManagement #persona_grid_toggle::before {
+  content: '' !important;
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: currentColor !important;
+  -webkit-mask: var(--pm-icon) center/contain no-repeat !important;
+  mask: var(--pm-icon) center/contain no-repeat !important;
+}
+#PersonaManagement #persona_management_title_docs span::before {
+  display: inline-block;
+  vertical-align: middle;
+  width: 15px;
+  height: 15px;
+}
+#PersonaManagement #persona_connections_buttons .menu_button i.icon::before {
+  width: 16px;
+  height: 16px;
+}
+#PersonaManagement #persona_connections_buttons .menu_button .icon {
+  width: 16px;
+  display: inline-grid;
+  place-items: center;
+}
+#PersonaManagement .persona_management_current_persona #persona_description_expand {
+  min-height: 34px;
+  padding: 7px 10px;
+  border-radius: 12px;
+}
+#PersonaManagement #persona-management-block .persona_management_current_persona #persona_description_position {
+  font-size: 14px !important;
+}
+#PersonaManagement
+  :is(.user_stats_button, #personas_backup, #personas_restore, #create_dummy_persona, #persona_grid_toggle) {
+  background: var(--bubble-bg) !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--divider) !important;
+  color: var(--text-primary) !important;
+}
+#PersonaManagement #persona_grid_toggle[aria-pressed='true'] {
+  background: var(--gray-500) !important;
+}
+#PersonaManagement :is(#persona_controls, #persona_connections_buttons) button:disabled {
+  opacity: 0.42 !important;
+}
+#PersonaManagement .persona_management_description_position_container + h4 {
+  margin-top: 6px;
+}
+#PersonaManagement #persona-management-block .persona_management_left_column > div:first-child {
+  margin-top: 4px !important;
+}
+#PersonaManagement #persona_management_title_docs {
+  vertical-align: middle;
+  opacity: 0.6;
+}
+@media (max-width: 365px) {
+  #PersonaManagement > div:first-child > div:first-child .menu_button span {
+    display: inline;
+  }
+  #PersonaManagement > div:first-child > div:first-child .menu_button i {
+    display: none;
+  }
+  #PersonaManagement > div:first-child > div:first-child .menu_button {
+    padding-inline: 6px !important;
+  }
+  #PersonaManagement #persona_management_title {
+    font-size: 15px;
+  }
+}
+html[data-grid-panel] body #top-settings-holder::after {
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--topBarBlockSize) - 4px),
+    var(--gray-900) var(--topBarBlockSize)
+  );
+}
+html[data-grid-panel] body #sheld::before {
+  height: calc(var(--topBarBlockSize) + 1px);
+}
+html[data-grid-mode='day'] body #sheld::after {
+  background: linear-gradient(transparent, #fff 95%);
+}
+html[data-grid-motion='quiet'] body #top-settings-holder .drawer-content.openDrawer {
+  animation: none !important;
 }
