@@ -274,9 +274,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #bar{top:6px;z-index:2;isolation:isolate;background:none;border:none;box-shadow:none}
 #bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--float-input-bg,var(--card));border-radius:24px;
  border:1px solid var(--float-input-border,var(--line));box-shadow:var(--grid-shadow);transition:bottom .19s var(--ease)}
-#bar.expanded{display:none} #bar,#bar button{touch-action:pan-y pinch-zoom} #bar:not(.expanded){animation:gridHome .17s var(--ease)} @keyframes gridHome{from{opacity:.35;transform:translateX(-9px)}} :host([quiet]) #bar{animation:none} #bar#bar #pair{padding:0;user-select:none} @media(max-width:360px){#bar .face{width:24px;height:24px}#bar#bar #pair{gap:3px}#bar .names b{font-size:12px}}
-#bar.expanded::after{content:"";position:absolute;bottom:0;left:14px;right:14px;height:1px;background:var(--line)}
-#bar #pair{padding-left:min(7vw,34px)}
+#bar.expanded{display:none}
 #bar .names{flex:0 1 auto}
 #bar .face{border:1px solid var(--line)}
 #library{position:fixed;inset:0 auto auto 0;height:var(--doc-height,100dvh);width:100vw;overflow:hidden;overscroll-behavior:none}
@@ -359,15 +357,57 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #glass-controls output{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 @media(max-width:355px){.book{width:86vw;padding-inline:9px}.book .group{padding:10px}#appearance .tabs{gap:4px}#appearance .tab{font-size:12px}#appearance .swatches{gap:5px}#appearance .seg button{font-size:11.5px}#bar #pair{gap:5px;padding-left:0}}
 @media(max-height:480px){.book{padding-top:5px;gap:5px}.book>header{min-height:34px}.preview-wrap{display:none}}
+#bar #pair {padding:0;gap:9px;min-width:0;flex:1;width:auto;height:42px}
+#bar .names {min-width:0;max-width:calc(100% - 78px);line-height:1.25}
+#bar .names b,#live {font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#clock {font-size:11px;line-height:14px;font-variant-numeric:tabular-nums}
+#bar[data-error] #pair {background:rgba(230,78,69,.11)}
+#bar[data-error] #live {color:#ffaba4}
+:host([light]) #bar[data-error] #live {color:#a92c25}
+#bar[data-typing] #pair {background:rgba(85,151,247,.12)}
+#bar[data-typing] #live {animation:signal .3s var(--ease)}
+@keyframes signal {from{opacity:.2;transform:translateY(3px)}}
+#shade {position:fixed;inset:0;z-index:1;background:rgba(10,12,20,.2);pointer-events:auto;touch-action:none}
+#bar,#bar button {touch-action:pinch-zoom}
+#bar {--drop:0px;--pad:8px}
+#bar[data-center=quick]{--drop:120px}
+#bar[data-center=more]{--drop:185px}
+#bar::before {bottom:calc(-1 * var(--drop));transition:bottom .24s var(--spring)}
+#bar #archive,#bar #tools {height:42px;width:42px}
+#bar #archive .back,#bar[data-page] #archive .lines{display:none}
+#bar[data-page] #archive .back{display:block}
+#bar #pair[aria-expanded=true]{background:var(--surf)}
+#center{position:absolute;left:0;right:0;top:48px;height:var(--drop);overflow:hidden;visibility:visible;transition:height .24s var(--spring),visibility .24s;display:flex;flex-direction:column;padding-inline:var(--pad)}
+#center[aria-hidden=true]{visibility:hidden;pointer-events:none}
+#chooser {display:flex;align-items:center;gap:3px;border-top:1px solid var(--line);padding-block:4px}
+#bar #chooser button{font-size:12px;font-weight:550;color:var(--sub);padding:0 13px;width:auto;height:32px;border-radius:16px}
+#bar #chooser button[aria-pressed=true]{background:var(--ink);color:var(--ink-fg)}
+#chooser i{margin-left:auto;display:block;width:24px;height:4px;background:var(--line);border-radius:4px;margin-right:11px}
+.tiles {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;animation:tileIn .21s var(--ease)}
+#more {grid-template-columns:repeat(3,minmax(0,1fr))}
+#quick:has(#records[hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+#bar .tiles button {height:62px;width:100%;border-radius:17px;align-content:center;gap:6px;background:var(--surf);font-size:12px;font-weight:500;line-height:1.2;transition:transform .14s}
+#bar .tiles button:active{transform:scale(.95);background:var(--surf2)}
+#bar .tiles svg{stroke-width:1.65;width:21px;height:21px}
+@keyframes tileIn {from{opacity:.25;transform:translateY(-6px) scale(.985)}}
+#library .book{width:min(100%,680px);margin:0 auto;border-radius:0;padding-inline:clamp(12px,3.5vw,20px);box-shadow:none}
+#library[open] .book{animation:pageIn .2s var(--ease) both}
+#library[leaving] .book{animation:pageIn .16s ease-in reverse both}
+@keyframes pageIn{from{opacity:0;transform:translateY(-12px)}}
+@media(max-height:300px){#bar[data-center=more]{--drop:142px}#bar .tiles button{height:45px;gap:2px}}
+@media(max-width:350px){#bar #pair{gap:4px}#bar .face{width:25px;height:25px}#bar .names{max-width:calc(100% - 59px)}#bar .names b,#live{font-size:12px}}
+:host([choosing]){z-index:2147482900!important}
+
+
 :host([quiet]) *, :host([quiet]) *::before,:host([quiet]) *::after,:host([quiet]) dialog::backdrop{transition:none!important;animation:none!important}
 
 </style>
+<div id="shade" hidden></div>
 <nav id="bar" aria-label="Grid 悬浮顶栏">
-<button id="archive" aria-label="预设" title="预设"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></svg></button>
-<button id="connections" title="API 连接" aria-label="API 连接"><svg viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M5 8h14m-13 0v3a6 6 0 0 0 12 0V8m-6 9v4"/></svg></button>
-<div id="pair"><span class="face char"></span><span class="names"><b id="pairname"></b><small id="clock"></small></span><span class="face user"></span></div>
-<button id="studio" title="外观与排版" aria-label="外观与排版"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/></svg></button>
-<button id="tools" aria-expanded="false" title="展开或收起 TT 工具栏" aria-label="TT 工具栏"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+<button id="archive" aria-label="API 连接" title="API 连接"><svg viewBox="0 0 24 24"><path class="lines" d="M4 6h16M4 12h11M4 18h16"/><path class="back" d="M13 5l-7 7 7 7M6 12h14"/></svg></button>
+<button id="pair" aria-expanded="false" aria-controls="center" title="快捷功能"><span class="face char"></span><span class="names"><b id="pairname"></b><span id="live" role="status" hidden></span><small id="clock"></small></span><span class="face user"></span></button>
+<button id="tools" aria-expanded="false" title="控制中心" aria-label="控制中心" aria-controls="center"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
+<div id="center" aria-hidden="true" inert><div id="chooser"><button data-to="quick">快捷功能</button><button data-to="more">更多工具</button><i></i></div><div class="tiles" id="quick"></div><div class="tiles" id="more" hidden></div></div>
 </nav>
 <dialog id="library" aria-label="Grid Minimal">
 <div class="book">
@@ -408,7 +448,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 <div class="group"><div class="lbl">头像处理方式 <span class="sub">INS / THREADS</span></div><div class="seg" data-bind="avatarStyle"><button type="button" data-val="threads">Threads</button><button type="button" data-val="ins">故事环</button><button type="button" data-val="circle">极简纯圆</button><button type="button" data-val="square">圆角方标</button></div><div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div><input type="range" id="rng-avatarSize" min="34" max="48" step="1"/></div>
 <div class="group"><div class="lbl">底部输入框样式 <span class="sub">COMPOSER</span></div><div class="seg" data-bind="inputStyle"><button type="button" data-val="float">悬浮胶囊</button><button type="button" data-val="dock">底部贴合</button></div></div>
 <div class="group controls"><div class="row"><span>双头像顶栏</span><button role="switch" class="switch" aria-label="双头像顶栏" data-option="header"></button></div><div class="row"><span>档案与记录</span><button role="switch" class="switch" aria-label="档案与记录" data-option="archive"></button></div><div class="row"><span>发送气泡动画</span><button role="switch" class="switch" aria-label="发送气泡动画" data-option="bubble"></button></div><div class="row"><span>减少动效</span><button role="switch" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div><div class="row"><span>省电模式</span><button role="switch" class="switch" aria-label="省电模式" data-option="lowPower"></button></div><span class="sub">省电模式会暂停时钟和动效，群聊仅按需读取摘要。</span></div>
-<div class="group"><div class="lbl">设置面板入口 <span class="sub">LAUNCHER</span></div><div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">顶栏 + 菜单</button></div><span class="sub">顶栏左滑或点四格切换工具，右滑返回。三横杠打开预设，插头打开 API。</span></div>
+<div class="group"><div class="lbl">设置面板入口 <span class="sub">LAUNCHER</span></div><div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">顶栏 + 菜单</button></div><span class="sub">轻点或下拉顶栏。左边打开 API，中间打开快捷功能，右边打开更多工具。</span></div>
 </div>
 <div class="pane" data-pane="text">
 <div class="group">
@@ -584,7 +624,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.dataset.gridMotion = quiet() ? 'quiet' : 'normal';
       host.toggleAttribute('quiet', quiet());
       bar.hidden = !cfg.header;
-      root.toggleAttribute('data-grid-records',cfg.archive);
+      $('#records').hidden = !cfg.archive;
+      if (!cfg.header) center('');
 
       $('#profileTab').hidden = $('#historyTab').hidden = !cfg.archive;
       $('.book > .seg').hidden = !cfg.archive || pageShown==='appearance';
@@ -659,10 +700,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function setTools(open) {
       expanded = !!open;
       root.dataset.gridTools = expanded || !cfg.header ? 'on' : 'off';
-      bar.classList.toggle('expanded', expanded);
-      toolsBtn.setAttribute('aria-expanded', String(expanded));
     }
-    let dismissAfterClose = false;
     function drawerState() {
       syncRail();
       const visible = !!holder?.querySelector('.drawer-content.openDrawer,.drawer-icon.openIcon');
@@ -684,8 +722,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         // TT closes the previous panel before opening the next. Keep a solid surface during its delay.
         if (!switchingPanel) {
           root.removeAttribute('data-grid-panel');
-          if (dismissAfterClose) setTools(false);
-          dismissAfterClose = false;
+          setTools(false);
         }
       }
     }
@@ -697,7 +734,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       previous = null;
     }
     function beforeToggle(e) {
-      dismissAfterClose = false;
       const toggle = e.target.closest?.('.drawer-toggle');
       if (!toggle || !holder?.contains(toggle)) return;
       if (switchingPanel && previous?.parentElement === toggle.parentElement && !e.isTrusted) return;
@@ -725,7 +761,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
     }
     function closeNative() {
-      dismissAfterClose = false;
       if (!holder) return;
       queuedToggle = switchingPanel ? 'close' : null;
       switchingPanel = false;
@@ -733,19 +768,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       w.clearTimeout(panelTimer);
       if (queuedToggle === 'close') panelTimer = w.setTimeout(() => { queuedToggle = null; }, 600);
       root.removeAttribute('data-grid-panel');
+      if (!holder.querySelector('.openDrawer.pinnedOpen')) setTools(false);
       holder.querySelectorAll(':scope>.drawer>.drawer-content.openDrawer:not(.pinnedOpen)').forEach((panel) => {
         panel.parentElement.querySelector(':scope>.drawer-toggle>.drawer-icon')?.click();
       });
-    }
-    function toggleTools() {
-      const open = !expanded;
-      if (!open) closeNative();
-      setTools(open);
     }
     const floatingPicker = '.select2-dropdown,.ui-autocomplete,[role="listbox"],[role="menu"],dialog[open]';
     const popupTargets = floatingPicker + ',.select2-container,.popup,.ui-widget,' +
       '[data-popper-placement],#toast-container,#shadow_popup,#world_popup,.text_pole';
     function onEscape(e) {
+      if (e.key === 'Escape' && shown) { e.preventDefault(); center(''); return; }
       if (e.key === 'Escape' && expanded && !lib.open && !e.defaultPrevented &&
           !e.target.closest?.('.select2-container,.select2-dropdown,dialog,.popup,[role="listbox"]') &&
           !d.querySelector('.select2-container--open,dialog[open],[aria-expanded="true"][aria-haspopup="listbox"]')) {
@@ -810,6 +842,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       restorePage();
     }
     function openSidebar(page) {
+      center('');
       if (dead) return;
       if (!cfg.archive) page = 'appearance';
       if (lib.hasAttribute('leaving')) closeBook();
@@ -848,6 +881,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const { c } = current(),
         events = c.eventTypes || c.event_types;
       for (const type of [
+        'GENERATION_STARTED','GENERATION_ENDED','GENERATION_STOPPED','GENERATION_ERROR',
         'CHAT_CHANGED',
         'CHARACTER_EDITED',
         'PERSONA_CHANGED',
@@ -856,7 +890,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         'USER_MESSAGE_RENDERED',
       ]) {
         const key = events?.[type];
-        const callback = type === 'MESSAGE_SENT' || type === 'USER_MESSAGE_RENDERED' ? animateSend : refreshBar;
+        const callback = ({
+          GENERATION_STARTED: generation, GENERATION_ENDED: finishGeneration,
+          GENERATION_STOPPED: finishGeneration, GENERATION_ERROR: () => { finishGeneration(); showError(); },
+          CHAT_CHANGED: () => { resetStatus(); refreshBar(); },
+          USER_MESSAGE_RENDERED: animateSend, MESSAGE_SENT: animateSend,
+        })[type] || refreshBar;
         if (key && c.eventSource?.on) {
           c.eventSource.on(key, callback);
           unsub.push(() => c.eventSource.removeListener?.(key, callback));
@@ -887,29 +926,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     function initRail() {
       if (!holder || !preset || !apiPane || !scroll) return;
-      const back = addUI(holder, 'grid-nav-key', '<button type="button" aria-label="返回聊天"><svg viewBox="0 0 24 24"><path d="M13 5l-7 7 7 7M6 12h14"/></svg></button>');
-      const records = addUI(holder, 'grid-nav-key grid-records', '<button type="button" aria-label="档案与记录" title="档案与记录"><svg viewBox="0 0 24 24"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg></button>',false);
-      back.onclick = toggleTools;
-      records.onclick = () => openSidebar(archivePage);
-      for (const el of [back, records]) {
-        for (const t of ['touchstart','mousedown']) el.addEventListener(t,e=>e.stopPropagation());
-      }
       const veil = addUI(holder,'grid-veil','',false);
       veil.onclick = () => { if (side) nativeToggle(side)?.click(); };
-      for (const panel of [preset,apiPane]) {
-        const top = addUI(panel,'grid-switch',
-          '<button type="button">预设</button><button type="button">API 连接</button><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>');
-        [preset,apiPane].forEach((to,i)=>{
-          top.children[i].setAttribute('aria-pressed',String(panel===to));
-          top.children[i].onclick=()=>launch(to);
-        });
-        top.lastChild.onclick=()=>{
-          if (switchingPanel) queuedToggle='close';
-          else nativeToggle(panel)?.click();
-        };
-      }
+      const top = addUI(apiPane,'grid-switch',
+        '<strong>API 连接</strong><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>');
+      top.lastChild.onclick = () => nativeToggle(apiPane)?.click();
       const tabs=addUI(preset,'grid-categories','<button type="button" data-cat="entries">条目</button><button type="button" data-cat="generation">生成参数</button><button type="button" data-cat="advanced">高级</button>');
-      preset.insertBefore(tabs,preset.querySelector('.grid-switch').nextSibling);
+      const presetBox = preset.querySelector('#openai_api-presets > div');
+      if (presetBox) {
+        const actions = addUI(presetBox,'grid-actions','<button type="button" aria-label="更多预设操作" aria-expanded="false">•••</button>');
+        actions.firstChild.onclick = () => {
+          const on = presetBox.toggleAttribute('data-actions');
+          actions.firstChild.setAttribute('aria-expanded',String(on));
+        };
+        unsub.push(()=>presetBox.removeAttribute('data-actions'));
+      }
       function select(next) {
         if (preset.dataset.gridCat) positions[section]=scroll.scrollTop;
         section=next;
@@ -933,59 +964,164 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         delete preset.dataset.gridCat;
         preset.removeAttribute('data-grid-completion');
         root.removeAttribute('data-grid-side');
-        root.removeAttribute('data-grid-records');
-        root.removeAttribute('data-grid-swap');
+
       });
     }
+    // Keep the original TT drawers and let their own toggles control open/close.
     function syncRail() {
-      const next=cfg.header && sideNodes.length && !holder.querySelector('.drawer-content.pinnedOpen.openDrawer') && [preset,apiPane].find(n=>n.matches('.openDrawer:not(.pinnedOpen)'));
-      if (switchingPanel && !next) return;
-      if (side && !next) setTools(false);
-      if((next || null)!==side)root.toggleAttribute('data-grid-swap',!!side && !!next);
-      side=next || null;
-      root.toggleAttribute('data-grid-side',!!side);
-      if (side===preset) {
-        preset.toggleAttribute('data-grid-completion',d.getElementById('main_api')?.value==='openai' && !!preset.querySelector('#completion_prompt_manager'));
+      if (switchingPanel && !holder?.querySelector('.drawer-content.openDrawer')) return;
+      side = cfg.header && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
+      root.toggleAttribute('data-grid-side', !!side);
+      bar.classList.toggle('expanded', !!side);
+      if (preset?.matches('.openDrawer')) {
+        preset.toggleAttribute('data-grid-completion', d.getElementById('main_api')?.value === 'openai' &&
+          !!preset.querySelector('#completion_prompt_manager'));
+      }
+      const inPage = cfg.header && !!holder?.querySelector('.drawer-content.openDrawer:not(.pinnedOpen)');
+      bar.toggleAttribute('data-page', inPage);
+      $('#archive').setAttribute('aria-label', inPage ? '返回聊天' : 'API 连接');
+      $('#archive').title = inPage ? '返回聊天' : 'API 连接';
+      if (side) center('');
+    }
+
+    let shown = '', alertTimer = 0, typing = false, failed = false;
+    const quick = $('#pair'), sheet = $('#center'), shade = $('#shade');
+    function center(page) {
+      shown = page; host.toggleAttribute('choosing', !!page);
+      bar.dataset.center = page;
+      shade.hidden = !page;
+      sheet.inert = !page;
+      sheet.setAttribute('aria-hidden', String(!page));
+      for (const name of ['quick','more']) {
+        const on = page === name;
+        (name === 'quick' ? quick : toolsBtn).setAttribute('aria-expanded', String(on));
+        // The closing deck is inert but keeps its tiles while the capsule contracts.
+        if (page) $('#' + name).hidden = !on;
+        $('[data-to="' + name + '"]').setAttribute('aria-pressed', String(on));
       }
     }
-    // Recognise only deliberate horizontal strokes starting on the floating controls.
-    function gestures(node, direction) {
-      if(!node)return;
-      let start, blockUntil=0;
-      const ctrl=new w.AbortController();
-      const opts={passive:true,signal:ctrl.signal};
-      const clear=()=>{start=null};
-      node.addEventListener('touchstart',e=>{
-        clear();
-        if(!cfg.header || side || e.touches.length!==1 || e.target.closest('.drawer-content'))return;
-        const t=e.touches[0];
-        if(t.clientY>58)return;
-        if(t.clientX<24 || t.clientX>w.innerWidth-24)return;
-        start={x:t.clientX,y:t.clientY,time:e.timeStamp};
-      },opts);
-      node.addEventListener('touchmove',e=>{
-        if(start && (e.touches.length!==1 || Math.abs(e.touches[0].clientY-start.y)>22))clear();
-      },opts);
-      node.addEventListener('touchcancel',clear,opts);
-      node.addEventListener('touchend',e=>{
-        if(!start)return;
-        const s=start,t=e.changedTouches[0];clear();
-        const dx=(t.clientX-s.x)*direction;
-        if(dx<60 || Math.abs(t.clientY-s.y)>22 || dx<3*Math.abs(t.clientY-s.y) || e.timeStamp-s.time>650 || switchingPanel)return;
-        if(e.cancelable)e.preventDefault();
-        blockUntil=w.performance.now()+320;
-        if(expanded===(direction===1))toggleTools();
-      },{passive:false,signal:ctrl.signal});
-      node.addEventListener('click',e=>{
-        if(e.isTrusted && w.performance.now()<blockUntil){e.preventDefault();e.stopImmediatePropagation()}
-      },{capture:true,signal:ctrl.signal});
-      unsub.push(()=>ctrl.abort());
+    function headerState() {
+      $('#live').textContent = failed ? '⚠ 发生错误' : typing ? '正在输入中 ···' : '';
+      $('#live').hidden = !(failed || typing);
+      $('#pairname').hidden = failed || typing;
+      bar.toggleAttribute('data-error', failed);
+      bar.toggleAttribute('data-typing', typing && !failed);
     }
+    function generation(type, opts, dryRun) {
+      if (dryRun || type === 'quiet') return;
+      failed = false;
+      typing = true;
+      w.clearTimeout(alertTimer);
+      headerState();
+    }
+    function finishGeneration() {
+      typing = false;
+      headerState();
+    }
+    function showError() {
+      if (!cfg.header || d.hidden) return;
+      failed = true;
+      headerState();
+      w.clearTimeout(alertTimer);
+      alertTimer = w.setTimeout(() => { failed = false; headerState(); }, 3800);
+    }
+    function resetStatus() {
+      w.clearTimeout(alertTimer);
+      failed = false;
+      finishGeneration();
+    }
+    function initCenter() {
+      const buttons = [
+        ['quick','presets','预设','M3 7h5m4 0h9M3 17h9m4 0h5M8 5h4v4H8zM12 15h4v4h-4z','ai-config-button'],
+        ['quick','world','世界书','M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14','WI-SP-button'],
+        ['quick','studio','外观','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v18M9 4v16M6 6v12'],
+        ['quick','records','档案记录','M3 4h18v5H3zM5 9v11h14V9M10 13h4'],
+        ['more','addons','扩展','M4 4h6a2.5 2.5 0 1 1 5 0h5v6a2.5 2.5 0 1 1 0 5v5H4v-5a2.5 2.5 0 1 0 0-5z','extensions-settings-button'],
+        ['more','personas','人设','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8.5 10v1m7-1v1M8 14q4 5 8 0','persona-management-button'],
+        ['more','characters','角色','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 20q0-6 8-6t8 6z','rightNavHolder'],
+        ['more','format','格式','M4 7V4h16v3M12 4v16M8 20h8','advanced-formatting-button'],
+        ['more','wall','背景','M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4M16 8v.5','backgrounds-button'],
+        ['more','prefs','设置','M12 2l9 5v10l-9 5-9-5V7zM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0','user-settings-button'],
+      ];
+      for (const [page,id,label,path,drawer] of buttons) {
+        const btn = d.createElement('button');
+        btn.id = id;
+        btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg><span>' + label + '</span>';
+        btn.onclick = () => {
+          center('');
+          if (id === 'studio') return openSheet();
+          if (id === 'records') return openSidebar(archivePage);
+          launch(d.getElementById(drawer)?.querySelector(':scope > .drawer-content'));
+        };
+        $('#' + page).append(btn);
+      }
+      const openApi = () => { center(''); launch(apiPane); };
+      $('#archive').onclick = () => {
+        if (bar.hasAttribute('data-page')) { center(''); closeNative(); }
+        else openApi();
+      };
+      quick.onclick = () => center(shown === 'quick' ? '' : 'quick');
+      toolsBtn.onclick = () => center(shown === 'more' ? '' : 'more');
+      shade.onclick = () => center('');
+      for (const b of sheet.querySelectorAll('[data-to]')) b.onclick = () => center(b.dataset.to);
+      center('');
+      // TT auto-closes drawers on document touchstart. Keep the current page while choosing.
+      for (const el of [bar,shade]) for (const evt of ['mousedown','touchstart'])
+        el.addEventListener(evt, e => e.stopPropagation(), {passive:true});
+      let start, suppress = 0;
+      bar.addEventListener('touchstart', e => {
+        suppress = 0;
+        start = null;
+        if (e.touches.length !== 1) return;
+        const {clientX:x,clientY:y} = e.touches[0], r = bar.getBoundingClientRect();
+        if (x < 14 || x > w.innerWidth-14) return;
+        start = { x, y, time:e.timeStamp, inside:sheet.contains(e.target), pos:(x-r.left)/r.width };
+      }, {passive:true});
+      bar.addEventListener('touchmove', e => {
+        if (start && (e.touches.length !== 1 || Math.abs(e.touches[0].clientX-start.x)>26)) start=null;
+      }, {passive:true});
+      bar.addEventListener('touchcancel', () => { start=null; });
+      bar.addEventListener('touchend', e => {
+        const s=start; start=null;
+        if (!s || switchingPanel) return;
+        const t=e.changedTouches[0], dy=t.clientY-s.y, dx=Math.abs(t.clientX-s.x);
+        if (Math.abs(dy)<46 || Math.abs(dy)<2.4*dx || e.timeStamp-s.time>750) return;
+        if (e.cancelable) e.preventDefault();
+        suppress=w.performance.now()+280;
+        if (s.inside) {
+          if (dy<0) center(shown==='quick' ? 'more' : '');
+          else center(shown==='more' ? 'quick' : '');
+        } else if (dy<0) center('');
+        else if (s.pos<.24) openApi();
+        else center(s.pos>.76 ? 'more' : 'quick');
+      }, {passive:false});
+      bar.addEventListener('click',e=>{
+        if(e.isTrusted && e.detail && w.performance.now()<suppress){e.preventDefault(); e.stopImmediatePropagation();}
+      },true);
+      // Observe only the toast container and its creation, never streamed chat content.
+      const toast = new w.MutationObserver(changes=>{
+        if (changes.some(c=>Array.from(c.addedNodes).some(n=>n.matches?.('.toast-error')))) showError();
+      });
+      let container;
+      function watchToast() {
+        const next=d.getElementById('toast-container');
+        if (container===next) return;
+        container=next; toast.disconnect();
+        if (container) {
+          toast.observe(container,{childList:true});
+          if (container.querySelector('.toast-error')) showError();
+        }
+      }
+      const bodyWatch=new w.MutationObserver(watchToast);
+      bodyWatch.observe(d.body,{childList:true});
+      watchToast();
+      unsub.push(()=>{toast.disconnect();bodyWatch.disconnect();w.clearTimeout(alertTimer);});
+    }
+
 
     function initTT() {
       initRail();
-      gestures(bar,-1);
-      gestures(holder,1);
+      initCenter();
       if(resumePage==='history') archivePage='history';
       installPanel();
       configureOptions();
@@ -1039,18 +1175,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     const changed = new w.MutationObserver(watchDrawers);
     if (holder) changed.observe(holder, { childList: true });
-    toolsBtn.onclick = toggleTools;
+
     function outside(e) {
-      dismissAfterClose = false;
       if (!expanded || e.composedPath().includes(host) || holder?.contains(e.target) ||
           e.target.closest?.(popupTargets)) return;
       if (switchingPanel) closeNative();
       // TT decides whether an outside press closes a drawer. Never hide a live panel.
-      if (holder?.querySelector('.drawer-content.openDrawer')) {
-        dismissAfterClose = !holder.querySelector('.openDrawer.pinnedOpen');
-      } else {
-        setTools(false);
-      }
+      if (!holder?.querySelector('.drawer-content.openDrawer')) setTools(false);
     }
     d.addEventListener('pointerdown', outside, true);
     // Select2 mounts under body. TT's html handler exempts results, but misses the search field.
@@ -1191,10 +1322,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       closeBook();
       btn.click();
     }
-    $('#archive').onclick = () => launch(preset);
-    $('#connections').onclick = () => launch(apiPane);
-    $('#studio').onclick = () => openSheet();
-
     $('#profileTab').onclick = () => fadeTab('profile');
     $('#historyTab').onclick = () => fadeTab('history');
 
@@ -1491,7 +1618,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         failed = 0;
       for (const r of x.rows) {
         if (!fresh(version, x) || d.hidden) return;
-        detail = '正在读取 ' + ++i + ' / ' + x.rows.length + '，关闭侧栏可停止';
+        detail = '正在读取 ' + ++i + ' / ' + x.rows.length + '，关闭页面可停止';
         put('calinfo', detail);
         if ((r.active && x.c.chat?.length) || getCached(x, r)) continue;
         try {

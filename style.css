@@ -4104,147 +4104,220 @@ html[data-grid-mode] body .TH-custom-tailwind[role='dialog'] [class*='bg-(--grey
   background: var(--bubble-bg) !important;
 }
 
-/* Grid 2 · one floating row, native TT drawers */
-.grid-nav-key,.grid-switch,.grid-veil,.grid-categories {display:none}
-html[data-grid-header="floating"] {--topBarBlockSize:60px!important}
-html[data-grid-header="floating"] body #top-settings-holder {
-  top:6px!important;height:48px!important;padding-block:4px!important;
-}
-html[data-grid-header="floating"] body #top-settings-holder::before {display:block;inset:0}
-html[data-grid-header="floating"] #top-settings-holder:not(:has(#left-nav-panel.pinnedOpen)) > :is(#ai-config-button,#sys-settings-button) {
-  flex:0 0 0!important;width:0!important
-}
-html[data-grid-header="floating"] #top-settings-holder:not(:has(#left-nav-panel.pinnedOpen)) > :is(#ai-config-button,#sys-settings-button) > .drawer-toggle,
-html[data-grid-side][data-grid-header][data-grid-mode] body #top-settings-holder > .drawer > .drawer-toggle,
-html[data-grid-side] body #top-settings-holder::before,
-html[data-grid-side] body #top-settings-holder::after {display:none!important}
-html[data-grid-header="floating"]:not([data-grid-side]) #top-settings-holder>.grid-nav-key {
-  display:flex;flex:1 1 0;max-width:96px;min-width:0;pointer-events:auto
-}
-html:not([data-grid-records]) #top-settings-holder>.grid-records {display:none!important}
-#top-settings-holder :is(.grid-nav-key,.grid-switch,.grid-categories) button {
-  display:grid;place-items:center;font:inherit;font-size:14px;font-weight:500;
-  color:var(--text-secondary);padding:0;border:none;background:transparent;margin:0;
-  cursor:pointer;min-width:0;border-radius:13px;min-height:38px;touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;text-shadow:none!important
-}
-#top-settings-holder .grid-nav-key button{width:100%}
-#top-settings-holder :is(.grid-nav-key,.grid-switch) svg{
-  width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
-}
-#top-settings-holder :is(.grid-nav-key,.grid-switch) button:active {background:var(--gray-700)}
-html[data-grid-header="floating"] #top-settings-holder>.drawer>.drawer-toggle .drawer-icon {width:100%!important;max-width:100%!important}
-html[data-grid-header="floating"][data-grid-tools] body #top-settings-holder>.drawer>.drawer-toggle:has(.openIcon) {
-  background:var(--text-primary);border-radius:20px
-}
-html[data-grid-header="floating"] body #top-settings-holder>.drawer>.drawer-toggle>.drawer-icon.openIcon {color:var(--gray-800)!important}
 html[data-grid-side] #top-settings-holder>.grid-veil {
   display:block;position:fixed;inset:0;background:rgba(12,14,22,.21);pointer-events:auto;z-index:-1
 }
-html[data-grid-side] body #top-settings-holder :is(#left-nav-panel,#rm_api_block).drawer-content {
+html[data-grid-side] body #top-settings-holder #rm_api_block.drawer-content {
   position:fixed!important;inset:0 auto auto 0!important;width:min(92vw,438px)!important;
   min-width:0!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;
   height:var(--doc-height,100dvh)!important;max-height:var(--doc-height,100dvh)!important;
   padding:0 12px 14px!important;border-radius:0 22px 22px 0!important;
   box-shadow:8px 0 36px #0001!important;font-size:14px;overscroll-behavior:contain;
 }
-html[data-grid-side]:not([data-grid-swap])[data-grid-motion="normal"] body #top-settings-holder :is(#left-nav-panel,#rm_api_block).drawer-content.openDrawer {
+html[data-grid-side][data-grid-motion="normal"] body #top-settings-holder #rm_api_block.drawer-content.openDrawer {
   animation:gridSlideIn .2s var(--cm-ease) backwards!important
 }
 @keyframes gridSlideIn{from{transform:translateX(-100%)}}
 html[data-grid-side] #top-settings-holder .grid-switch {
-  display:grid;grid-template-columns:1fr 1fr 40px;gap:4px;align-items:center;flex:none;
+  display:grid;grid-template-columns:1fr 40px;gap:4px;align-items:center;flex:none;
   position:sticky;top:0;z-index:5;background:var(--gray-900);padding:12px 0 9px
 }
-html[data-grid-side] #top-settings-holder .grid-switch button[aria-pressed="true"] {
-  background:var(--text-primary);color:var(--gray-800);border-radius:20px
-}
 html[data-grid-side] #top-settings-holder .grid-switch button:last-child {background:var(--gray-800);border-radius:50%}
-html[data-grid-side] #left-nav-panel[data-grid-completion] .grid-categories {
+html[data-grid-header="floating"] #left-nav-panel[data-grid-completion] .grid-categories {
   display:grid;grid-template-columns:repeat(3,1fr);padding:3px;flex:none;
   background:var(--gray-700);border-radius:14px;border:1px solid var(--bubble-border)
 }
-html[data-grid-side] #top-settings-holder .grid-categories button{font-size:13px;min-height:34px;border-radius:11px}
-html[data-grid-side] #top-settings-holder .grid-categories button[aria-pressed="true"] {
+html[data-grid-header="floating"] #top-settings-holder .grid-categories button{font-size:13px;min-height:34px;border-radius:11px}
+html[data-grid-header="floating"] #top-settings-holder .grid-categories button[aria-pressed="true"] {
   background:var(--gray-800);color:var(--text-primary);box-shadow:0 1px 4px #0001
 }
-html[data-grid-side] #left-nav-panel > :is(#lm_button_panel_pin_div,.topRightInset,#clickSlidersTips) {position:static!important;align-self:flex-start;order:3;flex:none}
-html[data-grid-side] #left-nav-panel > .topRightInset {display:flex;align-self:flex-end;align-items:center;min-height:30px;margin:0 4px}
-html[data-grid-side] #left-nav-panel > #clickSlidersTips {order:2;font-size:12px;line-height:1.5;align-self:center}
-html[data-grid-side] #left-nav-panel:has(.grid-categories)[data-grid-completion]:not([data-grid-cat="advanced"]) > :is(#lm_button_panel_pin_div,.topRightInset,#clickSlidersTips),
-html[data-grid-side] #left-nav-panel[data-grid-completion][data-grid-cat="advanced"] #openai_settings > .range-block:has(>#completion_prompt_manager),
-html[data-grid-side] #left-nav-panel[data-grid-completion][data-grid-cat="generation"] #advanced-ai-config-block,
-html[data-grid-side] #left-nav-panel[data-grid-completion]:not([data-grid-cat="generation"]) :is(#common-gen-settings-block,#respective-ranges-and-temps),
-html[data-grid-side] #left-nav-panel[data-grid-completion][data-grid-cat="entries"] #openai_settings > :is(div:first-child,.range-block.m-t-1):not(:has(#completion_prompt_manager)) {display:none!important}
-html[data-grid-side] #left-nav-panel .scrollableInner {padding:0 0 28px!important;scrollbar-width:thin}
-html[data-grid-side] #ai_response_configuration {display:block!important}
-html[data-grid-side] #ai_response_configuration :is(#advanced-ai-config-block,#openai_settings,.range-block:has(>#completion_prompt_manager),#completion_prompt_manager){
+html[data-grid-header="floating"] #left-nav-panel > :is(#lm_button_panel_pin_div,.topRightInset,#clickSlidersTips) {position:static!important;align-self:flex-start;order:3;flex:none}
+html[data-grid-header="floating"] #left-nav-panel > .topRightInset {
+  display:grid;place-items:center;align-self:flex-end!important;min-height:40px;width:40px;margin:0 0 0 auto!important
+}
+html[data-grid-header="floating"] #left-nav-panel > #clickSlidersTips {
+  position:absolute!important;inset:auto 50px 0!important;width:auto!important;text-align:center;
+  min-height:40px;align-content:center;margin:0;font-size:12px;line-height:1.4;pointer-events:none
+}
+html[data-grid-header="floating"] #left-nav-panel > #lm_button_panel_pin_div {
+  position:absolute!important;inset:auto auto 0 10px!important;min-height:40px;align-content:center
+}
+html[data-grid-header="floating"] #left-nav-panel:has(.grid-categories)[data-grid-completion]:not([data-grid-cat="advanced"]) > :is(#lm_button_panel_pin_div,.topRightInset,#clickSlidersTips),
+html[data-grid-header="floating"] #left-nav-panel[data-grid-completion][data-grid-cat="advanced"] #openai_settings > .range-block:has(>#completion_prompt_manager),
+html[data-grid-header="floating"] #left-nav-panel[data-grid-completion][data-grid-cat="generation"] #advanced-ai-config-block,
+html[data-grid-header="floating"] #left-nav-panel[data-grid-completion]:not([data-grid-cat="generation"]) :is(#common-gen-settings-block,#respective-ranges-and-temps),
+html[data-grid-header="floating"] #left-nav-panel[data-grid-completion][data-grid-cat="entries"] #openai_settings > :is(div:first-child,.range-block.m-t-1):not(:has(#completion_prompt_manager)) {display:none!important}
+html[data-grid-header="floating"] #left-nav-panel .scrollableInner {padding:0 0 28px!important;scrollbar-width:thin}
+html[data-grid-header="floating"] #ai_response_configuration {display:block!important}
+html[data-grid-header="floating"] #ai_response_configuration :is(#advanced-ai-config-block,#openai_settings,.range-block:has(>#completion_prompt_manager),#completion_prompt_manager){
   width:100%!important;max-width:100%!important;min-width:0!important;padding-inline:0!important;
   margin-inline:0!important;border:none!important;background:transparent!important;box-sizing:border-box
-}
-html[data-grid-side] #respective-presets-block, html[data-grid-side] #rm_api_block #main-API-selector-block {
-  border-radius:16px;background:var(--gray-800);padding:9px;margin-bottom:10px;box-sizing:border-box
-}
-html[data-grid-side] #top-settings-holder #openai_api-presets .standoutHeader {padding:0 0 6px!important;margin:0!important;background:transparent!important;border:none!important}
-html[data-grid-side] #respective-presets-block .menu_button {min-width:29px!important;width:30px!important;height:32px!important;min-height:30px!important;font-size:14px!important}
-html[data-grid-side] #top-settings-holder :is(#rm_api_block,#left-nav-panel) :is(select,.text_pole):not(.select2-hidden-accessible) {
-  min-width:0!important;max-width:100%!important;font-size:14px!important;padding:7px 9px!important;min-height:36px!important;border-radius:11px!important;box-sizing:border-box
 }
 html[data-grid-side] #top-settings-holder :is(#rm_api_block,#left-nav-panel) input.text_pole:focus {font-size:16px!important}
 html[data-grid-side] #top-settings-holder #rm_api_block h3 {font-size:13px!important;color:var(--text-secondary)!important;padding:6px 4px!important}
 html[data-grid-side] #rm_api_block #openai_api > form[data-source] {background:var(--gray-800);border-radius:16px;padding:10px;margin-block:10px}
 html[data-grid-side] #rm_api_block #openai_api > form[data-source] > div:has(>select[id^="model_"]) {margin-block:8px}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt {
-  min-height:46px;box-sizing:border-box;grid-template-columns:minmax(0,1fr) max-content 32px!important;
-  column-gap:3px!important;padding:3px 6px!important;border-radius:12px!important
-}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name {font-size:13px;overflow:hidden}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name > .fa-fw {margin-right:4px!important;min-width:19px!important;width:19px!important}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_tokens {font-size:10.5px!important}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls :is(.menu_button,.prompt-manager-toggle-action,.prompt-manager-edit-action) {
-  min-width:29px!important;min-height:34px!important;margin:0!important;padding:0!important
-}
-html[data-grid-side] #completion_prompt_manager :is(.bai-bai-preset-group,.bai-bai-preset-global-library) {
-  background:var(--gray-700)!important;border:1px solid var(--bubble-border)!important;border-radius:15px!important
-}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-header{
-  padding:6px 9px;background:var(--gray-800);min-height:42px;color:var(--text-primary);font-size:14px
-}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-list {padding:4px;gap:4px}
-html[data-grid-side] #completion_prompt_manager .bai-bai-preset-group-count {color:var(--text-secondary);font-size:11px}
-html[data-grid-side] #completion_prompt_manager .bai-bai-preset-group-action-button.fa-trash {color:#de6262!important}
-@media(max-width:360px){
-  html[data-grid-side] body #top-settings-holder :is(#left-nav-panel,#rm_api_block).drawer-content{width:95vw!important;padding-inline:8px!important}
-  html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name > .fa-fw{display:none!important}
-}
-
-html[data-grid-side] #left-nav-panel .scrollableInner {margin-top:10px!important}
-html[data-grid-side] #top-settings-holder #openai_api-presets>div {border:0!important;background:none!important;padding:0!important;margin:0!important}
-html[data-grid-side] #openai_api-presets #bind_preset_to_connection {position:absolute!important;width:1px!important;height:1px!important;opacity:0}
-html[data-grid-side] #openai_api-presets label[for=bind_preset_to_connection] {position:relative}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-actions {display:flex;align-items:center;gap:4px}
-html[data-grid-side] #completion_prompt_manager_list li.bai-bai-preset-group {min-width:0}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:has(>.ui-sortable-handle){position:relative;padding-left:26px!important}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt>.ui-sortable-handle{position:absolute!important;inset:0 auto 0 0!important;width:25px;justify-content:center;box-sizing:border-box}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name a {white-space:normal!important;overflow-wrap:anywhere;line-height:1.45}
-
-html[data-grid-side] #left-nav-panel #completion_prompt_manager_list .bai-bai-preset-group-body-inner {min-height:0}
-html[data-grid-side] #completion_prompt_manager #completion_prompt_manager_list .bai-bai-preset-group-list li.completion_prompt_manager_prompt {flex:0 0 auto}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group {margin-bottom:0;min-height:0}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list{min-height:0;padding:0!important}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-global-library-outside {overflow:hidden}
-
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-list .completion_prompt_manager_prompt_name a {white-space:normal!important;overflow-wrap:anywhere}
-
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-action-button {min-width:30px!important;min-height:32px!important}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-actions .fa-trash {margin-left:5px!important}
-html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls span:is(.prompt-manager-toggle-action,.fa-toggle-on,.fa-toggle-off) {opacity:1!important;color:var(--text-primary)!important}
 html[data-grid-side] #rm_api_block .online_status {padding-block:8px}
 html[data-grid-side] #top-settings-holder #rm_api_block .menu_button:not(.fa-solid) {border-radius:11px!important;background:var(--gray-800)!important;padding:7px!important;min-height:34px;font-size:13px!important}
 html[data-grid-side] #top-settings-holder #rm_api_block .menu_button.api_button:not(.fa-solid) {background:var(--text-primary)!important;color:var(--gray-800)!important}
-html[data-grid-side] #left-nav-panel #openai_api-presets #delete_oai_preset {color:#dc5353!important;margin-left:4px!important}
-html[data-grid-side] #left-nav-panel #openai_api-presets #delete_oai_preset i {color:inherit!important}
-html[data-grid-header="floating"] #top-settings-holder > .drawer > .drawer-toggle {touch-action:pan-y pinch-zoom}
-html[data-grid-header="floating"][data-grid-motion="normal"] #top-settings-holder > .grid-nav-key {animation:gridToolsIn .18s var(--cm-ease) both}
-html[data-grid-side][data-grid-swap][data-grid-motion="normal"] #top-settings-holder :is(#rm_api_block,#left-nav-panel).openDrawer > :not(.grid-switch) {animation:gridReveal .15s var(--cm-ease) backwards}
+/* Control centre launches native drawers. Only connections use the side sheet. */
+:where(#top-settings-holder) :where(.grid-veil,.grid-switch,.grid-categories,.grid-actions) {display:none}
+html[data-grid-header="floating"]:not([data-grid-side]) body #toast-container {top:calc(var(--topBarBlockSize) + 2px)!important}
+html[data-grid-header="floating"] {--topBarBlockSize:62px!important}
+html[data-grid-header="floating"] body #top-settings-holder {top:6px!important;height:48px!important}
+html[data-grid-header="floating"][data-grid-tools] body #top-settings-holder > .drawer > .drawer-toggle,
+html[data-grid-side] body #top-settings-holder::after {display:none!important}
+html[data-grid-header="floating"] body #top-settings-holder #left-nav-panel:not(.pinnedOpen) {
+  position:fixed!important;inset:var(--topBarBlockSize) 0 auto!important;
+  width:min(100vw,760px)!important;min-width:0!important;max-width:100%!important;margin:auto!important;
+  padding:4px 10px 0!important;box-sizing:border-box!important;
+  background-color:var(--gray-900)!important;
+  background-image:radial-gradient(var(--bubble-border) .72px,transparent .85px)!important;
+  background-size:14px 14px!important;
+}
+html[data-grid-header="floating"] #left-nav-panel {
+  --grid-blue:#2864bb;--grid-fog:#e7f0ff;--grid-gold:#975a09;--grid-sand:#fff3ce;
+  --mainFontSize:14px;font-size:14px;-webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+html[data-grid-mode=night] #left-nav-panel {
+  --grid-blue:#9ec6ff;--grid-fog:#203450;--grid-gold:#f4ce85;--grid-sand:#40341f
+}
+html[data-grid-header="floating"] #top-settings-holder :is(.grid-switch,.grid-categories,.grid-actions) button {
+  border:0;background:none;cursor:pointer;color:var(--text-secondary);font:500 13px/1.2 system-ui;
+  min-height:36px;border-radius:18px;display:grid;place-items:center;touch-action:manipulation;
+  min-width:0;box-shadow:none;text-shadow:none!important;transition:background .16s,color .16s
+}
+html[data-grid-header="floating"] #top-settings-holder #left-nav-panel .grid-categories{
+  width:min(100%,410px);margin:0 auto;grid-template-columns:1fr 1.2fr 1fr;gap:3px;
+  border-radius:24px;background:var(--gray-800);padding:4px;box-sizing:border-box;box-shadow:0 3px 10px #00000006
+}
+html[data-grid-header="floating"] #top-settings-holder #left-nav-panel .grid-categories button[aria-pressed=true]{
+  background:var(--text-primary);color:var(--gray-800);border-radius:20px;box-shadow:none
+}
+html[data-grid-header="floating"] #top-settings-holder #left-nav-panel .scrollableInner {margin-top:10px!important;padding-inline:1px!important;scrollbar-width:thin}
+html[data-grid-header="floating"] #top-settings-holder :is(#rm_api_block,#left-nav-panel) :is(select,input.text_pole,textarea.text_pole):not(.select2-hidden-accessible,[type=checkbox],[type=range],[type=radio]){
+  box-sizing:border-box;min-width:0!important;max-width:100%!important;font-size:14px!important;line-height:1.35!important;
+  padding:7px 9px!important;min-height:36px!important;border-radius:11px!important
+}
+html[data-grid-header="floating"] #top-settings-holder :is(#rm_api_block,#left-nav-panel) :is(input.text_pole,textarea.text_pole):focus {font-size:16px!important}
+html[data-grid-side] #top-settings-holder #rm_api_block .grid-switch strong {font:650 18px/1.3 system-ui;padding-left:4px}
+html[data-grid-side] #top-settings-holder #rm_api_block .grid-switch button {height:40px;border-radius:50%;background:var(--gray-800)}
+.grid-switch svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+html[data-grid-side] #rm_api_block #main-API-selector-block {background:var(--gray-800);border-radius:15px;padding:9px;margin-bottom:10px}
+html[data-grid-side] #rm_api_block #main-API-selector-block select{width:100%}
+html[data-grid-side] #rm_api_block #chat_completion_source {margin-bottom:6px}
+html[data-grid-side] #rm_api_block > .flex-container {min-width:0}
+html[data-grid-side] #rm_api_block .online_status {padding-block:9px}
+
+/* Preserve native select, save, extension actions and backup controls. */
+html[data-grid-header=floating] #left-nav-panel #openai_api-presets > div:has(>.grid-actions) {
+  display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:6px;box-sizing:border-box;
+  margin:0 0 8px!important;padding:9px!important;background:var(--gray-800)!important;
+  border:1px solid var(--bubble-border)!important;border-radius:18px!important;box-shadow:0 2px 8px #00000004
+}
+html[data-grid-header=floating] #openai_api-presets .grid-actions {display:block;grid-column:2;grid-row:1}
+html[data-grid-header=floating] #top-settings-holder #openai_api-presets .grid-actions button {background:var(--gray-700);width:36px;letter-spacing:1px;border-radius:12px}
+html[data-grid-header=floating] #top-settings-holder #openai_api-presets .grid-actions button[aria-expanded=true] {background:var(--text-primary);color:var(--gray-800)}
+html[data-grid-header=floating] #openai_api-presets .grid-actions ~ .standoutHeader {grid-column:1/-1;grid-row:2;flex-wrap:wrap;background:none!important;padding:7px 0 0!important;margin:0!important}
+html[data-grid-header=floating] #openai_api-presets > div:has(>.grid-actions):not([data-actions]) > .standoutHeader {display:none!important}
+html[data-grid-header=floating] #openai_api-presets .flex-container:has(> #settings_preset_openai) {grid-column:1;grid-row:1;min-width:0;align-items:center;flex-wrap:nowrap;gap:4px}
+html[data-grid-header=floating] #openai_api-presets .flex-container:has(>#update_oai_preset) {flex-wrap:nowrap;gap:4px;margin:0}
+html[data-grid-header=floating] #top-settings-holder #openai_api-presets #settings_preset_openai {
+  flex:1;width:0!important;padding-inline:4px!important;background:none!important;border:none!important;font-weight:620!important;
+  font-size:15px!important;color:var(--text-primary)!important;overflow:hidden;text-overflow:ellipsis
+}
+html[data-grid-header=floating] #openai_api-presets .menu_button {min-width:32px!important;height:34px!important;width:33px!important;border-radius:11px!important;background:var(--gray-700)!important;border:0!important;font-size:14px!important}
+html[data-grid-header=floating] #openai_api-presets #update_oai_preset {background:var(--text-primary)!important}
+html[data-grid-header=floating] #top-settings-holder #openai_api-presets #update_oai_preset i {color:var(--gray-800)!important}
+html[data-grid-header=floating] #openai_api-presets #delete_oai_preset i{color:#de5959!important}
+#left-nav-panel #openai_api-presets #bind_preset_to_connection {position:absolute!important;width:1px!important;height:1px!important;opacity:0}
+#left-nav-panel .bai-bai-preset-backup-summary {padding:8px 10px!important;font-size:13px!important;border-radius:12px!important;background:var(--gray-800)!important}
+#left-nav-panel .bai-bai-preset-backup-preview {margin-bottom:8px}
+#left-nav-panel #completion_prompt_manager .completion_prompt_manager_footer {display:grid!important;grid-template-columns:repeat(6,1fr);gap:4px!important;border-radius:17px!important;padding:7px!important}
+#left-nav-panel #completion_prompt_manager .completion_prompt_manager_footer select {grid-column:1/-1;width:100%!important}
+#left-nav-panel #completion_prompt_manager .completion_prompt_manager_footer > .menu_button {width:100%!important;min-width:0!important;height:34px!important;font-size:14px!important;background:var(--gray-700)!important}
+#left-nav-panel #completion_prompt_manager .completion_prompt_manager_header {font-size:12px!important;font-weight:500!important;padding-block:9px!important}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list {padding:0 0 18px!important;margin:0!important;min-height:0;background:none!important;border:0!important;gap:6px!important;width:100%!important}
+#left-nav-panel #completion_prompt_manager > .range-block {display:block;min-width:0;width:100%;margin:0;padding:0;box-sizing:border-box}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_list_head {grid-template-columns:minmax(0,1fr) max-content!important;gap:4px;align-items:center;padding:3px 6px!important;box-sizing:border-box;margin:0!important}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_list_head:has(>span:nth-child(3)){grid-template-columns:minmax(0,1fr) auto max-content!important}
+#left-nav-panel #completion_prompt_manager_list .bai-bai-preset-list-head-actions {display:flex;align-items:center}
+#left-nav-panel #completion_prompt_manager_list .bai-bai-preset-list-head-actions .menu_button {width:34px!important;height:34px!important;font-size:15px!important}
+
+/* TT explicitly places the handle, name, controls and token count in columns 1–4.
+   Scope to real list rows so BaiBai's three-column global library and drag ghosts keep their own layout. */
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:not(.bai-bai-preset-global-library-list li) {
+  grid-template-columns:23px minmax(0,1fr) max-content minmax(31px,max-content)!important;column-gap:4px!important;
+  min-height:48px;align-items:center;box-sizing:border-box;width:100%!important;min-width:0;
+  border-radius:15px!important;padding:4px 7px!important;text-indent:0;text-align:start;line-height:1.35!important;
+  font-size:13px!important;box-shadow:0 2px 6px #00000004
+}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li[data-pm-identifier]>.drag-handle,
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt>.drag-handle {
+  grid-column:1!important;position:static!important;grid-row:1!important;padding:0!important;width:22px!important;
+  height:100%!important;align-items:center;justify-content:center;font-size:12px!important
+}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:has(>.drag-handle)>.completion_prompt_manager_prompt_name {
+  grid-column:2!important;grid-row:1!important;min-width:0!important;gap:4px;justify-content:flex-start!important;
+  overflow:hidden!important;text-align:left!important;padding:0!important
+}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name > :is(a,span[title]:not(.fa-solid)) {
+  font:500 13px/1.45 system-ui!important;min-width:0;white-space:normal!important;overflow-wrap:anywhere!important;display:-webkit-box!important;
+  -webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden!important;text-overflow:ellipsis!important
+}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name > .fa-fw {
+  width:20px!important;height:21px!important;min-width:20px!important;margin:0!important;font-size:10px!important
+}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:has(>.drag-handle)>span:has(>.prompt_manager_prompt_controls){
+  grid-column:3!important;grid-row:1!important;min-width:0!important;justify-self:end
+}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls {align-items:center;gap:1px;font-size:14px!important}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls > span:not(.bai-bai-preset-prompt-actions){
+  width:30px!important;height:36px!important;min-width:0!important;padding:0!important;margin:0!important;align-items:center;justify-content:center;
+  font-size:14px!important;filter:none!important
+}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls > :is(.fa-toggle-on,.fa-toggle-off,.prompt-manager-toggle-action){opacity:1!important;font-size:17px!important;color:var(--text-primary)!important}
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:has(>.drag-handle)>.prompt_manager_prompt_tokens {
+  grid-column:4!important;grid-row:1!important;justify-self:end;max-width:50px;overflow:hidden;
+  font:500 10.5px/18px ui-monospace,monospace!important;color:var(--text-secondary)!important;background:var(--gray-700);padding:0 4px;border-radius:6px
+}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-global-library,
+#left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.bai-bai-preset-group {
+  background:var(--gray-700)!important;border-radius:17px!important;border:1px solid var(--bubble-border)!important;
+  box-sizing:border-box;margin:4px 0!important;overflow:hidden
+}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-header{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px;
+  padding:6px 8px!important;background:transparent!important;border:0!important;min-height:44px;box-sizing:border-box
+}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-actions {display:flex;align-items:center;gap:4px}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-actions .menu_button {min-width:31px!important;min-height:32px!important;font-size:14px!important}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-actions .fa-trash {color:#d26060!important}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-title {display:flex;align-items:center;gap:4px;font-size:13px!important;min-width:0}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-title-content {
+  background:var(--grid-sand);color:var(--grid-gold)!important;padding:4px 8px;border-radius:9px;display:flex;align-items:center;min-width:0;gap:5px;flex-wrap:nowrap
+}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-title-content strong {font:600 12px/1.4 system-ui!important;color:inherit!important;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-count {font:500 11px/1.4 ui-monospace,monospace!important;white-space:nowrap;color:inherit!important}
+#left-nav-panel #completion_prompt_manager .bai-bai-preset-group-list {padding:0 5px 6px;gap:5px}
+@media(max-width:360px){
+  #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name > .fa-fw {display:none!important}
+  #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls > span:not(.bai-bai-preset-prompt-actions){width:27px!important}
+}
+/* Label only existing settings; preserve TT's provider-specific visibility rules. */
+html[data-grid-header=floating] #left-nav-panel :is(#range_block_openai,#openai_settings) .range-block:not(:has(#completion_prompt_manager)):not(#completion_prompt_manager *),
+html[data-grid-header=floating] #left-nav-panel #openai_reasoning_effort_block {
+  background:var(--gray-800);box-sizing:border-box;border-radius:15px;padding:10px;margin-block:6px;
+  font-size:13px;line-height:1.5;text-align:start;border:1px solid var(--bubble-border)
+}
+#left-nav-panel :is(#range_block_openai,#openai_settings) :is(.toggle-description,.range-input-description) {font-size:12px!important;line-height:1.55!important}
+#left-nav-panel :is(#range_block_openai,#openai_settings) .range-block:has(>label[for=openai_show_thoughts])::before,
+#left-nav-panel #openai_settings .range-block:has(>label[for=openai_function_calling])::before,
+#left-nav-panel #range_block_openai .range-block:has(#openai_max_context)::before,
+#left-nav-panel #range_block_openai .range-block:has(#temp_openai)::before {
+  content:'思维链与推理';background:var(--grid-fog);color:var(--grid-blue);padding:3px 8px;border-radius:8px;
+  font:600 11.5px/1.5 system-ui;display:block;flex:none;width:fit-content;margin-bottom:8px
+}
+#left-nav-panel #openai_settings .range-block:has(>label[for=openai_function_calling])::before {content:'函数与工具';background:var(--grid-sand);color:var(--grid-gold)}
+#left-nav-panel #range_block_openai .range-block:has(#openai_max_context)::before {content:'上下文'}
+#left-nav-panel #range_block_openai .range-block:has(#temp_openai)::before {content:'采样参数';background:var(--grid-sand);color:var(--grid-gold)}
