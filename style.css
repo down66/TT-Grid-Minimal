@@ -4103,3 +4103,148 @@ html[data-grid-mode] body .TH-custom-tailwind[role='dialog'] [class*='bg-(--grey
   border-radius: 10px;
   background: var(--bubble-bg) !important;
 }
+
+/* Grid 2 · one floating row, native TT drawers */
+.grid-nav-key,.grid-switch,.grid-veil,.grid-categories {display:none}
+html[data-grid-header="floating"] {--topBarBlockSize:60px!important}
+html[data-grid-header="floating"] body #top-settings-holder {
+  top:6px!important;height:48px!important;padding-block:4px!important;
+}
+html[data-grid-header="floating"] body #top-settings-holder::before {display:block;inset:0}
+html[data-grid-header="floating"] #top-settings-holder:not(:has(#left-nav-panel.pinnedOpen)) > :is(#ai-config-button,#sys-settings-button) {
+  flex:0 0 0!important;width:0!important
+}
+html[data-grid-header="floating"] #top-settings-holder:not(:has(#left-nav-panel.pinnedOpen)) > :is(#ai-config-button,#sys-settings-button) > .drawer-toggle,
+html[data-grid-side][data-grid-header][data-grid-mode] body #top-settings-holder > .drawer > .drawer-toggle,
+html[data-grid-side] body #top-settings-holder::before,
+html[data-grid-side] body #top-settings-holder::after {display:none!important}
+html[data-grid-header="floating"]:not([data-grid-side]) #top-settings-holder>.grid-nav-key {
+  display:flex;flex:1 1 0;max-width:96px;min-width:0;pointer-events:auto
+}
+html:not([data-grid-records]) #top-settings-holder>.grid-records {display:none!important}
+#top-settings-holder :is(.grid-nav-key,.grid-switch,.grid-categories) button {
+  display:grid;place-items:center;font:inherit;font-size:14px;font-weight:500;
+  color:var(--text-secondary);padding:0;border:none;background:transparent;margin:0;
+  cursor:pointer;min-width:0;border-radius:13px;min-height:38px;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;text-shadow:none!important
+}
+#top-settings-holder .grid-nav-key button{width:100%}
+#top-settings-holder :is(.grid-nav-key,.grid-switch) svg{
+  width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+#top-settings-holder :is(.grid-nav-key,.grid-switch) button:active {background:var(--gray-700)}
+html[data-grid-header="floating"] #top-settings-holder>.drawer>.drawer-toggle .drawer-icon {width:100%!important;max-width:100%!important}
+html[data-grid-header="floating"][data-grid-tools] body #top-settings-holder>.drawer>.drawer-toggle:has(.openIcon) {
+  background:var(--text-primary);border-radius:20px
+}
+html[data-grid-header="floating"] body #top-settings-holder>.drawer>.drawer-toggle>.drawer-icon.openIcon {color:var(--gray-800)!important}
+html[data-grid-side] #top-settings-holder>.grid-veil {
+  display:block;position:fixed;inset:0;background:rgba(12,14,22,.21);pointer-events:auto;z-index:-1
+}
+html[data-grid-side] body #top-settings-holder :is(#left-nav-panel,#rm_api_block).drawer-content {
+  position:fixed!important;inset:0 auto auto 0!important;width:min(92vw,438px)!important;
+  min-width:0!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important;
+  height:var(--doc-height,100dvh)!important;max-height:var(--doc-height,100dvh)!important;
+  padding:0 12px 14px!important;border-radius:0 22px 22px 0!important;
+  box-shadow:8px 0 36px #0001!important;font-size:14px;overscroll-behavior:contain;
+}
+html[data-grid-side]:not([data-grid-swap])[data-grid-motion="normal"] body #top-settings-holder :is(#left-nav-panel,#rm_api_block).drawer-content.openDrawer {
+  animation:gridSlideIn .2s var(--cm-ease) backwards!important
+}
+@keyframes gridSlideIn{from{transform:translateX(-100%)}}
+html[data-grid-side] #top-settings-holder .grid-switch {
+  display:grid;grid-template-columns:1fr 1fr 40px;gap:4px;align-items:center;flex:none;
+  position:sticky;top:0;z-index:5;background:var(--gray-900);padding:12px 0 9px
+}
+html[data-grid-side] #top-settings-holder .grid-switch button[aria-pressed="true"] {
+  background:var(--text-primary);color:var(--gray-800);border-radius:20px
+}
+html[data-grid-side] #top-settings-holder .grid-switch button:last-child {background:var(--gray-800);border-radius:50%}
+html[data-grid-side] #left-nav-panel[data-grid-completion] .grid-categories {
+  display:grid;grid-template-columns:repeat(3,1fr);padding:3px;flex:none;
+  background:var(--gray-700);border-radius:14px;border:1px solid var(--bubble-border)
+}
+html[data-grid-side] #top-settings-holder .grid-categories button{font-size:13px;min-height:34px;border-radius:11px}
+html[data-grid-side] #top-settings-holder .grid-categories button[aria-pressed="true"] {
+  background:var(--gray-800);color:var(--text-primary);box-shadow:0 1px 4px #0001
+}
+html[data-grid-side] #left-nav-panel > :is(#lm_button_panel_pin_div,.topRightInset,#clickSlidersTips) {position:static!important;align-self:flex-start;order:3;flex:none}
+html[data-grid-side] #left-nav-panel > .topRightInset {display:flex;align-self:flex-end;align-items:center;min-height:30px;margin:0 4px}
+html[data-grid-side] #left-nav-panel > #clickSlidersTips {order:2;font-size:12px;line-height:1.5;align-self:center}
+html[data-grid-side] #left-nav-panel:has(.grid-categories)[data-grid-completion]:not([data-grid-cat="advanced"]) > :is(#lm_button_panel_pin_div,.topRightInset,#clickSlidersTips),
+html[data-grid-side] #left-nav-panel[data-grid-completion][data-grid-cat="advanced"] #openai_settings > .range-block:has(>#completion_prompt_manager),
+html[data-grid-side] #left-nav-panel[data-grid-completion][data-grid-cat="generation"] #advanced-ai-config-block,
+html[data-grid-side] #left-nav-panel[data-grid-completion]:not([data-grid-cat="generation"]) :is(#common-gen-settings-block,#respective-ranges-and-temps),
+html[data-grid-side] #left-nav-panel[data-grid-completion][data-grid-cat="entries"] #openai_settings > :is(div:first-child,.range-block.m-t-1):not(:has(#completion_prompt_manager)) {display:none!important}
+html[data-grid-side] #left-nav-panel .scrollableInner {padding:0 0 28px!important;scrollbar-width:thin}
+html[data-grid-side] #ai_response_configuration {display:block!important}
+html[data-grid-side] #ai_response_configuration :is(#advanced-ai-config-block,#openai_settings,.range-block:has(>#completion_prompt_manager),#completion_prompt_manager){
+  width:100%!important;max-width:100%!important;min-width:0!important;padding-inline:0!important;
+  margin-inline:0!important;border:none!important;background:transparent!important;box-sizing:border-box
+}
+html[data-grid-side] #respective-presets-block, html[data-grid-side] #rm_api_block #main-API-selector-block {
+  border-radius:16px;background:var(--gray-800);padding:9px;margin-bottom:10px;box-sizing:border-box
+}
+html[data-grid-side] #top-settings-holder #openai_api-presets .standoutHeader {padding:0 0 6px!important;margin:0!important;background:transparent!important;border:none!important}
+html[data-grid-side] #respective-presets-block .menu_button {min-width:29px!important;width:30px!important;height:32px!important;min-height:30px!important;font-size:14px!important}
+html[data-grid-side] #top-settings-holder :is(#rm_api_block,#left-nav-panel) :is(select,.text_pole):not(.select2-hidden-accessible) {
+  min-width:0!important;max-width:100%!important;font-size:14px!important;padding:7px 9px!important;min-height:36px!important;border-radius:11px!important;box-sizing:border-box
+}
+html[data-grid-side] #top-settings-holder :is(#rm_api_block,#left-nav-panel) input.text_pole:focus {font-size:16px!important}
+html[data-grid-side] #top-settings-holder #rm_api_block h3 {font-size:13px!important;color:var(--text-secondary)!important;padding:6px 4px!important}
+html[data-grid-side] #rm_api_block #openai_api > form[data-source] {background:var(--gray-800);border-radius:16px;padding:10px;margin-block:10px}
+html[data-grid-side] #rm_api_block #openai_api > form[data-source] > div:has(>select[id^="model_"]) {margin-block:8px}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt {
+  min-height:46px;box-sizing:border-box;grid-template-columns:minmax(0,1fr) max-content 32px!important;
+  column-gap:3px!important;padding:3px 6px!important;border-radius:12px!important
+}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name {font-size:13px;overflow:hidden}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name > .fa-fw {margin-right:4px!important;min-width:19px!important;width:19px!important}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_tokens {font-size:10.5px!important}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls :is(.menu_button,.prompt-manager-toggle-action,.prompt-manager-edit-action) {
+  min-width:29px!important;min-height:34px!important;margin:0!important;padding:0!important
+}
+html[data-grid-side] #completion_prompt_manager :is(.bai-bai-preset-group,.bai-bai-preset-global-library) {
+  background:var(--gray-700)!important;border:1px solid var(--bubble-border)!important;border-radius:15px!important
+}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-header{
+  padding:6px 9px;background:var(--gray-800);min-height:42px;color:var(--text-primary);font-size:14px
+}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-list {padding:4px;gap:4px}
+html[data-grid-side] #completion_prompt_manager .bai-bai-preset-group-count {color:var(--text-secondary);font-size:11px}
+html[data-grid-side] #completion_prompt_manager .bai-bai-preset-group-action-button.fa-trash {color:#de6262!important}
+@media(max-width:360px){
+  html[data-grid-side] body #top-settings-holder :is(#left-nav-panel,#rm_api_block).drawer-content{width:95vw!important;padding-inline:8px!important}
+  html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name > .fa-fw{display:none!important}
+}
+
+html[data-grid-side] #left-nav-panel .scrollableInner {margin-top:10px!important}
+html[data-grid-side] #top-settings-holder #openai_api-presets>div {border:0!important;background:none!important;padding:0!important;margin:0!important}
+html[data-grid-side] #openai_api-presets #bind_preset_to_connection {position:absolute!important;width:1px!important;height:1px!important;opacity:0}
+html[data-grid-side] #openai_api-presets label[for=bind_preset_to_connection] {position:relative}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-actions {display:flex;align-items:center;gap:4px}
+html[data-grid-side] #completion_prompt_manager_list li.bai-bai-preset-group {min-width:0}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt:has(>.ui-sortable-handle){position:relative;padding-left:26px!important}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt>.ui-sortable-handle{position:absolute!important;inset:0 auto 0 0!important;width:25px;justify-content:center;box-sizing:border-box}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_name a {white-space:normal!important;overflow-wrap:anywhere;line-height:1.45}
+
+html[data-grid-side] #left-nav-panel #completion_prompt_manager_list .bai-bai-preset-group-body-inner {min-height:0}
+html[data-grid-side] #completion_prompt_manager #completion_prompt_manager_list .bai-bai-preset-group-list li.completion_prompt_manager_prompt {flex:0 0 auto}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group {margin-bottom:0;min-height:0}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list{min-height:0;padding:0!important}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-global-library-outside {overflow:hidden}
+
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-list .completion_prompt_manager_prompt_name a {white-space:normal!important;overflow-wrap:anywhere}
+
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-action-button {min-width:30px!important;min-height:32px!important}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager .bai-bai-preset-group-actions .fa-trash {margin-left:5px!important}
+html[data-grid-side] #left-nav-panel #completion_prompt_manager #completion_prompt_manager_list .prompt_manager_prompt_controls span:is(.prompt-manager-toggle-action,.fa-toggle-on,.fa-toggle-off) {opacity:1!important;color:var(--text-primary)!important}
+html[data-grid-side] #rm_api_block .online_status {padding-block:8px}
+html[data-grid-side] #top-settings-holder #rm_api_block .menu_button:not(.fa-solid) {border-radius:11px!important;background:var(--gray-800)!important;padding:7px!important;min-height:34px;font-size:13px!important}
+html[data-grid-side] #top-settings-holder #rm_api_block .menu_button.api_button:not(.fa-solid) {background:var(--text-primary)!important;color:var(--gray-800)!important}
+html[data-grid-side] #left-nav-panel #openai_api-presets #delete_oai_preset {color:#dc5353!important;margin-left:4px!important}
+html[data-grid-side] #left-nav-panel #openai_api-presets #delete_oai_preset i {color:inherit!important}
+html[data-grid-header="floating"] #top-settings-holder > .drawer > .drawer-toggle {touch-action:pan-y pinch-zoom}
+html[data-grid-header="floating"][data-grid-motion="normal"] #top-settings-holder > .grid-nav-key {animation:gridToolsIn .18s var(--cm-ease) both}
+html[data-grid-side][data-grid-swap][data-grid-motion="normal"] #top-settings-holder :is(#rm_api_block,#left-nav-panel).openDrawer > :not(.grid-switch) {animation:gridReveal .15s var(--cm-ease) backwards}

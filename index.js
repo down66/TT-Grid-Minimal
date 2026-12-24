@@ -274,7 +274,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #bar{top:6px;z-index:2;isolation:isolate;background:none;border:none;box-shadow:none}
 #bar::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--float-input-bg,var(--card));border-radius:24px;
  border:1px solid var(--float-input-border,var(--line));box-shadow:var(--grid-shadow);transition:bottom .19s var(--ease)}
-#bar.expanded::before{bottom:-44px}
+#bar.expanded{display:none} #bar,#bar button{touch-action:pan-y pinch-zoom} #bar:not(.expanded){animation:gridHome .17s var(--ease)} @keyframes gridHome{from{opacity:.35;transform:translateX(-9px)}} :host([quiet]) #bar{animation:none} #bar#bar #pair{padding:0;user-select:none} @media(max-width:360px){#bar .face{width:24px;height:24px}#bar#bar #pair{gap:3px}#bar .names b{font-size:12px}}
 #bar.expanded::after{content:"";position:absolute;bottom:0;left:14px;right:14px;height:1px;background:var(--line)}
 #bar #pair{padding-left:min(7vw,34px)}
 #bar .names{flex:0 1 auto}
@@ -363,15 +363,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 </style>
 <nav id="bar" aria-label="Grid 悬浮顶栏">
-<button id="archive" aria-label="继续浏览侧栏" title="继续浏览侧栏"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></svg></button>
-<button id="pair" title="聊天记录"><span class="face char"></span><span class="names"><b id="pairname"></b><small id="clock"></small></span><span class="face user"></span></button>
+<button id="archive" aria-label="预设" title="预设"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h16"/></svg></button>
+<button id="connections" title="API 连接" aria-label="API 连接"><svg viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M5 8h14m-13 0v3a6 6 0 0 0 12 0V8m-6 9v4"/></svg></button>
+<div id="pair"><span class="face char"></span><span class="names"><b id="pairname"></b><small id="clock"></small></span><span class="face user"></span></div>
 <button id="studio" title="外观与排版" aria-label="外观与排版"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/></svg></button>
 <button id="tools" aria-expanded="false" title="展开或收起 TT 工具栏" aria-label="TT 工具栏"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></button>
 </nav>
 <dialog id="library" aria-label="Grid Minimal">
 <div class="book">
 <header><strong>Grid Minimal</strong><div class="tools-row"><button id="quick-toggle" class="sq" title="切换日夜"></button><button class="sq" id="dismiss" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div></header>
-<div class="seg"><button id="profileTab">档案</button><button id="historyTab">记录</button><button id="settingTab">外观</button></div>
+<div class="seg"><button id="profileTab">档案</button><button id="historyTab">记录</button></div>
 <button id="groupMore" class="icon-btn" hidden>读取全部群聊摘要</button><div id="notice" role="status"></div>
 <section id="profile" class="scroller">
 <div class="group"><div class="identity"><span class="face char"></span><strong class="cut" id="who"></strong><span class="face user"></span></div>
@@ -407,7 +408,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 <div class="group"><div class="lbl">头像处理方式 <span class="sub">INS / THREADS</span></div><div class="seg" data-bind="avatarStyle"><button type="button" data-val="threads">Threads</button><button type="button" data-val="ins">故事环</button><button type="button" data-val="circle">极简纯圆</button><button type="button" data-val="square">圆角方标</button></div><div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div><input type="range" id="rng-avatarSize" min="34" max="48" step="1"/></div>
 <div class="group"><div class="lbl">底部输入框样式 <span class="sub">COMPOSER</span></div><div class="seg" data-bind="inputStyle"><button type="button" data-val="float">悬浮胶囊</button><button type="button" data-val="dock">底部贴合</button></div></div>
 <div class="group controls"><div class="row"><span>双头像顶栏</span><button role="switch" class="switch" aria-label="双头像顶栏" data-option="header"></button></div><div class="row"><span>档案与记录</span><button role="switch" class="switch" aria-label="档案与记录" data-option="archive"></button></div><div class="row"><span>发送气泡动画</span><button role="switch" class="switch" aria-label="发送气泡动画" data-option="bubble"></button></div><div class="row"><span>减少动效</span><button role="switch" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div><div class="row"><span>省电模式</span><button role="switch" class="switch" aria-label="省电模式" data-option="lowPower"></button></div><span class="sub">省电模式会暂停时钟和动效，群聊仅按需读取摘要。</span></div>
-<div class="group"><div class="lbl">设置面板入口 <span class="sub">LAUNCHER</span></div><div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">顶栏 + 菜单</button></div><span class="sub">可从扩展面板或魔杖菜单打开设置。</span></div>
+<div class="group"><div class="lbl">设置面板入口 <span class="sub">LAUNCHER</span></div><div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">顶栏 + 菜单</button></div><span class="sub">顶栏左滑或点四格切换工具，右滑返回。三横杠打开预设，插头打开 API。</span></div>
 </div>
 <div class="pane" data-pane="text">
 <div class="group">
@@ -583,10 +584,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.dataset.gridMotion = quiet() ? 'quiet' : 'normal';
       host.toggleAttribute('quiet', quiet());
       bar.hidden = !cfg.header;
-      $('#archive').hidden = !cfg.archive;
-      $('#pair').title = cfg.archive ? '聊天记录' : '外观与排版';
+      root.toggleAttribute('data-grid-records',cfg.archive);
+
       $('#profileTab').hidden = $('#historyTab').hidden = !cfg.archive;
-      $('#settingTab').parentElement.hidden = !cfg.archive;
+      $('.book > .seg').hidden = !cfg.archive || pageShown==='appearance';
       const panel = d.getElementById(PANEL_ID);
       panel?.querySelectorAll('button').forEach((b, i) => {
         if (i) b.hidden = !cfg.archive;
@@ -663,6 +664,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     let dismissAfterClose = false;
     function drawerState() {
+      syncRail();
       const visible = !!holder?.querySelector('.drawer-content.openDrawer,.drawer-icon.openIcon');
       if (visible) {
         switchingPanel = false;
@@ -787,6 +789,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       resumePage = pageShown = page;
       const appearance = page === 'appearance',
         profile = page === 'profile';
+      $('.book > .seg').hidden=appearance;
+      $('.book header strong').textContent=appearance?'外观与排版':'档案与记录';
+      if(!appearance)archivePage=page;
       $('#profile').hidden = !profile;
       $('#history').hidden = $('#searchrow').hidden = page !== 'history';
       $('#appearance').hidden = !appearance;
@@ -795,7 +800,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       for (const [id, name] of [
         ['profileTab', 'profile'],
         ['historyTab', 'history'],
-        ['settingTab', 'appearance'],
+
       ]) {
         $('#' + id).classList.toggle('active', name === page);
         $('#' + id).setAttribute('aria-pressed', String(name === page));
@@ -858,7 +863,130 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
     }
+    const preset = d.getElementById('left-nav-panel');
+    const apiPane = d.getElementById('rm_api_block');
+    const scroll = preset?.querySelector('.scrollableInner');
+    // Keep TT and BaiBai controls in their original DOM and scroll container.
+    const sideNodes = [];
+    const positions = { entries: 0, generation: 0, advanced: 0 };
+    let side = null, section = 'entries', archivePage = 'profile';
+    const nativeToggle = panel => panel?.parentElement.querySelector(':scope > .drawer-toggle');
+    function launch(panel) {
+      if (!panel) return;
+      if (switchingPanel) { queuedToggle = nativeToggle(panel); return; }
+      if (!panel.classList.contains('openDrawer')) nativeToggle(panel)?.click();
+    }
+    function addUI(parent, cls, html, first = true) {
+      const node = d.createElement('div');
+      node.className = cls;
+      node.innerHTML = html;
+      if (first) parent.prepend(node);
+      else parent.append(node);
+      sideNodes.push(node);
+      return node;
+    }
+    function initRail() {
+      if (!holder || !preset || !apiPane || !scroll) return;
+      const back = addUI(holder, 'grid-nav-key', '<button type="button" aria-label="返回聊天"><svg viewBox="0 0 24 24"><path d="M13 5l-7 7 7 7M6 12h14"/></svg></button>');
+      const records = addUI(holder, 'grid-nav-key grid-records', '<button type="button" aria-label="档案与记录" title="档案与记录"><svg viewBox="0 0 24 24"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg></button>',false);
+      back.onclick = toggleTools;
+      records.onclick = () => openSidebar(archivePage);
+      for (const el of [back, records]) {
+        for (const t of ['touchstart','mousedown']) el.addEventListener(t,e=>e.stopPropagation());
+      }
+      const veil = addUI(holder,'grid-veil','',false);
+      veil.onclick = () => { if (side) nativeToggle(side)?.click(); };
+      for (const panel of [preset,apiPane]) {
+        const top = addUI(panel,'grid-switch',
+          '<button type="button">预设</button><button type="button">API 连接</button><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>');
+        [preset,apiPane].forEach((to,i)=>{
+          top.children[i].setAttribute('aria-pressed',String(panel===to));
+          top.children[i].onclick=()=>launch(to);
+        });
+        top.lastChild.onclick=()=>{
+          if (switchingPanel) queuedToggle='close';
+          else nativeToggle(panel)?.click();
+        };
+      }
+      const tabs=addUI(preset,'grid-categories','<button type="button" data-cat="entries">条目</button><button type="button" data-cat="generation">生成参数</button><button type="button" data-cat="advanced">高级</button>');
+      preset.insertBefore(tabs,preset.querySelector('.grid-switch').nextSibling);
+      function select(next) {
+        if (preset.dataset.gridCat) positions[section]=scroll.scrollTop;
+        section=next;
+        preset.dataset.gridCat=next;
+        for(const btn of tabs.children) btn.setAttribute('aria-pressed',String(btn.dataset.cat===next));
+        scroll.scrollTop=positions[next];
+      }
+      select(section);
+      tabs.onclick=e=>{if(e.target.dataset.cat) select(e.target.dataset.cat)};
+      const main=d.getElementById('main_api');
+      const syncType=()=>preset.toggleAttribute('data-grid-completion',main?.value==='openai' && !!preset.querySelector('#completion_prompt_manager'));
+      main?.addEventListener('change',syncType);
+      syncType();
+      const picker=d.getElementById('settings_preset_openai');
+      const resetScroll=()=>{positions.entries=0;if(section==='entries')scroll.scrollTop=0};
+      picker?.addEventListener('change',resetScroll);
+      unsub.push(()=>{
+        main?.removeEventListener('change',syncType);
+        picker?.removeEventListener('change',resetScroll);
+        sideNodes.forEach(n=>n.remove());
+        delete preset.dataset.gridCat;
+        preset.removeAttribute('data-grid-completion');
+        root.removeAttribute('data-grid-side');
+        root.removeAttribute('data-grid-records');
+        root.removeAttribute('data-grid-swap');
+      });
+    }
+    function syncRail() {
+      const next=cfg.header && sideNodes.length && !holder.querySelector('.drawer-content.pinnedOpen.openDrawer') && [preset,apiPane].find(n=>n.matches('.openDrawer:not(.pinnedOpen)'));
+      if (switchingPanel && !next) return;
+      if (side && !next) setTools(false);
+      if((next || null)!==side)root.toggleAttribute('data-grid-swap',!!side && !!next);
+      side=next || null;
+      root.toggleAttribute('data-grid-side',!!side);
+      if (side===preset) {
+        preset.toggleAttribute('data-grid-completion',d.getElementById('main_api')?.value==='openai' && !!preset.querySelector('#completion_prompt_manager'));
+      }
+    }
+    // Recognise only deliberate horizontal strokes starting on the floating controls.
+    function gestures(node, direction) {
+      if(!node)return;
+      let start, blockUntil=0;
+      const ctrl=new w.AbortController();
+      const opts={passive:true,signal:ctrl.signal};
+      const clear=()=>{start=null};
+      node.addEventListener('touchstart',e=>{
+        clear();
+        if(!cfg.header || side || e.touches.length!==1 || e.target.closest('.drawer-content'))return;
+        const t=e.touches[0];
+        if(t.clientY>58)return;
+        if(t.clientX<24 || t.clientX>w.innerWidth-24)return;
+        start={x:t.clientX,y:t.clientY,time:e.timeStamp};
+      },opts);
+      node.addEventListener('touchmove',e=>{
+        if(start && (e.touches.length!==1 || Math.abs(e.touches[0].clientY-start.y)>22))clear();
+      },opts);
+      node.addEventListener('touchcancel',clear,opts);
+      node.addEventListener('touchend',e=>{
+        if(!start)return;
+        const s=start,t=e.changedTouches[0];clear();
+        const dx=(t.clientX-s.x)*direction;
+        if(dx<60 || Math.abs(t.clientY-s.y)>22 || dx<3*Math.abs(t.clientY-s.y) || e.timeStamp-s.time>650 || switchingPanel)return;
+        if(e.cancelable)e.preventDefault();
+        blockUntil=w.performance.now()+320;
+        if(expanded===(direction===1))toggleTools();
+      },{passive:false,signal:ctrl.signal});
+      node.addEventListener('click',e=>{
+        if(e.isTrusted && w.performance.now()<blockUntil){e.preventDefault();e.stopImmediatePropagation()}
+      },{capture:true,signal:ctrl.signal});
+      unsub.push(()=>ctrl.abort());
+    }
+
     function initTT() {
+      initRail();
+      gestures(bar,-1);
+      gestures(holder,1);
+      if(resumePage==='history') archivePage='history';
       installPanel();
       configureOptions();
       watchDrawers();
@@ -1063,13 +1191,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       closeBook();
       btn.click();
     }
-    $('#archive').onclick = () => openSidebar(resumePage);
-    $('#pair').onclick = () => (cfg.archive && current().key ? openBook(false) : openSheet());
+    $('#archive').onclick = () => launch(preset);
+    $('#connections').onclick = () => launch(apiPane);
     $('#studio').onclick = () => openSheet();
 
     $('#profileTab').onclick = () => fadeTab('profile');
     $('#historyTab').onclick = () => fadeTab('history');
-    $('#settingTab').onclick = openSheet;
+
     $('#dismiss').onclick = closeSidebar;
     $('#groupMore').onclick = () => loadBook(true);
     $('#newchat').onclick = () => nativeAction('option_start_new_chat');
