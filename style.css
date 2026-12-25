@@ -61,8 +61,8 @@
   --bubble-border: rgba(255, 255, 255, 0.068);
   --bubble-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
   --float-input-bg: #252529;
-  --float-input-border: rgba(255, 255, 255, 0.095);
-  --float-input-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+  --float-input-border: rgba(255, 255, 255, 0.085);
+  --float-input-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.34), 0 1px 2px rgba(0, 0, 0, 0.18);
   --popover-bg: #232327;
   --popover-shadow: 0 18px 46px rgba(0, 0, 0, 0.64), 0 2px 10px rgba(0, 0, 0, 0.28);
   --text-primary: #e5e5ea;
@@ -102,8 +102,8 @@
   --bubble-border: rgba(20, 22, 26, 0.07);
   --bubble-shadow: 0 2px 12px rgba(20, 22, 26, 0.045);
   --float-input-bg: #fff;
-  --float-input-border: rgba(20, 22, 26, 0.085);
-  --float-input-shadow: 0 8px 26px rgba(20, 22, 26, 0.095);
+  --float-input-border: rgba(20, 22, 26, 0.075);
+  --float-input-shadow: 0 4px 16px -4px rgba(20, 24, 36, 0.075), 0 1px 2px rgba(20, 24, 36, 0.035);
   --popover-bg: #fff;
   --popover-shadow: 0 16px 40px rgba(20, 22, 26, 0.14), 0 2px 8px rgba(20, 22, 26, 0.05);
   --text-primary: #16161a;
@@ -126,12 +126,21 @@
   --av-badge-svg: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 2.5v7M2.5 6h7' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
   --SmartThemeBodyColor: #16161a !important;
   --SmartThemeEmColor: #6e6e78 !important;
+  --SmartThemeUnderlineColor: #2c2c34 !important;
   --SmartThemeQuoteColor: #2c2c34 !important;
   --SmartThemeBorderColor: #e6e8ef !important;
   --SmartThemeBlurTintColor: #f5f5f7 !important;
   --SmartThemeChatTintColor: #f5f5f7 !important;
   --SmartThemeUserMesBlurTintColor: #fff !important;
   --SmartThemeBotMesBlurTintColor: #fff !important;
+  --SmartThemeFastUIBGColor: #f5f5f7 !important;
+  --SmartThemeShadowColor: rgba(20, 22, 26, 0.08) !important;
+  --black30a: rgba(20, 22, 26, 0.045) !important;
+  --black50a: rgba(20, 22, 26, 0.08) !important;
+  --black70a: rgba(20, 22, 26, 0.14) !important;
+  --white20a: rgba(255, 255, 255, 0.65) !important;
+  --white30a: rgba(255, 255, 255, 0.78) !important;
+  --white50a: rgba(255, 255, 255, 0.9) !important;
 }
 /* 3. 全局基础与零悬停 */
 html,
@@ -2148,7 +2157,7 @@ input[type='range']::-webkit-slider-thumb {
   --grid-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 :root[data-grid-mode='day'] {
-  --grid-shadow: 0 3px 12px rgba(20, 22, 26, 0.09);
+  --grid-shadow: 0 3px 14px -3px rgba(20, 24, 36, 0.075), 0 1px 2px rgba(20, 24, 36, 0.035);
   --SmartThemeCheckboxTickColor: #fff !important;
 }
 @media (max-width: 1000px) {
@@ -2256,10 +2265,10 @@ html body #sheld #qr--bar {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-/* 标题只使用 Grid 色板，保留原生按钮。 */
-html[data-grid-mode='day'] body #user-settings-block h4,
-html[data-grid-mode='day'] body .standoutHeader,
-html[data-grid-mode='day']
+/* 标题只使用 Grid 色板，保留原生按钮。日夜双模式统一覆盖以防旧主题残留。 */
+html[data-grid-mode] body #user-settings-block h4,
+html[data-grid-mode] body .standoutHeader,
+html[data-grid-mode]
   body
   :is(#extensions_settings, #extensions_settings2)
   .inline-drawer-toggle.inline-drawer-header {
@@ -2274,7 +2283,7 @@ html[data-grid-mode='day']
   line-height: 1.4 !important;
   filter: none !important;
 }
-:root[data-grid-mode='day'] #user-settings-block h4 {
+:root[data-grid-mode] #user-settings-block h4 {
   margin: 10px 0 8px !important;
 }
 :root[data-grid-mode='day'] #user-settings-block input[type='checkbox']:not(.sr-only, [hidden])::before {
@@ -2410,14 +2419,25 @@ html
 }
 /* 在原生主题上运行，不改写 TT 保存的主题或聊天设置。 */
 :root[data-grid-mode='night'] {
+  color-scheme: dark;
   --SmartThemeBodyColor: #e5e5ea !important;
   --SmartThemeEmColor: #a0a0a8 !important;
+  --SmartThemeUnderlineColor: #d1d1d6 !important;
   --SmartThemeQuoteColor: #b8b8c0 !important;
   --SmartThemeBorderColor: #323236 !important;
   --SmartThemeBlurTintColor: #1c1c1e !important;
   --SmartThemeChatTintColor: #161618 !important;
-  --SmartThemeCheckboxTickColor: #14161a !important
-;
+  --SmartThemeUserMesBlurTintColor: #212124 !important;
+  --SmartThemeBotMesBlurTintColor: #212124 !important;
+  --SmartThemeFastUIBGColor: #1c1c1e !important;
+  --SmartThemeShadowColor: rgba(0, 0, 0, 0.32) !important;
+  --SmartThemeCheckboxTickColor: #14161a !important;
+  --black30a: rgba(0, 0, 0, 0.24) !important;
+  --black50a: rgba(0, 0, 0, 0.42) !important;
+  --black70a: rgba(0, 0, 0, 0.64) !important;
+  --white20a: rgba(255, 255, 255, 0.08) !important;
+  --white30a: rgba(255, 255, 255, 0.14) !important;
+  --white50a: rgba(255, 255, 255, 0.24) !important;
 }
 html[data-grid-mode] body {
   color-scheme: inherit;
@@ -4321,3 +4341,93 @@ html[data-grid-header=floating] #left-nav-panel #openai_reasoning_effort_block {
 #left-nav-panel #openai_settings .range-block:has(>label[for=openai_function_calling])::before {content:'函数与工具';background:var(--grid-sand);color:var(--grid-gold)}
 #left-nav-panel #range_block_openai .range-block:has(#openai_max_context)::before {content:'上下文'}
 #left-nav-panel #range_block_openai .range-block:has(#temp_openai)::before {content:'采样参数';background:var(--grid-sand);color:var(--grid-gold)}
+
+/* =================================================
+   Grid Minimal · TT 2.2 — 日夜切换一致性、CodeMirror 与非全屏子页
+   ================================================= */
+:root {
+  --grid-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+html[data-grid-header='floating'] {
+  --grid-top: 58px;
+  --topBarBlockSize: 58px !important;
+}
+
+/* 修复 TT CodeMirror 挂载时快照内联 backgroundColor 导致日夜切换后残留白底/黑底的 BUG（涵盖世界书、人设、正则、QR 等所有多行编辑框） */
+html[data-grid-mode] body .tt-codemirror-editor {
+  background-color: var(--gray-700) !important;
+  background-image: none !important;
+  border: 1px solid var(--divider) !important;
+  border-radius: var(--radius-m) !important;
+  color: var(--text-primary) !important;
+  color-scheme: inherit !important;
+  box-sizing: border-box !important;
+  box-shadow: none !important;
+  --SmartThemeBodyColor: var(--text-primary) !important;
+  --SmartThemeQuoteColor: var(--text-secondary) !important;
+  --SmartThemeBorderColor: var(--divider) !important;
+}
+html[data-grid-mode] body .tt-codemirror-editor:focus-within {
+  background-color: var(--gray-600) !important;
+  border-color: var(--divider-strong) !important;
+}
+html[data-grid-mode] body .tt-codemirror-editor :is(.cm-editor, .cm-scroller, .cm-panels) {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+html[data-grid-mode] body .tt-codemirror-editor .cm-editor.cm-focused {
+  outline: none !important;
+}
+html[data-grid-mode] body .tt-codemirror-editor .cm-content {
+  color: var(--text-primary) !important;
+  caret-color: var(--text-primary) !important;
+}
+html[data-grid-mode] body .tt-codemirror-editor .cm-placeholder {
+  color: var(--text-muted) !important;
+}
+html[data-grid-mode] body .tt-codemirror-editor .cm-panels-top {
+  border-bottom-color: var(--divider) !important;
+}
+html[data-grid-mode] body .tt-codemirror-editor .cm-search-field,
+html[data-grid-mode] body .tt-codemirror-editor .cm-search-replace input {
+  background-color: var(--gray-800) !important;
+  border-color: var(--divider) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 世界书、弹窗编辑器及原生下拉选项在日夜切换时的完整底色同步 */
+html[data-grid-mode] body :is(select, select.text_pole) option,
+html[data-grid-mode] body :is(select, select.text_pole) optgroup {
+  background-color: var(--popover-bg) !important;
+  color: var(--text-primary) !important;
+}
+html[data-grid-mode] body #WorldInfo :is(textarea, .text_pole, input[type='text'], input[type='number'], input[type='search'], select):not(.select2-search__field, .select2-hidden-accessible) {
+  background-color: var(--gray-700) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--divider) !important;
+}
+html[data-grid-mode] body #WorldInfo :is(textarea, .text_pole, input[type='text'], input[type='number'], input[type='search'], select):not(.select2-search__field, .select2-hidden-accessible):focus {
+  background-color: var(--gray-600) !important;
+  border-color: var(--divider-strong) !important;
+}
+html[data-grid-mode] body #WorldInfo .world_entry {
+  background-color: var(--bubble-bg) !important;
+  border-color: var(--bubble-border) !important;
+  color: var(--text-primary) !important;
+}
+html[data-grid-mode] body :is(.popup, #dialogue_popup, .popup-content, .ui-dialog, .ui-widget-content) :is(textarea, input[type='text'], input[type='number'], input[type='search'], input[type='password'], select, .text_pole):not(.select2-search__field) {
+  background-color: var(--gray-700) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--divider) !important;
+}
+
+/* 外观与档案记录子页打开时：与原生抽屉一致，保留顶栏区域遮罩 */
+html[data-grid-library] body #sheld::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(var(--topBarBlockSize) + 1px);
+  background: var(--gray-900);
+  z-index: 38;
+  pointer-events: none;
+}
