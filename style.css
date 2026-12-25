@@ -4349,8 +4349,12 @@ html[data-grid-header=floating] #left-nav-panel #openai_reasoning_effort_block {
   --grid-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.16);
 }
 html[data-grid-header='floating'] {
-  --grid-top: 58px;
-  --topBarBlockSize: 58px !important;
+  --grid-top: 68px;
+  --topBarBlockSize: 68px !important;
+}
+html[data-grid-header="floating"][data-grid-deck]:not([data-grid-side]) body #toast-container {
+  top:auto!important;
+  bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;
 }
 
 /* 修复 TT CodeMirror 挂载时快照内联 backgroundColor 导致日夜切换后残留白底/黑底的 BUG（涵盖世界书、人设、正则、QR 等所有多行编辑框） */

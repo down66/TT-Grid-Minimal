@@ -357,113 +357,6 @@ export async function onGridMinimalDisable() {
 button,input{font:inherit;color:inherit}
 button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user-select:none;touch-action:manipulation}
 
-/* Transparent outside-click catcher — NEVER dims or darkens the screen */
-#dismiss-layer{
-  position:fixed;
-  inset:0;
-  z-index:5;
-  background:transparent;
-  pointer-events:auto;
-}
-
-/* Invisible top edge gesture wings for left-API & right-Control-Center pull-down */
-.top-wing{
-  position:fixed;
-  top:0;
-  height:50px;
-  z-index:6;
-  background:transparent;
-  pointer-events:auto;
-  touch-action:none;
-}
-#wing-left{left:0;width:min(24vw,120px)}
-#wing-right{right:0;width:min(26vw,136px)}
-
-/* =========================================================
-   Dynamic Island (#island) — Compact Pill & In-Place Morph
-   ========================================================= */
-#island{
-  --isl-cur-bg:var(--card);
-  --isl-cur-bd:var(--line);
-  --pull-y:0px;
-  --pull-s:1;
-  position:fixed;
-  top:7px;
-  left:50%;
-  z-index:8;
-  width:var(--isl-w,216px);
-  max-width:min(92vw,404px);
-  height:42px;
-  border-radius:21px;
-  background:var(--isl-cur-bg);
-  color:var(--ink);
-  border:1px solid var(--isl-cur-bd);
-  box-shadow:var(--isl-shadow);
-  transform:translate3d(-50%,var(--pull-y),0) scale(var(--pull-s));
-  transform-origin:50% 0%;
-  overflow:hidden;
-  pointer-events:auto;
-  user-select:none;
-  touch-action:none;
-  transition:
-    width 310ms var(--spring),
-    height 295ms var(--spring),
-    border-radius 260ms var(--morph),
-    background-color 230ms var(--ease),
-    border-color 230ms var(--ease),
-    transform 210ms var(--spring);
-}
-#island:active:not([data-open="island"]){--pull-s:.978}
-#island[data-tone="sky"]{--isl-cur-bg:var(--mac-sky-bg);--isl-cur-bd:var(--mac-sky-bd);color:var(--mac-sky-fg)}
-#island[data-tone="mint"]{--isl-cur-bg:var(--mac-mint-bg);--isl-cur-bd:var(--mac-mint-bd);color:var(--mac-mint-fg)}
-#island[data-tone="rose"]{--isl-cur-bg:var(--mac-rose-bg);--isl-cur-bd:var(--mac-rose-bd);color:var(--mac-rose-fg)}
-#island[data-tone="apricot"]{--isl-cur-bg:var(--mac-apricot-bg);--isl-cur-bd:var(--mac-apricot-bd);color:var(--mac-apricot-fg)}
-#island[data-tone="lav"]{--isl-cur-bg:var(--mac-lav-bg);--isl-cur-bd:var(--mac-lav-bd);color:var(--mac-lav-fg)}
-
-#island[data-open="island"]{
-  --isl-cur-bg:var(--card);
-  --isl-cur-bd:var(--line);
-  color:var(--ink);
-  width:min(92vw,336px)!important;
-  height:136px;
-  border-radius:24px;
-  box-shadow:var(--cc-shadow);
-}
-
-/* Compact Capsule Row — Concentric 28px circles inside 40px inner height (6px inset) */
-#island-compact{
-  position:relative;
-  width:100%;
-  height:40px;
-  display:flex;
-  align-items:center;
-  padding:0 6px;
-  gap:7px;
-  transition:opacity 170ms var(--ease),transform 210ms var(--morph);
-}
-#island[data-open="island"] #island-compact{
-  opacity:0;
-  pointer-events:none;
-  transform:translate3d(0,-10px,0) scale(.96);
-}
-
-/* Contextual Back Pill (only shown when a sub-page is open) */
-#back-chip{
-  flex:none;
-  width:28px;
-  height:28px;
-  padding:0;
-  border-radius:50%;
-  background:var(--surf);
-  color:var(--ink);
-  display:grid;
-  place-items:center;
-  transition:transform 130ms var(--ease),background-color 140ms var(--ease);
-}
-#back-chip:active{transform:scale(.9);background:var(--surf2)}
-#back-chip svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-
-/* Avatars with Threads "+" Badge matching Chat Body */
 .face{
   position:relative;
   width:28px;
@@ -516,315 +409,124 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 .face[data-av="ins"] .face-clip{border:1.6px solid var(--isl-cur-bg,var(--card))}
 .face[data-av="square"] .face-clip{border-radius:8px}
-
-/* Slot-Roll Animated Viewport (vid1 & vid2 vertical roll) */
-#slot-stage{
-  position:relative;
-  flex:1 1 auto;
-  min-width:0;
-  height:36px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
+/* One shell, four sizes. Keep list gestures native and reserve the header for swipes. */
+:host([choosing]){z-index:3010}
+#dismiss-layer{position:fixed;inset:0;z-index:5;background:rgba(12,16,24,.22);touch-action:none;animation:shadeIn .19s both}
+@keyframes shadeIn{from{opacity:0}}
+#island{
+  --paper:#08080a;--well:#1b1b1f;--key:#29292e;--hair:#ffffff15;--dim:#b3b3bd;--blue:#87baff;--isl-cur-bg:var(--paper);
+  position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:8;pointer-events:auto;
+  background:var(--paper);color:#fafafa;color-scheme:dark;border:1px solid #ffffff1c;
+  width:min(91vw,410px);height:54px;border-radius:30px;overflow:hidden;
+  box-shadow:0 5px 18px #0809162b;isolation:isolate;
+  font:500 14px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;letter-spacing:0;
+  transition:width .31s var(--spring),height .32s var(--morph),border-radius .28s,border-color .2s,box-shadow .25s
 }
-.slot-row{
-  width:100%;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  gap:1px;
-  padding-inline:3px;
+#island[data-state=typing]{width:min(94vw,440px);height:58px;border-color:#497fc1}
+#island[data-state=notice]{width:min(96vw,460px);height:60px;border-color:var(--signal)}
+#island[data-state=done]{width:min(80vw,360px);height:50px;border-color:var(--signal)}
+#island[data-state=done] #now-title{color:var(--signal)}
+#island[data-open]{width:min(calc(100vw - 16px),492px);height:min(67dvh,580px);border-radius:32px;box-shadow:0 16px 38px #07081242;border-color:#ffffff26}
+#island[data-open=api]{height:min(408px,80dvh)}
+#island[data-open=tools]{height:min(341px,81dvh)}
+#island :is(button,i){display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+#island button{gap:6px;font-weight:500;border-radius:24px;transition:background .15s,transform .14s,color .14s}
+#island button:active:not(:disabled){transform:scale(.96);background:#ffffff22}
+#island button:disabled{opacity:.38;cursor:default}
+#island svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#island :is(b,strong,small){display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#island small{font-size:12px;color:var(--dim);font-weight:450}
+#island button:focus-visible,#island .pick:focus-within{outline:2px solid var(--blue);outline-offset:-2px}
+#mini,#surface{position:absolute;inset:0;min-width:0;transition:opacity .15s,visibility .16s,transform .26s var(--ease)}
+#mini,#switcher{display:flex;align-items:center;touch-action:pinch-zoom;user-select:none}
+#mini{padding:0 7px;height:100%;gap:2px;max-height:60px}
+#mini button,#switcher button{height:42px;width:42px;touch-action:pinch-zoom}
+#mini #identity{flex:1;min-width:0;justify-content:flex-start;padding:0 5px;gap:12px;text-align:left}
+#mini #mini-tools,#fold{background:#26262a}
+#portraits{display:flex;flex:none}
+#portraits .face{width:32px;height:32px}
+#portraits .face.user{margin-left:-9px}
+#portraits .face-clip{background:#3a455c;color:white;border:2px solid var(--paper);font-size:12px}
+#portraits .user .face-clip{background:#655866}
+#portraits .face::after{display:none}
+#slot-stage{min-width:0}
+#now-title{font-size:14px;font-weight:610}
+#now-detail{display:block;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;margin-top:2px;font-weight:400;font-variant-numeric:tabular-nums}
+#island[data-state=typing] #now-title{color:var(--blue)}
+#island[data-state=notice] #now-title{color:var(--signal)}
+#status-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--signal);background:#ffffff16;flex:none}
+#stop-pill{color:#a4cdff;background:#223348}
+#island #stop-pill svg{fill:currentColor}
+#island[data-open] #mini,#surface[aria-hidden=true]{opacity:0;pointer-events:none;visibility:hidden;transform:translateY(-7px)}
+#surface{display:flex;flex-direction:column;padding:12px 15px 5px;transition-delay:.07s}
+#island[data-open] #mini,#surface[aria-hidden=true]{transition-delay:0s}
+#switcher{gap:4px;flex:none;padding-bottom:4px}
+#switcher button[data-page]{font-size:13px;flex:1;max-width:100px;color:var(--dim);width:auto;min-width:0;height:38px}
+#switcher button[aria-pressed=true]{color:#111216;background:#f7f8fa}
+#switcher svg{width:18px;height:18px}
+#switcher #fold{margin-left:auto;width:38px;height:38px}
+.deck{display:flex;flex-direction:column;min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;animation:arrive .23s var(--ease)}
+@keyframes arrive{from{opacity:.18;transform:translateY(6px)}}
+.hero{display:flex;gap:13px;align-items:center;padding:14px 3px 17px;flex:none;min-width:0}
+#island .seal{width:45px;height:45px;border-radius:16px;background:linear-gradient(145deg,#599fff,#1d58cc);box-shadow:inset 0 1px 2px #ffffff59;color:#fff}
+#island .seal svg{height:26px;width:26px;stroke-width:1.55}
+#deck-api .seal{background:linear-gradient(145deg,#39bb9e,#006f63)}
+#deck-tools .seal{background:linear-gradient(145deg,#b097fc,#7051c6)}
+.readout,.pick{position:relative;min-width:0;flex:1}
+.hero b{font-size:21px;line-height:1.45;font-weight:630;letter-spacing:-.4px;margin-top:2px}
+.pick{padding-right:24px;cursor:pointer;border-radius:9px}
+.pick::after{content:"";position:absolute;right:7px;top:50%;width:7px;height:7px;border-right:1.8px solid var(--dim);border-bottom:1.8px solid var(--dim);transform:translateY(-65%) rotate(45deg);pointer-events:none}
+.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.pick:has(select:disabled)::after{display:none}
+#file-actions{display:flex;gap:7px;flex:none}
+#file-actions button,#connect{background:var(--key);height:42px;flex:1}
+#island .primary{color:white;background:#286edf}
+#file-actions svg,#island-foot svg,#list-label svg{width:17px;height:17px}
+#list-label{display:flex;align-items:center;gap:8px;min-height:48px;padding:5px 4px 0}
+#list-label b{font-size:13px;font-weight:550}
+#list-label button{margin-left:auto;color:var(--dim);font-size:12px;height:38px;padding:0 3px}
+#list-label button[aria-pressed=true]{color:var(--blue)}
+.well{background:var(--well);border-radius:20px;border:1px solid var(--hair);padding-inline:12px;min-height:0}
+#entries{flex:1;min-height:90px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff42 transparent}
+.line{display:flex;align-items:center;min-height:48px;gap:2px}
+.line+.line,.pick+.pick{border-top:1px solid var(--hair)}
+#entries .row-title{flex:1;min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;height:40px;font-weight:500;font-size:14px;line-height:1.42;border-radius:8px}
+#entries .line.off .row-title{color:#9999a5}
+#entries .line small{font-size:11px;font-variant-numeric:tabular-nums;padding:0 4px;color:#a3a4ae}
+#entries .action{width:34px;height:42px;color:#babac4}
+#entries .action svg{width:17px;height:17px}
+#entries button[role=switch]{width:42px;height:42px}
+#entries button[role=switch] i{width:34px;height:21px;background:#47484f;border-radius:15px;justify-content:start;padding:2.5px;transition:background .14s}
+#entries button[role=switch] i::before{content:"";width:16px;height:16px;border-radius:50%;background:white;transition:transform .17s var(--ease)}
+#entries button[aria-checked=true] i{background:#387fff}
+#entries button[aria-checked=true] i::before{transform:translateX(13px)}
+#entries .tag{background:#3f3221;color:#ffcd89;width:fit-content;max-width:100%;margin-top:10px;border-radius:7px;padding:4px 9px;font-size:12px}
+#entries p{font-size:13px;line-height:1.7;color:var(--dim);margin:14px 2px}
+#net-options{flex:none}
+#net-options .pick{display:flex;align-items:center;gap:9px;min-height:53px;border-radius:0}
+#net-options i{color:#a1b4c9}
+#net-options span{flex:none;font-size:13px;color:var(--dim)}
+#net-options b{flex:1;text-align:right;font-size:14px;font-weight:520}
+#connect{margin-top:14px;flex:none}
+#cc-mode{background:#27272d;padding:0 12px;height:38px;font-size:12px;color:#d7d8ed}
+#cc-mode svg{width:16px;height:16px}
+#pod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#pod-grid button{flex-direction:column;gap:8px;background:var(--well);height:70px;font-size:12px;border-radius:18px}
+#pod-grid svg{width:23px;height:23px;color:var(--tint,#d7d8e1)}
+#island-foot{display:flex;min-height:44px;align-items:center;justify-content:space-between;padding:0 4px}
+#island-foot button{font-size:13px;height:42px;color:#abcfff}
+#dots{display:flex;gap:5px}
+#dots i{width:5px;height:5px;border-radius:10px;background:#585860;transition:width .23s}
+#island[data-open=preset] #dots i:first-child,#island[data-open=api] #dots i:nth-child(2),#island[data-open=tools] #dots i:last-child{background:white;width:16px}
+@media(max-width:355px){
+  #surface{padding-inline:10px}#mini button{width:38px}#mini #identity{gap:6px}
+  #portraits .face{width:27px;height:27px}#mini{gap:0}#now-title{font-size:13px}
+  #entries{padding-inline:8px}#entries .action{width:29px}.hero b{font-size:18px}
 }
-.slot-row.single{
-  flex-direction:row;
-  gap:6px;
-}
-.slot-row.roll-in{
-  animation:slotRollIn 240ms var(--spring) both;
-}
-.slot-ghost{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  pointer-events:none;
-  animation:slotRollOut 210ms var(--ease) both;
-}
-@keyframes slotRollIn{
-  from{opacity:0;transform:translate3d(0,-15px,0) scale(.95)}
-  to{opacity:1;transform:none}
-}
-@keyframes slotRollOut{
-  from{opacity:1;transform:none}
-  to{opacity:0;transform:translate3d(0,15px,0) scale(.95)}
-}
-.slot-main{
-  display:block;
-  max-width:100%;
-  font-size:12.8px;
-  font-weight:630;
-  line-height:16px;
-  letter-spacing:-.01em;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  font-variant-numeric:tabular-nums;
-}
-.slot-sub{
-  display:block;
-  max-width:100%;
-  font-size:10.5px;
-  font-weight:520;
-  line-height:13px;
-  opacity:.74;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  font-variant-numeric:tabular-nums;
-}
-.slot-emoji{
-  flex:none;
-  font-size:13.5px;
-  line-height:1;
-}
-
-/* Inline Stop Pill during Typing (vid2 style) */
-#stop-pill{
-  flex:none;
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  background:#ef5b63;
-  color:#fff;
-  display:grid;
-  place-items:center;
-  transition:transform 120ms var(--ease);
-}
-#stop-pill:active{transform:scale(.88)}
-#stop-pill i{
-  display:block;
-  width:8.5px;
-  height:8.5px;
-  border-radius:2px;
-  background:currentColor;
-}
-
-/* Offscreen intrinsic width sizer (0 paint cost) */
-#isl-measure{
-  position:fixed;
-  top:-9999px;
-  left:-9999px;
-  visibility:hidden;
-  pointer-events:none;
-  white-space:nowrap;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:0 16px;
-}
-#isl-measure .m-text{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-}
-#isl-measure .m-main{font-size:12.8px;font-weight:630}
-#isl-measure .m-sub{font-size:10.5px;font-weight:520}
-
-/* Expanded Dynamic Island Pod Content (#island-pod) */
-#island-pod{
-  position:absolute;
-  inset:0;
-  padding:10px 11px 11px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:8px;
-  opacity:0;
-  pointer-events:none;
-  transform:translate3d(0,8px,0) scale(.97);
-  transition:opacity 190ms var(--ease),transform 230ms var(--spring);
-}
-#island[data-open="island"] #island-pod{
-  opacity:1;
-  pointer-events:auto;
-  transform:none;
-}
-.pod-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:7px;
-  min-width:0;
-  padding:0 2px;
-}
-.pod-id{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  min-width:0;
-  flex:1;
-}
-.pod-id .face{width:26px;height:26px}
-.pod-meta{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-}
-.pod-meta strong{
-  font-size:12.5px;
-  font-weight:650;
-  line-height:1.25;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.pod-meta span{
-  font-size:10.5px;
-  color:var(--sub);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  font-variant-numeric:tabular-nums;
-}
-.pod-chips{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  flex:none;
-}
-.pod-chip{
-  height:27px;
-  padding:0 9.5px;
-  border-radius:99px;
-  font-size:11.5px;
-  font-weight:600;
-  background:var(--surf);
-  color:var(--ink);
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  transition:transform 120ms var(--ease),background-color 140ms var(--ease);
-}
-.pod-chip.api{background:var(--dot-sky)}
-.pod-chip:active{transform:scale(.93);background:var(--surf2)}
-.pod-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:6px;
-}
-.pod-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
-.pod-tile{
-  height:72px;
-  border-radius:16px;
-  background:var(--surf);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  font-size:11.5px;
-  font-weight:600;
-  color:var(--ink);
-  transition:transform 130ms var(--ease),background-color 140ms var(--ease);
-}
-.pod-tile:active{transform:scale(.94);background:var(--surf2)}
-.emo-dot{
-  width:30px;
-  height:30px;
-  border-radius:10px;
-  display:grid;
-  place-items:center;
-  font-size:15px;
-  line-height:1;
-}
-.emo-dot.sky{background:var(--dot-sky)}
-.emo-dot.mint{background:var(--dot-mint)}
-.emo-dot.lav{background:var(--dot-lav)}
-.emo-dot.apricot{background:var(--dot-apricot)}
-.emo-dot.rose{background:var(--dot-rose)}
-.emo-dot.butter{background:var(--dot-butter)}
-
-/* =========================================================
-   Separate Top-Right iOS Control Center Bento (#cc-bento)
-   ========================================================= */
-#cc-bento{
-  position:fixed;
-  top:54px;
-  right:max(10px,calc((100vw - 880px) / 2));
-  z-index:8;
-  width:min(264px,calc(100vw - 20px));
-  padding:10px;
-  border-radius:22px;
-  background:var(--card);
-  color:var(--ink);
-  border:1px solid var(--line);
-  box-shadow:var(--cc-shadow);
-  display:flex;
-  flex-direction:column;
-  gap:7px;
-  pointer-events:auto;
-  transform-origin:88% 0%;
-  animation:ccDropIn 230ms var(--spring) both;
-}
-#cc-bento[leaving]{
-  animation:ccDropOut 150ms var(--ease) both;
-  pointer-events:none;
-}
-@keyframes ccDropIn{
-  from{opacity:0;transform:translate3d(0,-10px,0) scale(.9)}
-  to{opacity:1;transform:none}
-}
-@keyframes ccDropOut{
-  from{opacity:1;transform:none}
-  to{opacity:0;transform:translate3d(0,-8px,0) scale(.93)}
-}
-.cc-top{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
-}
-.cc-pill{
-  height:42px;
-  padding:0 10px;
-  border-radius:14px;
-  background:var(--surf);
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:12px;
-  font-weight:620;
-  white-space:nowrap;
-  transition:transform 125ms var(--ease),background-color 140ms var(--ease);
-}
-.cc-pill:active{transform:scale(.95);background:var(--surf2)}
-.cc-pill .emo-dot{width:26px;height:26px;border-radius:8.5px;font-size:13.5px;flex:none}
-.cc-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:6px;
-}
-.cc-cell{
-  height:66px;
-  border-radius:15px;
-  background:var(--surf);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  font-size:11.5px;
-  font-weight:580;
-  transition:transform 125ms var(--ease),background-color 140ms var(--ease);
-}
-.cc-cell:active{transform:scale(.94);background:var(--surf2)}
-.cc-cell .emo-dot{width:28px;height:28px;border-radius:9.5px;font-size:14.5px}
-
-/* =========================================================
+@media(max-height:640px){#island[data-open]{height:min(90dvh,450px)}.hero{padding-block:8px}#surface{padding-top:7px}#list-label{min-height:40px}}
+@media(max-height:440px){#island[data-open]{height:95dvh}#entries{min-height:190px}}
+/*
    Sub-Page Container (#library: Appearance & Archive/Records)
    Sits BELOW top bar just like all other TT pages!
    ========================================================= */
@@ -1015,59 +717,59 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 </style>
 
 <div id="dismiss-layer" hidden></div>
-<div id="wing-left" class="top-wing" aria-hidden="true"></div>
-<div id="wing-right" class="top-wing" aria-hidden="true"></div>
-
-<div id="isl-measure" aria-hidden="true"></div>
-
-<nav id="island" aria-label="Grid 灵动顶栏">
-  <div id="island-compact">
-    <button id="back-chip" type="button" hidden title="返回聊天" aria-label="返回聊天">
-      <svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></svg>
+<nav id="island" aria-label="Grid 灵动岛">
+  <div id="mini">
+    <button id="back-chip" data-icon="back" aria-label="返回聊天" hidden></button>
+    <button id="identity" aria-label="打开预设" aria-controls="surface" aria-expanded="false">
+      <span id="portraits"><span class="face char"><span class="face-clip"></span></span><span class="face user"><span class="face-clip"></span></span></span>
+      <span id="status-mark" hidden></span>
+      <span id="slot-stage" role="status"><strong id="now-title"></strong><span id="now-detail"></span></span>
     </button>
-    <span class="face char" id="isl-char"><span class="face-clip"></span></span>
-    <div id="slot-stage" role="status" aria-live="polite">
-      <div class="slot-row" id="slot-current">
-        <b class="slot-main" id="slot-main">Grid Minimal</b>
-        <span class="slot-sub" id="slot-sub"></span>
-      </div>
-    </div>
-    <span class="face user" id="isl-user"><span class="face-clip"></span></span>
-    <button id="stop-pill" type="button" hidden title="停止生成" aria-label="停止生成"><i></i></button>
+    <button id="stop-pill" data-icon="stop" aria-label="停止生成" hidden></button>
+    <button id="mini-api" data-icon="api" aria-label="API 连接"></button>
+    <button id="mini-tools" data-icon="tiles" aria-label="全部工具"></button>
   </div>
-
-  <div id="island-pod" aria-hidden="true">
-    <div class="pod-head">
-      <div class="pod-id">
-        <span class="face char"><span class="face-clip"></span></span>
-        <div class="pod-meta">
-          <strong id="pod-title">Grid Minimal</strong>
-          <span id="pod-stats">轻点切换状态 · 左滑打开 API</span>
-        </div>
-      </div>
-      <div class="pod-chips">
-        <button type="button" class="pod-chip api" id="pod-api" title="打开 API 连接">🔌 API</button>
-        <button type="button" class="pod-chip" id="pod-more" title="打开右上控制中心">🎛️ 更多</button>
-      </div>
+  <div id="surface" inert aria-hidden="true">
+    <div id="switcher">
+      <button data-page="preset"><i data-icon="sliders"></i>预设</button>
+      <button data-page="api"><i data-icon="api"></i>连接</button>
+      <button data-page="tools"><i data-icon="tiles"></i>工具</button>
+      <button id="fold" data-icon="fold" aria-label="收起"></button>
     </div>
-    <div class="pod-grid" id="pod-grid"></div>
+    <section id="deck-preset" class="deck" hidden>
+      <div class="hero">
+        <i class="seal" data-icon="layers"></i>
+        <label class="pick"><small id="preset-caption">当前预设</small><b id="preset-title"></b><select aria-label="切换预设" id="pick-preset"></select></label>
+      </div>
+      <div id="file-actions">
+        <button id="save-preset" class="primary"><i data-icon="save"></i>保存</button>
+        <button id="import-preset"><i data-icon="in"></i>导入</button>
+        <button id="export-preset"><i data-icon="out"></i>导出</button>
+      </div>
+      <div id="list-label"><b>提示词条目</b><small id="active-count"></small><button id="filter" aria-pressed="false"><i data-icon="filter"></i>仅启用</button></div>
+      <div id="entries" class="well" tabindex="0"></div>
+    </section>
+    <section id="deck-api" class="deck" hidden>
+      <div class="hero"><i class="seal" data-icon="signal"></i>
+        <div class="readout"><small>连接状态</small><b id="net-state" role="status"></b></div>
+      </div>
+      <div class="well" id="net-options">
+        <label class="pick"><i data-icon="branch"></i><span>接口</span><b id="main-title"></b><select id="pick-main" aria-label="接口类型"></select></label>
+        <label class="pick"><i data-icon="cloud"></i><span>来源</span><b id="source-title"></b><select id="pick-source" aria-label="来源"></select></label>
+        <label class="pick"><i data-icon="cube"></i><span>模型</span><b id="model-title"></b><select id="pick-model" aria-label="模型"></select></label>
+      </div>
+      <button id="connect" class="primary"><i data-icon="api"></i>连接</button>
+    </section>
+    <section id="deck-tools" class="deck" hidden>
+      <div class="hero"><i class="seal" data-icon="chat"></i><div class="readout"><small id="pod-stats"></small><b id="pod-title"></b></div></div>
+      <div id="pod-grid"></div>
+    </section>
+    <div id="island-foot">
+      <div id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button id="full"><span></span><i data-icon="expand"></i></button>
+    </div>
   </div>
 </nav>
-
-<aside id="cc-bento" aria-label="控制中心" hidden>
-  <div class="cc-top">
-    <button type="button" class="cc-pill" id="cc-mode">
-      <span class="emo-dot butter" id="cc-mode-emo">🌙</span>
-      <span id="cc-mode-lbl">夜间</span>
-    </button>
-    <button type="button" class="cc-pill" id="cc-api">
-      <span class="emo-dot sky">🔌</span>
-      <span>API 连接</span>
-    </button>
-  </div>
-  <div class="cc-grid" id="cc-grid"></div>
-</aside>
-
 <section id="library" aria-label="Grid Minimal" hidden>
   <div class="book">
     <header>
@@ -1212,7 +914,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <button type="button" data-val="float">加贴边按钮</button>
               <button type="button" data-val="menu">仅顶栏 + 菜单</button>
             </div>
-            <span class="sub">灵动岛手势：轻点切换对话楼层/字数，下滑（或长按）展开快捷舱，左滑打开 API 连接，右上侧下滑打开独立控制中心。</span>
+            <span class="sub">点头像或下拉打开预设，点插头打开连接，点四格打开工具。展开后可在顶部分页栏左右滑动。</span>
           </div>
         </div>
 
@@ -1265,13 +967,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     const $ = (sel) => shadow.querySelector(sel);
     const root = d.documentElement,
       island = $('#island'),
-      ccBento = $('#cc-bento'),
       dismissLayer = $('#dismiss-layer'),
-      wingLeft = $('#wing-left'),
-      wingRight = $('#wing-right'),
       lib = $('#library'),
-      fab = $('#fab'),
-      measurer = $('#isl-measure');
+      fab = $('#fab');
     const holder = d.getElementById('top-settings-holder');
     const preset = d.getElementById('left-nav-panel');
     const apiPane = d.getElementById('rm_api_block');
@@ -1279,8 +977,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     let expanded = false,
       libOpen = false,
-      openMenu = '', // '' | 'island' | 'cc'
-      infoCard = 0, // 0: Identity + Time | 1: Chat Floors + Words/Tokens + Preset
+      openMenu = '',
+
       frame = 0,
       pending = 0,
       lastKey = '',
@@ -1299,12 +997,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     let minuteTimer = 0,
       panelTimer = 0,
       closeTimer = 0,
-      ccCloseTimer = 0,
+
       sendFrame = 0,
       searchTimer = 0,
       alertTimer = 0,
       doneTimer = 0,
-      rollTimer = 0,
+
       backdropRaf = 0,
       themeSaveTimer = 0;
     const played = new WeakSet();
@@ -1595,22 +1293,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     const PAGE_LABELS = {
-      'left-nav-panel': '🎛️ 预设',
-      'rm_api_block': '🔌 API 连接',
-      'WorldInfo': '📖 世界书',
-      'rm_extensions_block': '🧩 扩展',
-      'PersonaManagement': '😊 人设',
-      'right-nav-panel': '🎭 角色',
-      'AdvancedFormatting': '✒️ 格式',
-      'Backgrounds': '🖼️ 背景',
-      'user-settings-block': '⚙️ 设置',
+      'left-nav-panel': '预设',
+      'rm_api_block': 'API 连接',
+      'WorldInfo': '世界书',
+      'rm_extensions_block': '扩展',
+      'PersonaManagement': '人设',
+      'right-nav-panel': '角色',
+      'AdvancedFormatting': '格式',
+      'Backgrounds': '背景',
+      'user-settings-block': '设置',
     };
 
     function getOpenPageLabel() {
-      if (libOpen) return pageShown === 'appearance' ? '🎨 外观与排版' : '🗂️ 档案与记录';
+      if (libOpen) return pageShown === 'appearance' ? '外观与排版' : '档案与记录';
       const openDrawer = holder?.querySelector(':scope > .drawer > .drawer-content.openDrawer:not(.pinnedOpen)');
       if (!openDrawer) return '';
-      return PAGE_LABELS[openDrawer.id] || '📄 功能页';
+      return PAGE_LABELS[openDrawer.id] || '功能页';
     }
 
     function setAvatarStyleAttr() {
@@ -1642,169 +1340,295 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     // Island live states
     let typing = false,
       doneInfo = null, // { floor, chars }
-      toastInfo = null, // { tone, emoji, text }
+      toastInfo = null, // { tone, text }
       lastSlotSig = '';
 
-    function measureAndSetIslandWidth({ hasBack, hasChar, hasUser, hasStop, mainText, subText, singleEmoji }) {
-      measurer.replaceChildren();
-      let extra = 20; // border(2) + compact padding(12) + slot padding(6)
-      if (hasBack) extra += 35;
-      if (hasChar) extra += 35;
-      if (hasUser) extra += 35;
-      if (hasStop) extra += 35;
-      if (singleEmoji) extra += 21;
-
-      const box = d.createElement('div');
-      box.className = 'm-text';
-      const m1 = d.createElement('span');
-      m1.className = 'm-main';
-      m1.textContent = mainText || '';
-      box.append(m1);
-      if (subText) {
-        const m2 = d.createElement('span');
-        m2.className = 'm-sub';
-        m2.textContent = subText;
-        box.append(m2);
-      }
-      measurer.append(box);
-      const textW = Math.ceil(box.getBoundingClientRect().width) || 110;
-      const maxW = Math.min((w.innerWidth || 390) * 0.92, 396);
-      const targetW = clamp(textW + extra + 10, 164, maxW);
-      island.style.setProperty('--isl-w', Math.round(targetW) + 'px');
-    }
-
+    const paths = {
+      sliders:'M3 7h4m5 0h9M3 17h10m5 0h3M7 5h5v4H7zM13 15h5v4h-5z',
+      api:'M8 9V4m8 5V4M5 9h14v2a7 7 0 0 1-14 0zM12 18v3',
+      tiles:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+      layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+      back:'m14 5-7 7 7 7',fold:'m6 14 6-6 6 6',
+      in:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+      out:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+      save:'M4 4h13l3 3v13H4zM8 4v6h7V4M8 20v-6h8v6',
+      expand:'M14 4h6v6M20 4l-9 9M10 5H4v15h15v-6',
+      filter:'M3 6h18M6 12h12M9 18h6',stop:'M6 6h12v12H6z',
+      edit:'m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4',
+      more:'M5 11a1 1 0 1 0 0 2 1 1 0 1 0 0-2M12 11a1 1 0 1 0 0 2 1 1 0 1 0 0-2M19 11a1 1 0 1 0 0 2 1 1 0 1 0 0-2',
+      signal:'M2 12h4l3-8 5 16 3-8h5',cloud:'M6 18h12a4 4 0 0 0 0-8 6.5 6.5 0 0 0-13 0 4 4 0 0 0 1 8z',
+      cube:'m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',
+      branch:'M6 4v11m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6Zm0 0q0 9-9 9',
+      chat:'M3 11a9 8 0 1 1 5 7.1L3 20l1.3-4.5A8 8 0 0 1 3 11M8 11h8',
+      world:'M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14',
+      studio:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 3v18M9 4v16M6 6v12',
+      records:'M3 4h18v5H3zM5 9v11h14V9M10 13h4',
+      addons:'M4 4h6a2.5 2.5 0 1 1 5 0h5v6a2.5 2.5 0 1 1 0 5v5H4v-5a2.5 2.5 0 1 0 0-5z',
+      personas:'M3 5h18v14H3zM6 16q3-5 6 0M9 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4M15 10h3m-3 4h2',
+      characters:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 20q0-6 8-6t8 6z',
+      format:'M4 7V4h16v3M12 4v16M8 20h8',wall:'M3 4h18v16H3zM3 16l6-6 5 5 3-3 4 4M16 8v.5',
+      prefs:'M12 2l9 5v10l-9 5-9-5V7zM15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+      moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+      sun:'M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+      warn:'M12 3 2 20h20zM12 9v5m0 3v.2',check:'m4 12 5 5L20 6',info:'M12 7v.5m0 4V17M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0',
+    };
+    const symbol = key => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + paths[key] + '"/></svg>';
     function renderIslandState(animate = true) {
       if (dead || !cfg.header) return;
-      const x = current();
-      const pageLabel = getOpenPageLabel();
-      const inPage = Boolean(pageLabel);
-      const st = x.key ? computeChatStats(x) : { floors: 0, wordsText: '0 字', tokenText: '', lastChars: 0 };
-      const nowStr = cfg.lowPower ? 'Grid Minimal' : new Date().toTimeString().slice(0, 5);
-      const pairTitle = x.key ? `${x.name} · ${x.user}` : 'Grid Minimal';
-
-      // Update Pod summary texts as well
-      put('pod-title', pairTitle);
-      put(
-        'pod-stats',
-        x.key
-          ? `💬 ${st.floors} 楼 · ${st.tokenText ? '⚡ ' + st.tokenText + ' · ' : '📖 '}${st.wordsText}`
-          : '轻点灵动岛切换状态 · 左滑打开 API',
-      );
-
-      let tone = '',
-        mainText = pairTitle,
-        subText = pageLabel || nowStr,
-        singleEmoji = '',
-        showChar = true,
-        showUser = true,
-        showStop = false,
-        stateKind = 'idle';
-
+      const x = current(), page = getOpenPageLabel();
+      const name = x.key ? x.name + ' · ' + x.user : 'Grid Minimal';
+      const clock = cfg.lowPower ? '' : new Date().toTimeString().slice(0,5);
+      const floors = x.c.chat?.length || 0;
+      let title = name, detail = [page,clock,!page && floors ? floors + ' 楼' : ''].filter(Boolean).join('  ·  ');
+      let state = 'idle', tone = '', glyph = '';
       if (toastInfo) {
-        stateKind = 'toast';
-        tone = toastInfo.tone;
-        singleEmoji = toastInfo.emoji;
-        mainText = toastInfo.text;
-        subText = '';
-        showChar = false;
-        showUser = false;
+        state = 'notice'; tone = toastInfo.tone;
+        glyph = tone === 'mint' ? 'check' : tone === 'lav' ? 'info' : 'warn';
+        title = toastInfo.text;
+        detail = typing ? '正在输入中 ···' : name;
       } else if (typing) {
-        stateKind = 'typing';
-        tone = 'sky';
-        mainText = '✍️ 正在输入中…';
-        subText = x.key ? `${x.name} · 第 ${st.floors + 1} 楼回应中` : '正在生成回复';
-        showChar = true;
-        showUser = false;
-        showStop = true;
+        state = 'typing'; title = '正在输入中 ···'; detail = [x.name,clock].filter(Boolean).join('  ·  ');
       } else if (doneInfo) {
-        stateKind = 'done';
-        tone = 'mint';
-        mainText = '✨ 输入完成';
-        subText = `第 ${doneInfo.floor} 楼 · 新增 ${fmtNum(doneInfo.chars)} 字`;
-        showChar = true;
-        showUser = true;
-      } else if (infoCard === 1 && x.key) {
-        stateKind = 'stats';
-        const metric = st.tokenText ? `⚡ ${st.tokenText} · ${st.wordsText}` : `📖 ${st.wordsText}`;
-        mainText = `💬 ${st.floors} 楼 · ${metric}`;
-        const pName = activePresetLabel();
-        subText = pageLabel || (pName ? `🎛️ ${pName}` : `🕒 ${nowStr} · 轻点切回`);
+        state = 'done'; tone = 'mint'; glyph = 'check'; title = '回复完成';
+        detail = '第 ' + doneInfo.floor + ' 楼  ·  ' + fmtNum(doneInfo.chars) + ' 字';
       }
-
-      if (tone) island.dataset.tone = tone;
-      else delete island.dataset.tone;
-
-      $('#back-chip').hidden = !inPage;
-      $('#isl-char').hidden = !showChar;
-      $('#isl-user').hidden = !showUser;
-      $('#stop-pill').hidden = !showStop;
-      island.toggleAttribute('data-page', inPage);
-
-      const nextSig = `${stateKind}|${inPage}|${tone}|${singleEmoji}|${mainText}|${subText}`;
-      const stage = $('#slot-stage');
-      const curRow = $('#slot-current');
-
-      const shouldRoll =
-        animate &&
-        !quiet() &&
-        !d.hidden &&
-        openMenu !== 'island' &&
-        lastSlotSig !== '' &&
-        lastSlotSig !== nextSig;
-
-      lastSlotSig = nextSig;
-
-      if (shouldRoll && curRow) {
-        w.clearTimeout(rollTimer);
-        stage.querySelectorAll('.slot-ghost').forEach((g) => g.remove());
-        const ghost = curRow.cloneNode(true);
-        ghost.removeAttribute('id');
-        ghost.classList.remove('roll-in');
-        ghost.classList.add('slot-ghost');
-        stage.append(ghost);
-        rollTimer = w.setTimeout(() => ghost.remove(), 230);
+      island.dataset.state = state;
+      island.style.setProperty('--signal',({mint:'#72e6b0',rose:'#ff948d',apricot:'#ffcc80',lav:'#c0b6ff'})[tone] || '#95c8ff');
+      $('#back-chip').hidden = !page;
+      $('#portraits').hidden = !!glyph;
+      $('#status-mark').hidden = !glyph;
+      $('#stop-pill').hidden = !typing;
+      $('#mini-api').hidden = typing;
+      $('#identity').title = title;
+      const sig = [title,detail,state,glyph].join('|');
+      if (sig === lastSlotSig) return;
+      lastSlotSig = sig;
+      $('#status-mark').innerHTML = glyph ? symbol(glyph) : '';
+      put('now-title',title);
+      put('now-detail',detail);
+      $('#now-detail').hidden = !detail;
+      if (animate && !quiet() && !openMenu) {
+        $('#slot-stage').animate?.([{opacity:.1,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:190,easing:'ease-out'});
       }
-
-      curRow.replaceChildren();
-      curRow.classList.toggle('single', Boolean(singleEmoji && !subText));
-      if (singleEmoji && !subText) {
-        const em = d.createElement('span');
-        em.className = 'slot-emoji';
-        em.textContent = singleEmoji;
-        const b = d.createElement('b');
-        b.className = 'slot-main';
-        b.textContent = mainText;
-        curRow.append(em, b);
-      } else {
-        const b = d.createElement('b');
-        b.className = 'slot-main';
-        b.textContent = mainText;
-        curRow.append(b);
-        if (subText) {
-          const s = d.createElement('span');
-          s.className = 'slot-sub';
-          s.textContent = subText;
-          curRow.append(s);
-        }
-      }
-
-      if (shouldRoll) {
-        curRow.classList.remove('roll-in');
-        void curRow.offsetWidth;
-        curRow.classList.add('roll-in');
-      }
-
-      measureAndSetIslandWidth({
-        hasBack: inPage,
-        hasChar: showChar,
-        hasUser: showUser,
-        hasStop: showStop,
-        mainText,
-        subText,
-        singleEmoji: Boolean(singleEmoji && !subText),
-      });
     }
 
+    const native = id => d.getElementById(id);
+    const decks = ['preset','api','tools'];
+    let watchPanel, panelFrame = 0, lastPreset = '', onlyActive = false, entryOffset = 0, releaseTimer = 0;
+    function schedulePanel() {
+      if (!openMenu || panelFrame || d.hidden) return;
+      panelFrame = w.requestAnimationFrame(() => {
+        panelFrame = 0;
+        if (openMenu) refreshPanel();
+      });
+    }
+    function setOpenMenu(next) {
+      if (!cfg.header || !decks.includes(next)) next = '';
+      if (openMenu === next) return;
+      if (openMenu === 'preset') entryOffset = $('#entries').scrollTop;
+      w.clearTimeout(releaseTimer);
+      watchPanel?.disconnect();
+      w.cancelAnimationFrame(panelFrame);
+      panelFrame = 0;
+      openMenu = next;
+      host.toggleAttribute('choosing',!!next);
+      root.toggleAttribute('data-grid-deck',!!next);
+      dismissLayer.hidden = !next;
+      $('#surface').inert = !next;
+      $('#mini').inert = !!next;
+      $('#identity').setAttribute('aria-expanded',String(!!next));
+      $('#surface').setAttribute('aria-hidden',String(!next));
+      if (!next) {
+        delete island.dataset.open;
+        // Release native row references after the closing transition.
+        releaseTimer = w.setTimeout(() => {
+          $('#entries').replaceChildren();
+          for (const field of island.querySelectorAll('select')) {
+            field.replaceChildren();
+            field.origin = field.onchange = null;
+          }
+        }, quiet() ? 0 : 340);
+        renderIslandState(false);
+        return;
+      }
+      island.dataset.open = next;
+      for (const key of decks) {
+        $('#deck-'+key).hidden = next !== key;
+        $('#switcher [data-page='+key+']').setAttribute('aria-pressed',String(next===key));
+      }
+      $('#full span').textContent = next === 'preset' ? '完整预设页' : next === 'api' ? '完整连接页' : '外观与排版';
+      for (const s of $('#deck-'+next).querySelectorAll('select')) s.dirty = true;
+      refreshPanel();
+      if (next === 'preset') $('#entries').scrollTop = entryOffset;
+      if (next !== 'tools') {
+        const target = next === 'preset' ? preset : apiPane;
+        if (target) watchPanel.observe(target,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','selected','class','aria-checked']});
+      }
+    }
+    // The island holds labels only. Changes go to the original TT controls, including plugin handlers.
+    function pick(key, source, empty, forcedLabel) {
+      const select = $('#pick-'+key);
+      const ready = source?.tagName==='SELECT' && !source.multiple && !source.disabled && source.options.length;
+      const label = forcedLabel || source?.selectedOptions?.[0]?.textContent.trim() || empty;
+      put(key+'-title',label);
+      select.title = label;
+      select.disabled = !ready;
+      const revision = ready ? source.options.length : 0;
+      if (select.origin !== source || select.revision !== revision || select.dirty) {
+        select.replaceChildren();
+        if (ready) {
+          const options = d.createDocumentFragment();
+          for (const op of source.options) {
+            const item = new w.Option(op.label,op.value);
+            item.disabled = op.disabled || !!op.closest('optgroup[disabled]');
+            options.append(item);
+          }
+          select.append(options);
+        }
+        select.origin = source;
+        select.revision = revision;
+        select.dirty = false;
+      }
+      select.selectedIndex = ready ? source.selectedIndex : -1;
+      select.onchange = () => {
+        const index = select.selectedIndex;
+        if (!ready || !source.isConnected || source.disabled || source.options[index]?.value !== select.value) return schedulePanel();
+        source.selectedIndex = index;
+        source.dispatchEvent(new w.Event('change',{bubbles:true}));
+        schedulePanel();
+      };
+    }
+    function refreshPanel() {
+      if (openMenu === 'tools') {
+        const x = current(), st = computeChatStats(x);
+        put('pod-title',x.key ? x.name + ' · ' + x.user : 'Grid Minimal');
+        put('pod-stats',[st.floors+' 楼',st.tokenText,st.wordsText].filter(Boolean).join('   ·   '));
+        return;
+      }
+      const main = native('main_api'), completion = main?.value === 'openai';
+      if (openMenu === 'api') {
+        const source = completion ? native('chat_completion_source') : null;
+        const form = Array.from(apiPane?.querySelectorAll('#openai_api form[data-source]') || []).find(f=>f.dataset.source.split(',').map(v=>v.trim()).includes(source?.value));
+        const modelSelect = form?.querySelector('select[id^=model_]:not([multiple]),select[id$=_model]:not([multiple])');
+        const custom = source?.value === 'custom' && native('custom_model_id')?.value;
+        pick('main',main,'未选择');
+        pick('source',source,'请在完整页配置');
+        pick('model',modelSelect,'请在完整页配置',custom);
+        const status = completion ? apiPane?.querySelector('#openai_api .online_status_text')?.textContent?.trim() : '';
+        put('net-state',status || main?.selectedOptions[0]?.textContent || '打开完整页配置');
+        const connect = completion && native('api_button_openai');
+        $('#connect').disabled = !!connect && (connect.classList.contains('disabled') || connect.getAttribute('aria-disabled')==='true');
+        $('#connect').innerHTML = symbol('api') + (connect ? '连接' : '前往完整页连接');
+        $('#connect').onclick = () => connect ? connect.click() : launch(apiPane);
+        return;
+      }
+      const picker = completion && native('settings_preset_openai');
+      pick('preset',picker || null,'在完整页选择预设');
+      for (const [id,action] of [['save','update'],['import','import'],['export','export']]) {
+        const button = $('#'+id+'-preset'), target = native(action+'_oai_preset');
+        button.disabled = !picker || !target || target.classList.contains('disabled') || target.disabled;
+        button.onclick = () => target?.click();
+      }
+      const name = activePresetLabel();
+      if (lastPreset !== name) {
+        entryOffset = 0;
+        lastPreset = name;
+        $('#entries').scrollTop = 0;
+      }
+      drawEntries(completion && native('completion_prompt_manager_list'));
+    }
+    function drawEntries(list) {
+      const view = $('#entries'), offset = view.scrollTop;
+      const out = d.createDocumentFragment();
+      const rows = list ? Array.from(list.querySelectorAll('li.completion_prompt_manager_prompt')).filter(row=>
+        !row.closest('.bai-bai-preset-global-library,.bai-bai-preset-global-library-list,.ui-sortable-helper,.sortable-ghost,.bai-bai-preset-vue-sortable-ghost') &&
+        !row.querySelector('.bai-bai-preset-favorite-row-marker')) : [];
+      let count = 0, lastGroup;
+      for (const row of rows) {
+        const toggle = row.querySelector('.prompt-manager-toggle-action,.prompt_manager_prompt_controls .fa-toggle-on,.prompt_manager_prompt_controls .fa-toggle-off');
+        const enabled = !row.classList.contains('completion_prompt_manager_prompt_disabled') && !toggle?.classList.contains('fa-toggle-off');
+        if (enabled) count++;
+        if (!enabled && onlyActive) continue;
+        const group = row.closest('.bai-bai-preset-group');
+        if (group && group !== lastGroup) {
+          const tag = d.createElement('small');
+          tag.className='tag';
+          tag.textContent=group.querySelector('.bai-bai-preset-group-title-content strong')?.textContent || '分组';
+          out.append(tag);
+        }
+        lastGroup = group;
+        const cell = row.querySelector('.completion_prompt_manager_prompt_name');
+        const label = cell?.dataset.pmName || cell?.textContent.trim() || '未命名条目';
+        const edit = row.querySelector('.prompt-manager-edit-action,.prompt_manager_prompt_controls .fa-pencil');
+        const more = row.querySelector('.bai-bai-preset-prompt-actions-hint,.prompt_manager_prompt_controls .fa-ellipsis');
+        const line = d.createElement('div');
+        line.nativeRow = row;
+        line.className = enabled ? 'line' : 'line off';
+        const action = (cls, title, icon, fn) => {
+          const btn = d.createElement('button');
+          btn.className=cls;
+          btn.setAttribute('aria-label',title+' · '+label);
+          btn.title=title+' · '+label;
+          if (icon) btn.innerHTML=symbol(icon);
+          btn.onclick=fn;
+          line.append(btn);
+          return btn;
+        };
+        action('row-title','查看',null,()=>openRow(row)).textContent = label;
+        const tk = d.createElement('small');
+        tk.textContent = row.querySelector('.prompt_manager_prompt_tokens')?.textContent.trim() || '';
+        line.append(tk);
+        if (more) action('action','更多','more',()=>openRow(row,more));
+        if (edit) action('action','编辑','edit',()=>openRow(row,edit));
+        if (toggle) {
+          const sw = action('action','切换',null,()=>{
+            if (toggle.isConnected) toggle.click();
+            schedulePanel();
+          });
+          sw.setAttribute('role','switch');
+          sw.setAttribute('aria-checked',String(enabled));
+          sw.disabled = toggle.matches('[disabled],.disabled,[aria-disabled=true]');
+          sw.append(d.createElement('i'));
+        }
+        out.append(line);
+      }
+      if (!out.childElementCount) {
+        const hint = d.createElement('p');
+        hint.textContent = rows.length ? '没有已启用的条目' : '暂时没有可显示的条目。打开完整预设页查看或添加。';
+        out.append(hint);
+      }
+      put('active-count',count+' / '+rows.length);
+      view.replaceChildren(out);
+      view.scrollTop = offset;
+    }
+    function openFullPreset() {
+      const list = $('#entries');
+      if (list.scrollTop > 4) {
+        const top = list.getBoundingClientRect().top;
+        const first = Array.from(list.querySelectorAll('.line')).find(line=>line.getBoundingClientRect().bottom > top + 12);
+        if (first?.nativeRow?.isConnected) return openRow(first.nativeRow);
+      }
+      launch(preset);
+    }
+    function openRow(row, target) {
+      if (!preset) return;
+      preset.querySelector('[data-cat=entries]')?.click();
+      launch(preset);
+      const place = () => {
+        if (dead || !preset.matches('.openDrawer') || !row.isConnected) return;
+        row.scrollIntoView({block:'center',behavior:'instant'});
+        if (target?.isConnected) target.click();
+        else if (!quiet()) row.animate?.([{opacity:.5},{opacity:1}],{duration:320});
+      };
+      if (preset.matches('.openDrawer')) w.requestAnimationFrame(place);
+      else {
+        const ready = new w.MutationObserver(()=>{
+          if (preset.matches('.openDrawer')) { ready.disconnect(); w.requestAnimationFrame(place); }
+        });
+        ready.observe(preset,{attributes:true,attributeFilter:['class']});
+        w.setTimeout(()=>ready.disconnect(),850);
+      }
+    }
     function refreshBar(animate = false) {
       if (dead || d.hidden) return;
       const x = current(),
@@ -1840,7 +1664,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function clockTick(shouldRender = true) {
       w.clearTimeout(minuteTimer);
       if (dead || d.hidden || !cfg.header) return;
-      if (shouldRender && openMenu !== 'island' && !typing && !toastInfo && !doneInfo) {
+      if (shouldRender && !openMenu && !typing && !toastInfo && !doneInfo) {
         renderIslandState(false);
       }
       if (!cfg.lowPower) {
@@ -1848,42 +1672,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
     }
 
-    function setOpenMenu(next) {
-      if (!cfg.header) next = '';
-      if (openMenu === next) return;
-      const prev = openMenu;
-      openMenu = next;
-
-      // Update island pod state
-      if (next === 'island') {
-        island.dataset.open = 'island';
-        $('#island-pod').setAttribute('aria-hidden', 'false');
-      } else {
-        delete island.dataset.open;
-        $('#island-pod').setAttribute('aria-hidden', 'true');
-      }
-
-      // Update top-right Control Center Bento state
-      w.clearTimeout(ccCloseTimer);
-      if (next === 'cc') {
-        ccBento.removeAttribute('leaving');
-        ccBento.hidden = false;
-      } else if (prev === 'cc' && !ccBento.hidden) {
-        if (quiet()) {
-          ccBento.hidden = true;
-        } else {
-          ccBento.setAttribute('leaving', '');
-          ccCloseTimer = w.setTimeout(() => {
-            ccBento.removeAttribute('leaving');
-            if (openMenu !== 'cc') ccBento.hidden = true;
-          }, 150);
-        }
-      }
-
-      dismissLayer.hidden = !next;
-      host.toggleAttribute('choosing', Boolean(next));
-      if (!next) renderIslandState(false);
-    }
 
     function generation(type, opts, dryRun) {
       if (dryRun || type === 'quiet') return;
@@ -1913,13 +1701,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       renderIslandState(true);
     }
 
-    function pushIslandToast(tone, emoji, rawText, duration = 3500) {
+    function pushIslandToast(tone, rawText, duration = 3500) {
       if (!cfg.header || d.hidden) return;
       const cleaned = String(rawText || '')
         .replace(/\s+/g, ' ')
         .trim();
       const text = cleaned ? (cleaned.length > 32 ? cleaned.slice(0, 31) + '…' : cleaned) : '收到酒馆通知';
-      toastInfo = { tone, emoji, text };
+      toastInfo = { tone, text };
       w.clearTimeout(alertTimer);
       renderIslandState(true);
       alertTimer = w.setTimeout(() => {
@@ -1929,7 +1717,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function showError(msg) {
-      pushIslandToast('rose', '⚠️', msg || '请求发生错误，请查看通知详情', 3800);
+      pushIslandToast('rose', msg || '请求发生错误，请查看通知详情', 3800);
     }
 
     function resetStatus() {
@@ -1998,14 +1786,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       host.toggleAttribute('quiet', quiet());
 
       island.hidden = !cfg.header;
-      wingLeft.hidden = !cfg.header;
-      wingRight.hidden = !cfg.header;
+
+
       if (!cfg.header) setOpenMenu('');
 
       const recTile = $('#pod-records');
       if (recTile) recTile.hidden = !cfg.archive;
-      const podGrid = $('#pod-grid');
-      if (podGrid) podGrid.dataset.cols = cfg.archive ? '4' : '3';
+
 
       $('#profileTab').hidden = $('#historyTab').hidden = !cfg.archive;
       $('#archive-seg').hidden = !cfg.archive || pageShown === 'appearance';
@@ -2020,9 +1807,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (btn.disabled) btn.setAttribute('aria-checked', 'false');
       }
 
-      // Sync Control Center Day/Night platter label
-      put('cc-mode-emo', isDay ? '☀️' : '🌙');
-      put('cc-mode-lbl', isDay ? '日间模式' : '夜间模式');
+      const modeButton = $('#cc-mode');
+      if (modeButton) modeButton.innerHTML = symbol(isDay?'moon':'sun') + (isDay?'夜间':'日间');
 
       const meta = d.querySelector('meta[name="theme-color"]');
       const tint = isDay ? '#f5f5f7' : '#161618';
@@ -2373,7 +2159,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const top = addUI(
         apiPane,
         'grid-switch',
-        '<strong>🔌 API 连接</strong><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>',
+        '<strong>API 连接</strong><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>',
       );
       top.lastChild.onclick = () => nativeToggle(apiPane)?.click();
       const tabs = addUI(
@@ -2435,8 +2221,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       side = cfg.header && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
       root.toggleAttribute('data-grid-side', !!side);
       island.hidden = !cfg.header || !!side;
-      wingLeft.hidden = !cfg.header || !!side;
-      wingRight.hidden = !cfg.header || !!side;
+
+
       if (preset?.matches('.openDrawer')) {
         preset.toggleAttribute(
           'data-grid-completion',
@@ -2451,306 +2237,110 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
        5. Dynamic Island & Control Center Initialization
        ========================================================= */
     function initIslandAndCC() {
-      const podItems = [
-        ['pod-presets', '预设', '🎛️', 'sky', 'ai-config-button'],
-        ['pod-world', '世界书', '📖', 'mint', 'WI-SP-button'],
-        ['pod-studio', '外观', '🎨', 'lav', ''],
-        ['pod-records', '档案', '🗂️', 'apricot', ''],
+      for (const el of island.querySelectorAll('[data-icon]')) el.innerHTML = symbol(el.dataset.icon);
+      watchPanel = new w.MutationObserver(changes=>{
+        if (changes.some(c=>c.target.closest?.('select,option,optgroup') || c.target.parentElement?.closest('select'))) {
+          for (const s of island.querySelectorAll('select')) s.dirty = true;
+        }
+        schedulePanel();
+      });
+      const onChange = e=>{
+        if (openMenu && (apiPane?.contains(e.target) || preset?.contains(e.target))) schedulePanel();
+      };
+      d.addEventListener('change',onChange,true);
+      unsub.push(()=>{
+        w.clearTimeout(releaseTimer);
+        watchPanel.disconnect();
+        w.cancelAnimationFrame(panelFrame);
+        d.removeEventListener('change',onChange,true);
+      });
+      const tools = [
+        ['world','世界书','WI-SP-button','#95d9c1'],
+        ['characters','角色','rightNavHolder','#a5caff'],
+        ['personas','用户人设','persona-management-button','#e0bcff'],
+        ['records','档案记录','','#f0c990'],
+        ['addons','扩展','extensions-settings-button'],
+        ['format','格式','advanced-formatting-button'],
+        ['wall','背景','backgrounds-button'],
+        ['prefs','设置','user-settings-button'],
+        ['moon','夜间','','#98bdff'],
       ];
-      const podGrid = $('#pod-grid');
-      for (const [id, label, emo, color, drawer] of podItems) {
+      for (const [icon,title,holderId,tint] of tools) {
         const btn = d.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pod-tile';
-        btn.id = id;
-        btn.innerHTML = `<span class="emo-dot ${color}">${emo}</span><span>${label}</span>`;
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          setOpenMenu('');
-          if (id === 'pod-studio') return openSheet();
-          if (id === 'pod-records') return openSidebar(archivePage);
-          launch(d.getElementById(drawer)?.querySelector(':scope > .drawer-content'));
+        btn.id = icon==='moon' ? 'cc-mode' : 'pod-'+icon;
+        btn.innerHTML = symbol(icon)+'<span>'+title+'</span>';
+        if (tint) btn.style.setProperty('--tint',tint);
+        btn.onclick = ()=>{
+          if (icon==='records') return openSidebar(archivePage);
+          if (icon==='moon') {
+            cfg.mode = resolveMode()==='day' ? 'night' : 'day';
+            saveCfg();
+            applyTheme();
+            return;
+          }
+          launch(native(holderId)?.querySelector(':scope > .drawer-content'));
         };
-        podGrid.append(btn);
+        $(icon==='moon' ? '#deck-tools .hero' : '#pod-grid').append(btn);
       }
-
-      const ccItems = [
-        ['cc-addons', '扩展', '🧩', 'lav', 'extensions-settings-button'],
-        ['cc-personas', '人设', '😊', 'sky', 'persona-management-button'],
-        ['cc-characters', '角色', '🎭', 'rose', 'rightNavHolder'],
-        ['cc-format', '格式', '✒️', 'apricot', 'advanced-formatting-button'],
-        ['cc-wall', '背景', '🖼️', 'mint', 'backgrounds-button'],
-        ['cc-prefs', '设置', '⚙️', 'butter', 'user-settings-button'],
-      ];
-      const ccGrid = $('#cc-grid');
-      for (const [id, label, emo, color, drawer] of ccItems) {
-        const btn = d.createElement('button');
-        btn.type = 'button';
-        btn.className = 'cc-cell';
-        btn.id = id;
-        btn.innerHTML = `<span class="emo-dot ${color}">${emo}</span><span>${label}</span>`;
-        btn.onclick = (e) => {
-          e.stopPropagation();
-          setOpenMenu('');
-          launch(d.getElementById(drawer)?.querySelector(':scope > .drawer-content'));
-        };
-        ccGrid.append(btn);
+      $('#identity').onclick = ()=>setOpenMenu('preset');
+      $('#mini-api').onclick = ()=>setOpenMenu('api');
+      $('#mini-tools').onclick = ()=>setOpenMenu('tools');
+      $('#back-chip').onclick = returnToChat;
+      $('#stop-pill').onclick = ()=>{
+        const c = current().c;
+        if (typeof c.stopGeneration === 'function') c.stopGeneration();
+        else native('mes_stop')?.click();
+      };
+      $('#full').onclick = ()=>{
+        if (openMenu === 'tools') return openSheet();
+        if (openMenu === 'preset') return openFullPreset();
+        launch(apiPane);
+      };
+      $('#filter').onclick = ()=>{
+        onlyActive = !onlyActive;
+        $('#filter').setAttribute('aria-pressed',String(onlyActive));
+        $('#entries').scrollTop = 0;
+        refreshPanel();
+      };
+      for (const btn of island.querySelectorAll('[data-page]')) btn.onclick=()=>setOpenMenu(btn.dataset.page);
+      dismissLayer.onclick = $('#fold').onclick = ()=>setOpenMenu('');
+      for (const el of [island,dismissLayer]) for (const evt of ['mousedown','touchstart']) {
+        el.addEventListener(evt,e=>e.stopPropagation(),{passive:true});
       }
-
-      const openApi = () => {
-        setOpenMenu('');
-        if (apiPane?.classList.contains('openDrawer')) {
-          nativeToggle(apiPane)?.click();
-        } else {
-          launch(apiPane);
-        }
-      };
-
-      $('#pod-api').onclick = (e) => {
-        e.stopPropagation();
-        openApi();
-      };
-      $('#pod-more').onclick = (e) => {
-        e.stopPropagation();
-        setOpenMenu('cc');
-      };
-      $('#cc-api').onclick = (e) => {
-        e.stopPropagation();
-        openApi();
-      };
-      $('#cc-mode').onclick = (e) => {
-        e.stopPropagation();
-        cfg.mode = resolveMode() === 'day' ? 'night' : 'day';
-        saveCfg();
-        applyTheme();
-      };
-
-      $('#back-chip').onclick = (e) => {
-        e.stopPropagation();
-        returnToChat();
-      };
-
-      $('#stop-pill').onclick = (e) => {
-        e.stopPropagation();
-        try {
-          current().c.stopGeneration?.();
-        } catch (_) {}
-        d.getElementById('mes_stop')?.click();
-      };
-
-      dismissLayer.onclick = () => setOpenMenu('');
-
-      // Prevent TT auto-closing open drawers when interacting with top island or control center
-      for (const el of [island, ccBento, dismissLayer, wingLeft, wingRight]) {
-        for (const evt of ['mousedown', 'touchstart']) {
-          el.addEventListener(evt, (e) => e.stopPropagation(), { passive: true });
-        }
-      }
-
-      // Unified Pointer / Touch Gesture Engine for Island (Zero-lag, supports mobile touch & mouse)
-      let gState = null,
-        longPressTimer = 0,
-        suppressClickUntil = 0;
-
-      const clearGesture = () => {
-        w.clearTimeout(longPressTimer);
-        longPressTimer = 0;
-        island.style.setProperty('--pull-y', '0px');
-        gState = null;
-      };
-
-      island.addEventListener('pointerdown', (e) => {
-        if (e.button && e.button !== 0) return;
-        clearGesture();
-        const r = island.getBoundingClientRect();
-        const relX = r.width > 0 ? (e.clientX - r.left) / r.width : 0.5;
-        const onInteractiveBtn = Boolean(
-          e.target.closest?.('#back-chip,#stop-pill,#pod-api,#pod-more,.pod-tile'),
-        );
-        gState = {
-          id: e.pointerId,
-          sx: e.clientX,
-          sy: e.clientY,
-          relX,
-          time: e.timeStamp,
-          moved: false,
-          acted: false,
-          onBtn: onInteractiveBtn,
-        };
-        if (!openMenu && !onInteractiveBtn) {
-          longPressTimer = w.setTimeout(() => {
-            if (!gState || gState.moved || gState.acted) return;
-            gState.acted = true;
-            suppressClickUntil = w.performance.now() + 360;
-            island.style.setProperty('--pull-y', '0px');
-            setOpenMenu('island');
-          }, 250);
-        }
-      });
-
-      const onWinMove = (e) => {
-        if (!gState || gState.id !== e.pointerId || gState.acted) return;
-        const dx = e.clientX - gState.sx,
-          dy = e.clientY - gState.sy;
-        if (!gState.moved && Math.hypot(dx, dy) > 7) {
-          gState.moved = true;
-          w.clearTimeout(longPressTimer);
-        }
-        if (!gState.moved) return;
-
-        // Elastic pull-down rubberband feedback
-        if (!openMenu && dy > 0 && Math.abs(dy) > Math.abs(dx)) {
-          const pull = Math.min(10, dy * 0.24);
-          island.style.setProperty('--pull-y', pull.toFixed(1) + 'px');
-        }
-      };
-
-      const finishIslandPointer = (e) => {
-        if (!gState || gState.id !== e.pointerId) return;
-        const s = gState;
-        clearGesture();
-        if (s.acted || switchingPanel) return;
-
-        const dx = e.clientX - s.sx,
-          dy = e.clientY - s.sy,
-          dt = e.timeStamp - s.time;
-
-        // Deliberate swipe detection (tracked across entire viewport even after finger leaves 42px pill)
-        if (s.moved && dt < 850) {
-          // Horizontal swipe -> Left API Sidebar (supports left-swipe dx < -24 or right-swipe from left side dx > 26)
-          if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-            suppressClickUntil = w.performance.now() + 340;
-            if (dx < 0 || s.relX < 0.45) {
-              openApi();
-            } else if (openMenu) {
-              setOpenMenu('');
+      // Only headers accept gestures. A diagonal or short drag never opens a page.
+      for (const zone of [$('#mini'),$('#switcher')]) {
+        let start, swallow = false;
+        zone.addEventListener('pointerdown',()=>{swallow=false;},{passive:true});
+        zone.addEventListener('touchstart',e=>{
+          swallow = false;
+          const t=e.touches[0];
+          start=e.touches.length===1 ? {x:t.clientX,y:t.clientY,time:e.timeStamp} : null;
+        },{passive:true});
+        zone.addEventListener('touchcancel',()=>{start=null;});
+        zone.addEventListener('touchend',e=>{
+          const s=start; start=null;
+          if (!s) return;
+          const t=e.changedTouches[0], dx=t.clientX-s.x, dy=t.clientY-s.y;
+          if (Math.hypot(dx,dy)<12) return;
+          if (e.cancelable) e.preventDefault();
+          swallow=true;
+          if (e.timeStamp-s.time>750) return;
+          if (Math.abs(dy)>44 && Math.abs(dy)>2.25*Math.abs(dx)) {
+            if (dy<0) setOpenMenu('');
+            else if (!openMenu) {
+              const rect=zone.getBoundingClientRect(), ratio=(s.x-rect.left)/rect.width;
+              setOpenMenu(ratio<.24?'api':ratio>.76?'tools':'preset');
             }
-            return;
+          } else if (Math.abs(dx)>52 && Math.abs(dx)>2.25*Math.abs(dy)) {
+            if (!openMenu) setOpenMenu(dx<0?'api':'tools');
+            else setOpenMenu(decks[decks.indexOf(openMenu)+(dx<0?1:-1)] || openMenu);
           }
-          // Vertical pull-down / push-up
-          if (Math.abs(dy) >= 16 && Math.abs(dy) > Math.abs(dx) * 1.2) {
-            suppressClickUntil = w.performance.now() + 340;
-            if (dy < 0) {
-              setOpenMenu('');
-            } else if (openMenu === 'island') {
-              // Already open
-            } else if (s.relX > 0.74) {
-              setOpenMenu('cc');
-            } else {
-              setOpenMenu('island');
-            }
-            return;
-          }
-        }
-      };
-
-      w.addEventListener('pointermove', onWinMove, { passive: true });
-      w.addEventListener('pointerup', finishIslandPointer, true);
-      w.addEventListener('pointercancel', clearGesture, true);
-      unsub.push(() => {
-        w.removeEventListener('pointermove', onWinMove);
-        w.removeEventListener('pointerup', finishIslandPointer, true);
-        w.removeEventListener('pointercancel', clearGesture, true);
-      });
-
-      // Tap on Compact Island -> Dismiss alert or Slot-Roll cycle between Identity & Floor/Token Stats
-      island.addEventListener(
-        'click',
-        (e) => {
-          if (w.performance.now() < suppressClickUntil) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            return;
-          }
-          if (openMenu === 'island') return;
-          if (e.target.closest?.('#back-chip,#stop-pill')) return;
-          if (openMenu === 'cc') {
-            setOpenMenu('');
-            return;
-          }
-          if (toastInfo) {
-            w.clearTimeout(alertTimer);
-            toastInfo = null;
-            renderIslandState(true);
-            return;
-          }
-          if (doneInfo) {
-            w.clearTimeout(doneTimer);
-            doneInfo = null;
-            renderIslandState(true);
-            return;
-          }
-          if (typing) return;
-          if (!current().key) {
-            setOpenMenu('island');
-            return;
-          }
-          infoCard = infoCard === 0 ? 1 : 0;
-          renderIslandState(true);
-        },
-        true,
-      );
-
-      // Left Wing & Right Wing top-edge pull gestures (tracked on window so downward pull past 50px completes reliably)
-      function bindWing(el, onPullDown, onHorizontal) {
-        let ws = null;
-        el.addEventListener('pointerdown', (e) => {
-          ws = { id: e.pointerId, sx: e.clientX, sy: e.clientY, t: e.timeStamp };
-        });
-        const end = (e) => {
-          if (!ws || ws.id !== e.pointerId) return;
-          const dx = e.clientX - ws.sx,
-            dy = e.clientY - ws.sy,
-            dt = e.timeStamp - ws.t;
-          ws = null;
-          if (dt > 850) return;
-          if (dy >= 16 && dy > Math.abs(dx) * 1.15) {
-            suppressClickUntil = w.performance.now() + 320;
-            onPullDown();
-          } else if (Math.abs(dx) >= 24 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-            suppressClickUntil = w.performance.now() + 320;
-            onHorizontal(dx);
-          }
-        };
-        const cancel = () => {
-          ws = null;
-        };
-        w.addEventListener('pointerup', end, true);
-        w.addEventListener('pointercancel', cancel, true);
-        unsub.push(() => {
-          w.removeEventListener('pointerup', end, true);
-          w.removeEventListener('pointercancel', cancel, true);
-        });
+        },{passive:false});
+        zone.addEventListener('click',e=>{
+          if (swallow && e.detail) {e.preventDefault(); e.stopImmediatePropagation();}
+          swallow=false;
+        },true);
       }
-
-      bindWing(
-        wingLeft,
-        () => openApi(),
-        () => openApi(),
-      );
-      bindWing(
-        wingRight,
-        () => setOpenMenu(openMenu === 'cc' ? '' : 'cc'),
-        (dx) => {
-          if (dx < 0) setOpenMenu('cc');
-        },
-      );
-
-      // Swipe-up on Control Center Bento to dismiss
-      let ccDrag = null;
-      ccBento.addEventListener('pointerdown', (e) => {
-        ccDrag = { id: e.pointerId, sx: e.clientX, sy: e.clientY };
-      });
-      const endCcDrag = (e) => {
-        if (!ccDrag || ccDrag.id !== e.pointerId) return;
-        const dy = e.clientY - ccDrag.sy,
-          dx = Math.abs(e.clientX - ccDrag.sx);
-        ccDrag = null;
-        if (dy < -18 && Math.abs(dy) > dx * 1.25) setOpenMenu('');
-      };
-      w.addEventListener('pointerup', endCcDrag, true);
-      unsub.push(() => w.removeEventListener('pointerup', endCcDrag, true));
-
       // Toast / Popup Notification Integration into Dynamic Island
       const extractToastSummary = (node) => {
         const title = node.querySelector?.('.toast-title')?.textContent?.trim() || '';
@@ -2770,15 +2360,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               return;
             }
             if (n.matches('.toast-warning')) {
-              pushIslandToast('apricot', '🔔', txt, 3400);
+              pushIslandToast('apricot', txt, 3400);
               return;
             }
             if (n.matches('.toast-success')) {
-              pushIslandToast('mint', '🎉', txt, 2600);
+              pushIslandToast('mint', txt, 2600);
               return;
             }
             if (n.matches('.toast-info')) {
-              pushIslandToast('lav', '💡', txt, 2800);
+              pushIslandToast('lav', txt, 2800);
               return;
             }
           }
@@ -2803,8 +2393,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         bodyWatch.disconnect();
         w.clearTimeout(alertTimer);
         w.clearTimeout(doneTimer);
-        w.clearTimeout(rollTimer);
-        w.clearTimeout(longPressTimer);
+
+
       });
     }
 
@@ -2816,7 +2406,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         w.clearTimeout(minuteTimer);
         w.clearTimeout(alertTimer);
         w.clearTimeout(doneTimer);
-        w.clearTimeout(rollTimer);
+
+        toastInfo = doneInfo = null;
         w.cancelAnimationFrame(sendFrame);
         sendFrame = 0;
         setOpenMenu('');
@@ -2857,7 +2448,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               showError();
             },
             CHAT_CHANGED: () => {
-              infoCard = 0;
+
               resetStatus();
               syncNativeThemeBridge(resolveMode());
               refreshBar(false);
@@ -2904,7 +2495,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         w.clearTimeout(minuteTimer);
         w.clearTimeout(panelTimer);
         w.clearTimeout(closeTimer);
-        w.clearTimeout(ccCloseTimer);
+
         w.clearTimeout(searchTimer);
         w.cancelAnimationFrame(sendFrame);
         w.cancelAnimationFrame(backdropRaf);
@@ -3663,7 +3254,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       saveCfg();
       await restoreNativeTTTheme();
       applyTheme();
-      pushIslandToast('mint', '🎉', '已恢复原酒馆主题配置', 2600);
+      pushIslandToast('mint', '已恢复原酒馆主题配置', 2600);
     });
     $('#reset-all').addEventListener('click', () => {
       cfg = { ...DEFAULTS, entryMode: cfg.entryMode };
@@ -3785,6 +3376,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     placeFab();
 
     function destroy() {
+      root.removeAttribute('data-grid-deck');
       if (dead) return;
       dead = true;
       cleanupTT();
