@@ -411,11 +411,12 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .face[data-av="square"] .face-clip{border-radius:8px}
 /* One shell, four sizes. Keep list gestures native and reserve the header for swipes. */
 /* =========================================================
-   Grid Minimal 3.1 · Multi-Size Airy Dynamic Island
-   - Zero background dimming (#dismiss-layer transparent)
-   - Image 5 symmetrical dual-avatar resident capsule
-   - Image 1 multi-size live morphs + Video 1/2 spring motion
-   - Image 2/3/4 generous whitespace & minimal copy
+   Grid Minimal 3.2 · Unified Self-Sufficient Dynamic Island
+   - Image 8 & Image 6 Stepped Light-Gray Top Context Ear
+   - Image 4 Sub-Tabs, Mint Group Badges & Circle Checkboxes
+   - Image 5 Composite Pill Bar, Status Rows & Circle Menu
+   - Image 7 Floating Rounded White Dropdown Pickers
+   - Zero Background Dimming & Multi-Size Self-Expanding Card
    ========================================================= */
 :host([choosing]){z-index:3010}
 #dismiss-layer{
@@ -429,26 +430,33 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 #island{
-  --isl-bg:#1d1e23;
+  --isl-bg:#1e1f24;
   --isl-cur-bg:var(--isl-bg);
-  --isl-well:#27282f;
-  --isl-well-hv:#31333c;
-  --isl-in:#222329;
+  --isl-ear:#2a2c34;
+  --isl-well:#282a32;
+  --isl-well-hv:#323540;
+  --isl-in:#23242b;
   --isl-ink:#f4f4f6;
-  --isl-sub:#9d9ea8;
+  --isl-sub:#9e9fa9;
   --isl-muted:#6d6e78;
-  --isl-line:rgba(255,255,255,.075);
+  --isl-line:rgba(255,255,255,.078);
   --isl-btn:#f4f4f6;
   --isl-btn-fg:#15161a;
   --isl-ok:#22c55e;
-  --isl-ok-bg:rgba(34,197,94,.15);
+  --isl-ok-bg:rgba(34,197,94,.16);
   --isl-ok-fg:#86efac;
+  --isl-mint-bg:rgba(34,197,94,.15);
+  --isl-mint-fg:#6ee7b7;
   --isl-blue:#60a5fa;
-  --isl-blue-bg:rgba(96,165,250,.15);
+  --isl-blue-bg:rgba(96,165,250,.16);
+  --isl-rose-bg:rgba(244,114,182,.14);
+  --isl-rose-fg:#f9a8d4;
+  --isl-warn:#f59e0b;
   --isl-danger:#fb7185;
-  --isl-danger-bg:rgba(251,113,133,.14);
-  --isl-sh:0 8px 26px -6px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.2);
-  --isl-open-sh:0 24px 56px -14px rgba(0,0,0,.52),0 4px 14px rgba(0,0,0,.24);
+  --isl-danger-bg:rgba(251,113,133,.15);
+  --isl-sh:0 8px 26px -6px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.22);
+  --isl-open-sh:0 22px 54px -12px rgba(0,0,0,.54),0 4px 16px rgba(0,0,0,.24);
+  --isl-pop-sh:0 20px 46px -8px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.3);
 
   position:fixed;
   left:50%;
@@ -456,106 +464,98 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transform:translateX(-50%);
   z-index:8;
   pointer-events:auto;
-  background:var(--isl-bg);
-  color:var(--isl-ink);
-  border:1px solid var(--isl-line);
   width:var(--isl-idle-w,min(88vw,356px));
   height:56px;
-  border-radius:28px;
-  overflow:hidden;
-  box-shadow:var(--isl-sh);
-  isolation:isolate;
-  font:500 14px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  font:500 13.5px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  color:var(--isl-ink);
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
   transition:
-    width .34s var(--spring),
-    height .34s var(--morph),
-    border-radius .28s var(--ease),
-    background-color .22s var(--ease),
-    border-color .22s var(--ease),
-    box-shadow .26s var(--ease);
+    width .32s var(--spring),
+    height .32s var(--morph);
 }
 
 :host([light]) #island{
   --isl-bg:#ffffff;
   --isl-cur-bg:#ffffff;
+  --isl-ear:#ececef;
   --isl-well:#f4f4f6;
   --isl-well-hv:#eaeaf0;
   --isl-in:#ffffff;
   --isl-ink:#18181b;
   --isl-sub:#71717a;
   --isl-muted:#a1a1aa;
-  --isl-line:rgba(24,24,27,.065);
+  --isl-line:rgba(24,24,27,.07);
   --isl-btn:#18181b;
   --isl-btn-fg:#ffffff;
   --isl-ok:#16a34a;
-  --isl-ok-bg:#eaf8ef;
+  --isl-ok-bg:#e8f8ee;
   --isl-ok-fg:#15803d;
+  --isl-mint-bg:#e4f7ec;
+  --isl-mint-fg:#0f7a43;
   --isl-blue:#2563eb;
   --isl-blue-bg:#edf3ff;
+  --isl-rose-bg:#fdf0f6;
+  --isl-rose-fg:#be185d;
+  --isl-warn:#d97706;
   --isl-danger:#e11d48;
   --isl-danger-bg:#fff1f3;
   --isl-sh:0 6px 22px -6px rgba(20,24,36,.09),0 1px 4px rgba(20,24,36,.04);
-  --isl-open-sh:0 22px 54px -14px rgba(20,24,36,.15),0 3px 12px rgba(20,24,36,.045);
+  --isl-open-sh:0 22px 52px -12px rgba(20,24,36,.15),0 3px 12px rgba(20,24,36,.05);
+  --isl-pop-sh:0 18px 42px -8px rgba(20,24,36,.18),0 3px 10px rgba(20,24,36,.06);
   color-scheme:light;
 }
 
-/* Multi-Size Live States (Image 1) */
-#island[data-size="compact"]{--isl-idle-w:min(78vw,298px)}
 #island[data-size="wide"]{--isl-idle-w:min(92vw,394px)}
-#island[data-state="typing"]{width:min(92vw,396px);height:58px;border-color:rgba(59,130,246,.32)}
-#island[data-state="done"]{width:min(82vw,332px);height:54px;border-color:rgba(22,163,74,.32)}
-#island[data-state="notice"]{width:min(95vw,422px);height:58px;border-color:var(--signal,rgba(24,24,27,.18))}
+#island[data-state="typing"]{width:min(92vw,396px);height:58px}
+#island[data-state="done"]{width:min(82vw,332px);height:54px}
+#island[data-state="notice"]{width:min(95vw,424px);height:58px}
 
-/* Expanded Floating Card (Image 4 Generous Proportions + Dynamic Self-Expanding Height) */
 #island[data-open]{
-  width:min(calc(100vw - 20px),432px);
-  height:var(--isl-open-h,436px);
-  max-height:min(83dvh,672px);
-  border-radius:28px;
-  box-shadow:var(--isl-open-sh);
+  width:min(calc(100vw - 18px),438px);
+  height:var(--isl-open-h,420px);
+  max-height:min(86dvh,696px);
 }
 
 #island svg{
-  width:18px;
-  height:18px;
+  width:16px;
+  height:16px;
   stroke:currentColor;
-  stroke-width:1.8;
+  stroke-width:1.85;
   fill:none;
   stroke-linecap:round;
   stroke-linejoin:round;
   flex-shrink:0;
 }
 
-/* Resident Pill (#mini — Exact Image 5 Symmetrical Dual-Avatar Layout) */
-#mini,#surface{
+/* =========================================================
+   1. Resident Pill (#mini — Image 5 Symmetrical Dual-Avatar)
+   ========================================================= */
+#mini{
   position:absolute;
   inset:0;
-  min-width:0;
-  transition:opacity .16s var(--ease),visibility .16s,transform .24s var(--spring);
-}
-#mini{
+  background:var(--isl-bg);
+  border:1px solid var(--isl-line);
+  border-radius:28px;
+  box-shadow:var(--isl-sh);
   display:flex;
   align-items:center;
   justify-content:center;
   padding:0 14px;
   gap:10px;
-  height:100%;
   user-select:none;
   touch-action:none;
+  overflow:hidden;
+  transition:opacity .16s var(--ease),visibility .16s,transform .24s var(--spring),border-color .2s;
 }
+#island[data-state="typing"] #mini{border-color:rgba(59,130,246,.34)}
+#island[data-state="done"] #mini{border-color:rgba(22,163,74,.34)}
+#island[data-state="notice"] #mini{border-color:var(--signal,rgba(24,24,27,.2))}
 #island[data-open] #mini{
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transform:translateY(-8px) scale(.97);
-}
-#surface[aria-hidden="true"]{
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transform:translateY(8px) scale(.985);
+  transform:translateY(-6px) scale(.96);
 }
 
 #back-chip{
@@ -581,11 +581,10 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   width:36px;
   height:36px;
   border-radius:50%;
-  padding:0;
   display:grid;
   place-items:center;
   flex:none;
-  transition:transform .15s var(--ease);
+  transition:transform .14s var(--ease);
 }
 #mini-char:active,#mini-user:active{transform:scale(.92)}
 #mini-char .face,#mini-user .face{width:36px;height:36px}
@@ -593,7 +592,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 #slot-stage{
   min-width:0;
-  max-width:210px;
+  max-width:214px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -603,7 +602,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 #now-title{
   font-size:14.5px;
-  font-weight:620;
+  font-weight:630;
   color:var(--isl-ink);
   letter-spacing:-.01em;
   max-width:100%;
@@ -615,7 +614,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   font-size:12px;
   font-weight:460;
   color:var(--isl-sub);
-  margin-top:1.5px;
+  margin-top:1px;
   max-width:100%;
   overflow:hidden;
   text-overflow:ellipsis;
@@ -674,26 +673,82 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 /* =========================================================
-   Expanded Surface (#surface — Airy Minimalist Card)
+   2. Expanded Shell (#surface — Image 8 Stepped Gray Ear + White Card)
    ========================================================= */
 #surface{
   position:relative;
-  inset:auto;
-  height:auto;
   width:100%;
   display:flex;
   flex-direction:column;
-  padding:18px 20px 14px;
-  gap:13px;
+  transition:opacity .18s var(--ease),visibility .18s,transform .24s var(--spring);
+}
+#surface[aria-hidden="true"]{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(-6px) scale(.98);
 }
 
-/* Upper Swipe Zone (#isl-head) */
+/* Image 8 & Image 6 Stepped Top Gray Context Ear */
+#isl-ear{
+  margin:0 16px;
+  height:29px;
+  padding:0 13px;
+  background:var(--isl-ear);
+  border-radius:14px 14px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:11.5px;
+  font-weight:560;
+  color:var(--isl-sub);
+  user-select:none;
+  touch-action:none;
+  cursor:grab;
+}
+.ear-side{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.ear-side svg{width:13px;height:13px;stroke-width:1.9;opacity:.8}
+.ear-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--isl-ok);
+  flex:none;
+}
+
+/* Main White Card Below Ear */
+#isl-card{
+  position:relative;
+  width:100%;
+  background:var(--isl-bg);
+  border:1px solid var(--isl-line);
+  border-radius:26px;
+  box-shadow:var(--isl-open-sh);
+  padding:15px 17px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+}
+
+/* Upper Header Bar (Swipe Left/Right to Switch Top-Level Modules) */
 #isl-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  min-height:30px;
-  flex:none;
+  gap:8px;
+  min-height:28px;
   user-select:none;
   touch-action:none;
   cursor:grab;
@@ -702,12 +757,11 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:inline-flex;
   align-items:center;
   gap:5px;
-  font-size:18px;
-  font-weight:680;
+  font-size:17.5px;
+  font-weight:700;
   color:var(--isl-ink);
   letter-spacing:-.02em;
-  padding:2px 4px 2px 0;
-  border-radius:10px;
+  padding:2px 6px 2px 0;
 }
 #isl-title-btn svg{
   width:15px;
@@ -717,14 +771,40 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 #isl-title-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
 
+/* Image 4 Clean Sub-Tab Row (Today / Inbox / Scheduled / Projects style!) */
+#isl-subtabs{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  margin-left:auto;
+  margin-right:4px;
+}
+#isl-subtabs button{
+  height:26px;
+  padding:0 9px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:570;
+  color:var(--isl-sub);
+  white-space:nowrap;
+  transition:background-color .14s,color .14s;
+}
+#isl-subtabs button:hover{color:var(--isl-ink)}
+#isl-subtabs button.active{
+  background:var(--isl-well);
+  color:var(--isl-ink);
+  font-weight:660;
+}
+
 .isl-head-actions{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:4px;
+  flex:none;
 }
 .isl-icon-btn{
-  width:32px;
-  height:32px;
+  width:30px;
+  height:30px;
   border-radius:50%;
   color:var(--isl-ink);
   display:grid;
@@ -738,84 +818,169 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   color:var(--isl-btn-fg);
 }
 
-/* Minimal Collapsible Module Strip (Toggled by tapping Title v) */
+/* Collapsible Top-Level Module Switcher Strip */
 #isl-mod-strip{
   display:flex;
   align-items:center;
-  gap:4px;
+  gap:3px;
   background:var(--isl-well);
-  padding:3.5px;
-  border-radius:99px;
+  padding:3px;
+  border-radius:12px;
   overflow-x:auto;
   scrollbar-width:none;
-  flex:none;
 }
 #isl-mod-strip::-webkit-scrollbar{display:none}
 #isl-mod-strip button{
   flex:1;
-  height:28px;
-  padding:0 10px;
-  border-radius:99px;
-  font-size:12.5px;
+  height:27px;
+  padding:0 8px;
+  border-radius:9px;
+  font-size:12px;
   font-weight:580;
   color:var(--isl-sub);
   white-space:nowrap;
-  transition:background-color .14s,color .14s;
 }
 #isl-mod-strip button.active{
   background:var(--isl-in);
   color:var(--isl-ink);
-  font-weight:650;
-  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  font-weight:660;
+  box-shadow:0 1px 2px rgba(0,0,0,.06);
 }
 
-/* Lower Swipe Zone (#isl-stage) */
+/* Stage Body */
 #isl-stage{
   position:relative;
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:11px;
   min-height:0;
   touch-action:pan-y;
 }
-.isl-slide-l{animation:islSlideL .21s var(--spring) both}
-.isl-slide-r{animation:islSlideR .21s var(--spring) both}
-@keyframes islSlideL{from{opacity:.32;transform:translateX(16px)}to{opacity:1;transform:none}}
-@keyframes islSlideR{from{opacity:.32;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.isl-slide-l{animation:islSlideL .2s var(--spring) both}
+.isl-slide-r{animation:islSlideR .2s var(--spring) both}
+@keyframes islSlideL{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes islSlideR{from{opacity:.35;transform:translateX(-14px)}to{opacity:1;transform:none}}
 
-/* Minimal Bottom Dots (Image 1 & Image 4 — Zero Verbose Text) */
+/* Minimal Bottom Dots */
 #isl-dots{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
-  padding-top:2px;
-  flex:none;
+  gap:5px;
+  padding-top:1px;
 }
 #isl-dots button{
-  width:6px;
-  height:6px;
+  width:5.5px;
+  height:5.5px;
   border-radius:99px;
   background:var(--isl-muted);
-  opacity:.38;
-  transition:width .2s var(--spring),opacity .16s,background-color .16s;
+  opacity:.35;
+  transition:width .2s var(--spring),opacity .15s;
 }
 #isl-dots button.active{
-  width:6px;
+  width:14px;
   background:var(--isl-ink);
   opacity:1;
 }
 
-/* Shared Airy Components Inside #isl-stage (Images 2, 3, 4) */
-.isl-well{
-  background:var(--isl-well);
-  border-radius:18px;
-  padding:14px 16px;
+/* =========================================================
+   3. Image 7 Floating Rounded White Dropdown Menu (#isl-float-menu)
+   ========================================================= */
+#isl-float-menu{
+  position:absolute;
+  left:14px;
+  right:14px;
+  top:96px;
+  z-index:30;
+  background:var(--isl-in);
+  border:1px solid var(--isl-line);
+  border-radius:20px;
+  box-shadow:var(--isl-pop-sh);
+  padding:7px;
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:5px;
+  animation:popIn .16s var(--spring) both;
 }
-.isl-well.tight{padding:6px 12px;gap:0}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.fm-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:2px 6px;
+}
+.fm-head strong{font-size:12px;color:var(--isl-sub);font-weight:620}
+.fm-search{
+  width:100%;
+  height:32px;
+  padding:0 11px;
+  border-radius:11px;
+  border:1px solid var(--isl-line);
+  background:var(--isl-well);
+  color:var(--isl-ink);
+  font-size:12.5px;
+  outline:none;
+}
+.fm-list{
+  max-height:228px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.fm-list::-webkit-scrollbar{width:3px}
+.fm-list::-webkit-scrollbar-thumb{background:var(--isl-line);border-radius:99px}
+.fm-item{
+  width:100%;
+  padding:8px 10px;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  text-align:left;
+  transition:background-color .12s;
+}
+.fm-item:hover{background:var(--isl-well)}
+.fm-item.active{background:var(--isl-well);font-weight:640}
+.fm-item-main{
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:1px;
+}
+.fm-item-title{
+  font-size:13px;
+  color:var(--isl-ink);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.fm-item-sub{
+  font-size:11px;
+  color:var(--isl-sub);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* =========================================================
+   4. Unified UI Primitives (Images 4, 5, 6, 7)
+   ========================================================= */
+.isl-well{
+  background:var(--isl-well);
+  border-radius:17px;
+  padding:11px 13px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.isl-well.tight{padding:4px 12px;gap:0}
 
 .isl-scroll{
   overflow-y:auto;
@@ -829,130 +994,219 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .isl-scroll::-webkit-scrollbar{width:3px}
 .isl-scroll::-webkit-scrollbar-thumb{background:var(--isl-line);border-radius:99px}
 
-.isl-sec-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-}
-.isl-sec-head strong{
-  font-size:13.5px;
-  font-weight:650;
-  color:var(--isl-ink);
-}
-.isl-link-btn{
+/* Selector Trigger Pill / Row */
+.isl-sel-btn{
+  height:36px;
+  padding:0 11px 0 13px;
+  border-radius:12px;
+  background:var(--isl-in);
+  border:1px solid var(--isl-line);
   display:inline-flex;
   align-items:center;
-  gap:3px;
-  font-size:12.5px;
-  font-weight:540;
-  color:var(--isl-sub);
+  justify-content:space-between;
+  gap:7px;
+  font-size:13.5px;
+  font-weight:630;
+  color:var(--isl-ink);
+  min-width:0;
 }
-.isl-link-btn:hover{color:var(--isl-ink)}
-.isl-link-btn svg{width:14px;height:14px}
+.isl-sel-btn:hover{background:var(--isl-well-hv)}
+.isl-sel-btn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.isl-sel-btn svg{width:14px;height:14px;color:var(--isl-sub)}
 
 .isl-pill-btn{
-  height:32px;
-  padding:0 13px;
+  height:31px;
+  padding:0 12px;
   border-radius:99px;
   background:var(--isl-well);
   color:var(--isl-ink);
-  font-size:12.5px;
-  font-weight:590;
+  font-size:12px;
+  font-weight:600;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:5px;
+  gap:4px;
   white-space:nowrap;
   transition:background-color .14s,transform .12s;
 }
 .isl-pill-btn:hover{background:var(--isl-well-hv)}
 .isl-pill-btn:active{transform:scale(.96)}
-.isl-pill-btn.primary{
-  background:var(--isl-btn);
-  color:var(--isl-btn-fg);
-  font-weight:630;
-}
-.isl-pill-btn.ok{
-  background:var(--isl-ok-bg);
-  color:var(--isl-ok-fg);
-}
-.isl-pill-btn.danger{
-  background:var(--isl-danger-bg);
-  color:var(--isl-danger);
-}
+.isl-pill-btn.primary{background:var(--isl-btn);color:var(--isl-btn-fg);font-weight:640}
+.isl-pill-btn.white{background:var(--isl-in);border:1px solid var(--isl-line)}
+.isl-pill-btn.mint{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
+.isl-pill-btn.rose{background:var(--isl-rose-bg);color:var(--isl-rose-fg)}
+.isl-pill-btn.danger{background:var(--isl-danger-bg);color:var(--isl-danger)}
 
-/* Image 3 "Invite Teammates" Composite Pill Input + Dark Action Button */
-.isl-combo-bar{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.isl-input-pill{
-  flex:1;
-  min-width:0;
-  height:38px;
-  padding:0 14px;
-  border-radius:99px;
-  border:1px solid var(--isl-line);
-  background:var(--isl-in);
-  color:var(--isl-ink);
-  font-size:13px;
-  outline:none;
-}
-.isl-input-pill:focus{border-color:var(--isl-sub)}
-
-.isl-textarea{
-  width:100%;
-  min-height:118px;
-  max-height:210px;
-  padding:12px 14px;
-  border-radius:16px;
-  border:1px solid transparent;
-  background:var(--isl-well);
-  color:var(--isl-ink);
-  font:inherit;
-  font-size:13px;
-  line-height:1.62;
-  resize:none;
-  outline:none;
-}
-.isl-textarea:focus{
-  background:var(--isl-in);
-  border-color:var(--isl-line);
-}
-
-/* Clean Rows & Minimal Switch */
-.isl-row{
+/* Image 4 Soft Mint Group Header Badge (📦 Radiant Mirage | 6 启用 | 1,240 tok) */
+.grp-head-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  min-height:44px;
+  gap:8px;
+  padding:6px 2px 3px;
 }
-.isl-row+.isl-row{border-top:1px solid var(--isl-line)}
-.isl-row-title{
+.grp-mint-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  height:24px;
+  padding:0 9px;
+  border-radius:7px;
+  background:var(--isl-mint-bg);
+  color:var(--isl-mint-fg);
+  font-size:12px;
+  font-weight:650;
+  max-width:65%;
+}
+.grp-mint-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grp-mint-pill svg{width:12.5px;height:12.5px}
+
+/* Image 4 & Image 6 Crisp Circle Checkbox (○ / ✓) */
+.chk-circle{
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  border:1.6px solid var(--isl-muted);
+  background:transparent;
+  color:transparent;
+  display:grid;
+  place-items:center;
+  flex:none;
+  transition:background-color .14s,border-color .14s,transform .12s;
+}
+.chk-circle:active{transform:scale(.9)}
+.chk-circle svg{width:11.5px;height:11.5px;stroke-width:2.8}
+.chk-circle.on{
+  background:var(--isl-ok);
+  border-color:var(--isl-ok);
+  color:#ffffff;
+}
+.chk-circle.on.blue{
+  background:var(--isl-blue);
+  border-color:var(--isl-blue);
+}
+
+/* Compact Entry Row (Image 4 checklist density — zero wasted vertical space!) */
+.entry-item{
+  display:flex;
+  flex-direction:column;
+  border-radius:11px;
+  transition:background-color .12s;
+}
+.entry-line{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:37px;
+  padding:3px 6px;
+  border-radius:10px;
+}
+.entry-line:hover{background:var(--isl-well)}
+.entry-title-btn{
   flex:1;
   min-width:0;
-  font-size:13.5px;
-  font-weight:530;
+  text-align:left;
+  font-size:13px;
+  font-weight:540;
   color:var(--isl-ink);
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
-  text-align:left;
 }
-.isl-row-title.off{color:var(--isl-muted)}
-.isl-row-meta{
-  font-size:12px;
+.entry-title-btn.off{
+  color:var(--isl-muted);
+}
+.entry-badge{
+  font-size:10.5px;
+  font-weight:600;
+  padding:1.5px 6px;
+  border-radius:6px;
+  background:var(--isl-well);
   color:var(--isl-sub);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
+.entry-badge.blue{background:var(--isl-blue-bg);color:var(--isl-blue)}
+.entry-badge.mint{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
+.entry-badge.rose{background:var(--isl-rose-bg);color:var(--isl-rose-fg)}
+
+.entry-editor{
+  margin:4px 4px 8px;
+  padding:10px 11px;
+  border-radius:14px;
+  background:var(--isl-well);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+/* Form Fields & Inputs (Image 5 & Image 7) */
+.isl-combo-bar{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.isl-input{
+  width:100%;
+  height:35px;
+  padding:0 12px;
+  border-radius:11px;
+  border:1px solid var(--isl-line);
+  background:var(--isl-in);
+  color:var(--isl-ink);
+  font:inherit;
+  font-size:13px;
+  outline:none;
+}
+.isl-input.pill{border-radius:99px}
+.isl-input:focus{border-color:var(--isl-sub)}
+
+.isl-textarea{
+  width:100%;
+  min-height:98px;
+  max-height:190px;
+  padding:10px 12px;
+  border-radius:13px;
+  border:1px solid var(--isl-line);
+  background:var(--isl-in);
+  color:var(--isl-ink);
+  font:inherit;
+  font-size:12.8px;
+  line-height:1.58;
+  resize:vertical;
+  outline:none;
+}
+.isl-textarea:focus{border-color:var(--isl-sub)}
+
+.isl-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+  min-height:40px;
+}
+.isl-row+.isl-row{border-top:1px solid var(--isl-line)}
+.isl-row-lbl{
+  font-size:12.5px;
+  color:var(--isl-sub);
+  white-space:nowrap;
+}
+.isl-row-val{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  font-size:13px;
+  font-weight:590;
+  color:var(--isl-ink);
+  min-width:0;
+  max-width:72%;
+}
+.isl-row-val>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .isl-sw{
-  width:38px;
-  height:22px;
+  width:36px;
+  height:21px;
   border-radius:99px;
   background:rgba(128,128,138,.28);
   padding:2px;
@@ -963,364 +1217,29 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 .isl-sw::after{
   content:"";
-  width:18px;
-  height:18px;
+  width:17px;
+  height:17px;
   border-radius:50%;
   background:#fff;
   box-shadow:0 1px 2px rgba(0,0,0,.16);
-  transition:transform .17s var(--spring);
+  transition:transform .16s var(--spring);
 }
 .isl-sw[aria-checked="true"]{background:var(--isl-btn)}
 :host(:not([light])) .isl-sw[aria-checked="true"]{background:var(--isl-blue)}
-.isl-sw[aria-checked="true"]::after{transform:translateX(16px)}
-
-/* Native-Synced Invisible Select Wrapper */
-.isl-pick{
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  min-height:44px;
-  cursor:pointer;
-}
-.isl-pick+.isl-pick{border-top:1px solid var(--isl-line)}
-.isl-pick select{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  opacity:0;
-  cursor:pointer;
-  font-size:15px;
-}
-.isl-pick-val{
-  display:inline-flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:5px;
-  font-size:13.5px;
-  font-weight:580;
-  color:var(--isl-ink);
-  max-width:70%;
-  min-width:0;
-}
-.isl-pick-val>span{
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-/* =========================================================
-   Image 4 Character Layout Components
-   ========================================================= */
-.char-hero{
-  display:flex;
-  align-items:center;
-  gap:15px;
-}
-.char-portrait{
-  width:82px;
-  height:96px;
-  border-radius:18px;
-  overflow:hidden;
-  background:var(--isl-well);
-  flex:none;
-  position:relative;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  font-weight:650;
-  color:var(--isl-sub);
-}
-.char-portrait img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.char-summary{
-  flex:1;
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:6px;
-}
-.char-name{
-  font-size:19px;
-  font-weight:700;
-  color:var(--isl-ink);
-  letter-spacing:-.02em;
-  max-width:100%;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.char-bio{
-  font-size:13px;
-  line-height:1.52;
-  color:var(--isl-sub);
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-.persona-mini-pill{
-  margin-top:2px;
-  height:30px;
-  padding:0 10px 0 5px;
-  border-radius:99px;
-  border:1px solid var(--isl-line);
-  background:var(--isl-in);
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:12px;
-  font-weight:560;
-  color:var(--isl-ink);
-  max-width:100%;
-}
-.persona-mini-pill .mini-av{
-  width:20px;
-  height:20px;
-  border-radius:50%;
-  overflow:hidden;
-  background:var(--isl-well);
-  display:grid;
-  place-items:center;
-  font-size:10px;
-  flex:none;
-  position:relative;
-}
-.persona-mini-pill .mini-av img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.persona-mini-pill svg{width:13px;height:13px;color:var(--isl-sub)}
-
-.greet-stepper{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  font-size:12.5px;
-  color:var(--isl-sub);
-  font-variant-numeric:tabular-nums;
-}
-.greet-stepper button{
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--isl-sub);
-}
-.greet-stepper button:hover{background:var(--isl-in);color:var(--isl-ink)}
-.greet-stepper svg{width:14px;height:14px}
-
-.greet-text{
-  font-size:13px;
-  line-height:1.66;
-  color:var(--isl-ink);
-  opacity:.88;
-  display:-webkit-box;
-  -webkit-line-clamp:4;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-  white-space:pre-line;
-}
-
-.char-grid-3{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-}
-.char-tile{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  text-align:left;
-  min-width:0;
-}
-.char-tile-box{
-  position:relative;
-  width:100%;
-  aspect-ratio:1/1.04;
-  border-radius:16px;
-  overflow:hidden;
-  background:var(--isl-well);
-  display:grid;
-  place-items:center;
-  font-size:20px;
-  font-weight:650;
-  color:var(--isl-sub);
-}
-.char-tile-box img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.char-tile-check{
-  position:absolute;
-  top:7px;
-  right:7px;
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  background:#ffffff;
-  color:#18181b;
-  display:grid;
-  place-items:center;
-  box-shadow:0 2px 6px rgba(0,0,0,.18);
-}
-.char-tile-check svg{width:13px;height:13px;stroke-width:2.5}
-.char-tile-star{
-  position:absolute;
-  top:6px;
-  left:6px;
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  background:rgba(20,20,24,.42);
-  color:#fff;
-  font-size:11px;
-  display:grid;
-  place-items:center;
-}
-.char-tile-star.on{color:#facc15}
-.char-tile-name{
-  font-size:12.5px;
-  font-weight:580;
-  color:var(--isl-ink);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  padding-left:2px;
-}
-
-/* Inline Floating Popover (Anti-Ping-Pong Picker inside Island) */
-.isl-popover{
-  background:var(--isl-in);
-  border:1px solid var(--isl-line);
-  border-radius:18px;
-  padding:6px;
-  box-shadow:0 16px 38px -10px rgba(0,0,0,.16);
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  max-height:196px;
-  overflow-y:auto;
-}
-.isl-pop-item{
-  padding:8px 10px;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  text-align:left;
-}
-.isl-pop-item:hover{background:var(--isl-well)}
-.isl-pop-item.active{background:var(--isl-well)}
-
-/* Image 3 Directory List Rows (Personas / Saved API Profiles / Tools) */
-.isl-list-item{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  padding:8px 4px;
-}
-.isl-list-item+.isl-list-item{border-top:1px solid var(--isl-line)}
-.isl-li-left{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-  flex:1;
-  text-align:left;
-}
-.isl-li-av{
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  overflow:hidden;
-  background:var(--isl-well);
-  display:grid;
-  place-items:center;
-  font-size:13px;
-  font-weight:650;
-  color:var(--isl-sub);
-  flex:none;
-  position:relative;
-}
-.isl-li-av img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.isl-li-txt{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  gap:1.5px;
-}
-.isl-li-name{
-  font-size:13.5px;
-  font-weight:620;
-  color:var(--isl-ink);
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-.isl-li-sub{
-  font-size:12px;
-  color:var(--isl-sub);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.isl-tag{
-  font-size:11px;
-  font-weight:580;
-  padding:1.5px 7px;
-  border-radius:99px;
-  background:var(--isl-well);
-  color:var(--isl-sub);
-  white-space:nowrap;
-}
-.isl-tag.ok{background:var(--isl-ok-bg);color:var(--isl-ok-fg)}
-.isl-tag.blue{background:var(--isl-blue-bg);color:var(--isl-blue)}
-
-.isl-mode-dot{
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background:var(--isl-ok);
-  flex:none;
-}
-.isl-mode-dot.const{background:var(--isl-blue)}
+.isl-sw[aria-checked="true"]::after{transform:translateX(15px)}
 
 .isl-seg{
   display:inline-flex;
   background:var(--isl-well);
-  padding:3px;
-  border-radius:99px;
+  padding:2.5px;
+  border-radius:10px;
   gap:2px;
 }
 .isl-seg button{
-  height:27px;
-  padding:0 11px;
-  border-radius:99px;
-  font-size:12px;
+  height:25px;
+  padding:0 9px;
+  border-radius:8px;
+  font-size:11.5px;
   font-weight:580;
   color:var(--isl-sub);
   white-space:nowrap;
@@ -1332,10 +1251,122 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   box-shadow:0 1px 2px rgba(0,0,0,.06);
 }
 
+/* Image 5 Directory Rows with Circle ⋮ Action */
+.dir-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+  padding:7px 4px;
+}
+.dir-row+.dir-row{border-top:1px solid var(--isl-line)}
+.dir-left{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-align:left;
+}
+.dir-av{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  overflow:hidden;
+  background:var(--isl-well);
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  font-weight:650;
+  color:var(--isl-sub);
+  flex:none;
+  position:relative;
+}
+.dir-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dir-txt{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.dir-name{font-size:13.2px;font-weight:630;color:var(--isl-ink);display:flex;align-items:center;gap:5px}
+.dir-sub{font-size:11.5px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.more-circle{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid var(--isl-line);
+  color:var(--isl-sub);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.more-circle:hover{background:var(--isl-well);color:var(--isl-ink)}
+
+/* Character Hero & 3-Column Gallery */
+.char-hero{display:flex;align-items:center;gap:13px}
+.char-portrait{
+  width:74px;
+  height:88px;
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--isl-well);
+  flex:none;
+  position:relative;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  font-weight:650;
+  color:var(--isl-sub);
+}
+.char-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.char-summary{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.char-name{font-size:17.5px;font-weight:700;color:var(--isl-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.char-bio{font-size:12.5px;line-height:1.48;color:var(--isl-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bind-chip-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mini-bind-pill{
+  height:26px;
+  padding:0 8px 0 5px;
+  border-radius:99px;
+  border:1px solid var(--isl-line);
+  background:var(--isl-in);
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11.5px;
+  font-weight:570;
+  color:var(--isl-ink);
+  max-width:155px;
+}
+.mini-bind-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-bind-pill svg{width:12px;height:12px;color:var(--isl-sub)}
+
+.char-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.char-tile{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0}
+.char-tile-box{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1.05;
+  border-radius:15px;
+  overflow:hidden;
+  background:var(--isl-well);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  font-weight:650;
+  color:var(--isl-sub);
+}
+.char-tile-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.char-tile-check{
+  position:absolute;top:6px;right:6px;width:21px;height:21px;border-radius:50%;
+  background:#fff;color:#18181b;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.char-tile-check svg{width:12px;height:12px;stroke-width:2.6}
+.char-tile-star{
+  position:absolute;top:6px;left:6px;width:21px;height:21px;border-radius:50%;
+  background:rgba(20,20,24,.44);color:#fff;font-size:10.5px;display:grid;place-items:center;
+}
+.char-tile-star.on{color:#facc15}
+.char-tile-name{font-size:12px;font-weight:580;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:2px}
+
 @media(max-width:360px){
-  #surface{padding:15px 15px 12px}
-  #mini-core{gap:9px}
-  .char-portrait{width:72px;height:86px}
+  #isl-card{padding:13px 13px 10px}
+  #isl-subtabs button{padding:0 6px;font-size:11.5px}
 }
 
 /*
@@ -1544,21 +1575,31 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     </div>
     <button id="stop-pill" type="button" aria-label="停止生成" hidden><span></span></button>
   </div>
+
   <div id="surface" inert aria-hidden="true">
-    <div id="isl-head">
-      <button id="isl-title-btn" type="button" aria-expanded="false">
-        <strong id="isl-title-txt">角色</strong>
-        <span id="isl-title-chev"></span>
-      </button>
-      <div class="isl-head-actions">
-        <button id="isl-edit-btn" class="isl-icon-btn" type="button" aria-label="展开编辑" aria-pressed="false"></button>
-        <button id="isl-fold-btn" class="isl-icon-btn" type="button" aria-label="收起"></button>
-      </div>
+    <div id="isl-ear">
+      <span class="ear-side" id="isl-ear-left"></span>
+      <span class="ear-side" id="isl-ear-right"></span>
     </div>
-    <div id="isl-mod-strip" hidden></div>
-    <div id="isl-stage"></div>
-    <div id="isl-dots" hidden></div>
+    <div id="isl-card">
+      <div id="isl-head">
+        <button id="isl-title-btn" type="button" aria-expanded="false">
+          <strong id="isl-title-txt">预设</strong>
+          <span id="isl-title-chev"></span>
+        </button>
+        <div id="isl-subtabs"></div>
+        <div class="isl-head-actions">
+          <button id="isl-edit-btn" class="isl-icon-btn" type="button" aria-label="展开更多" aria-pressed="false" hidden></button>
+          <button id="isl-fold-btn" class="isl-icon-btn" type="button" aria-label="关闭"></button>
+        </div>
+      </div>
+      <div id="isl-mod-strip" hidden></div>
+      <div id="isl-stage"></div>
+      <div id="isl-dots" hidden></div>
+      <div id="isl-float-menu" hidden></div>
+    </div>
   </div>
+  <input id="isl-file-inp" type="file" hidden />
 </nav>
 <section id="library" aria-label="Grid Minimal" hidden>
   <div class="book">
@@ -2043,7 +2084,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     let statsCache = { sig: '', floors: 0, wordsText: '0 字', tokenText: '', lastChars: 0 };
 
     const CHAR_PRESET_BIND_KEY = 'grid_char_preset_bind_v1';
-    const API_STATIONS_KEY = 'grid_api_stations_v1';
 
     function fmtNum(n) {
       if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + 'w';
@@ -2088,12 +2128,723 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       return statsCache;
     }
 
-    function activePresetLabel() {
-      const sel = d.getElementById('settings_preset_openai');
-      const val = sel?.selectedOptions?.[0]?.textContent?.trim() || sel?.value || '';
-      return val && val !== 'undefined' ? val : '';
+    const paths = {
+      chev: 'm6 9 6 6 6-6',
+      left: 'm15 18-6-6 6-6',
+      right: 'm9 6 6 6-6 6',
+      back: 'm14 5-7 7 7 7',
+      close: 'M6 6l12 12M18 6L6 18',
+      edit: 'm4 16.5 11.8-11.8a1.6 1.6 0 0 1 2.3 0l1.2 1.2a1.6 1.6 0 0 1 0 2.3L7.5 20H4zM13.5 6.5l4 4',
+      plus: 'M12 5v14M5 12h14',
+      check: 'm4.5 12.5 4.8 4.8L19.5 7',
+      refresh: 'M20 11a8 8 0 1 0 2 5.3M20 4v7h-7',
+      cube: 'm12 2 8.5 4.8v9.6L12 21.2 3.5 16.4V6.8zM3.5 6.8 12 11.6l8.5-4.8M12 11.6v9.6',
+      list: 'M4 7h16M4 12h16M4 17h10',
+      more: 'M12 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm0 5.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm0 5.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z',
+      key: 'm21 2-2 2m-7.6 7.6a6.5 6.5 0 1 1-5.3-5.3L15 5v3h3l3-3',
+      user: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M5 20a7 7 0 0 1 14 0',
+      book: 'M12 6c-2.5-2-6.5-2-9-1v13c2.5-1 6.5-1 9 1 2.5-2 6.5-2 9-1V5c-2.5-1-6.5-1-9 1zm0 0v13',
+      warn: 'M12 3 2 20h20zM12 9v5m0 3v.2',
+      info: 'M12 7v.5m0 4V17M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0',
+      expand: 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',
+    };
+    const symbol = (key) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + (paths[key] || '') + '"/></svg>';
+    const native = (id) => d.getElementById(id);
+
+    /* =========================================================
+       2A. Memory-First SillyTavern & TauriTavern Module Bridges
+       (Works 100% even when native drawers are unmounted/closed!)
+       ========================================================= */
+    let cachedOpenAiMod = null,
+      openAiModPromise = null,
+      cachedWorldInfoMod = null,
+      worldInfoModPromise = null,
+      cachedSecretsMap = null,
+      secretsLoading = false;
+
+    function resolveBaseHref() {
+      for (const cand of [d?.baseURI, w.location?.href]) {
+        if (typeof cand === 'string' && /^(?:https?|tauri|capacitor|app):\/\//i.test(cand)) return cand;
+      }
+      return '';
     }
 
+    function primeOpenAiMod() {
+      if (cachedOpenAiMod) return Promise.resolve(cachedOpenAiMod);
+      if (w.__gridMockOpenAi) return Promise.resolve((cachedOpenAiMod = w.__gridMockOpenAi));
+      const base = resolveBaseHref();
+      if (!base) return Promise.resolve(null);
+      openAiModPromise ||= import(new URL('scripts/openai.js', base).href)
+        .then((m) => (cachedOpenAiMod = m || null))
+        .catch(() => (openAiModPromise = null));
+      return openAiModPromise;
+    }
+
+    function primeWorldInfoMod() {
+      if (cachedWorldInfoMod) return Promise.resolve(cachedWorldInfoMod);
+      if (w.__gridMockWorldInfo) return Promise.resolve((cachedWorldInfoMod = w.__gridMockWorldInfo));
+      const base = resolveBaseHref();
+      if (!base) return Promise.resolve(null);
+      worldInfoModPromise ||= import(new URL('scripts/world-info.js', base).href)
+        .then((m) => (cachedWorldInfoMod = m || null))
+        .catch(() => (worldInfoModPromise = null));
+      return worldInfoModPromise;
+    }
+
+    async function refreshSecretsMap() {
+      if (w.__gridMockSecrets) return (cachedSecretsMap = w.__gridMockSecrets);
+      if (secretsLoading || typeof w.fetch !== 'function') return cachedSecretsMap;
+      secretsLoading = true;
+      try {
+        const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+        const res = await w.fetch('/api/secrets/read', { method: 'POST', headers });
+        if (res.ok) cachedSecretsMap = await res.json();
+      } catch (_) {}
+      secretsLoading = false;
+      return cachedSecretsMap;
+    }
+
+    function triggerJqChange(el, val) {
+      if (!el) return;
+      if (val !== undefined) el.value = String(val);
+      el.dispatchEvent(new w.Event('input', { bubbles: true }));
+      el.dispatchEvent(new w.Event('change', { bubbles: true }));
+      const jq = w.jQuery || w.$;
+      if (typeof jq === 'function') {
+        try {
+          const $el = jq(el);
+          if (val !== undefined) $el.val(String(val));
+          $el.trigger('change');
+        } catch (_) {}
+      }
+    }
+
+    /* --- 1) Presets & Memory-First Prompt Entries Engine --- */
+    function cleanPresetName(raw) {
+      return String(raw || '').replace(/\.(?:json|settings)$/i, '').trim();
+    }
+
+    function readPresetState(x) {
+      const c = x.c || {};
+      const oai = c.chatCompletionSettings || cachedOpenAiMod?.oai_settings || {};
+      const pm = typeof c.getPresetManager === 'function' ? (c.getPresetManager('openai') || c.getPresetManager()) : null;
+      const sel = native('settings_preset_openai');
+      const entries = [];
+      const seen = new Set();
+
+      if (sel?.options?.length) {
+        for (const opt of Array.from(sel.options)) {
+          const name = cleanPresetName(opt.textContent || opt.label);
+          if (!name || opt.value === 'gui' || seen.has(name)) continue;
+          seen.add(name);
+          entries.push({ name, value: String(opt.value) });
+        }
+      }
+      if (!entries.length && pm) {
+        const all = typeof pm.getAllPresets === 'function' ? pm.getAllPresets() : [];
+        const listObj = typeof pm.getPresetList === 'function' ? pm.getPresetList('openai') : null;
+        const nameMap = listObj?.preset_names && typeof listObj.preset_names === 'object' ? listObj.preset_names : {};
+        for (const raw of Array.isArray(all) ? all : []) {
+          const name = cleanPresetName(raw);
+          if (!name || seen.has(name)) continue;
+          seen.add(name);
+          const val = typeof pm.findPreset === 'function' ? (pm.findPreset(raw) ?? pm.findPreset(name)) : (nameMap[raw] ?? name);
+          entries.push({ name, value: String(val ?? name) });
+        }
+        if (!entries.length && nameMap) {
+          for (const [k, v] of Object.entries(nameMap)) {
+            const name = cleanPresetName(k);
+            if (!name || seen.has(name)) continue;
+            seen.add(name);
+            entries.push({ name, value: String(v) });
+          }
+        }
+      }
+      if (!entries.length && cachedOpenAiMod?.openai_setting_names) {
+        for (const [k, v] of Object.entries(cachedOpenAiMod.openai_setting_names)) {
+          const name = cleanPresetName(k);
+          if (!name || seen.has(name)) continue;
+          seen.add(name);
+          entries.push({ name, value: String(v) });
+        }
+      }
+
+      let active = '';
+      if (sel?.selectedOptions?.[0] && sel.selectedOptions[0].value !== 'gui') {
+        active = cleanPresetName(sel.selectedOptions[0].textContent);
+      }
+      if (!active && typeof pm?.getSelectedPresetName === 'function') {
+        active = cleanPresetName(pm.getSelectedPresetName());
+      }
+      if (!active && oai.preset_settings_openai && oai.preset_settings_openai !== 'gui') {
+        active = cleanPresetName(oai.preset_settings_openai);
+      }
+      if (!active && entries[0]) active = entries[0].name;
+
+      return { entries, active: active || 'Default', pm, sel, oai };
+    }
+
+    function activePresetLabel() {
+      return readPresetState(current()).active;
+    }
+
+    async function selectPresetByName(targetName) {
+      const x = current(),
+        st = readPresetState(x),
+        hit = st.entries.find((e) => e.name === targetName);
+      if (!hit) return;
+      if (st.oai) st.oai.bind_preset_to_connection = false;
+      const bindChk = native('bind_preset_to_connection');
+      if (bindChk) bindChk.checked = false;
+
+      if (typeof st.pm?.selectPreset === 'function') {
+        await st.pm.selectPreset(hit.value);
+      } else if (st.sel) {
+        triggerJqChange(st.sel, hit.value);
+      }
+      islUI.presetScrollTop = 0;
+      islUI.editingPromptId = '';
+      schedulePanel();
+    }
+
+    function resolvePromptBucket(oai, promptMgr, createIfMissing = false) {
+      if (!oai || typeof oai !== 'object') return null;
+      if (!Array.isArray(oai.prompts)) oai.prompts = [];
+      if (!Array.isArray(oai.prompt_order)) oai.prompt_order = [];
+      const list = oai.prompt_order;
+      const findId = (id) => {
+        const hits = list.filter((b) => b && String(b.character_id) === String(id));
+        return hits.find((b) => Array.isArray(b.order) && b.order.length > 0) || hits[0] || null;
+      };
+      const pmCharId = promptMgr?.activeCharacter?.id;
+      let bucket = (pmCharId != null && findId(pmCharId)) || findId(100001) || findId(100000) || list.find((b) => Array.isArray(b?.order) && b.order.length > 0) || list[0] || null;
+      if (!bucket && createIfMissing && oai.prompts.length) {
+        bucket = {
+          character_id: pmCharId ?? 100001,
+          order: oai.prompts.filter((p) => p?.identifier).map((p) => ({ identifier: p.identifier, enabled: p.enabled !== false })),
+        };
+        oai.prompt_order.push(bucket);
+      }
+      return bucket;
+    }
+
+    const MARKER_LABELS = {
+      charDescription: '角色描述 (Marker)',
+      charPersonality: '性格特征 (Marker)',
+      scenario: '场景背景 (Marker)',
+      personaDescription: '用户人设 (Marker)',
+      worldInfoBefore: '世界书 ↑角色前 (Marker)',
+      worldInfoAfter: '世界书 ↓角色后 (Marker)',
+      dialogueExamples: '对话示例 (Marker)',
+      chatHistory: '聊天历史记录 (Marker)',
+      main: '主系统提示词 (Main)',
+      nsfw: '辅助/NSFW 提示词',
+      jailbreak: '后置指令 (Post-History)',
+      enhanceDefinitions: '增强角色定义',
+    };
+
+    function estimateTokens(txt) {
+      const s = String(txt || '').trim();
+      if (!s) return 0;
+      let cjk = 0;
+      for (let i = 0; i < s.length; i++) if (s.charCodeAt(i) > 0x2e80) cjk++;
+      return Math.max(1, Math.round(cjk * 0.65 + (s.length - cjk) * 0.28));
+    }
+
+    function readMemoryPromptEntries(x) {
+      const st = readPresetState(x);
+      const pm = cachedOpenAiMod?.promptManager || x.c?.promptManager || null;
+      // Pick the richest oai object (handles TauriTavern split serviceSettings vs chatCompletionSettings!)
+      let oai = st.oai;
+      if ((!Array.isArray(oai?.prompts) || !oai.prompts.length) && Array.isArray(pm?.serviceSettings?.prompts) && pm.serviceSettings.prompts.length) {
+        oai = pm.serviceSettings;
+      }
+      if ((!Array.isArray(oai?.prompts) || !oai.prompts.length) && cachedOpenAiMod?.openai_settings && cachedOpenAiMod?.openai_setting_names) {
+        const idx = cachedOpenAiMod.openai_setting_names[st.active];
+        if (idx !== undefined && cachedOpenAiMod.openai_settings[idx]?.prompts?.length) {
+          oai = cachedOpenAiMod.openai_settings[idx];
+        }
+      }
+
+      const prompts = Array.isArray(oai?.prompts) ? oai.prompts : [];
+      const byId = new Map();
+      for (const p of prompts) if (p && typeof p.identifier === 'string') byId.set(p.identifier, p);
+
+      const bucket = resolvePromptBucket(oai, pm, false);
+      const orderArr = bucket?.order?.length
+        ? bucket.order
+        : prompts.filter((p) => p?.identifier).map((p) => ({ identifier: p.identifier, enabled: p.enabled !== false }));
+
+      const tokCounts = pm?.tokenHandler?.getCounts?.() || {};
+      const items = [];
+      let enabledCount = 0;
+
+      for (let i = 0; i < orderArr.length; i++) {
+        const ref = orderArr[i];
+        if (!ref?.identifier) continue;
+        const p = byId.get(ref.identifier);
+        if (!p) continue;
+        const enabled = Boolean(ref.enabled);
+        if (enabled) enabledCount++;
+        const isMarker = Boolean(p.marker);
+        const content = typeof p.content === 'string' ? p.content : '';
+        const rawTok = Number(tokCounts[p.identifier]);
+        const tok = Number.isFinite(rawTok) && rawTok > 0 ? rawTok : (isMarker ? 0 : estimateTokens(content));
+        const role = ['system', 'user', 'assistant'].includes(p.role) ? p.role : 'system';
+        items.push({
+          idx: items.length,
+          identifier: p.identifier,
+          name: String(p.name || MARKER_LABELS[p.identifier] || p.identifier),
+          enabled,
+          isMarker,
+          isSystem: Boolean(p.system_prompt) || Object.prototype.hasOwnProperty.call(MARKER_LABELS, p.identifier),
+          role,
+          roleShort: role === 'user' ? 'USER' : role === 'assistant' ? 'AI' : 'SYS',
+          pos: Number(p.injection_position) === 1 ? 1 : 0,
+          depth: Number.isFinite(Number(p.injection_depth)) ? Number(p.injection_depth) : 4,
+          content,
+          tok,
+        });
+      }
+
+      // Fallback to DOM #completion_prompt_manager_list ONLY if memory arrays were completely absent
+      if (!items.length) {
+        const listDom = native('completion_prompt_manager_list');
+        if (listDom) {
+          const rows = Array.from(listDom.querySelectorAll('li.completion_prompt_manager_prompt'));
+          rows.forEach((r, idx) => {
+            const tog = r.querySelector('.prompt-manager-toggle-action,.fa-toggle-on,.fa-toggle-off');
+            const on = !r.classList.contains('completion_prompt_manager_prompt_disabled') && !tog?.classList.contains('fa-toggle-off');
+            if (on) enabledCount++;
+            const cell = r.querySelector('.completion_prompt_manager_prompt_name');
+            items.push({
+              idx,
+              identifier: r.dataset.pmIdentifier || String(idx),
+              name: cell?.dataset.pmName || cell?.textContent?.trim() || '条目',
+              enabled: on,
+              isMarker: false,
+              isSystem: true,
+              role: 'system',
+              roleShort: 'SYS',
+              pos: 0,
+              depth: 4,
+              content: '',
+              tok: Number(r.querySelector('.prompt_manager_prompt_tokens')?.textContent?.trim()) || 0,
+              domToggle: tog,
+            });
+          });
+        }
+      }
+
+      // Read optional Prompt Groups (BaiBai presetPromptGroups or entryGrouping)
+      const groups = [];
+      const assigned = new Set();
+      const bb = oai?.extensions?.baibaiToolkit?.presetPromptGroups || pm?.serviceSettings?.extensions?.baibaiToolkit?.presetPromptGroups;
+      if (bb && Array.isArray(bb.groups) && bb.prompts && typeof bb.prompts === 'object') {
+        const gMap = new Map();
+        for (const g of bb.groups) {
+          if (g?.id && g?.name) gMap.set(String(g.id), { id: String(g.id), name: String(g.name), items: [] });
+        }
+        for (const it of items) {
+          const gid = String(bb.prompts[it.identifier]?.groupId ?? bb.prompts[it.identifier] ?? '');
+          if (gid && gMap.has(gid)) {
+            gMap.get(gid).items.push(it);
+            assigned.add(it.identifier);
+          }
+        }
+        for (const g of gMap.values()) if (g.items.length) groups.push(g);
+      }
+
+      return { oai, pm, items, enabledCount, groups, ungrouped: items.filter((it) => !assigned.has(it.identifier)) };
+    }
+
+    async function syncPromptMutation(changedId = '', structural = false) {
+      const x = current();
+      const mod = cachedOpenAiMod || (await primeOpenAiMod());
+      const pm = mod?.promptManager || x.c?.promptManager || null;
+      const oai = x.c?.chatCompletionSettings;
+      if (pm?.serviceSettings && oai && pm.serviceSettings !== oai) {
+        pm.serviceSettings.prompts = oai.prompts;
+        pm.serviceSettings.prompt_order = oai.prompt_order;
+      }
+      if (pm?.tokenHandler) {
+        try {
+          const counts = pm.tokenHandler.getCounts?.();
+          if (changedId && counts) counts[changedId] = null;
+          else pm.tokenHandler.resetCounts?.();
+        } catch (_) {}
+      }
+      if (pm && structural) {
+        try { pm.sanitizeServiceSettings?.(); } catch (_) {}
+      }
+      const isBaiBaiPatched = Boolean(pm?.renderPromptManagerListItems?.__baiBaiToolkitPresetVueListPatched);
+      if (pm && !isBaiBaiPatched && typeof pm.render === 'function') {
+        try { pm.render(false); } catch (_) {}
+      }
+      x.c?.saveSettingsDebounced?.();
+    }
+
+    /* --- 2) Native Connection Manager Profiles & API Engine (Images 2 & 3!) --- */
+    const API_SOURCES = [
+      { id: 'custom', fmt: 'openai_compat', label: '自定义 (兼容 OpenAI)', short: '兼容 OpenAI', modelField: 'custom_model', urlMode: 'custom_url', secretKey: 'api_key_custom' },
+      { id: 'custom', fmt: 'gemini_generate_content', label: '兼容 Gemini (TT)', short: '兼容 Gemini', modelField: 'custom_model', urlMode: 'custom_url', secretKey: 'api_key_custom' },
+      { id: 'custom', fmt: 'claude_messages', label: '兼容 Claude (TT)', short: '兼容 Claude', modelField: 'custom_model', urlMode: 'custom_url', secretKey: 'api_key_custom' },
+      { id: 'openrouter', fmt: '', label: 'OpenRouter', short: 'OpenRouter', modelField: 'openrouter_model', urlMode: 'none', secretKey: 'api_key_openrouter' },
+      { id: 'makersuite', fmt: '', label: 'Google AI Studio', short: 'AI Studio', modelField: 'google_model', urlMode: 'reverse_proxy', secretKey: 'api_key_makersuite' },
+      { id: 'vertexai', fmt: '', label: 'Google Vertex AI', short: 'Vertex AI', modelField: 'vertexai_model', urlMode: 'reverse_proxy', secretKey: 'api_key_vertexai' },
+      { id: 'claude', fmt: '', label: 'Claude (Anthropic)', short: 'Claude', modelField: 'claude_model', urlMode: 'reverse_proxy', secretKey: 'api_key_claude' },
+      { id: 'openai', fmt: '', label: 'OpenAI 官方', short: 'OpenAI', modelField: 'openai_model', urlMode: 'reverse_proxy', secretKey: 'api_key_openai' },
+      { id: 'deepseek', fmt: '', label: 'DeepSeek', short: 'DeepSeek', modelField: 'deepseek_model', urlMode: 'reverse_proxy', secretKey: 'api_key_deepseek' },
+      { id: 'siliconflow', fmt: '', label: '硅基流动 SiliconFlow', short: 'SiliconFlow', modelField: 'siliconflow_model', urlMode: 'none', secretKey: 'api_key_siliconflow' },
+      { id: 'xai', fmt: '', label: 'xAI Grok', short: 'Grok', modelField: 'xai_model', urlMode: 'reverse_proxy', secretKey: 'api_key_xai' },
+      { id: 'moonshot', fmt: '', label: '月之暗面 Kimi', short: 'Kimi', modelField: 'moonshot_model', urlMode: 'reverse_proxy', secretKey: 'api_key_moonshot' },
+    ];
+
+    const POST_PROC_OPTS = [
+      { id: '', label: '无后处理 (默认)' },
+      { id: 'merge', label: '合并同角色消息 (Merge)' },
+      { id: 'semi', label: '半严格交替 (Semi-strict)' },
+      { id: 'strict', label: '严格交替 (Strict)' },
+      { id: 'single', label: '单条用户消息 (Single)' },
+    ];
+
+    function getSourceSpec(src, fmt = '') {
+      if (src === 'custom' && fmt) {
+        const hit = API_SOURCES.find((s) => s.id === 'custom' && s.fmt === fmt);
+        if (hit) return hit;
+      }
+      return API_SOURCES.find((s) => s.id === src) || {
+        id: src || 'custom',
+        fmt: '',
+        label: src || '自定义',
+        short: src || '自定义',
+        modelField: (src || 'custom') + '_model',
+        urlMode: 'reverse_proxy',
+        secretKey: 'api_key_' + (src || 'custom'),
+      };
+    }
+
+    function readLiveApiState(x) {
+      const c = x.c || {};
+      const oai = c.chatCompletionSettings || {};
+      const rawSrc = String(oai.chat_completion_source || native('chat_completion_source')?.value || 'custom').trim();
+      let source = rawSrc, fmt = String(oai.custom_api_format || '').trim();
+      if (rawSrc.startsWith('custom_')) {
+        source = 'custom';
+        fmt = rawSrc.replace(/^custom_/, '');
+      }
+      if (source === 'custom' && !fmt) fmt = 'openai_compat';
+      const spec = getSourceSpec(source, fmt);
+
+      const url = spec.urlMode === 'custom_url'
+        ? String(oai.custom_url ?? native('custom_api_url_text')?.value ?? '').trim()
+        : spec.urlMode === 'reverse_proxy'
+          ? String(oai.reverse_proxy ?? native('openai_reverse_proxy')?.value ?? '').trim()
+          : '';
+
+      const model = String(
+        oai[spec.modelField] ||
+        (source === 'custom' ? native('custom_model_id')?.value : '') ||
+        d.querySelector(`#model_${source === 'makersuite' ? 'google' : source}_select`)?.value ||
+        '',
+      ).trim();
+
+      const postProc = String(oai.custom_prompt_post_processing ?? native('custom_prompt_post_processing')?.value ?? '').trim();
+
+      // Read Native Connection Manager Profiles & TauriTavern modelTargets!
+      const cm = c.extensionSettings?.connectionManager || {};
+      const rawProfiles = Array.isArray(cm.profiles) ? cm.profiles : [];
+      const rawTargets = Array.isArray(cm.modelTargets) ? cm.modelTargets : [];
+      const profiles = [];
+      const seenNames = new Set();
+
+      for (const p of rawProfiles) {
+        if (!p?.id || !p?.name) continue;
+        seenNames.add(p.name);
+        profiles.push({
+          kind: 'profile',
+          id: String(p.id),
+          selectVal: 'profile:' + p.id,
+          name: String(p.name),
+          api: String(p.api || 'custom'),
+          fmt: String(p['custom-api-format'] || ''),
+          url: String(p['api-url'] || ''),
+          model: String(p.model || ''),
+          secretId: String(p['secret-id'] || p.secretRef?.id || ''),
+          postProc: String(p['prompt-post-processing'] || ''),
+          raw: p,
+        });
+      }
+      for (const t of rawTargets) {
+        if (!t?.id || !t?.name || seenNames.has(t.name)) continue;
+        profiles.push({
+          kind: 'modelTarget',
+          id: String(t.id),
+          selectVal: 'modelTarget:' + t.id,
+          name: String(t.name),
+          api: String(t.api || 'custom'),
+          fmt: String(t['custom-api-format'] || ''),
+          url: String(t['api-url'] || ''),
+          model: String(t.model || ''),
+          secretId: String(t.secretRef?.id || ''),
+          postProc: '',
+          raw: t,
+        });
+      }
+      // Also check DOM #connection_profiles if any extra options exist
+      const cpSel = native('connection_profiles');
+      if (cpSel?.options?.length && !profiles.length) {
+        for (const o of Array.from(cpSel.options)) {
+          const nm = o.textContent.trim();
+          if (!o.value || !nm || /^<none>$/i.test(nm)) continue;
+          profiles.push({ kind: 'dom', id: o.value, selectVal: o.value, name: nm, api: source, fmt, url: '', model: '', secretId: '', postProc: '' });
+        }
+      }
+
+      const selId = cm.selectedItem?.id || cm.selectedProfile || cpSel?.value?.replace(/^(?:profile|modelTarget):/, '') || '';
+      const activeProfile =
+        profiles.find((p) => p.id === selId || p.selectVal === cpSel?.value) ||
+        profiles.find((p) => p.model === model && (!p.url || p.url === url)) ||
+        null;
+
+      // Check secret status from cachedSecretsMap
+      const secList = Array.isArray(cachedSecretsMap?.[spec.secretKey])
+        ? cachedSecretsMap[spec.secretKey]
+        : cachedSecretsMap?.[spec.secretKey]
+          ? [{ id: 'default', label: '已保存密钥', active: true }]
+          : [];
+      const activeSec = secList.find((s) => s?.active) || secList[0] || null;
+
+      return { source, fmt, spec, url, model, postProc, profiles, activeProfile, secList, activeSec, oai, cm };
+    }
+
+    async function applyNativeConnectionProfile(profId) {
+      const x = current(),
+        st = readLiveApiState(x);
+      if (!profId || profId === '__none__') {
+        if (st.cm) {
+          st.cm.selectedProfile = null;
+          st.cm.selectedItem = null;
+        }
+        const cpSel = native('connection_profiles');
+        if (cpSel) triggerJqChange(cpSel, '');
+        x.c?.saveSettingsDebounced?.();
+        schedulePanel();
+        return;
+      }
+
+      const p = st.profiles.find((it) => it.id === profId || it.selectVal === profId);
+      if (!p) return;
+
+      // 1. Trigger native #connection_profiles if mounted
+      const cpSel = native('connection_profiles');
+      let handledByDom = false;
+      if (cpSel?.options?.length) {
+        const opt = Array.from(cpSel.options).find((o) => o.value === p.selectVal || o.value === p.id || o.textContent.trim() === p.name);
+        if (opt) {
+          triggerJqChange(cpSel, opt.value);
+          handledByDom = true;
+        }
+      }
+
+      // 2. Always sync memory oai_settings & secret rotation so virtualized/unmounted drawers work 100%!
+      const mapEntry = x.c?.CONNECT_API_MAP?.[p.api];
+      const resolvedSrc = mapEntry?.source || (API_SOURCES.some((s) => s.id === p.api) ? p.api : 'custom');
+      const resolvedFmt = resolvedSrc === 'custom' ? (p.fmt || 'openai_compat') : '';
+      await writeLiveApiFields({
+        source: resolvedSrc,
+        fmt: resolvedFmt,
+        url: p.url || undefined,
+        model: p.model || undefined,
+        postProc: p.postProc !== '' ? p.postProc : undefined,
+        secretId: p.secretId || undefined,
+      }, !handledByDom);
+
+      if (st.cm) {
+        if (p.kind === 'modelTarget') st.cm.selectedItem = { kind: 'modelTarget', id: p.id };
+        else {
+          st.cm.selectedProfile = p.id;
+          st.cm.selectedItem = { kind: 'profile', id: p.id };
+        }
+      }
+      x.c?.saveSettingsDebounced?.();
+      pushIslandToast('mint', `已切换配置 · ${p.name}`, 2000);
+      schedulePanel();
+    }
+
+    async function writeLiveApiFields(patch = {}, triggerConnect = false) {
+      const x = current(),
+        oai = x.c?.chatCompletionSettings || {},
+        cur = readLiveApiState(x);
+      const nextSrc = patch.source ?? cur.source;
+      const nextFmt = nextSrc === 'custom' ? (patch.fmt ?? (cur.fmt || 'openai_compat')) : '';
+      const spec = getSourceSpec(nextSrc, nextFmt);
+
+      const mainSel = native('main_api');
+      if (mainSel && mainSel.value !== 'openai') triggerJqChange(mainSel, 'openai');
+
+      oai.chat_completion_source = nextSrc;
+      if (nextSrc === 'custom') oai.custom_api_format = nextFmt;
+
+      if (patch.url !== undefined) {
+        if (spec.urlMode === 'custom_url') {
+          oai.custom_url = patch.url;
+          const uEl = native('custom_api_url_text');
+          if (uEl) triggerJqChange(uEl, patch.url);
+        } else if (spec.urlMode === 'reverse_proxy') {
+          oai.reverse_proxy = patch.url;
+          const rEl = native('openai_reverse_proxy');
+          if (rEl) triggerJqChange(rEl, patch.url);
+        }
+      }
+
+      const srcSel = native('chat_completion_source');
+      if (srcSel) {
+        const variantVal = nextSrc === 'custom' && nextFmt !== 'openai_compat' ? `custom_${nextFmt}` : nextSrc;
+        const targetVal = Array.from(srcSel.options || []).some((o) => o.value === variantVal) ? variantVal : nextSrc;
+        if (srcSel.value !== targetVal) triggerJqChange(srcSel, targetVal);
+      }
+
+      if (patch.model !== undefined) {
+        oai[spec.modelField] = patch.model;
+        if (nextSrc === 'custom' && native('custom_model_id')) triggerJqChange(native('custom_model_id'), patch.model);
+        const mSel = d.querySelector(`#model_${nextSrc === 'makersuite' ? 'google' : nextSrc}_select`);
+        if (mSel && patch.model) {
+          if (!Array.from(mSel.options).some((o) => o.value === patch.model)) mSel.append(new w.Option(patch.model, patch.model));
+          triggerJqChange(mSel, patch.model);
+        }
+      }
+
+      if (patch.postProc !== undefined) {
+        oai.custom_prompt_post_processing = patch.postProc;
+        const ppEl = native('custom_prompt_post_processing');
+        if (ppEl) triggerJqChange(ppEl, patch.postProc);
+      }
+
+      if (patch.secretId && spec.secretKey && typeof w.fetch === 'function') {
+        try {
+          const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+          await w.fetch('/api/secrets/rotate', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ key: spec.secretKey, id: patch.secretId }),
+          });
+          await refreshSecretsMap();
+        } catch (_) {}
+      }
+
+      x.c?.saveSettingsDebounced?.();
+      if (triggerConnect) await testAndFetchModels(false);
+    }
+
+    async function saveOrCreateConnectionProfile(asNew = false, customName = '') {
+      const x = current(),
+        st = readLiveApiState(x);
+      if (!x.c) return;
+      x.c.extensionSettings ||= {};
+      const cm = (x.c.extensionSettings.connectionManager ||= { profiles: [], selectedProfile: null });
+      cm.profiles = Array.isArray(cm.profiles) ? cm.profiles : [];
+
+      const name = customName.trim() || (!asNew && st.activeProfile ? st.activeProfile.name : `${st.spec.short} · ${(st.model || '配置').slice(0, 16)}`);
+      const id = !asNew && st.activeProfile?.kind === 'profile' ? st.activeProfile.id : 'grid_cm_' + Date.now().toString(36);
+      const record = {
+        id,
+        mode: 'cc',
+        name,
+        api: st.source,
+        model: st.model,
+        ...(st.source === 'custom' ? { 'custom-api-format': st.fmt || 'openai_compat' } : {}),
+        ...(st.url ? { 'api-url': st.url } : {}),
+        ...(st.activeSec?.id && st.activeSec.id !== 'default' ? { 'secret-id': st.activeSec.id } : {}),
+        ...(st.postProc ? { 'prompt-post-processing': st.postProc } : {}),
+      };
+
+      const idx = cm.profiles.findIndex((p) => p && p.id === id);
+      if (idx >= 0) cm.profiles[idx] = { ...cm.profiles[idx], ...record };
+      else cm.profiles.unshift(record);
+      cm.selectedProfile = id;
+      cm.selectedItem = { kind: 'profile', id };
+
+      const cpSel = native('connection_profiles');
+      if (cpSel) {
+        const val = Array.from(cpSel.options).some((o) => o.value.startsWith('profile:')) ? 'profile:' + id : id;
+        let opt = Array.from(cpSel.options).find((o) => o.value === val || o.value === id);
+        if (!opt) {
+          opt = new w.Option(name, val);
+          cpSel.append(opt);
+        } else opt.textContent = name;
+        cpSel.value = opt.value;
+      }
+
+      x.c.saveSettingsDebounced?.();
+      pushIslandToast('mint', asNew ? `已新建配置 · ${name}` : `已更新配置 · ${name}`, 2100);
+      schedulePanel();
+    }
+
+    async function testAndFetchModels(openPicker = false) {
+      const x = current(),
+        st = readLiveApiState(x);
+      islUI.apiConnecting = true;
+      schedulePanel();
+
+      if (w.__gridMockModels) {
+        islUI.fetchedModels = w.__gridMockModels;
+        islUI.apiStatus = '已连接 · ' + (st.model || '就绪');
+        islUI.apiConnecting = false;
+        if (openPicker) openFloatMenu('api-models');
+        else pushIslandToast('mint', islUI.apiStatus, 2000);
+        schedulePanel();
+        return;
+      }
+
+      let models = [];
+      let ok = false;
+      if (typeof w.fetch === 'function') {
+        try {
+          const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+          const body = {
+            chat_completion_source: st.source,
+            reverse_proxy: st.spec.urlMode === 'reverse_proxy' ? st.url : '',
+            proxy_password: st.oai?.proxy_password || '',
+            ...(st.source === 'custom' ? { custom_url: st.url, custom_api_format: st.fmt || 'openai_compat' } : {}),
+            ...(st.activeSec?.id && st.activeSec.id !== 'default' ? { secret_id: st.activeSec.id } : {}),
+          };
+          const res = await w.fetch('/api/backends/chat-completions/status', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify(body),
+          });
+          if (res.ok) {
+            ok = true;
+            const data = await res.json().catch(() => ({}));
+            const arr = Array.isArray(data?.data) ? data.data : Array.isArray(data?.data?.data) ? data.data.data : [];
+            models = arr.map((m) => String(typeof m === 'string' ? m : m?.id || m?.name || '')).filter(Boolean);
+          }
+        } catch (_) {}
+      }
+      // Also sync native connect button if mounted
+      native('api_button_openai')?.click();
+
+      // Fallback to any options already in native model <select>
+      if (!models.length) {
+        const mSel = d.querySelector(`#model_${st.source === 'makersuite' ? 'google' : st.source}_select`);
+        if (mSel?.options?.length) {
+          models = Array.from(mSel.options).map((o) => o.value).filter((v) => v && v !== 'OR_Website');
+          if (models.length) ok = true;
+        }
+      }
+
+      islUI.apiConnecting = false;
+      if (models.length) islUI.fetchedModels = models;
+      islUI.apiStatus = ok ? `已连接 (${models.length || 1} 模型)` : '连接失败，请检查地址或密钥';
+      pushIslandToast(ok ? 'mint' : 'rose', islUI.apiStatus, 2400);
+      if (openPicker && islUI.fetchedModels.length) openFloatMenu('api-models');
+      schedulePanel();
+    }
+
+    /* =========================================================
+       2B. Resident Pill State & Character-Preset Auto-Sync
+       ========================================================= */
     const PAGE_LABELS = {
       'left-nav-panel': '预设',
       'rm_api_block': 'API',
@@ -2139,31 +2890,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
     }
 
-    const paths = {
-      chev: 'm6 9 6 6 6-6',
-      left: 'm15 18-6-6 6-6',
-      right: 'm9 6 6 6-6 6',
-      back: 'm14 5-7 7 7 7',
-      close: 'M6 6l12 12M18 6L6 18',
-      edit: 'm4 16.5 11.8-11.8a1.6 1.6 0 0 1 2.3 0l1.2 1.2a1.6 1.6 0 0 1 0 2.3L7.5 20H4zM13.5 6.5l4 4',
-      plus: 'M12 5v14M5 12h14',
-      check: 'm4.5 12.5 4.8 4.8L19.5 7',
-      refresh: 'M20 11a8 8 0 1 0 2 5.3M20 4v7h-7',
-      warn: 'M12 3 2 20h20zM12 9v5m0 3v.2',
-      info: 'M12 7v.5m0 4V17M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0',
-    };
-    const symbol = (key) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + (paths[key] || '') + '"/></svg>';
-    const native = (id) => d.getElementById(id);
-
-    /* =========================================================
-       2A. Resident Dynamic Island Multi-Size Status Engine
-       ========================================================= */
-    let typing = false,
-      doneInfo = null,
-      toastInfo = null,
-      lastSlotSig = '',
-      idleAltSlot = false;
-
     function resolveCharThumbUrl(c, avatarFile) {
       if (!avatarFile || avatarFile === 'none') return '';
       if (/^(?:https?:|data:|blob:|\/)/i.test(avatarFile)) return avatarFile;
@@ -2183,6 +2909,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       } catch (_) {}
       return '/User Avatars/' + encodeURIComponent(personaId);
     }
+
+    let typing = false,
+      doneInfo = null,
+      toastInfo = null,
+      lastSlotSig = '',
+      idleAltSlot = false,
+      lastSyncedBindToken = '';
 
     function renderIslandState(animate = true) {
       if (dead || !cfg.header) return;
@@ -2217,9 +2950,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         detail = doneInfo.floor + ' 楼  ·  ' + fmtNum(doneInfo.chars) + ' 字';
       } else if (idleAltSlot && x.key) {
         sizeMode = 'wide';
-        const pr = activePresetLabel();
         title = [st.floors + ' 楼', st.tokenText || st.wordsText].filter(Boolean).join(' · ');
-        detail = pr || clock;
+        detail = activePresetLabel() || clock;
       }
 
       island.dataset.state = stateName;
@@ -2256,239 +2988,95 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     /* =========================================================
-       2B. Self-Expanding All-In-Island Modules & st-mate Bridges
-       Modules: char (角色) | persona (人设) | preset (预设) | api (API) | world (世界书) | style (外观)
+       2C. All 7 Self-Sufficient Pages State & Floating Picker
        ========================================================= */
     const MODULES = [
-      { id: 'char', title: '角色', subs: 2 },
-      { id: 'persona', title: '人设', subs: 2 },
-      { id: 'preset', title: '预设', subs: 2 },
-      { id: 'api', title: 'API', subs: 2 },
-      { id: 'world', title: '世界书', subs: 2 },
-      { id: 'style', title: '外观', subs: 2 },
+      { id: 'api', title: 'API', tabs: ['连接', '配置库'] },
+      { id: 'preset', title: '预设', tabs: ['条目', '参数', '高级'] },
+      { id: 'char', title: '角色', tabs: ['速览', '设定', '角色库'] },
+      { id: 'persona', title: '人设', tabs: ['当前', '人设库'] },
+      { id: 'world', title: '世界书', tabs: ['条目', '书库'] },
+      { id: 'regex', title: '正则·QR', tabs: ['正则', '快回'] },
+      { id: 'style', title: '外观', tabs: ['界面', '记录'] },
     ];
     const decks = MODULES.map((m) => m.id);
 
     const islUI = {
-      sub: { char: 0, persona: 0, preset: 0, api: 0, world: 0, style: 0 },
-      deep: { char: false, persona: false, preset: false, api: false, world: false, style: false },
+      sub: { api: 0, preset: 0, char: 0, persona: 0, world: 0, regex: 0, style: 0 },
+      deep: { api: false, preset: false, char: false, persona: false, world: false, regex: false, style: false },
       stripOpen: false,
       slideDir: '',
-      lastRightMod: 'char',
-      // Character state
+      lastRightMod: 'persona',
+      floatMenu: '',
+      floatQuery: '',
+      fileCallback: null,
+      // API
+      apiConnecting: false,
+      apiStatus: '',
+      fetchedModels: [],
+      editingKeyOpen: false,
+      profileMenuId: '',
+      // Preset
+      onlyActiveEntries: false,
+      entryQuery: '',
+      collapsedGroups: {},
+      editingPromptId: '',
+      presetScrollTop: 0,
+      presetMoreOpen: false,
+      // Char
       greetIdx: 0,
       greetCharKey: '',
-      charPersonaPop: false,
       charEditField: 'description',
       charQuery: '',
       charFilter: 'all',
-      // Persona state
+      // Persona
       editingPersonaId: '',
-      personaPop: false,
       personaQuery: '',
-      // Preset state
-      onlyActiveEntries: false,
-      editingPromptId: '',
-      presetScrollTop: 0,
-      // API state
-      stationDraft: { name: '', source: 'custom', url: '', key: '', model: '' },
-      // Worldbook state
+      personaMenuId: '',
+      // Worldbook
       activeBookName: '',
       loadedBookName: '',
       loadedBookData: null,
       loadingBook: false,
       editingLoreUid: '',
       worldQuery: '',
+      // Regex & QR
+      regexScope: 'global',
+      editingRegexId: '',
+      // Records in Island
+      chatSessions: [],
+      chatSessionsToken: '',
+      chatQuery: '',
     };
 
     let watchPanel = null,
       panelFrame = 0,
-      releaseTimer = 0,
-      worldInfoModPromise = null,
-      cachedWorldInfoMod = null,
-      lastSyncedBindToken = '';
+      releaseTimer = 0;
 
-    /* --- Character <-> Preset Auto-Binding (st-mate feature) --- */
     function loadCharPresetBindings() {
       try {
-        const raw = JSON.parse(w.localStorage.getItem(CHAR_PRESET_BIND_KEY) || '{}');
-        return raw && typeof raw === 'object' ? raw : {};
+        const r = JSON.parse(w.localStorage.getItem(CHAR_PRESET_BIND_KEY) || '{}');
+        return r && typeof r === 'object' ? r : {};
       } catch (_) {
         return {};
       }
     }
-    function saveCharPresetBindings(map) {
-      try {
-        w.localStorage.setItem(CHAR_PRESET_BIND_KEY, JSON.stringify(map));
-      } catch (_) {}
+    function saveCharPresetBindings(m) {
+      try { w.localStorage.setItem(CHAR_PRESET_BIND_KEY, JSON.stringify(m)); } catch (_) {}
     }
-    function getBoundPresetForKey(entityKey) {
-      if (!entityKey) return '';
-      return String(loadCharPresetBindings()[entityKey] || '').trim();
-    }
-    function toggleBindCurrentPresetToChar() {
-      const x = current(),
-        pr = activePresetLabel();
-      if (!x.key || !pr) return;
-      const map = loadCharPresetBindings();
-      if (map[x.key] === pr) {
-        delete map[x.key];
-        saveCharPresetBindings(map);
-        pushIslandToast('lav', '已解除角色预设绑定', 2000);
-      } else {
-        map[x.key] = pr;
-        saveCharPresetBindings(map);
-        pushIslandToast('mint', `已绑定预设 · ${pr}`, 2200);
-      }
-      schedulePanel();
+    function getBoundPresetForKey(k) {
+      return k ? String(loadCharPresetBindings()[k] || '').trim() : '';
     }
     function syncBoundPresetForActiveChat(x) {
       if (!x.key || x.token === lastSyncedBindToken) return;
       lastSyncedBindToken = x.token;
       const target = getBoundPresetForKey(x.key);
-      if (!target) return;
-      const sel = native('settings_preset_openai');
-      if (!sel || !sel.options?.length) return;
-      const curLabel = activePresetLabel();
-      if (curLabel === target) return;
-      const idx = Array.from(sel.options).findIndex(
-        (o) => o.textContent.trim() === target || o.value === target,
-      );
-      if (idx >= 0 && sel.selectedIndex !== idx) {
-        sel.selectedIndex = idx;
-        sel.dispatchEvent(new w.Event('change', { bubbles: true }));
+      if (target && activePresetLabel() !== target) {
+        selectPresetByName(target);
       }
     }
 
-    /* --- Saved API Stations & /api/secrets Integration (st-mate feature) --- */
-    const SOURCE_META = {
-      custom: { label: '自定义 OpenAI', modelSel: '#model_custom_select', urlSel: '#custom_api_url_text', secretKey: 'api_key_custom', field: 'custom_model' },
-      openrouter: { label: 'OpenRouter', modelSel: '#model_openrouter_select', urlSel: '', secretKey: 'api_key_openrouter', field: 'openrouter_model' },
-      makersuite: { label: 'Google AI Studio', modelSel: '#model_google_select', urlSel: '#openai_reverse_proxy', secretKey: 'api_key_makersuite', field: 'google_model' },
-      vertexai: { label: 'Vertex AI', modelSel: '#model_vertexai_select', urlSel: '#openai_reverse_proxy', secretKey: 'api_key_vertexai', field: 'vertexai_model' },
-      claude: { label: 'Claude', modelSel: '#model_claude_select', urlSel: '#openai_reverse_proxy', secretKey: 'api_key_claude', field: 'claude_model' },
-      openai: { label: 'OpenAI', modelSel: '#model_openai_select', urlSel: '#openai_reverse_proxy', secretKey: 'api_key_openai', field: 'openai_model' },
-      deepseek: { label: 'DeepSeek', modelSel: '#model_deepseek_select', urlSel: '#openai_reverse_proxy', secretKey: 'api_key_deepseek', field: 'deepseek_model' },
-      siliconflow: { label: 'SiliconFlow', modelSel: '#model_siliconflow_select', urlSel: '', secretKey: 'api_key_siliconflow', field: 'siliconflow_model' },
-      xai: { label: 'xAI Grok', modelSel: '#model_xai_select', urlSel: '#openai_reverse_proxy', secretKey: 'api_key_xai', field: 'xai_model' },
-      moonshot: { label: 'Moonshot Kimi', modelSel: '#model_moonshot_select', urlSel: '#openai_reverse_proxy', secretKey: 'api_key_moonshot', field: 'moonshot_model' },
-    };
-
-    function readCurrentHostApi() {
-      const srcSel = native('chat_completion_source');
-      const source = srcSel?.value || 'custom';
-      const meta = SOURCE_META[source] || {
-        label: srcSel?.selectedOptions?.[0]?.textContent?.trim() || source,
-        modelSel: `select[id*="${source}"]`,
-        urlSel: '#openai_reverse_proxy',
-        secretKey: 'api_key_' + source,
-      };
-      let model = '';
-      if (source === 'custom' && native('custom_model_id')?.value?.trim()) {
-        model = native('custom_model_id').value.trim();
-      }
-      if (!model) {
-        const form = Array.from(apiPane?.querySelectorAll('#openai_api form[data-source]') || []).find((f) =>
-          f.dataset.source.split(',').map((v) => v.trim()).includes(source),
-        );
-        const mSel = (meta.modelSel && d.querySelector(meta.modelSel)) || form?.querySelector('select[id^=model_]:not([multiple]),select[id$=_model]:not([multiple])');
-        model = mSel?.value || mSel?.selectedOptions?.[0]?.textContent?.trim() || '';
-      }
-      const urlInp = meta.urlSel ? d.querySelector(meta.urlSel) : null;
-      const url = urlInp?.value?.trim() || '';
-      return { source, sourceLabel: meta.label, model, url };
-    }
-
-    function loadSavedStations() {
-      let list = [];
-      try {
-        const raw = JSON.parse(w.localStorage.getItem(API_STATIONS_KEY) || '[]');
-        if (Array.isArray(raw)) list = raw;
-      } catch (_) {}
-      // Auto-capture current connection if empty
-      if (!list.length) {
-        const cur = readCurrentHostApi();
-        if (cur.source || cur.model) {
-          list.push({
-            id: 'st_' + Date.now(),
-            name: cur.sourceLabel || '当前连接',
-            source: cur.source,
-            url: cur.url,
-            model: cur.model,
-            secretId: '',
-          });
-          saveStationsList(list);
-        }
-      }
-      return list;
-    }
-
-    function saveStationsList(list) {
-      try {
-        w.localStorage.setItem(API_STATIONS_KEY, JSON.stringify(list));
-      } catch (_) {}
-    }
-
-    async function applySavedStation(st) {
-      if (!st) return;
-      const x = current(),
-        oai = x.c?.chatCompletionSettings,
-        meta = SOURCE_META[st.source] || SOURCE_META.custom;
-
-      const mainSel = native('main_api');
-      if (mainSel && mainSel.value !== 'openai') {
-        mainSel.value = 'openai';
-        mainSel.dispatchEvent(new w.Event('change', { bubbles: true }));
-      }
-
-      if (meta.urlSel && st.url !== undefined) {
-        const uInp = d.querySelector(meta.urlSel);
-        if (uInp) {
-          uInp.value = st.url || '';
-          uInp.dispatchEvent(new w.Event('input', { bubbles: true }));
-        }
-      }
-
-      const srcSel = native('chat_completion_source');
-      if (srcSel && st.source && srcSel.value !== st.source) {
-        srcSel.value = st.source;
-        srcSel.dispatchEvent(new w.Event('change', { bubbles: true }));
-      }
-
-      if (st.model) {
-        if (oai && meta.field) oai[meta.field] = st.model;
-        if (st.source === 'custom' && native('custom_model_id')) {
-          const cInp = native('custom_model_id');
-          cInp.value = st.model;
-          cInp.dispatchEvent(new w.Event('input', { bubbles: true }));
-        }
-        const mSel = meta.modelSel ? d.querySelector(meta.modelSel) : null;
-        if (mSel) {
-          if (!Array.from(mSel.options).some((o) => o.value === st.model)) {
-            mSel.append(new w.Option(st.model, st.model));
-          }
-          mSel.value = st.model;
-          mSel.dispatchEvent(new w.Event('change', { bubbles: true }));
-        }
-      }
-
-      if (st.secretId && meta.secretKey && typeof w.fetch === 'function') {
-        try {
-          const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-          await w.fetch('/api/secrets/rotate', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ key: meta.secretKey, id: st.secretId }),
-          });
-        } catch (_) {}
-      }
-
-      native('api_button_openai')?.click();
-      pushIslandToast('mint', `已切换 · ${st.name}`, 2200);
-      schedulePanel();
-    }
-
-    /* --- Persona Reader & Multi-Remark Manager (st-mate + native ST) --- */
+    /* --- Persona & Character Helpers --- */
     function readPersonasState(x) {
       const pu = x.c?.powerUserSettings || w.power_user || {};
       const personas = pu.personas && typeof pu.personas === 'object' ? pu.personas : {};
@@ -2501,16 +3089,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       for (const node of d.querySelectorAll('#user_avatar_block .avatar-container[data-avatar-id]')) {
         ids.add(node.getAttribute('data-avatar-id'));
       }
-
       const list = [];
       for (const id of ids) {
         if (!id) continue;
         const rec = descs[id] || {};
-        const domName = d.querySelector(`#user_avatar_block .avatar-container[data-avatar-id="${CSS.escape(id)}"] .ch_name`)?.textContent?.trim();
-        const name = String(personas[id] || domName || x.user || id.replace(/\.[^.]+$/, '')).trim();
+        const name = String(personas[id] || x.user || id.replace(/\.[^.]+$/, '')).trim();
         const title = String(rec.title || '').trim();
-        const description = id === activeId && native('persona_description')
-          ? String(native('persona_description').value ?? rec.description ?? '')
+        const description = id === activeId && native('persona_description')?.value
+          ? String(native('persona_description').value)
           : String(rec.description ?? '');
         const conns = Array.isArray(rec.connections) ? rec.connections : [];
         const boundToChar = Boolean(charAvatar && conns.some((c) => c?.type === 'character' && c.id === charAvatar));
@@ -2519,23 +3105,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           name,
           title,
           description,
-          position: rec.position ?? 0,
+          position: Number(rec.position ?? 0),
+          depth: Number(rec.depth ?? 2),
           boundToChar,
+          isDefault: pu.default_persona === id,
           active: id === activeId,
           thumb: resolvePersonaThumbUrl(x.c, id),
         });
       }
       if (!list.length) {
-        list.push({
-          id: activeId || 'default.png',
-          name: x.user || '我',
-          title: '',
-          description: native('persona_description')?.value || '',
-          position: 0,
-          boundToChar: false,
-          active: true,
-          thumb: '',
-        });
+        list.push({ id: activeId || 'default.png', name: x.user || '我', title: '', description: '', position: 0, depth: 2, boundToChar: false, isDefault: true, active: true, thumb: '' });
       }
       return { list, activeId: activeId || list[0].id, pu };
     }
@@ -2543,37 +3122,33 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function selectPersonaById(id) {
       if (!id) return;
       const tile = d.querySelector(`#user_avatar_block .avatar-container[data-avatar-id="${CSS.escape(id)}"]`);
-      if (tile) {
-        tile.click();
-      } else {
-        const x = current(),
-          pu = x.c?.powerUserSettings;
-        if (pu) {
-          pu.user_avatar = id;
-          if (pu.personas?.[id]) x.c.name1 = pu.personas[id];
-          x.c?.saveSettingsDebounced?.();
+      if (tile) tile.click();
+      const x = current(), pu = x.c?.powerUserSettings;
+      if (pu) {
+        pu.user_avatar = id;
+        x.c.user_avatar = id;
+        if (pu.personas?.[id]) x.c.name1 = pu.personas[id];
+        const desc = pu.persona_descriptions?.[id]?.description;
+        if (typeof desc === 'string' && native('persona_description')) {
+          native('persona_description').value = desc;
+          native('persona_description').dispatchEvent(new w.Event('input', { bubbles: true }));
         }
+        x.c?.saveSettingsDebounced?.();
       }
       islUI.editingPersonaId = id;
-      w.setTimeout(() => {
-        refreshBar(false);
-        schedulePanel();
-      }, 40);
+      refreshBar(false);
+      schedulePanel();
     }
 
     function toggleBindPersonaToCurrentChar(personaId) {
-      const x = current(),
-        pu = x.c?.powerUserSettings,
-        charAvatar = String(x.subject?.avatar || '').trim();
+      const x = current(), pu = x.c?.powerUserSettings, charAvatar = String(x.subject?.avatar || '').trim();
       if (!pu || !charAvatar || !personaId) return;
       pu.persona_descriptions ||= {};
       const rec = (pu.persona_descriptions[personaId] ||= { description: '', position: 0, connections: [] });
       rec.connections = Array.isArray(rec.connections) ? rec.connections : [];
       const idx = rec.connections.findIndex((c) => c?.type === 'character' && c.id === charAvatar);
-      if (idx >= 0) {
-        rec.connections.splice(idx, 1);
-      } else {
-        // Remove char binding from other personas first
+      if (idx >= 0) rec.connections.splice(idx, 1);
+      else {
         for (const other of Object.values(pu.persona_descriptions)) {
           if (Array.isArray(other?.connections)) {
             other.connections = other.connections.filter((c) => !(c?.type === 'character' && c.id === charAvatar));
@@ -2585,29 +3160,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       schedulePanel();
     }
 
-    /* --- Character Greetings, V1+V2 Safe Save & Bookshelf Reader (st-mate feature) --- */
     function readCharProfile(x) {
       const ch = x.subject;
       if (!ch || x.group) {
-        return {
-          valid: false,
-          isGroup: x.group,
-          name: x.name,
-          avatar: '',
-          thumb: '',
-          bio: x.group ? '群聊会话' : '未选择角色',
-          description: '',
-          personality: '',
-          world: '',
-          greetings: [],
-        };
+        return { valid: false, isGroup: x.group, name: x.name, avatar: '', thumb: '', bio: x.group ? '群聊会话' : '未选择角色', description: '', personality: '', scenario: '', systemPrompt: '', world: '', greetings: [''] };
       }
       const data = ch.data && typeof ch.data === 'object' ? ch.data : {};
       const firstMes = String(ch.first_mes ?? data.first_mes ?? '');
       const alts = Array.isArray(data.alternate_greetings) ? data.alternate_greetings.map((g) => String(g ?? '')) : [];
-      const greetings = [firstMes, ...alts].filter((g, idx) => idx === 0 || g.trim().length > 0);
+      const greetings = [firstMes, ...alts];
       const rawNote = String(data.creator_notes || ch.creatorcomment || ch.personality || data.personality || ch.description || data.description || '').trim();
-      const firstLine = rawNote.split(/\r?\n/).find((l) => l.trim()) || '点击右上编辑角色设定与绑定';
+      const firstLine = rawNote.split(/\r?\n/).find((l) => l.trim()) || '暂无简介';
       return {
         valid: true,
         chid: x.c.characterId,
@@ -2618,69 +3181,27 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         bio: firstLine.replace(/^\s*[#>*\-]+\s*/, '').slice(0, 72),
         description: String(ch.description ?? data.description ?? ''),
         personality: String(ch.personality ?? data.personality ?? ''),
+        scenario: String(ch.scenario ?? data.scenario ?? ''),
+        systemPrompt: String(data.system_prompt ?? ''),
         firstMes,
         alts,
-        greetings: greetings.length ? greetings : ['（暂无开场白）'],
+        greetings,
         world: String(data.extensions?.world || '').trim(),
       };
     }
 
-    function formatGreetingPreview(raw, charName, userName) {
-      return String(raw || '')
-        .replace(/\{\{char\}\}/gi, charName || '角色')
-        .replace(/\{\{user\}\}/gi, userName || '你')
-        .replace(/<[^>]+>/g, '')
-        .trim();
-    }
-
-    async function switchCharacterGreeting(deltaOrIdx, absolute = false) {
-      const x = current(),
-        prof = readCharProfile(x);
-      if (!prof.valid || !prof.greetings.length) return;
-      if (islUI.greetCharKey !== x.key) {
-        islUI.greetCharKey = x.key;
-        const chat0 = x.c.chat?.[0];
-        islUI.greetIdx = Number.isInteger(chat0?.swipe_id) ? clamp(chat0.swipe_id, 0, prof.greetings.length - 1) : 0;
-      }
-      const total = prof.greetings.length;
-      islUI.greetIdx = absolute
-        ? clamp(deltaOrIdx, 0, total - 1)
-        : (islUI.greetIdx + deltaOrIdx + total) % total;
-
-      // Live replace Floor #1 when chat is right at the opening floor!
-      const chat = x.c.chat;
-      if (Array.isArray(chat) && chat.length === 1 && chat[0] && !chat[0].is_user) {
-        const chosen = formatGreetingPreview(prof.greetings[islUI.greetIdx], prof.name, x.user) || prof.greetings[islUI.greetIdx];
-        chat[0].swipes = prof.greetings.slice();
-        chat[0].swipe_id = islUI.greetIdx;
-        chat[0].mes = chosen;
-        try {
-          if (typeof x.c.updateMessageBlock === 'function') {
-            x.c.updateMessageBlock(0, chat[0]);
-          } else {
-            const domMes = d.querySelector('#chat .mes[mesid="0"] .mes_text');
-            if (domMes) domMes.textContent = chosen;
-          }
-          await x.c.saveChatConditional?.();
-        } catch (_) {}
-      }
-      schedulePanel();
-    }
-
     async function saveCharacterEdits(patch) {
-      const x = current(),
-        prof = readCharProfile(x),
-        ch = prof.charObj;
+      const x = current(), prof = readCharProfile(x), ch = prof.charObj;
       if (!prof.valid || !ch) return;
-      if (ch.shallow) {
-        pushIslandToast('apricot', '角色数据尚在加载，请稍后再试', 2400);
-        return;
-      }
+      if (ch.shallow) return pushIslandToast('apricot', '角色数据尚在加载中', 2200);
       const data = ch.data && typeof ch.data === 'object' ? ch.data : {};
       const nextName = patch.name !== undefined ? (String(patch.name).trim() || prof.name) : prof.name;
       const nextDesc = patch.description !== undefined ? String(patch.description) : prof.description;
       const nextPers = patch.personality !== undefined ? String(patch.personality) : prof.personality;
+      const nextScen = patch.scenario !== undefined ? String(patch.scenario) : prof.scenario;
+      const nextSys = patch.system_prompt !== undefined ? String(patch.system_prompt) : prof.systemPrompt;
       const nextFirst = patch.first_mes !== undefined ? String(patch.first_mes) : prof.firstMes;
+      const nextAlts = patch.alternate_greetings !== undefined ? patch.alternate_greetings : prof.alts;
       const nextWorld = patch.world !== undefined ? String(patch.world).trim() : prof.world;
 
       const payload = {
@@ -2688,7 +3209,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         name: nextName,
         description: nextDesc,
         personality: nextPers,
-        scenario: String(ch.scenario ?? data.scenario ?? ''),
+        scenario: nextScen,
         first_mes: nextFirst,
         mes_example: String(ch.mes_example ?? data.mes_example ?? ''),
         creatorcomment: String(data.creator_notes ?? ch.creatorcomment ?? ''),
@@ -2697,31 +3218,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           name: nextName,
           description: nextDesc,
           personality: nextPers,
+          scenario: nextScen,
+          system_prompt: nextSys,
           first_mes: nextFirst,
-          extensions: {
-            ...(data.extensions || {}),
-            world: nextWorld,
-          },
+          alternate_greetings: nextAlts,
+          extensions: { ...(data.extensions || {}), world: nextWorld },
         },
       };
 
-      ch.name = nextName;
-      ch.description = nextDesc;
-      ch.personality = nextPers;
-      ch.first_mes = nextFirst;
-      ch.data = payload.data;
-
+      Object.assign(ch, { name: nextName, description: nextDesc, personality: nextPers, scenario: nextScen, first_mes: nextFirst, data: payload.data });
       if (typeof w.fetch === 'function' && prof.avatar) {
         try {
           const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-          await w.fetch('/api/characters/merge-attributes', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(payload),
-          });
+          await w.fetch('/api/characters/merge-attributes', { method: 'POST', headers, body: JSON.stringify(payload) });
         } catch (_) {}
       }
-      pushIslandToast('mint', '已保存角色设定', 2000);
+      pushIslandToast('mint', '已保存角色设定', 1900);
       refreshBar(false);
       schedulePanel();
     }
@@ -2732,11 +3244,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const favMap = bs.favorites && typeof bs.favorites === 'object' ? bs.favorites : {};
       const folders = Array.isArray(bs.organizer?.folders) ? bs.organizer.folders : [];
       const assigns = bs.organizer?.assignments && typeof bs.organizer.assignments === 'object' ? bs.organizer.assignments : {};
-
       const items = chars.map((ch, idx) => {
         if (!ch) return null;
         const av = String(ch.avatar || '');
-        const fav = Boolean(ch.fav || ch.data?.extensions?.fav || favMap[av] || favMap['char:' + av]);
         return {
           chid: idx,
           avatar: av,
@@ -2744,49 +3254,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           thumb: resolveCharThumbUrl(x.c, av),
           lastChat: Number(ch.date_last_chat || 0),
           added: Number(ch.date_added || 0),
-          fav,
+          fav: Boolean(ch.fav || ch.data?.extensions?.fav || favMap[av] || favMap['char:' + av]),
           folderId: assigns[av] || assigns['char:' + av] || '',
           active: !x.group && String(x.c.characterId) === String(idx),
         };
       }).filter(Boolean);
-
       const recent = items.slice().sort((a, b) => Number(b.active) - Number(a.active) || b.lastChat - a.lastChat || b.added - a.added);
       return { items, recent, folders };
     }
 
-    function toggleCharFavorite(avatarFile, chid) {
-      const x = current();
-      if (!x.c) return;
-      x.c.extensionSettings ||= {};
-      const bs = (x.c.extensionSettings.jingdu_bookshelf ||= { favorites: {}, pinned: [], organizer: { folders: [], assignments: {} } });
-      bs.favorites ||= {};
-      const cur = Boolean(bs.favorites[avatarFile]);
-      if (cur) delete bs.favorites[avatarFile];
-      else bs.favorites[avatarFile] = true;
-      const ch = x.c.characters?.[chid];
-      if (ch) ch.fav = !cur;
-      x.c.saveSettingsDebounced?.();
-      schedulePanel();
-    }
-
-    /* --- Worldbook Direct Module Loader & Editor (st-mate feature) --- */
-    async function getWorldInfoModule() {
-      if (cachedWorldInfoMod) return cachedWorldInfoMod;
-      if (w.__gridMockWorldInfo) return (cachedWorldInfoMod = w.__gridMockWorldInfo);
-      worldInfoModPromise ||= import('/scripts/world-info.js')
-        .then((m) => (cachedWorldInfoMod = m || null))
-        .catch(() => (worldInfoModPromise = null));
-      return worldInfoModPromise;
-    }
-
+    /* --- Worldbook Helpers --- */
     function listWorldBookNames(x) {
       const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
       if (Array.isArray(mod?.world_names) && mod.world_names.length) return mod.world_names.slice();
-      const sel = native('world_info') || native('character_world');
+      const sel = native('world_info') || native('world_editor_select');
       if (sel?.options?.length) {
-        return Array.from(sel.options)
-          .map((o) => o.textContent.trim())
-          .filter((n) => n && !/^[-—\s]*none/i.test(n) && n !== '未选择');
+        return Array.from(sel.options).map((o) => o.textContent.trim()).filter((n) => n && !/^[-—\s]*none/i.test(n));
       }
       const prof = readCharProfile(x);
       return prof.world ? [prof.world] : [];
@@ -2796,30 +3279,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
       if (Array.isArray(mod?.selected_world_info)) return mod.selected_world_info.slice();
       const sel = native('world_info');
-      if (!sel) return [];
-      return Array.from(sel.selectedOptions || []).map((o) => o.textContent.trim()).filter(Boolean);
+      return sel ? Array.from(sel.selectedOptions || []).map((o) => o.textContent.trim()).filter(Boolean) : [];
     }
 
     async function ensureWorldBookLoaded(bookName) {
-      if (!bookName) {
-        islUI.loadedBookName = '';
-        islUI.loadedBookData = null;
-        return null;
-      }
+      if (!bookName) return (islUI.loadedBookName = '', islUI.loadedBookData = null);
       if (islUI.loadedBookName === bookName && islUI.loadedBookData) return islUI.loadedBookData;
       islUI.loadingBook = true;
-      const mod = await getWorldInfoModule();
+      const mod = await primeWorldInfoMod();
       let data = null;
       try {
-        if (typeof mod?.loadWorldInfo === 'function') {
-          data = await mod.loadWorldInfo(bookName);
-        } else if (typeof w.fetch === 'function') {
+        if (typeof mod?.loadWorldInfo === 'function') data = await mod.loadWorldInfo(bookName);
+        else if (typeof w.fetch === 'function') {
           const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-          const res = await w.fetch('/api/worldinfo/get', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ name: bookName }),
-          });
+          const res = await w.fetch('/api/worldinfo/get', { method: 'POST', headers, body: JSON.stringify({ name: bookName }) });
           if (res.ok) data = await res.json();
         }
       } catch (_) {}
@@ -2833,26 +3306,174 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     async function persistLoadedWorldBook() {
-      const name = islUI.loadedBookName,
-        data = islUI.loadedBookData;
+      const name = islUI.loadedBookName, data = islUI.loadedBookData;
       if (!name || !data) return;
-      const mod = await getWorldInfoModule();
+      const mod = await primeWorldInfoMod();
       try {
-        if (typeof mod?.saveWorldInfo === 'function') {
-          await mod.saveWorldInfo(name, data, true);
-        } else if (typeof w.fetch === 'function') {
+        if (typeof mod?.saveWorldInfo === 'function') await mod.saveWorldInfo(name, data, true);
+        else if (typeof w.fetch === 'function') {
           const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-          await w.fetch('/api/worldinfo/edit', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ name, data }),
-          });
+          await w.fetch('/api/worldinfo/edit', { method: 'POST', headers, body: JSON.stringify({ name, data }) });
         }
       } catch (_) {}
     }
 
+    /* --- Download & File Import Helpers (Zero Native Button Dependency!) --- */
+    function downloadJsonFile(filename, obj) {
+      const blob = new w.Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+      const url = w.URL.createObjectURL(blob);
+      const a = d.createElement('a');
+      a.href = url;
+      a.download = filename;
+      d.body.appendChild(a);
+      a.click();
+      a.remove();
+      w.setTimeout(() => w.URL.revokeObjectURL(url), 1500);
+    }
+
+    function promptFileUpload(accept, cb) {
+      const inp = $('#isl-file-inp');
+      if (!inp) return;
+      inp.value = '';
+      inp.accept = accept;
+      islUI.fileCallback = cb;
+      inp.click();
+    }
+
     /* =========================================================
-       2C. Dynamic Height Measurement & Island Lifecycle
+       2D. Image 7 Floating Rounded White Dropdown Menu Engine
+       ========================================================= */
+    function openFloatMenu(kind) {
+      islUI.floatMenu = islUI.floatMenu === kind ? '' : kind;
+      islUI.floatQuery = '';
+      refreshPanel();
+    }
+
+    function renderFloatMenu(x) {
+      const box = $('#isl-float-menu');
+      if (!islUI.floatMenu) {
+        box.hidden = true;
+        box.replaceChildren();
+        return;
+      }
+      let title = '', items = [];
+      const kind = islUI.floatMenu;
+
+      if (kind === 'api-profiles') {
+        const st = readLiveApiState(x);
+        title = 'API 连接配置';
+        items.push({ act: 'pick-cm', val: '__none__', title: '<None> · 不绑定配置', sub: '直接手动调整下方来源与模型', active: !st.activeProfile });
+        for (const p of st.profiles) {
+          items.push({
+            act: 'pick-cm',
+            val: p.id,
+            title: p.name,
+            sub: [p.model, p.url].filter(Boolean).join(' · ') || p.api,
+            active: st.activeProfile?.id === p.id,
+          });
+        }
+      } else if (kind === 'api-sources') {
+        const st = readLiveApiState(x);
+        title = '聊天补全来源';
+        for (const s of API_SOURCES) {
+          items.push({
+            act: 'pick-src',
+            val: s.id + '|' + s.fmt,
+            title: s.label,
+            sub: s.urlMode === 'custom_url' ? '自定义端点 URL' : s.urlMode === 'reverse_proxy' ? '官方直连或反代' : '官方平台直连',
+            active: st.source === s.id && (s.id !== 'custom' || (st.fmt || 'openai_compat') === s.fmt),
+          });
+        }
+      } else if (kind === 'api-models') {
+        const st = readLiveApiState(x);
+        title = '可用模型';
+        const pool = islUI.fetchedModels.length ? islUI.fetchedModels : (st.model ? [st.model] : []);
+        for (const m of pool) {
+          items.push({ act: 'pick-model', val: m, title: m, sub: '', active: m === st.model });
+        }
+      } else if (kind === 'api-postproc') {
+        const st = readLiveApiState(x);
+        title = '提示词后处理';
+        for (const p of POST_PROC_OPTS) {
+          items.push({ act: 'pick-pp', val: p.id, title: p.label, sub: '', active: st.postProc === p.id });
+        }
+      } else if (kind === 'api-secrets') {
+        const st = readLiveApiState(x);
+        title = '切换已存密钥';
+        for (const s of st.secList) {
+          items.push({ act: 'pick-sec', val: s.id, title: s.label || s.id, sub: s.value || '', active: Boolean(s.active) });
+        }
+      } else if (kind === 'presets') {
+        const st = readPresetState(x);
+        title = '选择预设';
+        for (const e of st.entries) {
+          items.push({ act: 'pick-preset', val: e.name, title: e.name, sub: '', active: e.name === st.active });
+        }
+      } else if (kind === 'personas' || kind === 'char-persona') {
+        const pState = readPersonasState(x);
+        title = kind === 'char-persona' ? '切换或绑定用户人设' : '切换用户人设';
+        for (const p of pState.list) {
+          items.push({
+            act: 'pick-persona',
+            val: p.id,
+            title: p.name + (p.title ? ` (${p.title})` : ''),
+            sub: p.description.replace(/\s+/g, ' ').slice(0, 38) || '无描述',
+            active: p.active,
+            extraBind: kind === 'char-persona' ? { id: p.id, bound: p.boundToChar } : null,
+          });
+        }
+      } else if (kind === 'worldbooks' || kind === 'char-world') {
+        const books = listWorldBookNames(x);
+        const prof = readCharProfile(x);
+        title = kind === 'char-world' ? '绑定角色主世界书' : '选择世界书';
+        if (kind === 'char-world') {
+          items.push({ act: 'bind-char-wb', val: '', title: '未绑定', sub: '', active: !prof.world });
+        }
+        for (const b of books) {
+          items.push({
+            act: kind === 'char-world' ? 'bind-char-wb' : 'pick-wbook',
+            val: b,
+            title: b,
+            sub: prof.world === b ? '当前角色主书' : '',
+            active: kind === 'char-world' ? prof.world === b : (islUI.activeBookName || prof.world) === b,
+          });
+        }
+      } else if (kind === 'char-preset') {
+        const st = readPresetState(x);
+        const bound = getBoundPresetForKey(x.key);
+        title = '绑定角色专属预设';
+        items.push({ act: 'bind-char-pr', val: '', title: '跟随全局预设', sub: '', active: !bound });
+        for (const e of st.entries) {
+          items.push({ act: 'bind-char-pr', val: e.name, title: e.name, sub: '', active: bound === e.name });
+        }
+      }
+
+      const q = islUI.floatQuery.trim().toLowerCase();
+      const filtered = q ? items.filter((it) => `${it.title} ${it.sub}`.toLowerCase().includes(q)) : items;
+
+      box.hidden = false;
+      box.innerHTML = `
+        <div class="fm-head">
+          <strong>${escHtml(title)}</strong>
+          <button type="button" class="isl-icon-btn" style="width:24px;height:24px" data-act="close-fm">${symbol('close')}</button>
+        </div>
+        ${items.length > 5 ? `<input id="isl-fm-q" class="fm-search" type="search" value="${escHtml(islUI.floatQuery)}" placeholder="搜索..." />` : ''}
+        <div class="fm-list">
+          ${filtered.map((it) => `
+            <div class="fm-item ${it.active ? 'active' : ''}">
+              <button type="button" class="fm-item-main" data-fm-act="${it.act}" data-fm-val="${escHtml(it.val)}">
+                <span class="fm-item-title">${it.active ? '✓ ' : ''}${escHtml(it.title)}</span>
+                ${it.sub ? `<span class="fm-item-sub">${escHtml(it.sub)}</span>` : ''}
+              </button>
+              ${it.extraBind ? `<button type="button" class="entry-badge ${it.extraBind.bound ? 'mint' : ''}" data-bind-p-char="${escHtml(it.extraBind.id)}">${it.extraBind.bound ? '已绑角色' : '绑角色'}</button>` : ''}
+            </div>
+          `).join('') || '<div style="padding:14px;text-align:center;color:var(--isl-sub);font-size:12px">无匹配项</div>'}
+        </div>
+      `;
+    }
+
+    /* =========================================================
+       2E. Dynamic Height Sync & Island Open/Close Lifecycle
        ========================================================= */
     function measureAndSyncIslandHeight() {
       if (!openMenu) {
@@ -2860,10 +3481,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
       const surf = $('#surface');
-      const naturalH = surf.offsetHeight || surf.scrollHeight;
-      const maxH = Math.min(w.innerHeight * 0.83, 672);
-      const targetH = Math.max(200, Math.min(Math.ceil(naturalH), Math.floor(maxH)));
-      island.style.setProperty('--isl-open-h', targetH + 'px');
+      const fm = $('#isl-float-menu');
+      let h = surf.offsetHeight || surf.scrollHeight;
+      if (!fm.hidden) {
+        const fmBottom = 29 + fm.offsetTop + fm.offsetHeight + 14;
+        if (fmBottom > h) h = fmBottom;
+      }
+      const maxH = Math.min(w.innerHeight * 0.86, 696);
+      island.style.setProperty('--isl-open-h', Math.max(210, Math.min(Math.ceil(h), Math.floor(maxH))) + 'px');
     }
 
     function schedulePanel() {
@@ -2886,15 +3511,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       panelFrame = 0;
 
       if (openMenu === next && forcedSub === null) return;
-      const prevMenu = openMenu;
       openMenu = next;
+      islUI.floatMenu = '';
       if (next && forcedSub !== null) islUI.sub[next] = forcedSub;
       if (dir) islUI.slideDir = dir;
-      if (next && next !== prevMenu) {
-        islUI.charPersonaPop = false;
-        islUI.personaPop = false;
-        if (next === 'char' || next === 'persona') islUI.lastRightMod = next;
-      }
 
       host.toggleAttribute('choosing', !!next);
       root.toggleAttribute('data-grid-deck', !!next);
@@ -2907,97 +3527,416 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         islUI.stripOpen = false;
         delete island.dataset.open;
         island.style.removeProperty('--isl-open-h');
-        releaseTimer = w.setTimeout(() => {
-          $('#isl-stage').replaceChildren();
-        }, quiet() ? 0 : 320);
+        releaseTimer = w.setTimeout(() => $('#isl-stage').replaceChildren(), quiet() ? 0 : 300);
         renderIslandState(false);
         return;
       }
 
       island.dataset.open = next;
-      refreshPanel();
+      // Prime underlying ST modules asynchronously so unmounted drawers still load 100% of data!
+      if (next === 'preset') primeOpenAiMod().then(() => openMenu === 'preset' && schedulePanel());
+      if (next === 'api') refreshSecretsMap().then(() => openMenu === 'api' && schedulePanel());
+      if (next === 'world') primeWorldInfoMod().then(() => openMenu === 'world' && schedulePanel());
+      if (next === 'style' && islUI.sub.style === 1) loadIslandChatSessions();
 
-      if (next === 'preset' || next === 'api') {
-        const target = next === 'preset' ? preset : apiPane;
-        if (target && watchPanel) {
-          watchPanel.observe(target, {
-            subtree: true,
-            childList: true,
-            characterData: true,
-            attributes: true,
-            attributeFilter: ['disabled', 'selected', 'class', 'aria-checked'],
-          });
-        }
-      }
+      refreshPanel();
     }
 
     /* =========================================================
-       2D. Render All 6 Minimalist Self-Expanding Modules
+       2F. Render All 7 Unified Self-Sufficient Pages
        ========================================================= */
     function refreshPanel() {
       if (!openMenu) return;
+      const x = current();
       const modMeta = MODULES.find((m) => m.id === openMenu) || MODULES[0];
-      const sub = islUI.sub[openMenu] || 0;
+      const sub = clamp(islUI.sub[openMenu] || 0, 0, modMeta.tabs.length - 1);
       const isDeep = Boolean(islUI.deep[openMenu]);
 
-      // 1. Header bar
+      // 1) Image 8 Stepped Gray Context Ear
+      const st = computeChatStats(x);
+      const apiSnap = readLiveApiState(x);
+      const clock = cfg.lowPower ? '' : new Date().toTimeString().slice(0, 5);
+      $('#isl-ear-left').innerHTML = `${symbol('list')}<span>${st.floors} 楼 · ${escHtml(activePresetLabel())}</span>`;
+      const profOrModel = apiSnap.activeProfile?.name || apiSnap.model || apiSnap.spec.short;
+      $('#isl-ear-right').innerHTML = `<i class="ear-dot"></i><span>${escHtml(profOrModel)}${clock ? ' · ' + clock : ''}</span>`;
+
+      // 2) Header + Image 4 Sub-Tabs + Actions
       put('isl-title-txt', modMeta.title);
       $('#isl-title-chev').innerHTML = symbol('chev');
       $('#isl-title-btn').setAttribute('aria-expanded', String(islUI.stripOpen));
       $('#isl-fold-btn').innerHTML = symbol('close');
 
+      $('#isl-subtabs').innerHTML = modMeta.tabs
+        .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}">${lbl}</button>`)
+        .join('');
+
       const editBtn = $('#isl-edit-btn');
-      const supportsDeep = ['char', 'persona', 'preset'].includes(openMenu) && sub === 0;
-      editBtn.hidden = !supportsDeep;
-      if (supportsDeep) {
-        editBtn.innerHTML = symbol('edit');
+      const canExpand = (openMenu === 'api' && sub === 0) || (openMenu === 'preset' && sub === 0) || (openMenu === 'persona' && sub === 0);
+      editBtn.hidden = !canExpand;
+      if (canExpand) {
+        editBtn.innerHTML = symbol(openMenu === 'preset' ? 'expand' : 'edit');
         editBtn.setAttribute('aria-pressed', String(isDeep));
       }
 
-      // 2. Optional collapsible top module strip
-      const stripEl = $('#isl-mod-strip');
-      stripEl.hidden = !islUI.stripOpen;
+      // 3) Collapsible Top-Level Module Strip
+      const strip = $('#isl-mod-strip');
+      strip.hidden = !islUI.stripOpen;
       if (islUI.stripOpen) {
-        stripEl.innerHTML = MODULES.map(
+        strip.innerHTML = MODULES.map(
           (m) => `<button type="button" class="${m.id === openMenu ? 'active' : ''}" data-isl-mod="${m.id}">${m.title}</button>`,
         ).join('');
       }
 
-      // 3. Stage content
-      const x = current();
+      // 4) Render Page Stage
       const stage = $('#isl-stage');
-      const dirCls = islUI.slideDir;
+      stage.className = islUI.slideDir;
       islUI.slideDir = '';
-      stage.className = dirCls;
 
-      if (openMenu === 'char') renderCharStage(stage, x, sub, isDeep);
-      else if (openMenu === 'persona') renderPersonaStage(stage, x, sub, isDeep);
-      else if (openMenu === 'preset') renderPresetStage(stage, x, sub, isDeep);
-      else if (openMenu === 'api') renderApiStage(stage, x, sub);
-      else if (openMenu === 'world') renderWorldStage(stage, x, sub);
-      else renderStyleStage(stage, x, sub);
+      if (openMenu === 'api') renderApiPage(stage, x, sub, isDeep);
+      else if (openMenu === 'preset') renderPresetPage(stage, x, sub, isDeep);
+      else if (openMenu === 'char') renderCharPage(stage, x, sub);
+      else if (openMenu === 'persona') renderPersonaPage(stage, x, sub, isDeep);
+      else if (openMenu === 'world') renderWorldPage(stage, x, sub);
+      else if (openMenu === 'regex') renderRegexQrPage(stage, x, sub);
+      else renderStyleRecordsPage(stage, x, sub);
 
-      // 4. Minimal bottom dots (Image 4 style — no text explanations!)
-      const dotsEl = $('#isl-dots');
-      dotsEl.hidden = modMeta.subs <= 1;
-      if (modMeta.subs > 1) {
-        dotsEl.innerHTML = Array.from({ length: modMeta.subs }, (_, i) =>
-          `<button type="button" class="${i === sub ? 'active' : ''}" data-isl-sub="${i}" aria-label="分页 ${i + 1}"></button>`,
-        ).join('');
-      }
+      // 5) Minimal Bottom Dots
+      const dots = $('#isl-dots');
+      dots.hidden = modMeta.tabs.length <= 1;
+      dots.innerHTML = modMeta.tabs
+        .map((_, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}"></button>`)
+        .join('');
 
+      // 6) Image 7 Floating White Dropdown Menu
+      renderFloatMenu(x);
       measureAndSyncIslandHeight();
     }
 
-    /* --- MODULE 1: 角色 (Exact Image 4 Layout + Self-Expanding Edit + Library) --- */
-    function renderCharStage(stage, x, sub, isDeep) {
+    /* --- PAGE 1: API 连接 (100% Unified with Native Connection Manager Images 2 & 3!) --- */
+    function renderApiPage(stage, x, sub, isDeep) {
+      const st = readLiveApiState(x);
+
+      if (sub === 1) {
+        // Sub-tab 2: Connection Profiles Directory (Image 5 Invite Teammates style!)
+        stage.innerHTML = `
+          <div class="isl-combo-bar">
+            <input id="isl-new-cm-name" class="isl-input pill" type="text" placeholder="输入配置名保存当前连接..." />
+            <button type="button" class="isl-pill-btn primary" data-act="create-cm-profile">新建配置</button>
+          </div>
+          <div class="isl-scroll" style="max-height:330px">
+            ${st.profiles.map((p) => {
+              const isCur = st.activeProfile?.id === p.id;
+              const menuOpen = islUI.profileMenuId === p.id;
+              return `
+                <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--isl-line)">
+                  <div class="dir-row" style="border-top:none">
+                    <button type="button" class="dir-left" data-fm-act="pick-cm" data-fm-val="${escHtml(p.id)}">
+                      <span class="dir-av" style="width:32px;height:32px;font-size:12px">${escHtml(Array.from(p.name)[0] || 'A')}</span>
+                      <span class="dir-txt">
+                        <span class="dir-name">${escHtml(p.name)}</span>
+                        <span class="dir-sub">${escHtml([p.model, p.url].filter(Boolean).join(' · ') || p.api)}</span>
+                      </span>
+                    </button>
+                    ${isCur ? '<span class="entry-badge mint">已选</span>' : ''}
+                    <button type="button" class="more-circle" data-cm-more="${escHtml(p.id)}">${symbol('more')}</button>
+                  </div>
+                  ${menuOpen ? `
+                    <div style="display:flex;gap:6px;padding:0 4px 8px;justify-content:flex-end">
+                      <button type="button" class="isl-pill-btn" style="height:26px;font-size:11.5px" data-cm-over="${escHtml(p.id)}">覆盖保存</button>
+                      <button type="button" class="isl-pill-btn danger" style="height:26px;font-size:11.5px" data-cm-del="${escHtml(p.id)}">删除</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无已保存连接配置文件</div>'}
+          </div>
+        `;
+        return;
+      }
+
+      // Sub-tab 1: Compact-First Core API Controls -> Self-Expands for URL / Key / Post-Processing!
+      const needV1 = st.source === 'custom' && st.fmt === 'openai_compat' && st.url && !/\/v\d+\/?$/i.test(st.url);
+      const secText = st.activeSec ? (st.activeSec.label || '密钥已保存') : '未检测或使用默认密钥';
+      const ppLabel = POST_PROC_OPTS.find((p) => p.id === st.postProc)?.label || '无后处理 (默认)';
+
+      stage.innerHTML = `
+        <div class="isl-well" style="gap:9px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="api-profiles">
+              <span>${escHtml(st.activeProfile ? st.activeProfile.name : '<None> 连接配置')}</span>
+              ${symbol('chev')}
+            </button>
+            <button type="button" class="isl-pill-btn white" title="更新当前配置" data-act="update-cm-profile">保存</button>
+            <button type="button" class="isl-pill-btn white" title="另存为新配置" data-isl-sub="1">＋</button>
+          </div>
+
+          <div class="isl-row" style="min-height:34px">
+            <span class="isl-row-lbl">补全来源</span>
+            <button type="button" class="isl-row-val" data-open-fm="api-sources">
+              <span>${escHtml(st.spec.label)}</span>${symbol('chev')}
+            </button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px">
+            <input id="isl-api-model-inp" class="isl-input" style="flex:1;height:34px" type="text" value="${escHtml(st.model)}" placeholder="输入或拉取模型名 (如 gemini-2.5-pro)" />
+            <button type="button" class="isl-pill-btn white" style="height:34px;padding:0 10px" title="拉取可用模型列表" data-act="fetch-models">
+              ${symbol('refresh')}<span>模型</span>
+            </button>
+          </div>
+        </div>
+
+        ${isDeep ? `
+          <div class="isl-well" style="gap:9px">
+            ${st.spec.urlMode !== 'none' ? `
+              <div style="display:flex;flex-direction:column;gap:5px">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <span class="isl-row-lbl">${st.spec.urlMode === 'custom_url' ? '自定义端点 (基础 URL)' : '反向代理地址'}</span>
+                  ${needV1 ? `<button type="button" class="entry-badge blue" data-act="append-v1">＋ 补全 /v1</button>` : ''}
+                </div>
+                <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="https://.../v1" />
+              </div>
+            ` : ''}
+
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span class="isl-row-lbl">API 密钥</span>
+                <div style="display:flex;gap:6px;align-items:center">
+                  ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换密钥 (${st.secList.length}) ⌄</button>` : `<span style="font-size:11.5px;color:var(--isl-sub)">${escHtml(secText)}</span>`}
+                  <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '填入新密钥'}</button>
+                </div>
+              </div>
+              ${islUI.editingKeyOpen ? `
+                <div class="isl-combo-bar">
+                  <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴新 API Key (加密写入酒馆保险箱)" />
+                  <button type="button" class="isl-pill-btn primary" data-act="write-api-key">写入</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="isl-row" style="min-height:32px">
+              <span class="isl-row-lbl">提示词后处理</span>
+              <button type="button" class="isl-row-val" data-open-fm="api-postproc">
+                <span>${escHtml(ppLabel)}</span>${symbol('chev')}
+              </button>
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" class="isl-pill-btn" style="height:36px" data-act="tog-deep">
+            <span>${isDeep ? '收起端点与密钥' : '端点 · 密钥 · 后处理'}</span>
+          </button>
+          <button type="button" class="isl-pill-btn primary" style="flex:1;height:36px" data-act="connect-test">
+            <span>${islUI.apiConnecting ? '连接检测中...' : '连接并验证'}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    /* --- PAGE 2: 预设 (Memory-First Prompt Entries + Mint Groups + Params + Advanced) --- */
+    function renderPresetPage(stage, x, sub, isDeep) {
+      const prState = readPresetState(x);
+      const oai = prState.oai || {};
+
+      if (sub === 1) {
+        // Sub-tab 2: Core Generation Parameters
+        const curCtx = Number(oai.openai_max_context ?? native('openai_max_context')?.value ?? 65536);
+        const curMax = Number(oai.openai_max_tokens ?? native('openai_max_tokens')?.value ?? 4096);
+        const curTemp = Number(oai.temp_openai ?? native('temp_openai')?.value ?? 1);
+        const curTopP = Number(oai.top_p_openai ?? native('top_p_openai')?.value ?? 1);
+        const ctxTiers = [['16K', 16384], ['32K', 32768], ['64K', 65536], ['128K', 128000], ['200K', 200000], ['1M', 1000000]];
+        const maxTiers = [['2K', 2048], ['4K', 4096], ['8K', 8192], ['16K', 16384], ['32K', 32768]];
+
+        stage.innerHTML = `
+          <div class="isl-well">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="isl-row-lbl">上下文长度 (自动解锁上限)</span>
+              <input id="isl-num-ctx" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curCtx}" />
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              ${ctxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curCtx - v) < 1200 ? 'primary' : 'white'}" style="flex:1;height:28px;padding:0 6px" data-set-ctx="${v}">${l}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="isl-well">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="isl-row-lbl">最大回复 Token</span>
+              <input id="isl-num-max" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curMax}" />
+            </div>
+            <div style="display:flex;gap:5px">
+              ${maxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curMax - v) < 300 ? 'primary' : 'white'}" style="flex:1;height:28px;padding:0 6px" data-set-max="${v}">${l}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="isl-well tight">
+            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:8px 0">
+              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">温度 (Temperature)</span><strong id="isl-val-temp" style="font-size:12.5px">${curTemp.toFixed(2)}</strong></div>
+              <input id="isl-rng-temp" type="range" min="0" max="2" step="0.05" value="${curTemp}" />
+            </div>
+            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:8px 0">
+              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">采样 (Top P)</span><strong id="isl-val-topp" style="font-size:12.5px">${curTopP.toFixed(2)}</strong></div>
+              <input id="isl-rng-topp" type="range" min="0" max="1" step="0.02" value="${curTopP}" />
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (sub === 2) {
+        // Sub-tab 3: Advanced & Reasoning Controls
+        const streamOn = oai.stream_openai !== false;
+        const thoughtsOn = Boolean(oai.show_thoughts);
+        const squashOn = Boolean(oai.squash_system_messages);
+        const effort = String(oai.reasoning_effort || 'medium');
+        const prefill = String(oai.assistant_prefill || '');
+
+        stage.innerHTML = `
+          <div class="isl-well tight">
+            <div class="isl-row">
+              <span class="isl-row-lbl">流式传输回复</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${streamOn}" data-oai-bool="stream_openai"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">显示模型思考过程</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${thoughtsOn}" data-oai-bool="show_thoughts"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">合并连续系统消息</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${squashOn}" data-oai-bool="squash_system_messages"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">思维链强度</span>
+              <div class="isl-seg">
+                ${[['low', '低'], ['medium', '中'], ['high', '高']].map(([v, l]) => `<button type="button" class="${effort === v ? 'active' : ''}" data-oai-effort="${v}">${l}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <span class="isl-row-lbl">Assistant 预填 (Prefill)</span>
+            <input id="isl-oai-prefill" class="isl-input" type="text" value="${escHtml(prefill)}" placeholder="可选：引导模型开头回复格式..." />
+          </div>
+        `;
+        return;
+      }
+
+      // Sub-tab 1: Preset Switcher + Image 4 Grouped/Ordered Prompt Entries!
+      const mem = readMemoryPromptEntries(x);
+      const boundPr = getBoundPresetForKey(x.key);
+      const isBound = Boolean(x.key && boundPr === prState.active);
+      const q = islUI.entryQuery.trim().toLowerCase();
+
+      const filterEntry = (it) => {
+        if (islUI.onlyActiveEntries && !it.enabled) return false;
+        if (q && !`${it.name} ${it.content}`.toLowerCase().includes(q)) return false;
+        return true;
+      };
+
+      const renderEntryRow = (it) => {
+        const isEd = islUI.editingPromptId === it.identifier;
+        return `
+          <div class="entry-item">
+            <div class="entry-line">
+              <button type="button" class="chk-circle ${it.enabled ? 'on' : ''}" data-pm-tog="${escHtml(it.identifier)}" aria-label="切换">${symbol('check')}</button>
+              <button type="button" class="entry-title-btn ${it.enabled ? '' : 'off'}" data-pm-edit="${escHtml(it.identifier)}">${escHtml(it.name)}</button>
+              <span class="entry-badge">${it.isMarker ? '槽位' : it.roleShort}</span>
+              ${it.tok ? `<span class="entry-badge">${it.tok}</span>` : ''}
+            </div>
+            ${isEd ? `
+              <div class="entry-editor">
+                ${it.isMarker ? `<div style="font-size:12px;color:var(--isl-sub)">${escHtml(MARKER_LABELS[it.identifier] || '系统动态上下文槽位')}</div>` : `
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <input class="isl-input" style="flex:1;height:31px" type="text" value="${escHtml(it.name)}" data-pm-name="${escHtml(it.identifier)}" placeholder="条目名称" />
+                    <div class="isl-seg">
+                      ${[['system', 'SYS'], ['user', 'USER'], ['assistant', 'AI']].map(([r, l]) => `<button type="button" class="${it.role === r ? 'active' : ''}" data-pm-role="${escHtml(it.identifier)}|${r}">${l}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+                    <div class="isl-seg">
+                      <button type="button" class="${it.pos === 0 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|0">相对列表顺序</button>
+                      <button type="button" class="${it.pos === 1 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|1">@D 聊天深度</button>
+                    </div>
+                    ${it.pos === 1 ? `<input class="isl-input" style="width:66px;height:27px;text-align:center" type="number" min="0" max="999" value="${it.depth}" data-pm-depth="${escHtml(it.identifier)}" />` : ''}
+                  </div>
+                  <textarea class="isl-textarea" data-pm-ta="${escHtml(it.identifier)}" placeholder="输入提示词内容...">${escHtml(it.content)}</textarea>
+                `}
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div style="display:flex;gap:5px">
+                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|-1">↑ 上移</button>
+                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|1">↓ 下移</button>
+                    ${!it.isSystem && !it.isMarker ? `<button type="button" class="isl-pill-btn danger" style="height:26px;padding:0 9px" data-pm-del="${escHtml(it.identifier)}">删除</button>` : ''}
+                  </div>
+                  ${!it.isMarker ? `<button type="button" class="isl-pill-btn primary" style="height:27px" data-pm-save="${escHtml(it.identifier)}">保存条目</button>` : ''}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      };
+
+      let listBody = '';
+      for (const g of mem.groups) {
+        const vis = g.items.filter(filterEntry);
+        if (!vis.length && q) continue;
+        const gOn = g.items.filter((i) => i.enabled).length;
+        const collapsed = Boolean(islUI.collapsedGroups[g.id]);
+        listBody += `
+          <div class="grp-head-row">
+            <button type="button" class="grp-mint-pill" data-tog-pgrp="${escHtml(g.id)}">
+              ${symbol('cube')}<span>${escHtml(g.name)}</span>
+            </button>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-size:11.5px;color:var(--isl-sub)">${gOn}/${g.items.length} 启用</span>
+              <button type="button" class="entry-badge" data-bulk-pgrp="${escHtml(g.id)}|${gOn < g.items.length ? '1' : '0'}">${gOn < g.items.length ? '全开' : '全关'}</button>
+            </div>
+          </div>
+          ${collapsed ? '' : vis.map(renderEntryRow).join('')}
+        `;
+      }
+      const visUngrouped = mem.ungrouped.filter(filterEntry);
+      listBody += visUngrouped.map(renderEntryRow).join('');
+
+      stage.innerHTML = `
+        <div class="isl-well" style="gap:8px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="presets">
+              <span>${escHtml(prState.active)}</span>
+              ${symbol('chev')}
+            </button>
+            ${x.key ? `<button type="button" class="isl-pill-btn ${isBound ? 'mint' : 'white'}" style="height:36px" data-act="bind-preset-char">${isBound ? '✓ 已绑角色' : '绑角色'}</button>` : ''}
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="isl-pill-btn primary" style="flex:1" data-act="save-preset">保存</button>
+            <button type="button" class="isl-pill-btn white" style="flex:1" data-act="saveas-preset">另存</button>
+            <button type="button" class="isl-pill-btn white" style="flex:1" data-act="import-preset">导入</button>
+            <button type="button" class="isl-pill-btn white" style="flex:1" data-act="export-preset">导出</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+          <strong style="font-size:13px">条目 <span style="font-weight:500;color:var(--isl-sub);font-variant-numeric:tabular-nums">${mem.enabledCount} / ${mem.items.length}</span></strong>
+          <input id="isl-pm-q" class="isl-input pill" style="height:27px;width:136px;font-size:12px" type="search" value="${escHtml(islUI.entryQuery)}" placeholder="筛选条目..." />
+          <button type="button" class="entry-badge ${islUI.onlyActiveEntries ? 'mint' : ''}" style="padding:4px 8px" data-act="tog-only-active">${islUI.onlyActiveEntries ? '仅启用 ✓' : '仅启用'}</button>
+        </div>
+
+        <div id="isl-preset-entries" class="isl-scroll" style="max-height:${isDeep ? '410px' : '242px'};gap:1px">
+          ${listBody || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前无匹配条目</div>'}
+          <button type="button" class="isl-pill-btn" style="margin-top:6px;align-self:flex-start;height:28px;font-size:12px;color:var(--isl-sub)" data-act="add-pm-entry">＋ 新增提示词条目</button>
+        </div>
+      `;
+
+      const sc = $('#isl-preset-entries');
+      if (sc && islUI.presetScrollTop) sc.scrollTop = islUI.presetScrollTop;
+    }
+
+    /* --- PAGE 3: 角色 (Quick Summary + Full V2 Editor + Character Library) --- */
+    function renderCharPage(stage, x, sub) {
       const prof = readCharProfile(x);
       const libData = readCharacterLibrary(x);
       const pState = readPersonasState(x);
       const activeP = pState.list.find((p) => p.active) || pState.list[0];
 
-      if (sub === 1) {
-        // Sub-view 2: Character Library Gallery
+      if (sub === 2) {
+        // Sub-tab 3: Character Library Gallery + Import
         const q = islUI.charQuery.trim().toLowerCase();
         const filtered = libData.items.filter((it) => {
           if (islUI.charFilter === 'fav' && !it.fav) return false;
@@ -3008,15 +3947,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-char-q" class="isl-input-pill" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色..." />
-            <button type="button" class="isl-pill-btn primary" data-act="import-char">导入</button>
+            <input id="isl-char-q" class="isl-input pill" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色..." />
+            <button type="button" class="isl-pill-btn primary" data-act="import-char-file">导入卡</button>
           </div>
-          <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
-            <button type="button" class="isl-pill-btn ${islUI.charFilter === 'all' ? 'primary' : ''}" style="height:28px;font-size:12px" data-c-flt="all">全部 ${libData.items.length}</button>
-            <button type="button" class="isl-pill-btn ${islUI.charFilter === 'fav' ? 'primary' : ''}" style="height:28px;font-size:12px" data-c-flt="fav">收藏</button>
-            ${libData.folders.map((f) => `<button type="button" class="isl-pill-btn ${islUI.charFilter === f.id ? 'primary' : ''}" style="height:28px;font-size:12px" data-c-flt="${escHtml(f.id)}">${escHtml(f.name)}</button>`).join('')}
+          <div style="display:flex;gap:5px;overflow-x:auto;scrollbar-width:none">
+            <button type="button" class="isl-pill-btn ${islUI.charFilter === 'all' ? 'primary' : ''}" style="height:27px" data-c-flt="all">全部 ${libData.items.length}</button>
+            <button type="button" class="isl-pill-btn ${islUI.charFilter === 'fav' ? 'primary' : ''}" style="height:27px" data-c-flt="fav">★ 收藏</button>
+            ${libData.folders.map((f) => `<button type="button" class="isl-pill-btn ${islUI.charFilter === f.id ? 'primary' : ''}" style="height:27px" data-c-flt="${escHtml(f.id)}">${escHtml(f.name)}</button>`).join('')}
           </div>
-          <div class="isl-scroll" style="max-height:368px">
+          <div class="isl-scroll" style="max-height:356px">
             <div class="char-grid-3">
               ${filtered.map((it) => `
                 <button type="button" class="char-tile" data-pick-chid="${it.chid}">
@@ -3028,14 +3967,67 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   </div>
                   <span class="char-tile-name">${escHtml(it.name)}</span>
                 </button>
-              `).join('') || '<div style="grid-column:1/-1;padding:24px 0;text-align:center;color:var(--isl-sub);font-size:13px">暂无角色</div>'}
+              `).join('') || '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--isl-sub)">暂无匹配角色</div>'}
             </div>
           </div>
         `;
         return;
       }
 
-      // Sub-view 1: Exact Image 4 Layout!
+      if (sub === 1) {
+        // Sub-tab 2: Self-Contained Full V2 Character Editor & Bindings
+        const boundPr = getBoundPresetForKey(x.key);
+        const fld = islUI.charEditField;
+        const valMap = {
+          description: prof.description,
+          personality: prof.personality,
+          scenario: prof.scenario,
+          system_prompt: prof.systemPrompt,
+          first_mes: prof.greetings[clamp(islUI.greetIdx, 0, prof.greetings.length - 1)] || '',
+        };
+        const curVal = valMap[fld] ?? prof.description;
+
+        stage.innerHTML = `
+          <div class="isl-well tight">
+            <label class="isl-row">
+              <span class="isl-row-lbl">角色名称</span>
+              <input id="isl-ch-name" type="text" value="${escHtml(prof.name)}" style="border:none;background:none;text-align:right;font-size:13.5px;font-weight:650;color:var(--isl-ink);outline:none;width:65%" />
+            </label>
+            <div class="isl-row">
+              <span class="isl-row-lbl">主世界书</span>
+              <button type="button" class="isl-row-val" data-open-fm="char-world">
+                <span>${escHtml(prof.world || '未绑定')}</span>${symbol('chev')}
+              </button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">专属预设</span>
+              <button type="button" class="isl-row-val" data-open-fm="char-preset">
+                <span>${escHtml(boundPr || '跟随全局预设')}</span>${symbol('chev')}
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <div class="isl-seg">
+              ${[['description', '描述'], ['personality', '性格'], ['scenario', '场景'], ['first_mes', `开场#${islUI.greetIdx + 1}`], ['system_prompt', '指令']].map(([k, l]) => `<button type="button" class="${fld === k ? 'active' : ''}" data-ch-fld="${k}">${l}</button>`).join('')}
+            </div>
+            <span style="font-size:11.5px;color:var(--isl-sub)">${curVal.length} 字</span>
+          </div>
+
+          <textarea id="isl-ch-text" class="isl-textarea" style="min-height:142px" placeholder="编辑当前字段内容...">${escHtml(curVal)}</textarea>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <div style="display:flex;gap:6px">
+              <button type="button" class="isl-pill-btn white" data-act="export-char-json">导出 JSON</button>
+              ${fld === 'first_mes' ? `<button type="button" class="isl-pill-btn white" data-act="add-char-greet">＋新增开场白</button>` : ''}
+            </div>
+            <button type="button" class="isl-pill-btn primary" data-act="save-char-edit">保存修改</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Sub-tab 1: Compact Character Quick View
       if (islUI.greetCharKey !== x.key) {
         islUI.greetCharKey = x.key;
         const chat0 = x.c.chat?.[0];
@@ -3043,12 +4035,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       const gTotal = Math.max(1, prof.greetings.length);
       const gIdx = clamp(islUI.greetIdx, 0, gTotal - 1);
-      const greetPreview = prof.valid
-        ? formatGreetingPreview(prof.greetings[gIdx], prof.name, activeP?.name || x.user)
-        : '选择角色后即可在此预览或切换开场白。';
-      const pLabel = activeP ? (activeP.title ? `${activeP.name} · ${activeP.title}` : activeP.name) : x.user;
+      const greetTxt = String(prof.greetings[gIdx] || '')
+        .replace(/\{\{char\}\}/gi, prof.name)
+        .replace(/\{\{user\}\}/gi, activeP?.name || x.user)
+        .replace(/<[^>]+>/g, '')
+        .trim();
+      const top3 = libData.recent.slice(0, 3);
+      const canApplyGreet = Array.isArray(x.c.chat) && x.c.chat.length === 1 && !x.c.chat[0]?.is_user;
 
-      const heroHTML = `
+      stage.innerHTML = `
         <div class="char-hero">
           <div class="char-portrait">
             <span>${escHtml(Array.from(prof.name || '·')[0])}</span>
@@ -3057,134 +4052,57 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <div class="char-summary">
             <strong class="char-name">${escHtml(prof.name)}</strong>
             <div class="char-bio">${escHtml(prof.bio)}</div>
-            <button type="button" class="persona-mini-pill" data-act="tog-char-persona">
-              <span class="mini-av">
-                <span>${escHtml(Array.from(activeP?.name || '我')[0])}</span>
-                ${activeP?.thumb ? `<img src="${escHtml(activeP.thumb)}" alt="" onerror="this.remove()" />` : ''}
-              </span>
-              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(pLabel)}</span>
-              ${symbol('chev')}
-            </button>
-          </div>
-        </div>
-      `;
-
-      const popHTML = islUI.charPersonaPop ? `
-        <div class="isl-popover">
-          ${pState.list.map((p) => `
-            <div class="isl-pop-item ${p.active ? 'active' : ''}">
-              <button type="button" style="flex:1;display:flex;align-items:center;gap:8px;min-width:0;text-align:left" data-pick-persona="${escHtml(p.id)}">
-                <span class="isl-li-av" style="width:26px;height:26px;font-size:11px">
-                  <span>${escHtml(Array.from(p.name)[0])}</span>
-                  ${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="" onerror="this.remove()" />` : ''}
-                </span>
-                <span style="font-size:12.5px;font-weight:580;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(p.name)}${p.title ? ` · ${escHtml(p.title)}` : ''}</span>
+            <div class="bind-chip-row">
+              <button type="button" class="mini-bind-pill" data-open-fm="char-persona">
+                ${symbol('user')}<span>${escHtml(activeP ? (activeP.title ? `${activeP.name}·${activeP.title}` : activeP.name) : x.user)}</span>
+                ${symbol('chev')}
               </button>
-              ${prof.valid ? `<button type="button" class="isl-tag ${p.boundToChar ? 'ok' : ''}" data-bind-p-char="${escHtml(p.id)}">${p.boundToChar ? '已绑' : '绑定'}</button>` : ''}
+              <button type="button" class="mini-bind-pill" data-open-fm="char-world">
+                ${symbol('book')}<span>${escHtml(prof.world || '绑世界书')}</span>
+                ${symbol('chev')}
+              </button>
             </div>
-          `).join('')}
+          </div>
         </div>
-      ` : '';
 
-      if (!isDeep) {
-        const top3 = libData.recent.slice(0, 3);
-        stage.innerHTML = `
-          ${heroHTML}
-          ${popHTML}
-          <div class="isl-well">
-            <div class="isl-sec-head">
-              <strong>开场白</strong>
-              <div class="greet-stepper">
-                <button type="button" data-greet-step="-1" aria-label="上一条">${symbol('left')}</button>
-                <span>${gIdx + 1} / ${gTotal}</span>
-                <button type="button" data-greet-step="1" aria-label="下一条">${symbol('right')}</button>
-              </div>
-            </div>
-            <div class="greet-text">${escHtml(greetPreview || '（空）')}</div>
-          </div>
-          ${top3.length ? `
-            <div style="display:flex;flex-direction:column;gap:9px">
-              <div class="isl-sec-head">
-                <strong>最近角色</strong>
-                <button type="button" class="isl-link-btn" data-isl-sub="1"><span>角色库</span>${symbol('right')}</button>
-              </div>
-              <div class="char-grid-3">
-                ${top3.map((it) => `
-                  <button type="button" class="char-tile" data-pick-chid="${it.chid}">
-                    <div class="char-tile-box">
-                      <span>${escHtml(Array.from(it.name)[0] || '·')}</span>
-                      ${it.thumb ? `<img src="${escHtml(it.thumb)}" alt="" onerror="this.remove()" />` : ''}
-                      ${it.active ? `<span class="char-tile-check">${symbol('check')}</span>` : ''}
-                    </div>
-                    <span class="char-tile-name">${escHtml(it.name)}</span>
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-        `;
-        return;
-      }
-
-      // Stage-2 Self-Expanded Deep Character Edit inside Island!
-      const books = listWorldBookNames(x);
-      const presetSel = native('settings_preset_openai');
-      const presetNames = presetSel ? Array.from(presetSel.options).map((o) => o.textContent.trim()).filter(Boolean) : [];
-      const boundPr = getBoundPresetForKey(x.key);
-      const fieldVal = islUI.charEditField === 'personality'
-        ? prof.personality
-        : islUI.charEditField === 'first_mes'
-          ? prof.firstMes
-          : prof.description;
-
-      stage.innerHTML = `
-        <div class="isl-scroll" style="max-height:510px;gap:12px">
-          ${heroHTML}
-          ${popHTML}
-          <div class="isl-well tight">
-            <label class="isl-row">
-              <span class="isl-row-meta">名称</span>
-              <input id="isl-ch-name" type="text" value="${escHtml(prof.name)}" style="border:none;background:none;text-align:right;font-size:13.5px;font-weight:600;color:var(--isl-ink);outline:none;width:65%" />
-            </label>
-            <label class="isl-pick">
-              <span class="isl-row-meta">角色世界书</span>
-              <span class="isl-pick-val"><span>${escHtml(prof.world || '未绑定')}</span>${symbol('chev')}</span>
-              <select id="isl-ch-world">
-                <option value="">未绑定</option>
-                ${books.map((b) => `<option value="${escHtml(b)}" ${b === prof.world ? 'selected' : ''}>${escHtml(b)}</option>`).join('')}
-              </select>
-            </label>
-            <label class="isl-pick">
-              <span class="isl-row-meta">专属预设</span>
-              <span class="isl-pick-val"><span>${escHtml(boundPr || '跟随全局')}</span>${symbol('chev')}</span>
-              <select id="isl-ch-preset">
-                <option value="">跟随全局</option>
-                ${presetNames.map((p) => `<option value="${escHtml(p)}" ${p === boundPr ? 'selected' : ''}>${escHtml(p)}</option>`).join('')}
-              </select>
-            </label>
-          </div>
-
+        <div class="isl-well">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <div class="isl-seg">
-              <button type="button" class="${islUI.charEditField === 'description' ? 'active' : ''}" data-ch-fld="description">设定</button>
-              <button type="button" class="${islUI.charEditField === 'personality' ? 'active' : ''}" data-ch-fld="personality">性格</button>
-              <button type="button" class="${islUI.charEditField === 'first_mes' ? 'active' : ''}" data-ch-fld="first_mes">首楼</button>
+            <strong style="font-size:13px">开场白</strong>
+            <div style="display:flex;align-items:center;gap:6px">
+              ${canApplyGreet ? `<button type="button" class="entry-badge mint" data-act="apply-greet-floor0">同步首楼</button>` : ''}
+              <button type="button" class="isl-icon-btn" style="width:24px;height:24px" data-greet-step="-1">${symbol('left')}</button>
+              <span style="font-size:12px;color:var(--isl-sub);font-variant-numeric:tabular-nums">${gIdx + 1} / ${gTotal}</span>
+              <button type="button" class="isl-icon-btn" style="width:24px;height:24px" data-greet-step="1">${symbol('right')}</button>
             </div>
-            <span class="isl-row-meta">${fieldVal.length} 字</span>
           </div>
-
-          <textarea id="isl-ch-text" class="isl-textarea" placeholder="输入角色设定...">${escHtml(fieldVal)}</textarea>
-
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <button type="button" class="isl-pill-btn" data-act="open-native-char">原生页</button>
-            <button type="button" class="isl-pill-btn primary" data-act="save-char-edit">保存</button>
-          </div>
+          <div style="font-size:12.8px;line-height:1.6;color:var(--isl-ink);opacity:.88;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(greetTxt || '（暂无开场白）')}</div>
         </div>
+
+        ${top3.length ? `
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:13px">最近角色</strong>
+              <button type="button" style="font-size:12px;color:var(--isl-sub);display:inline-flex;align-items:center;gap:2px" data-isl-sub="2">全部 (${libData.items.length}) ${symbol('right')}</button>
+            </div>
+            <div class="char-grid-3">
+              ${top3.map((it) => `
+                <button type="button" class="char-tile" data-pick-chid="${it.chid}">
+                  <div class="char-tile-box">
+                    <span>${escHtml(Array.from(it.name)[0] || '·')}</span>
+                    ${it.thumb ? `<img src="${escHtml(it.thumb)}" alt="" onerror="this.remove()" />` : ''}
+                    ${it.active ? `<span class="char-tile-check">${symbol('check')}</span>` : ''}
+                  </div>
+                  <span class="char-tile-name">${escHtml(it.name)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
       `;
     }
 
-    /* --- MODULE 2: 人设 (Quick Switch + Self-Expanded Edit + Image 3 Directory) --- */
-    function renderPersonaStage(stage, x, sub, isDeep) {
+    /* --- PAGE 4: 人设 (Compact Switcher -> Self-Expanding Editor + Multi-Remark Directory) --- */
+    function renderPersonaPage(stage, x, sub, isDeep) {
       const pState = readPersonasState(x);
       if (!islUI.editingPersonaId || !pState.list.some((p) => p.id === islUI.editingPersonaId)) {
         islUI.editingPersonaId = pState.activeId;
@@ -3192,35 +4110,31 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const curP = pState.list.find((p) => p.id === islUI.editingPersonaId) || pState.list[0];
 
       if (sub === 1) {
-        // Sub-view 2: Image 3 "Invite Teammates" Style Directory & Quick Create
         const q = islUI.personaQuery.trim().toLowerCase();
         const filtered = pState.list.filter((p) => !q || `${p.name} ${p.title} ${p.description}`.toLowerCase().includes(q));
-
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-p-query" class="isl-input-pill" type="text" value="${escHtml(islUI.personaQuery)}" placeholder="搜索或输入新人设名..." />
+            <input id="isl-p-query" class="isl-input pill" type="text" value="${escHtml(islUI.personaQuery)}" placeholder="搜索或输入新人设名称..." />
             <button type="button" class="isl-pill-btn primary" data-act="create-persona">新建</button>
           </div>
-          <div class="isl-scroll" style="max-height:360px">
+          <div class="isl-scroll" style="max-height:336px">
             ${filtered.map((p) => `
-              <div class="isl-list-item">
-                <button type="button" class="isl-li-left" data-pick-persona="${escHtml(p.id)}">
-                  <span class="isl-li-av">
+              <div class="dir-row">
+                <button type="button" class="dir-left" data-fm-act="pick-persona" data-fm-val="${escHtml(p.id)}">
+                  <span class="dir-av">
                     <span>${escHtml(Array.from(p.name)[0] || '·')}</span>
                     ${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="" onerror="this.remove()" />` : ''}
                   </span>
-                  <span class="isl-li-txt">
-                    <span class="isl-li-name">
+                  <span class="dir-txt">
+                    <span class="dir-name">
                       <span>${escHtml(p.name)}</span>
-                      ${p.title ? `<span class="isl-tag">${escHtml(p.title)}</span>` : ''}
+                      ${p.title ? `<span class="entry-badge">${escHtml(p.title)}</span>` : ''}
                     </span>
-                    <span class="isl-li-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 40) || '暂无描述')}</span>
+                    <span class="dir-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 42) || '暂无设定描述')}</span>
                   </span>
                 </button>
-                <div style="display:flex;align-items:center;gap:6px;flex:none">
-                  ${p.active ? '<span style="font-size:12px;font-weight:620;color:var(--isl-ok)">当前</span>' : ''}
-                  <button type="button" class="isl-icon-btn" style="width:28px;height:28px" data-edit-persona="${escHtml(p.id)}">${symbol('edit')}</button>
-                </div>
+                ${p.active ? '<span class="entry-badge mint">当前</span>' : ''}
+                <button type="button" class="more-circle" data-edit-persona="${escHtml(p.id)}" title="编辑">${symbol('edit')}</button>
               </div>
             `).join('')}
           </div>
@@ -3228,507 +4142,340 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
 
-      // Sub-view 1: Current Persona Card (Quick Preview <-> Deep Editor)
+      const posLabels = { 0: '提示词管理器中', 2: '角色定义之前', 3: '角色定义之后', 4: '@D 指定深度' };
       const headHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <div style="display:flex;align-items:center;gap:12px;min-width:0">
-            <span class="isl-li-av" style="width:48px;height:48px;font-size:16px">
+          <div style="display:flex;align-items:center;gap:11px;min-width:0">
+            <span class="dir-av" style="width:44px;height:44px;font-size:15px">
               <span>${escHtml(Array.from(curP.name)[0] || '·')}</span>
               ${curP.thumb ? `<img src="${escHtml(curP.thumb)}" alt="" onerror="this.remove()" />` : ''}
             </span>
             <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
               <div style="display:flex;align-items:baseline;gap:6px">
-                <strong style="font-size:17px;font-weight:680;color:var(--isl-ink)">${escHtml(curP.name)}</strong>
-                ${curP.title ? `<span style="font-size:12.5px;color:var(--isl-sub)">${escHtml(curP.title)}</span>` : ''}
+                <strong style="font-size:16.5px;font-weight:700">${escHtml(curP.name)}</strong>
+                ${curP.title ? `<span style="font-size:12px;color:var(--isl-sub)">(${escHtml(curP.title)})</span>` : ''}
               </div>
-              <span class="isl-row-meta">${curP.description.length} 字${curP.boundToChar ? ' · 已绑当前角色' : ''}</span>
+              <span style="font-size:11.5px;color:var(--isl-sub)">${curP.description.length} 字${curP.boundToChar ? ' · 已绑当前角色' : ''}</span>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex:none">
-            ${curP.active
-              ? `<span class="isl-tag ok">当前</span>`
-              : `<button type="button" class="isl-pill-btn primary" style="height:28px;padding:0 11px;font-size:12px" data-pick-persona="${escHtml(curP.id)}">启用</button>`}
-            <button type="button" class="isl-icon-btn" style="background:var(--isl-well);width:30px;height:30px" data-act="tog-p-pop">${symbol('chev')}</button>
+            ${curP.active ? '<span class="entry-badge mint">当前</span>' : `<button type="button" class="isl-pill-btn primary" style="height:27px" data-fm-act="pick-persona" data-fm-val="${escHtml(curP.id)}">启用</button>`}
+            <button type="button" class="isl-icon-btn" style="background:var(--isl-well)" data-open-fm="personas">${symbol('chev')}</button>
           </div>
         </div>
       `;
-
-      const popHTML = islUI.personaPop ? `
-        <div class="isl-popover">
-          ${pState.list.map((p) => `
-            <button type="button" class="isl-pop-item ${p.id === curP.id ? 'active' : ''}" data-pick-persona="${escHtml(p.id)}">
-              <span style="display:flex;align-items:center;gap:8px;min-width:0">
-                <span class="isl-li-av" style="width:26px;height:26px;font-size:11px">
-                  <span>${escHtml(Array.from(p.name)[0])}</span>
-                  ${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="" onerror="this.remove()" />` : ''}
-                </span>
-                <span style="font-size:12.5px;font-weight:580;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(p.name)}${p.title ? ` (${escHtml(p.title)})` : ''}</span>
-              </span>
-              ${p.active ? '<span class="isl-mode-dot"></span>' : ''}
-            </button>
-          `).join('')}
-        </div>
-      ` : '';
 
       if (!isDeep) {
         stage.innerHTML = `
           ${headHTML}
-          ${popHTML}
-          <div class="isl-well" style="cursor:pointer" data-act="expand-deep">
-            <div class="greet-text" style="-webkit-line-clamp:4">${escHtml(curP.description || '点击此处输入用户人设描述...')}</div>
+          <div class="isl-well" style="cursor:pointer" data-act="tog-deep">
+            <div style="font-size:12.8px;line-height:1.6;color:var(--isl-ink);opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(curP.description || '点击展开编辑人设提示词、备注与角色绑定...')}</div>
           </div>
         `;
         return;
       }
 
-      const posSel = native('persona_description_position');
-      const posOpts = posSel?.options?.length
-        ? Array.from(posSel.options).map((o) => ({ val: o.value, label: o.textContent.trim(), sel: o.selected }))
-        : [
-            { val: '0', label: '提示词管理器中', sel: true },
-            { val: '2', label: '角色定义之前', sel: false },
-            { val: '3', label: '角色定义之后', sel: false },
-          ];
-
       stage.innerHTML = `
-        <div class="isl-scroll" style="max-height:500px;gap:12px">
-          ${headHTML}
-          ${popHTML}
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <input id="isl-p-name" class="isl-input-pill" style="height:35px" type="text" value="${escHtml(curP.name)}" placeholder="名称" />
-            <input id="isl-p-remark" class="isl-input-pill" style="height:35px" type="text" value="${escHtml(curP.title)}" placeholder="备注 (区分同名)" />
-          </div>
-          <textarea id="isl-p-desc" class="isl-textarea" placeholder="人设设定内容...">${escHtml(curP.description)}</textarea>
-          <div class="isl-well tight">
-            <label class="isl-pick">
-              <span class="isl-row-meta">插入位置</span>
-              <span class="isl-pick-val"><span>${escHtml(posOpts.find((o) => o.sel)?.label || posOpts[0].label)}</span>${symbol('chev')}</span>
-              <select id="isl-p-pos">
-                ${posOpts.map((o) => `<option value="${escHtml(o.val)}" ${o.sel ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('')}
-              </select>
-            </label>
-            ${x.subject && !x.group ? `
-              <div class="isl-row">
-                <span class="isl-row-meta">绑定至当前角色 (${escHtml(x.name)})</span>
-                <button type="button" class="isl-sw" role="switch" aria-checked="${curP.boundToChar}" data-bind-p-char="${escHtml(curP.id)}"></button>
-              </div>
-            ` : ''}
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <div style="display:flex;gap:6px">
-              <button type="button" class="isl-pill-btn" data-act="dup-persona">复制</button>
-              <button type="button" class="isl-pill-btn" data-act="open-native-persona">原生页</button>
-            </div>
-            <button type="button" class="isl-pill-btn primary" data-act="save-persona">保存</button>
-          </div>
+        ${headHTML}
+        <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:7px">
+          <input id="isl-p-name" class="isl-input" type="text" value="${escHtml(curP.name)}" placeholder="人设名字" />
+          <input id="isl-p-remark" class="isl-input" type="text" value="${escHtml(curP.title)}" placeholder="版本备注 (区分同名)" />
         </div>
-      `;
-    }
-
-    /* --- MODULE 3: 预设 (Preset Switch + Auto-Bind + Scrollable Inline-Editable Entries + Params) --- */
-    function renderPresetStage(stage, x, sub, isDeep) {
-      const main = native('main_api');
-      const isOai = !main || main.value === 'openai';
-      const picker = isOai ? native('settings_preset_openai') : null;
-      const curName = activePresetLabel() || '默认预设';
-      const boundPr = getBoundPresetForKey(x.key);
-      const isBoundHere = Boolean(x.key && boundPr && boundPr === curName);
-
-      if (sub === 1) {
-        // Sub-view 2: Clean Generation Parameters (st-mate quick tiers!)
-        const oai = x.c?.chatCompletionSettings || {};
-        const curCtx = Number(native('openai_max_context')?.value || oai.openai_max_context || 65536);
-        const curMax = Number(native('openai_max_tokens')?.value || oai.openai_max_tokens || 4096);
-        const curTemp = Number(native('temp_openai')?.value || oai.temp_openai || 0.85);
-        const streamOn = native('stream_toggle') ? native('stream_toggle').checked : oai.stream_openai !== false;
-
-        const ctxTiers = [
-          ['32K', 32768],
-          ['64K', 65536],
-          ['128K', 128000],
-          ['200K', 200000],
-          ['1M', 1000000],
-        ];
-        const maxTiers = [
-          ['2K', 2048],
-          ['4K', 4096],
-          ['8K', 8192],
-          ['16K', 16384],
-        ];
-
-        stage.innerHTML = `
-          <div class="isl-well">
-            <div class="isl-sec-head">
-              <strong>上下文</strong>
-              <span class="isl-row-meta">${curCtx.toLocaleString()}</span>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              ${ctxTiers.map(([lbl, val]) => `<button type="button" class="isl-pill-btn ${Math.abs(curCtx - val) < 1500 ? 'primary' : ''}" style="flex:1;height:30px;padding:0 8px;background:${Math.abs(curCtx - val) < 1500 ? '' : 'var(--isl-in)'}" data-set-ctx="${val}">${lbl}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="isl-well">
-            <div class="isl-sec-head">
-              <strong>回复上限</strong>
-              <span class="isl-row-meta">${curMax.toLocaleString()}</span>
-            </div>
-            <div style="display:flex;gap:6px">
-              ${maxTiers.map(([lbl, val]) => `<button type="button" class="isl-pill-btn ${Math.abs(curMax - val) < 300 ? 'primary' : ''}" style="flex:1;height:30px;padding:0 8px;background:${Math.abs(curMax - val) < 300 ? '' : 'var(--isl-in)'}" data-set-max="${val}">${lbl}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="isl-well tight">
-            <div class="isl-row" style="flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:10px 0">
-              <div style="display:flex;justify-content:space-between">
-                <span class="isl-row-title">温度</span>
-                <span class="isl-row-meta" id="isl-temp-val">${curTemp.toFixed(2)}</span>
-              </div>
-              <input id="isl-temp-rng" type="range" min="0" max="2" step="0.05" value="${curTemp}" />
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-title">流式输出</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${streamOn}" data-act="tog-stream"></button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // Sub-view 1: Preset Switcher + Actions + Scrollable Entries Well
-      const opts = picker?.options?.length
-        ? Array.from(picker.options).map((o, idx) => `<option value="${escHtml(o.value)}" ${idx === picker.selectedIndex ? 'selected' : ''}>${escHtml(o.label || o.textContent)}</option>`).join('')
-        : `<option>${escHtml(curName)}</option>`;
-
-      const listDom = isOai ? native('completion_prompt_manager_list') : null;
-      const domRows = listDom
-        ? Array.from(listDom.querySelectorAll('li.completion_prompt_manager_prompt')).filter(
-            (r) =>
-              !r.closest('.bai-bai-preset-global-library,.bai-bai-preset-global-library-list,.ui-sortable-helper,.sortable-ghost') &&
-              !r.querySelector('.bai-bai-preset-favorite-row-marker'),
-          )
-        : [];
-
-      let enabledCount = 0;
-      const parsedRows = domRows.map((row, idx) => {
-        const toggle = row.querySelector('.prompt-manager-toggle-action,.prompt_manager_prompt_controls .fa-toggle-on,.prompt_manager_prompt_controls .fa-toggle-off');
-        const enabled = !row.classList.contains('completion_prompt_manager_prompt_disabled') && !toggle?.classList.contains('fa-toggle-off');
-        if (enabled) enabledCount++;
-        const cell = row.querySelector('.completion_prompt_manager_prompt_name');
-        const label = cell?.dataset.pmName || cell?.textContent?.trim() || '条目';
-        const pmId = row.dataset.pmIdentifier || cell?.dataset.pmIdentifier || String(idx);
-        const tk = row.querySelector('.prompt_manager_prompt_tokens')?.textContent?.trim() || '';
-        return { row, toggle, enabled, label, pmId, tk, idx };
-      });
-
-      const visibleRows = islUI.onlyActiveEntries ? parsedRows.filter((r) => r.enabled) : parsedRows;
-      const promptsArr = Array.isArray(x.c?.chatCompletionSettings?.prompts) ? x.c.chatCompletionSettings.prompts : [];
-
-      stage.innerHTML = `
-        <div class="isl-well" style="padding:12px 15px;gap:10px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <label class="isl-pick" style="min-height:28px;flex:1;min-width:0">
-              <strong style="font-size:16px;font-weight:680;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(curName)}</strong>
-              ${symbol('chev')}
-              <select id="isl-pick-preset" ${picker ? '' : 'disabled'}>${opts}</select>
-            </label>
-            ${x.key ? `<button type="button" class="isl-tag ${isBoundHere ? 'ok' : ''}" style="padding:4px 9px" data-act="bind-preset-char">${isBoundHere ? '已绑角色' : '绑角色'}</button>` : ''}
-          </div>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="isl-pill-btn primary" style="flex:1;height:32px" data-preset-op="update">保存</button>
-            <button type="button" class="isl-pill-btn" style="flex:1;height:32px;background:var(--isl-in)" data-preset-op="import">导入</button>
-            <button type="button" class="isl-pill-btn" style="flex:1;height:32px;background:var(--isl-in)" data-preset-op="export">导出</button>
-          </div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;gap:8px">
-          <div class="isl-sec-head">
-            <strong>条目 <span style="font-weight:500;color:var(--isl-sub);font-size:12px;margin-left:4px">${enabledCount} / ${parsedRows.length}</span></strong>
-            <button type="button" class="isl-link-btn" data-act="tog-only-active">${islUI.onlyActiveEntries ? '全部' : '仅启用'}</button>
-          </div>
-
-          <div id="isl-preset-entries" class="isl-well tight isl-scroll" style="max-height:${isDeep ? '360px' : '226px'}">
-            ${visibleRows.map((item) => {
-              const isEd = islUI.editingPromptId === item.pmId;
-              const promptObj = promptsArr.find((p) => p && String(p.identifier) === String(item.pmId));
-              return `
-                <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--isl-line)">
-                  <div class="isl-row" style="border-top:none">
-                    <button type="button" class="isl-row-title ${item.enabled ? '' : 'off'}" data-pm-edit="${escHtml(item.pmId)}" data-pm-idx="${item.idx}">${escHtml(item.label)}</button>
-                    ${item.tk ? `<span class="isl-row-meta">${escHtml(item.tk)}</span>` : ''}
-                    <button type="button" class="isl-sw" role="switch" aria-checked="${item.enabled}" data-pm-tog="${item.idx}"></button>
-                  </div>
-                  ${isEd && promptObj ? `
-                    <div style="padding:0 0 10px;display:flex;flex-direction:column;gap:7px">
-                      <textarea class="isl-textarea" style="background:var(--isl-in);min-height:96px" data-pm-ta="${escHtml(item.pmId)}">${escHtml(promptObj.content || '')}</textarea>
-                      <div style="display:flex;justify-content:flex-end;gap:6px">
-                        <button type="button" class="isl-pill-btn" style="height:27px;font-size:11.5px" data-pm-native="${item.idx}">原生框</button>
-                        <button type="button" class="isl-pill-btn primary" style="height:27px;font-size:11.5px" data-pm-save="${escHtml(item.pmId)}">完成</button>
-                      </div>
-                    </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('') || '<div style="padding:18px 4px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无可显示条目</div>'}
-          </div>
-        </div>
-      `;
-
-      const sc = $('#isl-preset-entries');
-      if (sc && islUI.presetScrollTop) sc.scrollTop = islUI.presetScrollTop;
-    }
-
-    /* --- MODULE 4: API (Saved Profiles + Source/Model + Connect + Custom Setup) --- */
-    function renderApiStage(stage, x, sub) {
-      const stations = loadSavedStations();
-      const curHost = readCurrentHostApi();
-
-      if (sub === 1) {
-        // Sub-view 2: Save / Add Station & Secret Key
-        const dft = islUI.stationDraft;
-        const srcSel = native('chat_completion_source');
-        const srcOpts = srcSel?.options?.length
-          ? Array.from(srcSel.options).map((o) => ({ val: o.value, label: o.textContent.trim() }))
-          : Object.entries(SOURCE_META).map(([k, v]) => ({ val: k, label: v.label }));
-        const curSrc = dft.source || curHost.source || 'custom';
-
-        stage.innerHTML = `
-          <div class="isl-well tight">
-            <label class="isl-row">
-              <span class="isl-row-meta">名称</span>
-              <input id="isl-st-name" type="text" value="${escHtml(dft.name)}" placeholder="如：主力 OpenRouter" style="border:none;background:none;text-align:right;font-size:13px;color:var(--isl-ink);outline:none;width:68%" />
-            </label>
-            <label class="isl-pick">
-              <span class="isl-row-meta">来源</span>
-              <span class="isl-pick-val"><span>${escHtml(srcOpts.find((s) => s.val === curSrc)?.label || curSrc)}</span>${symbol('chev')}</span>
-              <select id="isl-st-src">
-                ${srcOpts.map((s) => `<option value="${escHtml(s.val)}" ${s.val === curSrc ? 'selected' : ''}>${escHtml(s.label)}</option>`).join('')}
-              </select>
-            </label>
-            <label class="isl-row">
-              <span class="isl-row-meta">地址</span>
-              <input id="isl-st-url" type="url" value="${escHtml(dft.url || curHost.url)}" placeholder="https://.../v1 (官方直连可留空)" style="border:none;background:none;text-align:right;font-size:13px;color:var(--isl-ink);outline:none;width:72%" />
-            </label>
-            <label class="isl-row">
-              <span class="isl-row-meta">密钥</span>
-              <input id="isl-st-key" type="password" value="${escHtml(dft.key)}" placeholder="留空则沿用已存密钥" style="border:none;background:none;text-align:right;font-size:13px;color:var(--isl-ink);outline:none;width:68%" />
-            </label>
-            <label class="isl-row">
-              <span class="isl-row-meta">模型</span>
-              <input id="isl-st-model" type="text" value="${escHtml(dft.model || curHost.model)}" placeholder="如 claude-3-7-sonnet" style="border:none;background:none;text-align:right;font-size:13px;color:var(--isl-ink);outline:none;width:68%" />
-            </label>
-          </div>
-          <button type="button" class="isl-pill-btn primary" style="width:100%;height:40px" data-act="save-new-station">保存并连接</button>
-        `;
-        return;
-      }
-
-      // Sub-view 1: Quick Saved Stations + Live Source / Model / Connect
-      const mainSel = native('main_api');
-      const isOai = !mainSel || mainSel.value === 'openai';
-      const srcSel = isOai ? native('chat_completion_source') : null;
-      const form = Array.from(apiPane?.querySelectorAll('#openai_api form[data-source]') || []).find((f) =>
-        f.dataset.source.split(',').map((v) => v.trim()).includes(srcSel?.value),
-      );
-      const modelSel = form?.querySelector('select[id^=model_]:not([multiple]),select[id$=_model]:not([multiple])');
-      const statusTxt = (isOai && apiPane?.querySelector('#openai_api .online_status_text')?.textContent?.trim()) || '';
-      const isOnline = /valid|connected|online|已连接|成功/i.test(statusTxt) || Boolean(curHost.model);
-
-      const renderSelectOpts = (sel, fallback) =>
-        sel?.options?.length
-          ? Array.from(sel.options).map((o, i) => `<option value="${escHtml(o.value)}" ${i === sel.selectedIndex ? 'selected' : ''}>${escHtml(o.label || o.textContent)}</option>`).join('')
-          : `<option>${escHtml(fallback)}</option>`;
-
-      stage.innerHTML = `
-        <div style="display:flex;flex-direction:column;gap:7px">
-          <div class="isl-sec-head">
-            <strong>配置</strong>
-            <div style="display:flex;gap:10px">
-              <button type="button" class="isl-link-btn" data-act="snap-station">存当前</button>
-              <button type="button" class="isl-link-btn" data-isl-sub="1">新建 ${symbol('plus')}</button>
-            </div>
-          </div>
-          <div class="isl-scroll" style="max-height:132px">
-            ${stations.map((st) => {
-              const matched = st.source === curHost.source && (!st.model || st.model === curHost.model);
-              return `
-                <div class="isl-list-item" style="padding:7px 2px">
-                  <button type="button" class="isl-li-left" data-apply-st="${escHtml(st.id)}">
-                    <span class="isl-mode-dot" style="background:${matched ? 'var(--isl-ok)' : 'var(--isl-muted)'}"></span>
-                    <span class="isl-li-txt">
-                      <span class="isl-li-name">${escHtml(st.name)}</span>
-                      <span class="isl-li-sub">${escHtml(st.model || st.source)}</span>
-                    </span>
-                  </button>
-                  <div style="display:flex;align-items:center;gap:6px">
-                    ${matched ? '<span style="font-size:12px;font-weight:600;color:var(--isl-ok)">当前</span>' : ''}
-                    ${stations.length > 1 ? `<button type="button" class="isl-icon-btn" style="width:24px;height:24px;color:var(--isl-muted)" data-del-st="${escHtml(st.id)}">${symbol('close')}</button>` : ''}
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
+        <textarea id="isl-p-desc" class="isl-textarea" style="min-height:126px" placeholder="输入人物设定提示词...">${escHtml(curP.description)}</textarea>
         <div class="isl-well tight">
-          <label class="isl-pick">
-            <span class="isl-row-meta">接口</span>
-            <span class="isl-pick-val"><span>${escHtml(mainSel?.selectedOptions?.[0]?.textContent?.trim() || '聊天补全')}</span>${symbol('chev')}</span>
-            <select id="isl-api-main" ${mainSel ? '' : 'disabled'}>${renderSelectOpts(mainSel, '聊天补全')}</select>
-          </label>
-          <label class="isl-pick">
-            <span class="isl-row-meta">来源</span>
-            <span class="isl-pick-val"><span>${escHtml(curHost.sourceLabel || 'OpenRouter')}</span>${symbol('chev')}</span>
-            <select id="isl-api-src" ${srcSel ? '' : 'disabled'}>${renderSelectOpts(srcSel, curHost.sourceLabel)}</select>
-          </label>
-          <label class="isl-pick">
-            <span class="isl-row-meta">模型</span>
-            <span class="isl-pick-val"><span>${escHtml(curHost.model || '选择模型')}</span>${symbol('chev')}</span>
-            <select id="isl-api-model" ${modelSel ? '' : 'disabled'}>${renderSelectOpts(modelSel, curHost.model || '选择模型')}</select>
-          </label>
+          <div class="isl-row">
+            <span class="isl-row-lbl">插入位置</span>
+            <div class="isl-seg">
+              ${[[0, '预设槽'], [2, '角色前'], [3, '角色后'], [4, '@D']].map(([v, l]) => `<button type="button" class="${curP.position === v ? 'active' : ''}" data-p-pos="${v}">${l}</button>`).join('')}
+            </div>
+          </div>
+          ${x.subject && !x.group ? `
+            <div class="isl-row">
+              <span class="isl-row-lbl">绑定至当前角色 (${escHtml(x.name)})</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${curP.boundToChar}" data-bind-p-char="${escHtml(curP.id)}"></button>
+            </div>
+          ` : ''}
         </div>
-
-        <div style="display:flex;gap:8px">
-          <button type="button" class="isl-pill-btn" style="height:40px;padding:0 14px" data-act="open-native-api">完整页</button>
-          <button type="button" class="isl-pill-btn primary" style="flex:1;height:40px" data-act="connect-api">
-            <span>连接</span>
-            ${statusTxt ? `<span style="font-size:11px;opacity:.75;font-weight:450">· ${escHtml(isOnline ? '已就绪' : statusTxt.slice(0, 10))}</span>` : ''}
-          </button>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;gap:6px">
+            <button type="button" class="isl-pill-btn white" data-act="dup-persona">复制变体</button>
+            ${pState.list.length > 1 ? `<button type="button" class="isl-pill-btn danger" data-act="del-persona">删除</button>` : ''}
+          </div>
+          <button type="button" class="isl-pill-btn primary" data-act="save-persona">保存人设</button>
         </div>
       `;
     }
 
-    /* --- MODULE 5: 世界书 (Active Books + Direct Entry Mode/Switch/Edit) --- */
-    function renderWorldStage(stage, x, sub) {
-      getWorldInfoModule().then(() => {
-        if (openMenu === 'world' && !islUI.loadedBookData && !islUI.loadingBook) {
-          const prof = readCharProfile(x);
-          const names = listWorldBookNames(x);
-          const target = islUI.activeBookName || prof.world || listActiveGlobalBooks()[0] || names[0] || '';
-          if (target) {
-            islUI.activeBookName = target;
-            ensureWorldBookLoaded(target).then(() => schedulePanel());
-          }
-        }
-      });
-
+    /* --- PAGE 5: 世界书 (Direct world-info.js Full Entry Editor & Book Manager) --- */
+    function renderWorldPage(stage, x, sub) {
       const prof = readCharProfile(x);
       const allBooks = listWorldBookNames(x);
       const globalActives = listActiveGlobalBooks();
       const curBook = islUI.activeBookName || prof.world || globalActives[0] || allBooks[0] || '';
 
       if (curBook && islUI.loadedBookName !== curBook && !islUI.loadingBook) {
-        ensureWorldBookLoaded(curBook).then(() => schedulePanel());
+        ensureWorldBookLoaded(curBook).then(() => openMenu === 'world' && schedulePanel());
       }
 
       if (sub === 1) {
-        // Sub-view 2: Global Active Books Multi-Toggle & New Entry
         stage.innerHTML = `
-          <div class="isl-sec-head">
-            <strong>全局启用世界书</strong>
-            <button type="button" class="isl-link-btn" data-act="open-native-world">原生页 ${symbol('right')}</button>
+          <div class="isl-combo-bar">
+            <input id="isl-new-wb-name" class="isl-input pill" type="text" placeholder="输入新世界书名称..." />
+            <button type="button" class="isl-pill-btn primary" data-act="create-wbook">新建书</button>
+            <button type="button" class="isl-pill-btn white" data-act="import-wbook">导入</button>
           </div>
-          <div class="isl-well tight isl-scroll" style="max-height:290px">
+          <div class="isl-scroll" style="max-height:330px">
             ${allBooks.map((b) => {
-              const on = globalActives.includes(b) || prof.world === b;
+              const gOn = globalActives.includes(b);
+              const isPrimary = prof.world === b;
               return `
-                <div class="isl-row">
-                  <button type="button" class="isl-row-title" data-pick-wbook="${escHtml(b)}">
-                    ${escHtml(b)}
-                    ${prof.world === b ? '<span class="isl-tag ok" style="margin-left:6px">角色书</span>' : ''}
+                <div class="dir-row">
+                  <button type="button" class="dir-left" data-fm-act="pick-wbook" data-fm-val="${escHtml(b)}">
+                    <span class="chk-circle ${gOn || isPrimary ? 'on' : ''}" data-tog-gbook="${escHtml(b)}">${symbol('check')}</span>
+                    <span class="dir-txt">
+                      <span class="dir-name">
+                        <span>${escHtml(b)}</span>
+                        ${isPrimary ? '<span class="entry-badge mint">角色主书</span>' : gOn ? '<span class="entry-badge blue">全局开启</span>' : ''}
+                      </span>
+                    </span>
                   </button>
-                  <button type="button" class="isl-sw" role="switch" aria-checked="${on}" data-tog-gbook="${escHtml(b)}"></button>
+                  ${prof.valid ? `<button type="button" class="isl-pill-btn ${isPrimary ? 'mint' : 'white'}" style="height:26px;font-size:11.5px" data-fm-act="bind-char-wb" data-fm-val="${isPrimary ? '' : escHtml(b)}">${isPrimary ? '已绑' : '绑角色'}</button>` : ''}
                 </div>
               `;
-            }).join('') || '<div style="padding:18px;text-align:center;color:var(--isl-sub);font-size:13px">暂无世界书</div>'}
+            }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub)">暂无世界书</div>'}
           </div>
-          ${curBook ? `<button type="button" class="isl-pill-btn primary" style="width:100%;height:38px" data-act="add-wi-entry">在《${escHtml(curBook)}》新建条目</button>` : ''}
         `;
         return;
       }
 
-      // Sub-view 1: Selected Book Entries + Inline Edit
       const entriesObj = islUI.loadedBookData?.entries || {};
+      const q = islUI.worldQuery.trim().toLowerCase();
       const entries = Object.entries(entriesObj).map(([k, v]) => ({
-        uid: String(v?.uid ?? k),
         rawKey: k,
         comment: String(v?.comment || (Array.isArray(v?.key) ? v.key[0] : '') || '未命名条目'),
         keys: Array.isArray(v?.key) ? v.key.join(', ') : '',
+        secKeys: Array.isArray(v?.keysecondary) ? v.keysecondary.join(', ') : '',
         content: String(v?.content || ''),
         constant: Boolean(v?.constant),
         enabled: !v?.disable,
+        position: Number(v?.position ?? 0),
         depth: Number(v?.depth ?? 4),
-      }));
+        order: Number(v?.order ?? 100),
+      })).filter((e) => !q || `${e.comment} ${e.keys} ${e.content}`.toLowerCase().includes(q));
 
       const isCharBook = Boolean(prof.valid && curBook && prof.world === curBook);
 
       stage.innerHTML = `
-        <div class="isl-well" style="padding:11px 15px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <label class="isl-pick" style="min-height:28px;flex:1;min-width:0">
-              <strong style="font-size:15.5px;font-weight:670;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(curBook || '未选择世界书')}</strong>
+        <div class="isl-well" style="gap:8px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="worldbooks">
+              <span>${escHtml(curBook || '未选择世界书')}</span>
               ${symbol('chev')}
-              <select id="isl-wi-book">
-                ${allBooks.map((b) => `<option value="${escHtml(b)}" ${b === curBook ? 'selected' : ''}>${escHtml(b)}</option>`).join('')}
-              </select>
-            </label>
-            ${prof.valid && curBook ? `<button type="button" class="isl-tag ${isCharBook ? 'ok' : ''}" style="padding:4px 9px" data-act="bind-wi-char">${isCharBook ? '已绑角色' : '绑角色'}</button>` : ''}
+            </button>
+            ${prof.valid && curBook ? `<button type="button" class="isl-pill-btn ${isCharBook ? 'mint' : 'white'}" style="height:36px" data-fm-act="bind-char-wb" data-fm-val="${isCharBook ? '' : escHtml(curBook)}">${isCharBook ? '✓ 角色书' : '绑角色'}</button>` : ''}
+            ${curBook ? `<button type="button" class="isl-pill-btn white" style="height:36px" data-act="export-wbook">导出</button>` : ''}
+          </div>
+          <div style="display:flex;gap:6px">
+            <input id="isl-wi-q" class="isl-input pill" style="height:30px;flex:1;font-size:12px" type="search" value="${escHtml(islUI.worldQuery)}" placeholder="搜索条目或关键词..." />
+            ${curBook ? `<button type="button" class="isl-pill-btn primary" style="height:30px" data-act="add-wi-entry">＋ 条目</button>` : ''}
           </div>
         </div>
 
-        <div class="isl-well tight isl-scroll" style="max-height:310px">
+        <div class="isl-scroll" style="max-height:295px;gap:1px">
           ${entries.map((en) => {
             const isEd = islUI.editingLoreUid === en.rawKey;
             return `
-              <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--isl-line)">
-                <div class="isl-row" style="border-top:none">
-                  <button type="button" class="isl-mode-dot ${en.constant ? 'const' : ''}" title="切换蓝灯常驻 / 绿灯关键词" data-wi-mode="${escHtml(en.rawKey)}"></button>
-                  <button type="button" class="isl-row-title ${en.enabled ? '' : 'off'}" data-wi-edit="${escHtml(en.rawKey)}">${escHtml(en.comment)}</button>
-                  <span class="isl-row-meta" style="max-width:86px;overflow:hidden;text-overflow:ellipsis">${escHtml(en.constant ? '常驻' : en.keys)}</span>
-                  <button type="button" class="isl-sw" role="switch" aria-checked="${en.enabled}" data-wi-tog="${escHtml(en.rawKey)}"></button>
+              <div class="entry-item">
+                <div class="entry-line">
+                  <button type="button" class="chk-circle ${en.enabled ? (en.constant ? 'on blue' : 'on') : ''}" data-wi-tog="${escHtml(en.rawKey)}">${symbol('check')}</button>
+                  <button type="button" class="entry-title-btn ${en.enabled ? '' : 'off'}" data-wi-edit="${escHtml(en.rawKey)}">${escHtml(en.comment)}</button>
+                  <button type="button" class="entry-badge ${en.constant ? 'blue' : 'mint'}" data-wi-mode="${escHtml(en.rawKey)}" title="点击切换常驻/关键词">${en.constant ? '蓝灯常驻' : (en.keys.slice(0, 10) || '绿灯关键词')}</button>
                 </div>
                 ${isEd ? `
-                  <div style="padding:2px 0 11px;display:flex;flex-direction:column;gap:7px">
-                    <input class="isl-input-pill" style="height:33px;border-radius:11px" type="text" value="${escHtml(en.comment)}" placeholder="条目标题" data-wi-title="${escHtml(en.rawKey)}" />
-                    <input class="isl-input-pill" style="height:33px;border-radius:11px" type="text" value="${escHtml(en.keys)}" placeholder="触发关键词 (逗号分隔)" data-wi-keys="${escHtml(en.rawKey)}" />
-                    <textarea class="isl-textarea" style="background:var(--isl-in);min-height:92px" data-wi-content="${escHtml(en.rawKey)}">${escHtml(en.content)}</textarea>
-                    <div style="display:flex;justify-content:flex-end">
-                      <button type="button" class="isl-pill-btn primary" style="height:28px;font-size:12px" data-wi-save="${escHtml(en.rawKey)}">保存</button>
+                  <div class="entry-editor">
+                    <input class="isl-input" style="height:31px" type="text" value="${escHtml(en.comment)}" placeholder="条目标题" data-wi-title="${escHtml(en.rawKey)}" />
+                    <input class="isl-input" style="height:31px" type="text" value="${escHtml(en.keys)}" placeholder="触发关键词 (逗号分隔)" data-wi-keys="${escHtml(en.rawKey)}" />
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+                      <div class="isl-seg">
+                        ${[[0, '↑角色前'], [1, '↓角色后'], [4, '@D 深度']].map(([p, l]) => `<button type="button" class="${en.position === p ? 'active' : ''}" data-wi-pos="${escHtml(en.rawKey)}|${p}">${l}</button>`).join('')}
+                      </div>
+                      <div style="display:flex;align-items:center;gap:4px">
+                        <span style="font-size:11px;color:var(--isl-sub)">${en.position === 4 ? '深度' : '顺序'}</span>
+                        <input class="isl-input" style="width:58px;height:27px;text-align:center" type="number" value="${en.position === 4 ? en.depth : en.order}" data-wi-num="${escHtml(en.rawKey)}" />
+                      </div>
+                    </div>
+                    <textarea class="isl-textarea" data-wi-content="${escHtml(en.rawKey)}" placeholder="输入世界书设定内容...">${escHtml(en.content)}</textarea>
+                    <div style="display:flex;justify-content:space-between">
+                      <button type="button" class="isl-pill-btn danger" style="height:27px" data-wi-del="${escHtml(en.rawKey)}">删除</button>
+                      <button type="button" class="isl-pill-btn primary" style="height:27px" data-wi-save="${escHtml(en.rawKey)}">保存条目</button>
                     </div>
                   </div>
                 ` : ''}
               </div>
             `;
-          }).join('') || `<div style="padding:22px 6px;text-align:center;color:var(--isl-sub);font-size:12.5px">${islUI.loadingBook ? '正在读取条目...' : '暂无条目'}</div>`}
+          }).join('') || `<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">${islUI.loadingBook ? '读取中...' : '暂无世界书条目'}</div>`}
         </div>
       `;
     }
 
-    /* --- MODULE 6: 外观 (Clean Theme, Typography & Low-Frequency Native Drawers) --- */
-    function renderStyleStage(stage, x, sub) {
+    /* --- PAGE 6: 正则 · QR (100% Native Global/Scoped Regex & QuickReply v2 Inside Island!) --- */
+    function renderRegexQrPage(stage, x, sub) {
       if (sub === 1) {
-        const drawersList = [
-          ['扩展管理', 'extensions-settings-button'],
-          ['正则与格式', 'advanced-formatting-button'],
-          ['聊天背景', 'backgrounds-button'],
-          ['全局设置', 'user-settings-button'],
-        ];
+        // Quick Reply v2 Integration
+        const qrApi = w.quickReplyApi;
+        const sets = typeof qrApi?.listSets === 'function' ? qrApi.listSets() : [];
+        const globalLinks = Array.isArray(qrApi?.settings?.config?.setList) ? qrApi.settings.config.setList : [];
+        const charLinks = Array.isArray(qrApi?.settings?.charConfig?.setList) ? qrApi.settings.charConfig.setList : [];
+        const activeSets = [...charLinks, ...globalLinks].map((l) => l?.set).filter((s) => s && !s.isDeleted);
+
         stage.innerHTML = `
           <div class="isl-well tight">
-            ${drawersList.map(([lbl, hid]) => `
-              <button type="button" class="isl-row" data-open-holder="${hid}">
-                <span class="isl-row-title">${lbl}</span>
-                <span style="color:var(--isl-sub)">${symbol('right')}</span>
-              </button>
-            `).join('')}
+            <div class="isl-row">
+              <span class="isl-row-lbl">启用底部快速回复栏 (QR)</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${qrApi?.settings?.isEnabled !== false}" data-act="tog-qr-enabled"></button>
+            </div>
           </div>
+          ${activeSets.length ? `
+            <div class="isl-scroll" style="max-height:290px;gap:8px">
+              ${activeSets.map((set) => `
+                <div class="isl-well" style="gap:7px">
+                  <div class="grp-mint-pill" style="align-self:flex-start">${symbol('cube')}<span>${escHtml(set.name)}</span></div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    ${(Array.isArray(set.qrList) ? set.qrList : []).filter((q) => !q?.isHidden).map((q) => `
+                      <button type="button" class="isl-pill-btn white" style="height:28px" data-fire-qr="${escHtml(set.name)}|${escHtml(String(q.id ?? q.label))}">${escHtml(q.label || q.title || '执行')}</button>
+                    `).join('') || '<span style="font-size:12px;color:var(--isl-sub)">此集合无可见按钮</span>'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">
+              ${sets.length ? `共 ${sets.length} 个 QR 集合可用` : '当前未配置快速回复 (QR) 集合'}
+            </div>
+          `}
         `;
         return;
       }
 
+      // Sub-tab 1: Global & Character-Scoped Regex Scripts
+      const globalList = Array.isArray(x.c?.extensionSettings?.regex) ? x.c.extensionSettings.regex : [];
+      const scopedList = Array.isArray(x.subject?.data?.extensions?.regex_scripts) ? x.subject.data.extensions.regex_scripts : [];
+      const isScoped = islUI.regexScope === 'scoped';
+      const list = isScoped ? scopedList : globalList;
+
+      stage.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="isl-seg">
+            <button type="button" class="${!isScoped ? 'active' : ''}" data-rx-scope="global">全局正则 (${globalList.length})</button>
+            <button type="button" class="${isScoped ? 'active' : ''}" data-rx-scope="scoped">角色局部 (${scopedList.length})</button>
+          </div>
+          <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="add-regex">＋ 新建</button>
+        </div>
+
+        <div class="isl-scroll" style="max-height:310px;gap:1px">
+          ${list.map((rx, idx) => {
+            const id = String(rx?.id || idx);
+            const on = !rx?.disabled;
+            const isEd = islUI.editingRegexId === id;
+            return `
+              <div class="entry-item">
+                <div class="entry-line">
+                  <button type="button" class="chk-circle ${on ? 'on' : ''}" data-rx-tog="${escHtml(id)}">${symbol('check')}</button>
+                  <button type="button" class="entry-title-btn ${on ? '' : 'off'}" data-rx-edit="${escHtml(id)}">${escHtml(rx?.scriptName || '未命名正则')}</button>
+                  <span class="entry-badge">${rx?.markdownOnly ? '仅显示' : '持久化'}</span>
+                </div>
+                ${isEd ? `
+                  <div class="entry-editor">
+                    <input class="isl-input" style="height:31px" type="text" value="${escHtml(rx?.scriptName || '')}" placeholder="脚本名称" data-rx-name="${escHtml(id)}" />
+                    <input class="isl-input" style="height:31px;font-family:monospace" type="text" value="${escHtml(rx?.findRegex || '')}" placeholder="/查找正则/g" data-rx-find="${escHtml(id)}" />
+                    <textarea class="isl-textarea" style="min-height:76px;font-family:monospace" placeholder="替换为..." data-rx-rep="${escHtml(id)}">${escHtml(rx?.replaceString || '')}</textarea>
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <button type="button" class="entry-badge ${rx?.markdownOnly ? 'mint' : ''}" data-rx-md="${escHtml(id)}">${rx?.markdownOnly ? '✓ 仅格式显示 (MarkdownOnly)' : '持久改写消息'}</button>
+                      <div style="display:flex;gap:5px">
+                        <button type="button" class="isl-pill-btn danger" style="height:26px" data-rx-del="${escHtml(id)}">删除</button>
+                        <button type="button" class="isl-pill-btn primary" style="height:26px" data-rx-save="${escHtml(id)}">保存</button>
+                      </div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前分类暂无正则脚本</div>'}
+        </div>
+      `;
+    }
+
+    /* --- PAGE 7: 外观 · 记录 (Unified Theme, Typography, Wallpapers & Chat Sessions Inside Island!) --- */
+    async function loadIslandChatSessions() {
+      const x = current();
+      if (!x.key || islUI.chatSessionsToken === x.token) return;
+      islUI.chatSessionsToken = x.token;
+      if (Array.isArray(w.__gridMockChats)) {
+        islUI.chatSessions = w.__gridMockChats;
+        schedulePanel();
+        return;
+      }
+      if (typeof w.fetch !== 'function' || !x.subject?.avatar || x.group) return;
+      try {
+        const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+        const res = await w.fetch('/api/characters/chats', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ avatar_url: x.subject.avatar }),
+        });
+        if (res.ok) {
+          const raw = await res.json();
+          const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
+          islUI.chatSessions = arr.map((it) => ({
+            id: strip(it?.file_name || it?.file_id || ''),
+            mes: String(it?.mes || '').replace(/\s+/g, ' ').slice(0, 60),
+            items: it?.chat_items ?? '',
+          })).filter((r) => r.id);
+          schedulePanel();
+        }
+      } catch (_) {}
+    }
+
+    function renderStyleRecordsPage(stage, x, sub) {
+      if (sub === 1) {
+        loadIslandChatSessions();
+        const curChatId = x.id;
+        const q = islUI.chatQuery.trim().toLowerCase();
+        const rows = islUI.chatSessions.filter((r) => !q || `${r.id} ${r.mes}`.toLowerCase().includes(q));
+
+        stage.innerHTML = `
+          <div class="isl-combo-bar">
+            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色聊天记录..." />
+            <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
+          </div>
+          <div class="isl-scroll" style="max-height:290px">
+            ${rows.map((r) => {
+              const isCur = r.id === curChatId;
+              return `
+                <div class="dir-row">
+                  <button type="button" class="dir-left" data-open-chat="${escHtml(r.id)}">
+                    <span class="chk-circle ${isCur ? 'on' : ''}">${symbol('check')}</span>
+                    <span class="dir-txt">
+                      <span class="dir-name">${escHtml(r.id)}</span>
+                      ${r.mes ? `<span class="dir-sub">${escHtml(r.mes)}</span>` : ''}
+                    </span>
+                  </button>
+                  ${r.items ? `<span class="entry-badge">${r.items}</span>` : ''}
+                </div>
+              `;
+            }).join('') || `<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '暂无聊天记录'}</div>`}
+          </div>
+          <button type="button" class="isl-pill-btn white" style="width:100%" data-act="open-calendar-book">查看相伴日历与完整归档</button>
+        `;
+        return;
+      }
+
+      // Sub-tab 1: Compact Appearance + Expandable Typography/Colors
+      const isDeep = Boolean(islUI.deep.style);
       stage.innerHTML = `
         <div class="isl-well tight">
           <div class="isl-row">
-            <span class="isl-row-title">主题</span>
+            <span class="isl-row-lbl">主题配色</span>
             <div class="isl-seg">
               <button type="button" class="${cfg.mode === 'day' ? 'active' : ''}" data-set-mode="day">浅色</button>
               <button type="button" class="${cfg.mode === 'night' ? 'active' : ''}" data-set-mode="night">深色</button>
@@ -3736,53 +4483,66 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
           </div>
           <div class="isl-row">
-            <span class="isl-row-title">字号</span>
-            <div style="display:flex;align-items:center;gap:8px">
-              <button type="button" class="isl-pill-btn" style="width:30px;height:28px;padding:0;background:var(--isl-in)" data-font-delta="-0.5">−</button>
-              <span class="isl-row-meta" style="min-width:38px;text-align:center">${cfg.chatSize}px</span>
-              <button type="button" class="isl-pill-btn" style="width:30px;height:28px;padding:0;background:var(--isl-in)" data-font-delta="0.5">+</button>
+            <span class="isl-row-lbl">正文字号</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-font-delta="-0.5">−</button>
+              <span style="min-width:40px;text-align:center;font-weight:630;font-variant-numeric:tabular-nums">${cfg.chatSize}px</span>
+              <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-font-delta="0.5">＋</button>
             </div>
           </div>
           <div class="isl-row">
-            <span class="isl-row-title">卡片</span>
+            <span class="isl-row-lbl">对话引号</span>
             <div class="isl-seg">
-              <button type="button" class="${cfg.material === 'solid' ? 'active' : ''}" data-set-mat="solid">纯色</button>
-              <button type="button" class="${cfg.material === 'glass' ? 'active' : ''}" data-set-mat="glass">毛玻璃</button>
+              ${[['pill', '胶囊'], ['threads', '虚线'], ['pure', '纯净'], ['outline', '描边']].map(([v, l]) => `<button type="button" class="${cfg.qtPreset === v ? 'active' : ''}" data-set-qt="${v}">${l}</button>`).join('')}
             </div>
           </div>
           <div class="isl-row">
-            <span class="isl-row-title">对话</span>
-            <div class="isl-seg">
-              <button type="button" class="${cfg.qtPreset === 'pill' ? 'active' : ''}" data-set-qt="pill">胶囊</button>
-              <button type="button" class="${cfg.qtPreset === 'threads' ? 'active' : ''}" data-set-qt="threads">虚线</button>
-              <button type="button" class="${cfg.qtPreset === 'pure' ? 'active' : ''}" data-set-qt="pure">纯净</button>
+            <span class="isl-row-lbl">卡片与背景</span>
+            <div style="display:flex;gap:5px">
+              <button type="button" class="entry-badge ${cfg.material === 'glass' ? 'mint' : ''}" style="padding:4px 9px" data-act="tog-glass">${cfg.material === 'glass' ? '✓ 毛玻璃' : '纯色卡'}</button>
+              <button type="button" class="entry-badge ${cfg.wallpaper === 'tt' ? 'blue' : ''}" style="padding:4px 9px" data-act="tog-wall">${cfg.wallpaper === 'tt' ? '✓ 酒馆壁纸' : '纯净底色'}</button>
             </div>
           </div>
         </div>
 
-        <div class="isl-well tight">
-          <button type="button" class="isl-row" data-act="open-records">
-            <span class="isl-row-title">聊天记录与日历</span>
-            <span style="color:var(--isl-sub)">${symbol('right')}</span>
-          </button>
-          <button type="button" class="isl-row" data-act="open-appearance">
-            <span class="isl-row-title">细致排版与配色</span>
-            <span style="color:var(--isl-sub)">${symbol('right')}</span>
-          </button>
+        ${isDeep ? `
+          <div class="isl-well tight">
+            <div class="isl-row">
+              <span class="isl-row-lbl">正文行距</span>
+              <div style="display:flex;align-items:center;gap:6px">
+                <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-lh-delta="-0.04">−</button>
+                <span style="min-width:40px;text-align:center;font-weight:630">${cfg.chatLh}</span>
+                <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-lh-delta="0.04">＋</button>
+              </div>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">头像角标</span>
+              <div class="isl-seg">
+                ${[['threads', '＋号'], ['ins', '彩环'], ['circle', '纯圆'], ['square', '方角']].map(([v, l]) => `<button type="button" class="${cfg.avatarStyle === v ? 'active' : ''}" data-set-av="${v}">${l}</button>`).join('')}
+              </div>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">省电模式</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${cfg.lowPower}" data-act="tog-lowpower"></button>
+            </div>
+          </div>
+        ` : ''}
+
+        <div style="display:flex;gap:7px">
+          <button type="button" class="isl-pill-btn" style="flex:1" data-act="tog-style-deep">${isDeep ? '收起更多排版' : '行距 · 头像 · 省电'}</button>
+          <button type="button" class="isl-pill-btn white" data-act="open-appearance">调色盘</button>
         </div>
       `;
     }
 
     function refreshBar(animate = false) {
       if (dead || d.hidden) return;
-      const x = current(),
-        c = x.c;
+      const x = current(), c = x.c;
       syncBoundPresetForActiveChat(x);
       const name = x.key ? `${x.name} · ${x.user}` : 'Grid Minimal';
       put('who', name);
       setAvatarStyleAttr();
-      let charSrc = '',
-        userSrc = '';
+      let charSrc = '', userSrc = '';
       try {
         if (x.key && !x.group && x.subject?.avatar && x.subject.avatar !== 'none') {
           charSrc = resolveCharThumbUrl(c, x.subject.avatar);
@@ -3801,6 +4561,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (openMenu) schedulePanel();
       if (lastKey !== x.token) {
         lastKey = x.token;
+        islUI.chatSessionsToken = '';
         if (libOpen && !lib.hasAttribute('leaving') && $('#appearance').hidden) {
           $('#find').value = '';
           loadBook();
@@ -3811,20 +4572,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function clockTick(shouldRender = true) {
       w.clearTimeout(minuteTimer);
       if (dead || d.hidden || !cfg.header) return;
-      if (shouldRender && !openMenu && !typing && !toastInfo && !doneInfo) {
-        renderIslandState(false);
-      }
-      if (!cfg.lowPower) {
-        minuteTimer = w.setTimeout(() => clockTick(true), 60020 - (Date.now() % 60000));
-      }
+      if (shouldRender && !openMenu && !typing && !toastInfo && !doneInfo) renderIslandState(false);
+      if (!cfg.lowPower) minuteTimer = w.setTimeout(() => clockTick(true), 60020 - (Date.now() % 60000));
     }
 
     function generation(type, opts, dryRun) {
       if (dryRun || type === 'quiet') return;
       w.clearTimeout(alertTimer);
       w.clearTimeout(doneTimer);
-      toastInfo = null;
-      doneInfo = null;
+      toastInfo = doneInfo = null;
       typing = true;
       renderIslandState(true);
     }
@@ -3833,8 +4589,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const wasTyping = typing;
       typing = false;
       if (wasTyping && cfg.header && !d.hidden) {
-        const x = current();
-        const st = computeChatStats(x);
+        const x = current(), st = computeChatStats(x);
         if (st.floors > 0) {
           doneInfo = { floor: st.floors, chars: st.lastChars };
           w.clearTimeout(doneTimer);
@@ -3847,11 +4602,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       renderIslandState(true);
     }
 
-    function pushIslandToast(tone, rawText, duration = 3200) {
+    function pushIslandToast(tone, rawText, duration = 3000) {
       if (!cfg.header || d.hidden) return;
       const cleaned = String(rawText || '').replace(/\s+/g, ' ').trim();
-      const text = cleaned ? (cleaned.length > 30 ? cleaned.slice(0, 29) + '…' : cleaned) : '通知';
-      toastInfo = { tone, text };
+      toastInfo = { tone, text: cleaned ? (cleaned.length > 30 ? cleaned.slice(0, 29) + '…' : cleaned) : '通知' };
       w.clearTimeout(alertTimer);
       renderIslandState(true);
       alertTimer = w.setTimeout(() => {
@@ -3861,14 +4615,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function showError(msg) {
-      pushIslandToast('rose', msg || '连接或生成出现错误', 3600);
+      pushIslandToast('rose', msg || '请求发生错误', 3600);
     }
 
     function resetStatus() {
       w.clearTimeout(alertTimer);
       w.clearTimeout(doneTimer);
-      toastInfo = null;
-      doneInfo = null;
+      toastInfo = doneInfo = null;
       typing = false;
       renderIslandState(false);
     }
@@ -4378,40 +5131,26 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     /* =========================================================
-       5. Dynamic Island Dual-Zone Gestures & Event Controller
+       5. Dynamic Island Gestures & Complete Self-Sufficient Actions
        ========================================================= */
     function initIslandAndCC() {
       $('#back-chip').innerHTML = symbol('back');
-
       watchPanel = new w.MutationObserver(() => schedulePanel());
-      const onHostChange = (e) => {
-        if (openMenu && (apiPane?.contains(e.target) || preset?.contains(e.target))) schedulePanel();
-      };
-      d.addEventListener('change', onHostChange, true);
-      unsub.push(() => {
-        w.clearTimeout(releaseTimer);
-        watchPanel?.disconnect();
-        w.cancelAnimationFrame(panelFrame);
-        d.removeEventListener('change', onHostChange, true);
-      });
 
-      // Resident pill actions
-      $('#back-chip').onclick = returnToChat;
-      $('#mini-char').onclick = (e) => {
-        e.stopPropagation();
-        setOpenMenu('char', 0);
-      };
-      $('#mini-user').onclick = (e) => {
-        e.stopPropagation();
-        setOpenMenu('persona', 0);
-      };
-      $('#slot-stage').onclick = () => {
-        if (toastInfo) {
-          toastInfo = null;
-          renderIslandState(true);
-          return;
+      // Eagerly prime openai.js & secrets once idle so first tap is instant!
+      w.setTimeout(() => {
+        if (!dead) {
+          primeOpenAiMod();
+          refreshSecretsMap();
         }
-        setOpenMenu(islUI.lastRightMod || 'char', 0);
+      }, 120);
+
+      $('#back-chip').onclick = returnToChat;
+      $('#mini-char').onclick = (e) => { e.stopPropagation(); setOpenMenu('char', 0); };
+      $('#mini-user').onclick = (e) => { e.stopPropagation(); setOpenMenu('persona', 0); };
+      $('#slot-stage').onclick = () => {
+        if (toastInfo) { toastInfo = null; renderIslandState(true); return; }
+        setOpenMenu('preset', 0);
       };
       $('#stop-pill').onclick = (e) => {
         e.stopPropagation();
@@ -4420,9 +5159,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         else native('mes_stop')?.click();
       };
 
-      // Expanded Header actions
       $('#isl-title-btn').onclick = () => {
         islUI.stripOpen = !islUI.stripOpen;
+        islUI.floatMenu = '';
         refreshPanel();
       };
       $('#isl-edit-btn').onclick = () => {
@@ -4432,757 +5171,927 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
       dismissLayer.onclick = $('#isl-fold-btn').onclick = () => setOpenMenu('');
 
+      $('#isl-file-inp').onchange = (e) => {
+        const file = e.target.files?.[0];
+        const cb = islUI.fileCallback;
+        islUI.fileCallback = null;
+        if (file && typeof cb === 'function') cb(file);
+      };
+
       for (const el of [island, dismissLayer]) {
         for (const evt of ['mousedown', 'touchstart']) {
           el.addEventListener(evt, (e) => e.stopPropagation(), { passive: true });
         }
       }
 
-      /* --- Unified Touch + Mouse Pointer Gesture Helper --- */
-      function bindSwipeZone(zone, onHorizontal, onVertical = null) {
-        let start = null,
-          swallowClick = false;
-
+      /* --- Dual-Zone Touch + Pointer Swipe Gestures --- */
+      function bindSwipe(zone, onHoriz, onVert = null) {
+        let start = null, swallow = false;
         const begin = (x, y, time, target) => {
-          if (target?.closest?.('input,textarea,select')) {
-            start = null;
-            return;
-          }
+          if (target?.closest?.('input,textarea,select')) { start = null; return; }
           start = { x, y, time };
         };
-
-        const finish = (x, y, time, ev) => {
-          const s = start;
-          start = null;
+        const end = (x, y, time, ev) => {
+          const s = start; start = null;
           if (!s) return;
-          const dx = x - s.x,
-            dy = y - s.y;
+          const dx = x - s.x, dy = y - s.y;
           if (Math.hypot(dx, dy) < 16 || time - s.time > 800) return;
-
           if (Math.abs(dx) >= 36 && Math.abs(dx) > 1.65 * Math.abs(dy)) {
             if (ev.cancelable) ev.preventDefault();
-            swallowClick = true;
-            onHorizontal(dx);
-          } else if (onVertical && Math.abs(dy) >= 36 && Math.abs(dy) > 1.85 * Math.abs(dx)) {
+            swallow = true;
+            onHoriz(dx);
+          } else if (onVert && Math.abs(dy) >= 36 && Math.abs(dy) > 1.85 * Math.abs(dx)) {
             if (ev.cancelable) ev.preventDefault();
-            swallowClick = true;
-            onVertical(dy);
+            swallow = true;
+            onVert(dy);
           }
         };
-
-        zone.addEventListener('touchstart', (e) => {
-          swallowClick = false;
-          if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target);
-        }, { passive: true });
-
-        zone.addEventListener('touchend', (e) => {
-          if (e.changedTouches.length) finish(e.changedTouches[0].clientX, e.changedTouches[0].clientY, e.timeStamp, e);
-        }, { passive: false });
-
-        zone.addEventListener('pointerdown', (e) => {
-          if (e.pointerType === 'touch') return;
-          swallowClick = false;
-          begin(e.clientX, e.clientY, e.timeStamp, e.target);
-        });
-
-        zone.addEventListener('pointerup', (e) => {
-          if (e.pointerType === 'touch') return;
-          finish(e.clientX, e.clientY, e.timeStamp, e);
-        });
-
-        zone.addEventListener('click', (e) => {
-          if (swallowClick) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            swallowClick = false;
-          }
-        }, true);
+        zone.addEventListener('touchstart', (e) => { swallow = false; if (e.touches.length === 1) begin(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, e.target); }, { passive: true });
+        zone.addEventListener('touchend', (e) => { if (e.changedTouches.length) end(e.changedTouches[0].clientX, e.changedTouches[0].clientY, e.timeStamp, e); }, { passive: false });
+        zone.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') { swallow = false; begin(e.clientX, e.clientY, e.timeStamp, e.target); } });
+        zone.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') end(e.clientX, e.clientY, e.timeStamp, e); });
+        zone.addEventListener('click', (e) => { if (swallow) { e.preventDefault(); e.stopImmediatePropagation(); swallow = false; } }, true);
       }
 
-      // 1) Resident Pill Swipe:
-      //    Swipe Right -> Open Functional Page (Persona / Character)
-      //    Swipe Left  -> Open API / Preset
-      //    Pull Down   -> Open Preset
-      //    Swipe Up    -> Roll telemetry slot
-      bindSwipeZone(
+      // Resident capsule swipe
+      bindSwipe(
         $('#mini'),
-        (dx) => {
-          if (dx > 0) setOpenMenu('persona', 0, 'isl-slide-r');
-          else setOpenMenu('api', 0, 'isl-slide-l');
-        },
+        (dx) => setOpenMenu(dx > 0 ? 'persona' : 'api', 0, dx > 0 ? 'isl-slide-r' : 'isl-slide-l'),
         (dy) => {
           if (dy > 0) setOpenMenu('preset', 0);
-          else {
-            idleAltSlot = !idleAltSlot;
-            renderIslandState(true);
-          }
+          else { idleAltSlot = !idleAltSlot; renderIslandState(true); }
         },
       );
 
-      // 2) Upper Header Zone Horizontal Swipe -> Switch Top-Level Modules!
-      bindSwipeZone(
-        $('#isl-head'),
-        (dx) => {
-          if (!openMenu) return;
-          const idx = decks.indexOf(openMenu);
-          const nextIdx = (idx + (dx < 0 ? 1 : -1) + decks.length) % decks.length;
-          setOpenMenu(decks[nextIdx], null, dx < 0 ? 'isl-slide-l' : 'isl-slide-r');
-        },
-        (dy) => {
-          if (dy < 0) setOpenMenu('');
-        },
-      );
+      // Upper zone swipe (Top Ear + Header) -> Switch 7 Modules!
+      const switchModByDelta = (dx) => {
+        if (!openMenu) return;
+        const idx = decks.indexOf(openMenu);
+        const nextIdx = (idx + (dx < 0 ? 1 : -1) + decks.length) % decks.length;
+        setOpenMenu(decks[nextIdx], null, dx < 0 ? 'isl-slide-l' : 'isl-slide-r');
+      };
+      bindSwipe($('#isl-ear'), switchModByDelta, (dy) => { if (dy < 0) setOpenMenu(''); });
+      bindSwipe($('#isl-head'), switchModByDelta, (dy) => { if (dy < 0) setOpenMenu(''); });
 
-      // 3) Middle/Lower Body Zone Horizontal Swipe -> Switch Sub-Pages within Current Module!
-      bindSwipeZone($('#isl-stage'), (dx) => {
+      // Lower body swipe -> Switch Sub-Tabs within current module!
+      bindSwipe($('#isl-stage'), (dx) => {
         if (!openMenu) return;
         const modMeta = MODULES.find((m) => m.id === openMenu);
-        if (!modMeta || modMeta.subs <= 1) return;
-        const curSub = islUI.sub[openMenu] || 0;
-        const nextSub = (curSub + (dx < 0 ? 1 : -1) + modMeta.subs) % modMeta.subs;
-        islUI.sub[openMenu] = nextSub;
+        if (!modMeta || modMeta.tabs.length <= 1) return;
+        const cur = islUI.sub[openMenu] || 0;
+        islUI.sub[openMenu] = (cur + (dx < 0 ? 1 : -1) + modMeta.tabs.length) % modMeta.tabs.length;
+        islUI.floatMenu = '';
         islUI.slideDir = dx < 0 ? 'isl-slide-l' : 'isl-slide-r';
         refreshPanel();
       });
 
-      /* --- Delegated Clicks Inside Expanded Surface --- */
+      /* --- Delegated Clicks Inside #surface --- */
       $('#surface').addEventListener('click', async (e) => {
         const t = e.target;
 
+        // Open floating white dropdown
+        const fmTrig = t.closest('[data-open-fm]');
+        if (fmTrig) {
+          openFloatMenu(fmTrig.dataset.openFm);
+          return;
+        }
+
+        // Floating dropdown item selection
+        const fmItem = t.closest('[data-fm-act]');
+        if (fmItem) {
+          const act = fmItem.dataset.fmAct, val = fmItem.dataset.fmVal;
+          islUI.floatMenu = '';
+          if (act === 'pick-cm') await applyNativeConnectionProfile(val);
+          else if (act === 'pick-src') {
+            const [src, fmt] = val.split('|');
+            await writeLiveApiFields({ source: src, fmt });
+            refreshPanel();
+          } else if (act === 'pick-model') {
+            await writeLiveApiFields({ model: val });
+            refreshPanel();
+          } else if (act === 'pick-pp') {
+            await writeLiveApiFields({ postProc: val });
+            refreshPanel();
+          } else if (act === 'pick-sec') {
+            await writeLiveApiFields({ secretId: val });
+            refreshPanel();
+          } else if (act === 'pick-preset') {
+            await selectPresetByName(val);
+          } else if (act === 'pick-persona') {
+            selectPersonaById(val);
+          } else if (act === 'pick-wbook') {
+            islUI.activeBookName = val;
+            islUI.sub.world = 0;
+            islUI.editingLoreUid = '';
+            await ensureWorldBookLoaded(val);
+            refreshPanel();
+          } else if (act === 'bind-char-wb') {
+            await saveCharacterEdits({ world: val });
+          } else if (act === 'bind-char-pr') {
+            const x = current();
+            if (x.key) {
+              const m = loadCharPresetBindings();
+              if (val) m[x.key] = val;
+              else delete m[x.key];
+              saveCharPresetBindings(m);
+              if (val) await selectPresetByName(val);
+              refreshPanel();
+            }
+          }
+          return;
+        }
+
+        // Module & Sub-tab switching
         const modBtn = t.closest('[data-isl-mod]');
         if (modBtn) {
           islUI.stripOpen = false;
-          const targetMod = modBtn.dataset.islMod;
-          const dir = decks.indexOf(targetMod) >= decks.indexOf(openMenu) ? 'isl-slide-l' : 'isl-slide-r';
-          setOpenMenu(targetMod, null, dir);
+          const next = modBtn.dataset.islMod;
+          setOpenMenu(next, null, decks.indexOf(next) >= decks.indexOf(openMenu) ? 'isl-slide-l' : 'isl-slide-r');
           return;
         }
-
         const subBtn = t.closest('[data-isl-sub]');
         if (subBtn && openMenu) {
-          const nextSub = Number(subBtn.dataset.islSub);
-          islUI.slideDir = nextSub >= (islUI.sub[openMenu] || 0) ? 'isl-slide-l' : 'isl-slide-r';
-          islUI.sub[openMenu] = nextSub;
+          const next = Number(subBtn.dataset.islSub);
+          islUI.slideDir = next >= (islUI.sub[openMenu] || 0) ? 'isl-slide-l' : 'isl-slide-r';
+          islUI.sub[openMenu] = next;
+          islUI.floatMenu = '';
           refreshPanel();
           return;
         }
 
-        // Star favorite on character card
-        const starEl = t.closest('[data-star-av]');
-        if (starEl) {
-          e.stopPropagation();
-          toggleCharFavorite(starEl.dataset.starAv, Number(starEl.dataset.starChid));
+        // Connection Manager Profile Directory actions
+        const cmMore = t.closest('[data-cm-more]');
+        if (cmMore) {
+          islUI.profileMenuId = islUI.profileMenuId === cmMore.dataset.cmMore ? '' : cmMore.dataset.cmMore;
+          refreshPanel();
           return;
         }
-
-        // Select character card
-        const chTile = t.closest('[data-pick-chid]');
-        if (chTile) {
-          const chid = Number(chTile.dataset.pickChid);
-          const x = current();
-          try {
-            if (typeof x.c?.selectCharacterById === 'function') {
-              await x.c.selectCharacterById(chid, { switchMenu: false });
-            } else {
-              d.querySelector(`.character_select[chid="${chid}"], .character_select[data-chid="${chid}"]`)?.click();
-            }
-          } catch (_) {}
-          islUI.sub.char = 0;
-          refreshBar(true);
-          schedulePanel();
+        const cmOver = t.closest('[data-cm-over]');
+        if (cmOver) {
+          const x = current(), st = readLiveApiState(x);
+          const hit = st.profiles.find((p) => p.id === cmOver.dataset.cmOver);
+          if (hit) {
+            st.cm.selectedProfile = hit.id;
+            await saveOrCreateConnectionProfile(false, hit.name);
+          }
+          islUI.profileMenuId = '';
           return;
         }
-
-        const cFlt = t.closest('[data-c-flt]');
-        if (cFlt) {
-          islUI.charFilter = cFlt.dataset.cFlt;
+        const cmDel = t.closest('[data-cm-del]');
+        if (cmDel) {
+          const x = current(), cm = x.c?.extensionSettings?.connectionManager;
+          const id = cmDel.dataset.cmDel;
+          if (cm) {
+            if (Array.isArray(cm.profiles)) cm.profiles = cm.profiles.filter((p) => p?.id !== id);
+            if (Array.isArray(cm.modelTargets)) cm.modelTargets = cm.modelTargets.filter((p) => p?.id !== id);
+            if (cm.selectedProfile === id) cm.selectedProfile = null;
+            x.c?.saveSettingsDebounced?.();
+          }
+          islUI.profileMenuId = '';
           refreshPanel();
           return;
         }
 
-        const gStep = t.closest('[data-greet-step]');
-        if (gStep) {
-          await switchCharacterGreeting(Number(gStep.dataset.greetStep));
-          return;
-        }
-
-        const chFld = t.closest('[data-ch-fld]');
-        if (chFld) {
-          islUI.charEditField = chFld.dataset.chFld;
-          refreshPanel();
-          return;
-        }
-
-        // Persona interactions
-        const pickP = t.closest('[data-pick-persona]');
-        if (pickP) {
-          islUI.charPersonaPop = false;
-          islUI.personaPop = false;
-          selectPersonaById(pickP.dataset.pickPersona);
-          return;
-        }
-
-        const bindPChar = t.closest('[data-bind-p-char]');
-        if (bindPChar) {
-          e.stopPropagation();
-          toggleBindPersonaToCurrentChar(bindPChar.dataset.bindPChar);
-          return;
-        }
-
-        const editP = t.closest('[data-edit-persona]');
-        if (editP) {
-          islUI.editingPersonaId = editP.dataset.editPersona;
-          islUI.sub.persona = 0;
-          islUI.deep.persona = true;
-          islUI.slideDir = 'isl-slide-r';
-          refreshPanel();
-          return;
-        }
-
-        // Preset prompt entries interactions
+        // Preset Prompt Entries actions (Memory-First!)
         const pmTog = t.closest('[data-pm-tog]');
         if (pmTog) {
-          const listDom = native('completion_prompt_manager_list');
-          const rows = listDom ? Array.from(listDom.querySelectorAll('li.completion_prompt_manager_prompt')).filter((r) => !r.closest('.bai-bai-preset-global-library,.bai-bai-preset-global-library-list')) : [];
-          const row = rows[Number(pmTog.dataset.pmTog)];
-          const toggle = row?.querySelector('.prompt-manager-toggle-action,.prompt_manager_prompt_controls .fa-toggle-on,.prompt_manager_prompt_controls .fa-toggle-off');
+          const id = pmTog.dataset.pmTog;
           const sc = $('#isl-preset-entries');
           if (sc) islUI.presetScrollTop = sc.scrollTop;
-          toggle?.click();
-          schedulePanel();
+          const x = current(), mem = readMemoryPromptEntries(x);
+          const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
+          const ref = bucket?.order?.find((r) => r?.identifier === id);
+          if (ref) {
+            ref.enabled = !ref.enabled;
+            await syncPromptMutation(id, false);
+          } else {
+            const hit = mem.items.find((i) => i.identifier === id);
+            hit?.domToggle?.click();
+          }
+          refreshPanel();
+          return;
+        }
+
+        const pGrpTog = t.closest('[data-tog-pgrp]');
+        if (pGrpTog) {
+          const gid = pGrpTog.dataset.togPgrp;
+          islUI.collapsedGroups[gid] = !islUI.collapsedGroups[gid];
+          refreshPanel();
+          return;
+        }
+
+        const pGrpBulk = t.closest('[data-bulk-pgrp]');
+        if (pGrpBulk) {
+          const [gid, flag] = pGrpBulk.dataset.bulkPgrp.split('|');
+          const enable = flag === '1';
+          const x = current(), mem = readMemoryPromptEntries(x);
+          const grp = mem.groups.find((g) => g.id === gid);
+          const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
+          if (grp && bucket?.order) {
+            const ids = new Set(grp.items.map((i) => i.identifier));
+            for (const r of bucket.order) if (ids.has(r.identifier)) r.enabled = enable;
+            await syncPromptMutation('', false);
+            refreshPanel();
+          }
           return;
         }
 
         const pmEdit = t.closest('[data-pm-edit]');
         if (pmEdit) {
           const id = pmEdit.dataset.pmEdit;
-          const x = current();
-          const hasInline = Array.isArray(x.c?.chatCompletionSettings?.prompts) && x.c.chatCompletionSettings.prompts.some((p) => p && String(p.identifier) === String(id));
-          if (hasInline) {
-            islUI.editingPromptId = islUI.editingPromptId === id ? '' : id;
-            const sc = $('#isl-preset-entries');
-            if (sc) islUI.presetScrollTop = sc.scrollTop;
-            refreshPanel();
-          } else {
-            const listDom = native('completion_prompt_manager_list');
-            const row = listDom?.querySelectorAll('li.completion_prompt_manager_prompt')?.[Number(pmEdit.dataset.pmIdx)];
-            row?.querySelector('.prompt-manager-edit-action,.fa-pencil')?.click();
+          const sc = $('#isl-preset-entries');
+          if (sc) islUI.presetScrollTop = sc.scrollTop;
+          islUI.editingPromptId = islUI.editingPromptId === id ? '' : id;
+          refreshPanel();
+          return;
+        }
+
+        const pmRole = t.closest('[data-pm-role]');
+        if (pmRole) {
+          const [id, role] = pmRole.dataset.pmRole.split('|');
+          const mem = readMemoryPromptEntries(current());
+          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
+          if (p) { p.role = role; await syncPromptMutation(id); refreshPanel(); }
+          return;
+        }
+
+        const pmPos = t.closest('[data-pm-pos]');
+        if (pmPos) {
+          const [id, pos] = pmPos.dataset.pmPos.split('|');
+          const mem = readMemoryPromptEntries(current());
+          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
+          if (p) { p.injection_position = Number(pos); await syncPromptMutation(id); refreshPanel(); }
+          return;
+        }
+
+        const pmMove = t.closest('[data-pm-move]');
+        if (pmMove) {
+          const [id, dirStr] = pmMove.dataset.pmMove.split('|');
+          const delta = Number(dirStr);
+          const mem = readMemoryPromptEntries(current());
+          const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
+          if (bucket?.order) {
+            const idx = bucket.order.findIndex((r) => r?.identifier === id);
+            const swapIdx = idx + delta;
+            if (idx >= 0 && swapIdx >= 0 && swapIdx < bucket.order.length) {
+              const tmp = bucket.order[idx];
+              bucket.order[idx] = bucket.order[swapIdx];
+              bucket.order[swapIdx] = tmp;
+              await syncPromptMutation(id);
+              refreshPanel();
+            }
           }
+          return;
+        }
+
+        const pmDel = t.closest('[data-pm-del]');
+        if (pmDel) {
+          const id = pmDel.dataset.pmDel;
+          const mem = readMemoryPromptEntries(current());
+          if (Array.isArray(mem.oai?.prompts)) mem.oai.prompts = mem.oai.prompts.filter((p) => p?.identifier !== id);
+          if (Array.isArray(mem.oai?.prompt_order)) {
+            for (const b of mem.oai.prompt_order) if (Array.isArray(b?.order)) b.order = b.order.filter((r) => r?.identifier !== id);
+          }
+          islUI.editingPromptId = '';
+          await syncPromptMutation('', true);
+          refreshPanel();
           return;
         }
 
         const pmSave = t.closest('[data-pm-save]');
         if (pmSave) {
           const id = pmSave.dataset.pmSave;
-          const ta = shadow.querySelector(`[data-pm-ta="${CSS.escape(id)}"]`);
-          const x = current();
-          const pObj = x.c?.chatCompletionSettings?.prompts?.find((p) => p && String(p.identifier) === String(id));
-          if (pObj && ta) {
-            pObj.content = ta.value;
-            x.c?.saveSettingsDebounced?.();
+          const mem = readMemoryPromptEntries(current());
+          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
+          if (p) {
+            const nEl = shadow.querySelector(`[data-pm-name="${CSS.escape(id)}"]`);
+            const dEl = shadow.querySelector(`[data-pm-depth="${CSS.escape(id)}"]`);
+            const tEl = shadow.querySelector(`[data-pm-ta="${CSS.escape(id)}"]`);
+            if (nEl?.value?.trim()) p.name = nEl.value.trim();
+            if (dEl) p.injection_depth = clamp(Number(dEl.value), 0, 999);
+            if (tEl) p.content = tEl.value;
+            await syncPromptMutation(id);
+            pushIslandToast('mint', '已更新提示词条目', 1800);
           }
           islUI.editingPromptId = '';
           refreshPanel();
           return;
         }
 
-        const pmNat = t.closest('[data-pm-native]');
-        if (pmNat) {
-          const listDom = native('completion_prompt_manager_list');
-          const row = listDom?.querySelectorAll('li.completion_prompt_manager_prompt')?.[Number(pmNat.dataset.pmNative)];
-          if (row) {
-            launch(preset);
-            w.setTimeout(() => row.querySelector('.prompt-manager-edit-action,.fa-pencil')?.click(), 120);
-          }
-          return;
-        }
-
-        const prOp = t.closest('[data-preset-op]');
-        if (prOp) {
-          native(prOp.dataset.presetOp + '_oai_preset')?.click();
-          return;
-        }
-
+        // Preset Params & Advanced toggles
         const setCtx = t.closest('[data-set-ctx]');
         if (setCtx) {
           const val = Number(setCtx.dataset.setCtx);
-          const x = current();
-          if (x.c?.chatCompletionSettings) {
-            x.c.chatCompletionSettings.max_context_unlocked = true;
-            x.c.chatCompletionSettings.openai_max_context = val;
-          }
-          const unlock = native('oai_max_context_unlocked');
-          if (unlock && !unlock.checked) unlock.click();
-          const inp = native('openai_max_context');
-          if (inp) {
-            inp.max = String(Math.max(val, Number(inp.max || 0)));
-            inp.value = String(val);
-            inp.dispatchEvent(new w.Event('input', { bubbles: true }));
-            inp.dispatchEvent(new w.Event('change', { bubbles: true }));
-          }
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) { oai.max_context_unlocked = true; oai.openai_max_context = val; }
+          const un = native('oai_max_context_unlocked'); if (un && !un.checked) un.click();
+          const inp = native('openai_max_context'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
           x.c?.saveSettingsDebounced?.();
           refreshPanel();
           return;
         }
-
         const setMax = t.closest('[data-set-max]');
         if (setMax) {
           const val = Number(setMax.dataset.setMax);
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) oai.openai_max_tokens = val;
+          const inp = native('openai_max_tokens'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
+          x.c?.saveSettingsDebounced?.();
+          refreshPanel();
+          return;
+        }
+        const oaiBool = t.closest('[data-oai-bool]');
+        if (oaiBool) {
+          const k = oaiBool.dataset.oaiBool;
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) { oai[k] = !oai[k]; x.c?.saveSettingsDebounced?.(); }
+          refreshPanel();
+          return;
+        }
+        const oaiEff = t.closest('[data-oai-effort]');
+        if (oaiEff) {
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) { oai.reasoning_effort = oaiEff.dataset.oaiEffort; x.c?.saveSettingsDebounced?.(); }
+          refreshPanel();
+          return;
+        }
+
+        // Character & Library actions
+        const starEl = t.closest('[data-star-av]');
+        if (starEl) {
+          e.stopPropagation();
+          const av = starEl.dataset.starAv, chid = Number(starEl.dataset.starChid);
           const x = current();
-          if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.openai_max_tokens = val;
-          const inp = native('openai_max_tokens');
-          if (inp) {
-            inp.max = String(Math.max(val, Number(inp.max || 0)));
-            inp.value = String(val);
-            inp.dispatchEvent(new w.Event('input', { bubbles: true }));
-            inp.dispatchEvent(new w.Event('change', { bubbles: true }));
+          if (x.c) {
+            x.c.extensionSettings ||= {};
+            const bs = (x.c.extensionSettings.jingdu_bookshelf ||= { favorites: {} });
+            bs.favorites ||= {};
+            if (bs.favorites[av]) delete bs.favorites[av];
+            else bs.favorites[av] = true;
+            if (x.c.characters?.[chid]) x.c.characters[chid].fav = Boolean(bs.favorites[av]);
+            x.c.saveSettingsDebounced?.();
+            refreshPanel();
           }
+          return;
+        }
+        const chTile = t.closest('[data-pick-chid]');
+        if (chTile) {
+          const chid = Number(chTile.dataset.pickChid), x = current();
+          try {
+            if (typeof x.c?.selectCharacterById === 'function') await x.c.selectCharacterById(chid, { switchMenu: false });
+          } catch (_) {}
+          islUI.sub.char = 0;
+          refreshBar(true);
+          schedulePanel();
+          return;
+        }
+        const cFlt = t.closest('[data-c-flt]');
+        if (cFlt) { islUI.charFilter = cFlt.dataset.cFlt; refreshPanel(); return; }
+        const gStep = t.closest('[data-greet-step]');
+        if (gStep) {
+          const prof = readCharProfile(current());
+          const tot = Math.max(1, prof.greetings.length);
+          islUI.greetIdx = (islUI.greetIdx + Number(gStep.dataset.greetStep) + tot) % tot;
+          refreshPanel();
+          return;
+        }
+        const chFld = t.closest('[data-ch-fld]');
+        if (chFld) { islUI.charEditField = chFld.dataset.chFld; refreshPanel(); return; }
+
+        // Persona actions
+        const bindPChar = t.closest('[data-bind-p-char]');
+        if (bindPChar) { e.stopPropagation(); toggleBindPersonaToCurrentChar(bindPChar.dataset.bindPChar); refreshPanel(); return; }
+        const editP = t.closest('[data-edit-persona]');
+        if (editP) {
+          islUI.editingPersonaId = editP.dataset.editPersona;
+          islUI.sub.persona = 0;
+          islUI.deep.persona = true;
+          refreshPanel();
+          return;
+        }
+        const pPos = t.closest('[data-p-pos]');
+        if (pPos) {
+          const posVal = Number(pPos.dataset.pPos);
+          const x = current(), pState = readPersonasState(x), id = islUI.editingPersonaId || pState.activeId;
+          pState.pu.persona_descriptions ||= {};
+          (pState.pu.persona_descriptions[id] ||= {}).position = posVal;
+          if (native('persona_description_position')) triggerJqChange(native('persona_description_position'), posVal);
           x.c?.saveSettingsDebounced?.();
           refreshPanel();
           return;
         }
 
-        // API Station clicks
-        const applySt = t.closest('[data-apply-st]');
-        if (applySt) {
-          const st = loadSavedStations().find((s) => s.id === applySt.dataset.applySt);
-          await applySavedStation(st);
-          return;
-        }
-
-        const delSt = t.closest('[data-del-st]');
-        if (delSt) {
-          const next = loadSavedStations().filter((s) => s.id !== delSt.dataset.delSt);
-          saveStationsList(next);
-          refreshPanel();
-          return;
-        }
-
-        // Worldbook clicks
-        const pickWb = t.closest('[data-pick-wbook]');
-        if (pickWb) {
-          islUI.activeBookName = pickWb.dataset.pickWbook;
-          islUI.sub.world = 0;
-          await ensureWorldBookLoaded(islUI.activeBookName);
-          refreshPanel();
-          return;
-        }
-
+        // Worldbook actions
         const togGb = t.closest('[data-tog-gbook]');
         if (togGb) {
+          e.stopPropagation();
           const bName = togGb.dataset.togGbook;
-          const sel = native('world_info');
-          if (sel) {
-            const opt = Array.from(sel.options).find((o) => o.textContent.trim() === bName);
-            if (opt) {
-              opt.selected = !opt.selected;
-              sel.dispatchEvent(new w.Event('change', { bubbles: true }));
-            }
-          }
           const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
           if (Array.isArray(mod?.selected_world_info)) {
             const i = mod.selected_world_info.indexOf(bName);
             if (i >= 0) mod.selected_world_info.splice(i, 1);
             else mod.selected_world_info.push(bName);
           }
+          const sel = native('world_info');
+          if (sel) {
+            const opt = Array.from(sel.options).find((o) => o.textContent.trim() === bName);
+            if (opt) { opt.selected = !opt.selected; triggerJqChange(sel); }
+          }
           refreshPanel();
           return;
         }
-
         const wiTog = t.closest('[data-wi-tog]');
         if (wiTog && islUI.loadedBookData?.entries) {
           const en = islUI.loadedBookData.entries[wiTog.dataset.wiTog];
-          if (en) {
-            en.disable = !en.disable;
-            await persistLoadedWorldBook();
-            refreshPanel();
-          }
+          if (en) { en.disable = !en.disable; await persistLoadedWorldBook(); refreshPanel(); }
           return;
         }
-
         const wiMode = t.closest('[data-wi-mode]');
         if (wiMode && islUI.loadedBookData?.entries) {
           const en = islUI.loadedBookData.entries[wiMode.dataset.wiMode];
-          if (en) {
-            en.constant = !en.constant;
-            await persistLoadedWorldBook();
-            refreshPanel();
-          }
+          if (en) { en.constant = !en.constant; await persistLoadedWorldBook(); refreshPanel(); }
           return;
         }
-
         const wiEdit = t.closest('[data-wi-edit]');
         if (wiEdit) {
-          const k = wiEdit.dataset.wiEdit;
-          islUI.editingLoreUid = islUI.editingLoreUid === k ? '' : k;
+          islUI.editingLoreUid = islUI.editingLoreUid === wiEdit.dataset.wiEdit ? '' : wiEdit.dataset.wiEdit;
           refreshPanel();
           return;
         }
-
+        const wiPos = t.closest('[data-wi-pos]');
+        if (wiPos && islUI.loadedBookData?.entries) {
+          const [k, p] = wiPos.dataset.wiPos.split('|');
+          const en = islUI.loadedBookData.entries[k];
+          if (en) { en.position = Number(p); await persistLoadedWorldBook(); refreshPanel(); }
+          return;
+        }
+        const wiDel = t.closest('[data-wi-del]');
+        if (wiDel && islUI.loadedBookData?.entries) {
+          delete islUI.loadedBookData.entries[wiDel.dataset.wiDel];
+          islUI.editingLoreUid = '';
+          await persistLoadedWorldBook();
+          refreshPanel();
+          return;
+        }
         const wiSave = t.closest('[data-wi-save]');
         if (wiSave && islUI.loadedBookData?.entries) {
-          const k = wiSave.dataset.wiSave;
-          const en = islUI.loadedBookData.entries[k];
+          const k = wiSave.dataset.wiSave, en = islUI.loadedBookData.entries[k];
           if (en) {
-            const tInp = shadow.querySelector(`[data-wi-title="${CSS.escape(k)}"]`);
-            const kInp = shadow.querySelector(`[data-wi-keys="${CSS.escape(k)}"]`);
-            const cInp = shadow.querySelector(`[data-wi-content="${CSS.escape(k)}"]`);
-            if (tInp) en.comment = tInp.value.trim();
-            if (kInp) en.key = kInp.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
-            if (cInp) en.content = cInp.value;
+            const tEl = shadow.querySelector(`[data-wi-title="${CSS.escape(k)}"]`);
+            const kEl = shadow.querySelector(`[data-wi-keys="${CSS.escape(k)}"]`);
+            const nEl = shadow.querySelector(`[data-wi-num="${CSS.escape(k)}"]`);
+            const cEl = shadow.querySelector(`[data-wi-content="${CSS.escape(k)}"]`);
+            if (tEl) en.comment = tEl.value.trim();
+            if (kEl) en.key = kEl.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+            if (nEl) {
+              if (Number(en.position) === 4) en.depth = Number(nEl.value) || 4;
+              else en.order = Number(nEl.value) || 100;
+            }
+            if (cEl) en.content = cEl.value;
             await persistLoadedWorldBook();
+            pushIslandToast('mint', '已保存世界书条目', 1800);
           }
           islUI.editingLoreUid = '';
           refreshPanel();
           return;
         }
 
-        // Style & Drawer Quick Actions
+        // Regex & QR actions
+        const rxScope = t.closest('[data-rx-scope]');
+        if (rxScope) { islUI.regexScope = rxScope.dataset.rxScope; islUI.editingRegexId = ''; refreshPanel(); return; }
+        const getRegexArr = (x) => {
+          if (islUI.regexScope === 'scoped') {
+            if (!x.subject) return null;
+            x.subject.data ||= {};
+            x.subject.data.extensions ||= {};
+            return (x.subject.data.extensions.regex_scripts ||= []);
+          }
+          if (!x.c) return null;
+          x.c.extensionSettings ||= {};
+          return (x.c.extensionSettings.regex ||= []);
+        };
+        const rxTog = t.closest('[data-rx-tog]');
+        if (rxTog) {
+          const x = current(), arr = getRegexArr(x);
+          const item = arr?.find((r, i) => String(r?.id || i) === rxTog.dataset.rxTog);
+          if (item) {
+            item.disabled = !item.disabled;
+            if (islUI.regexScope === 'scoped') await saveCharacterEdits({});
+            else x.c?.saveSettingsDebounced?.();
+            refreshPanel();
+          }
+          return;
+        }
+        const rxEdit = t.closest('[data-rx-edit]');
+        if (rxEdit) { islUI.editingRegexId = islUI.editingRegexId === rxEdit.dataset.rxEdit ? '' : rxEdit.dataset.rxEdit; refreshPanel(); return; }
+        const rxMd = t.closest('[data-rx-md]');
+        if (rxMd) {
+          const x = current(), arr = getRegexArr(x);
+          const item = arr?.find((r, i) => String(r?.id || i) === rxMd.dataset.rxMd);
+          if (item) { item.markdownOnly = !item.markdownOnly; refreshPanel(); }
+          return;
+        }
+        const rxDel = t.closest('[data-rx-del]');
+        if (rxDel) {
+          const x = current(), arr = getRegexArr(x);
+          if (arr) {
+            const idx = arr.findIndex((r, i) => String(r?.id || i) === rxDel.dataset.rxDel);
+            if (idx >= 0) arr.splice(idx, 1);
+            islUI.editingRegexId = '';
+            if (islUI.regexScope === 'scoped') await saveCharacterEdits({});
+            else x.c?.saveSettingsDebounced?.();
+            refreshPanel();
+          }
+          return;
+        }
+        const rxSave = t.closest('[data-rx-save]');
+        if (rxSave) {
+          const id = rxSave.dataset.rxSave, x = current(), arr = getRegexArr(x);
+          const item = arr?.find((r, i) => String(r?.id || i) === id);
+          if (item) {
+            item.scriptName = shadow.querySelector(`[data-rx-name="${CSS.escape(id)}"]`)?.value?.trim() || '正则脚本';
+            item.findRegex = shadow.querySelector(`[data-rx-find="${CSS.escape(id)}"]`)?.value || '';
+            item.replaceString = shadow.querySelector(`[data-rx-rep="${CSS.escape(id)}"]`)?.value ?? '';
+            if (islUI.regexScope === 'scoped') await saveCharacterEdits({});
+            else x.c?.saveSettingsDebounced?.();
+            pushIslandToast('mint', '已保存正则脚本', 1800);
+          }
+          islUI.editingRegexId = '';
+          refreshPanel();
+          return;
+        }
+        const fireQr = t.closest('[data-fire-qr]');
+        if (fireQr) {
+          const [setName, qrId] = fireQr.dataset.fireQr.split('|');
+          try {
+            const set = w.quickReplyApi?.getSetByName?.(setName);
+            const qr = set?.qrList?.find((q) => String(q.id ?? q.label) === qrId);
+            await (qr?.execute?.() ?? w.quickReplyApi?.executeQuickReply?.(setName, qr?.label));
+          } catch (_) {}
+          return;
+        }
+
+        // Style & Records actions
         const setMode = t.closest('[data-set-mode]');
-        if (setMode) {
-          cfg.mode = setMode.dataset.setMode;
-          saveCfg();
-          applyTheme();
-          refreshPanel();
-          return;
-        }
-        const fontDelta = t.closest('[data-font-delta]');
-        if (fontDelta) {
-          cfg.chatSize = clamp(Number((cfg.chatSize + Number(fontDelta.dataset.fontDelta)).toFixed(1)), 12, 22);
-          saveCfg();
-          applyTheme();
-          refreshPanel();
-          return;
-        }
-        const setMat = t.closest('[data-set-mat]');
-        if (setMat) {
-          cfg.material = setMat.dataset.setMat;
-          saveCfg();
-          applyTheme();
-          refreshPanel();
-          return;
-        }
+        if (setMode) { cfg.mode = setMode.dataset.setMode; saveCfg(); applyTheme(); refreshPanel(); return; }
+        const fDelta = t.closest('[data-font-delta]');
+        if (fDelta) { cfg.chatSize = clamp(Number((cfg.chatSize + Number(fDelta.dataset.fontDelta)).toFixed(1)), 12, 22); saveCfg(); applyTheme(); refreshPanel(); return; }
+        const lhDelta = t.closest('[data-lh-delta]');
+        if (lhDelta) { cfg.chatLh = clamp(Number((cfg.chatLh + Number(lhDelta.dataset.lhDelta)).toFixed(2)), 1.4, 2.2); saveCfg(); applyTheme(); refreshPanel(); return; }
         const setQt = t.closest('[data-set-qt]');
-        if (setQt) {
-          cfg.qtPreset = setQt.dataset.setQt;
-          saveCfg();
-          applyTheme();
-          refreshPanel();
-          return;
-        }
-        const openH = t.closest('[data-open-holder]');
-        if (openH) {
-          launch(native(openH.dataset.openHolder)?.querySelector(':scope > .drawer-content'));
+        if (setQt) { cfg.qtPreset = setQt.dataset.setQt; saveCfg(); applyTheme(); refreshPanel(); return; }
+        const setAv = t.closest('[data-set-av]');
+        if (setAv) { cfg.avatarStyle = setAv.dataset.setAv; saveCfg(); applyTheme(); refreshBar(false); refreshPanel(); return; }
+        const openChatBtn = t.closest('[data-open-chat]');
+        if (openChatBtn) {
+          const cid = openChatBtn.dataset.openChat, x = current();
+          try { await x.c?.openCharacterChat?.(cid); } catch (_) {}
+          setOpenMenu('');
           return;
         }
 
-        // Named Actions
-        const actBtn = t.closest('[data-act]');
-        if (!actBtn) return;
-        const act = actBtn.dataset.act;
+        // General named [data-act] actions
+        const actEl = t.closest('[data-act]');
+        if (!actEl) return;
+        const act = actEl.dataset.act;
 
-        if (act === 'tog-char-persona') {
-          islUI.charPersonaPop = !islUI.charPersonaPop;
+        if (act === 'close-fm') { islUI.floatMenu = ''; refreshPanel(); }
+        else if (act === 'tog-deep' && openMenu) { islUI.deep[openMenu] = !islUI.deep[openMenu]; refreshPanel(); }
+        else if (act === 'tog-style-deep') { islUI.deep.style = !islUI.deep.style; refreshPanel(); }
+        else if (act === 'update-cm-profile') await saveOrCreateConnectionProfile(false);
+        else if (act === 'create-cm-profile') {
+          const nm = $('#isl-new-cm-name')?.value?.trim() || '';
+          await saveOrCreateConnectionProfile(true, nm);
+          islUI.sub.api = 0;
           refreshPanel();
-        } else if (act === 'tog-p-pop') {
-          islUI.personaPop = !islUI.personaPop;
-          refreshPanel();
-        } else if (act === 'expand-deep' && openMenu) {
-          islUI.deep[openMenu] = true;
-          refreshPanel();
-        } else if (act === 'import-char') {
-          (native('character_import_button') || native('external_import_button') || native('add_character_button'))?.click();
-        } else if (act === 'open-native-char') {
-          launch(native('right-nav-panel'));
-        } else if (act === 'save-char-edit') {
-          const nameVal = $('#isl-ch-name')?.value;
-          const textVal = $('#isl-ch-text')?.value ?? '';
-          const worldVal = $('#isl-ch-world')?.value ?? '';
-          const prVal = $('#isl-ch-preset')?.value ?? '';
-          const x = current();
-          if (x.key) {
-            const map = loadCharPresetBindings();
-            if (prVal) map[x.key] = prVal;
-            else delete map[x.key];
-            saveCharPresetBindings(map);
+        } else if (act === 'fetch-models') await testAndFetchModels(true);
+        else if (act === 'connect-test') await testAndFetchModels(false);
+        else if (act === 'append-v1') {
+          const curUrl = $('#isl-api-url-inp')?.value?.trim() || readLiveApiState(current()).url;
+          if (curUrl) {
+            await writeLiveApiFields({ url: curUrl.replace(/\/+$/, '') + '/v1' });
+            refreshPanel();
           }
-          await saveCharacterEdits({
-            name: nameVal,
-            world: worldVal,
-            [islUI.charEditField]: textVal,
-          });
-          islUI.deep.char = false;
-          refreshPanel();
-        } else if (act === 'save-persona') {
-          const x = current(),
-            pState = readPersonasState(x),
-            id = islUI.editingPersonaId || pState.activeId,
-            pu = pState.pu;
-          const nVal = $('#isl-p-name')?.value?.trim() || '我';
-          const rVal = $('#isl-p-remark')?.value?.trim() || '';
-          const dVal = $('#isl-p-desc')?.value ?? '';
-          if (pu.personas) pu.personas[id] = nVal;
-          pu.persona_descriptions ||= {};
-          pu.persona_descriptions[id] ||= { description: '', position: 0 };
-          pu.persona_descriptions[id].title = rVal;
-          pu.persona_descriptions[id].description = dVal;
-          if (id === pState.activeId) {
-            x.c.name1 = nVal;
-            const natTa = native('persona_description');
-            if (natTa) {
-              natTa.value = dVal;
-              natTa.dispatchEvent(new w.Event('input', { bubbles: true }));
-            }
-          }
-          x.c?.saveSettingsDebounced?.();
-          islUI.deep.persona = false;
-          pushIslandToast('mint', `已保存 · ${nVal}`, 2000);
-          refreshBar(false);
-          refreshPanel();
-        } else if (act === 'create-persona') {
-          const nameInp = $('#isl-p-query')?.value?.trim() || '新人设';
-          const x = current(),
-            pu = x.c?.powerUserSettings;
-          if (native('create_dummy_persona')) {
-            native('create_dummy_persona').click();
-          } else if (pu) {
-            const newId = 'persona_' + Date.now() + '.png';
-            pu.personas ||= {};
-            pu.persona_descriptions ||= {};
-            pu.personas[newId] = nameInp;
-            pu.persona_descriptions[newId] = { title: '', description: '', position: 0, connections: [] };
-            pu.user_avatar = newId;
-            x.c.name1 = nameInp;
-            x.c?.saveSettingsDebounced?.();
-            islUI.editingPersonaId = newId;
-            islUI.personaQuery = '';
-            islUI.sub.persona = 0;
-            islUI.deep.persona = true;
-          }
-          refreshBar(false);
-          refreshPanel();
-        } else if (act === 'dup-persona') {
-          if (native('duplicate_persona')) {
-            native('duplicate_persona').click();
-          } else {
-            const x = current(),
-              pState = readPersonasState(x),
-              cur = pState.list.find((p) => p.id === islUI.editingPersonaId);
-            if (cur && pState.pu) {
-              const nid = 'persona_' + Date.now() + '.png';
-              pState.pu.personas[nid] = cur.name;
-              pState.pu.persona_descriptions[nid] = {
-                title: (cur.title ? cur.title + ' · ' : '') + '副本',
-                description: cur.description,
-                position: cur.position,
-                connections: [],
-              };
-              islUI.editingPersonaId = nid;
-              x.c?.saveSettingsDebounced?.();
-            }
+        } else if (act === 'tog-key-edit') { islUI.editingKeyOpen = !islUI.editingKeyOpen; refreshPanel(); }
+        else if (act === 'write-api-key') {
+          const val = $('#isl-api-key-inp')?.value?.trim();
+          const x = current(), st = readLiveApiState(x);
+          if (val && typeof w.fetch === 'function') {
+            try {
+              const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+              const res = await w.fetch('/api/secrets/write', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ key: st.spec.secretKey, value: val, label: st.activeProfile?.name || st.spec.short }),
+              });
+              if (res.ok) {
+                await refreshSecretsMap();
+                islUI.editingKeyOpen = false;
+                pushIslandToast('mint', '密钥已加密保存', 2000);
+              }
+            } catch (_) {}
           }
           refreshPanel();
-        } else if (act === 'open-native-persona') {
-          launch(native('PersonaManagement'));
         } else if (act === 'bind-preset-char') {
-          toggleBindCurrentPresetToChar();
+          const x = current(), pr = activePresetLabel();
+          if (x.key && pr) {
+            const m = loadCharPresetBindings();
+            if (m[x.key] === pr) delete m[x.key];
+            else m[x.key] = pr;
+            saveCharPresetBindings(m);
+            refreshPanel();
+          }
+        } else if (act === 'save-preset') {
+          const x = current(), st = readPresetState(x);
+          if (typeof st.pm?.savePreset === 'function') {
+            await st.pm.savePreset(st.active, st.oai);
+            pushIslandToast('mint', `已保存预设 · ${st.active}`, 2000);
+          } else {
+            native('update_oai_preset')?.click();
+            x.c?.saveSettingsDebounced?.();
+            pushIslandToast('mint', `已保存 · ${st.active}`, 2000);
+          }
+        } else if (act === 'saveas-preset') {
+          const x = current(), st = readPresetState(x);
+          const copyName = st.active + ' · 副本';
+          if (typeof st.pm?.savePreset === 'function') {
+            await st.pm.savePreset(copyName, st.oai);
+            await selectPresetByName(copyName);
+          } else native('new_oai_preset')?.click();
+          pushIslandToast('mint', `已另存 · ${copyName}`, 2000);
+          refreshPanel();
+        } else if (act === 'export-preset') {
+          const st = readPresetState(current());
+          const copy = JSON.parse(JSON.stringify(st.oai || {}));
+          delete copy.reverse_proxy; delete copy.proxy_password; delete copy.custom_url;
+          downloadJsonFile(`${st.active || 'preset'}.json`, copy);
+        } else if (act === 'import-preset') {
+          promptFileUpload('.json,application/json', async (file) => {
+            try {
+              const txt = await file.text();
+              const data = JSON.parse(txt);
+              const name = cleanPresetName(file.name) || '导入预设';
+              const x = current(), st = readPresetState(x);
+              if (typeof st.pm?.savePreset === 'function') {
+                await st.pm.savePreset(name, data);
+                await selectPresetByName(name);
+              } else if (x.c?.chatCompletionSettings) {
+                Object.assign(x.c.chatCompletionSettings, data);
+                await syncPromptMutation('', true);
+              }
+              pushIslandToast('mint', `已导入预设 · ${name}`, 2200);
+              refreshPanel();
+            } catch (_) { showError('预设 JSON 解析失败'); }
+          });
         } else if (act === 'tog-only-active') {
           islUI.onlyActiveEntries = !islUI.onlyActiveEntries;
           islUI.presetScrollTop = 0;
           refreshPanel();
-        } else if (act === 'tog-stream') {
-          const st = native('stream_toggle');
-          if (st) st.click();
-          else if (current().c?.chatCompletionSettings) {
-            current().c.chatCompletionSettings.stream_openai = !current().c.chatCompletionSettings.stream_openai;
+        } else if (act === 'add-pm-entry') {
+          const mem = readMemoryPromptEntries(current());
+          if (mem.oai) {
+            const id = 'grid_pm_' + Date.now().toString(36);
+            mem.oai.prompts ||= [];
+            mem.oai.prompts.push({ identifier: id, name: '新提示词条目', role: 'system', content: '', system_prompt: false, marker: false, injection_position: 0, injection_depth: 4 });
+            const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
+            bucket?.order?.push({ identifier: id, enabled: true });
+            islUI.editingPromptId = id;
+            await syncPromptMutation(id, true);
+            refreshPanel();
           }
-          refreshPanel();
-        } else if (act === 'snap-station') {
-          const cur = readCurrentHostApi();
-          const list = loadSavedStations();
-          list.unshift({
-            id: 'st_' + Date.now(),
-            name: `${cur.sourceLabel} · ${(cur.model || '默认').slice(0, 18)}`,
-            source: cur.source,
-            url: cur.url,
-            model: cur.model,
-            secretId: '',
-          });
-          saveStationsList(list);
-          pushIslandToast('mint', '已保存当前连接配置', 2000);
-          refreshPanel();
-        } else if (act === 'save-new-station') {
-          const name = $('#isl-st-name')?.value?.trim() || '自定义连接';
-          const source = $('#isl-st-src')?.value || 'custom';
-          let url = $('#isl-st-url')?.value?.trim() || '';
-          const rawKey = $('#isl-st-key')?.value?.trim() || '';
-          const model = $('#isl-st-model')?.value?.trim() || '';
-          if (source === 'custom' && url && !/\/v\d+(?:beta)?\/?$/i.test(url)) {
-            url = url.replace(/\/+$/, '') + '/v1';
-          }
-          let secretId = '';
-          const meta = SOURCE_META[source] || SOURCE_META.custom;
-          if (rawKey && meta.secretKey && typeof w.fetch === 'function') {
+        } else if (act === 'apply-greet-floor0') {
+          const x = current(), prof = readCharProfile(x);
+          const chat = x.c?.chat;
+          if (prof.valid && Array.isArray(chat) && chat.length === 1 && !chat[0].is_user) {
+            const raw = prof.greetings[clamp(islUI.greetIdx, 0, prof.greetings.length - 1)] || '';
+            chat[0].swipes = prof.greetings.slice();
+            chat[0].swipe_id = islUI.greetIdx;
+            chat[0].mes = raw.replace(/\{\{char\}\}/gi, prof.name).replace(/\{\{user\}\}/gi, x.user);
             try {
-              const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-              const res = await w.fetch('/api/secrets/write', {
-                method: 'POST',
-                headers,
-                body: JSON.stringify({ key: meta.secretKey, value: rawKey, label: name }),
-              });
-              if (res.ok) {
-                const js = await res.json().catch(() => null);
-                secretId = js?.id || '';
-              }
+              x.c.updateMessageBlock?.(0, chat[0]);
+              await x.c.saveChatConditional?.();
             } catch (_) {}
+            pushIslandToast('mint', `首楼已切换至开场白 #${islUI.greetIdx + 1}`, 2000);
           }
-          const station = { id: 'st_' + Date.now(), name, source, url, model, secretId };
-          const list = loadSavedStations();
-          list.unshift(station);
-          saveStationsList(list);
-          islUI.stationDraft = { name: '', source, url: '', key: '', model: '' };
-          islUI.sub.api = 0;
-          await applySavedStation(station);
-        } else if (act === 'connect-api') {
-          const btn = native('api_button_openai');
-          if (btn) btn.click();
-          else launch(apiPane);
-          w.setTimeout(() => schedulePanel(), 180);
-        } else if (act === 'open-native-api') {
-          launch(apiPane);
-        } else if (act === 'bind-wi-char') {
-          const curBook = islUI.activeBookName;
+        } else if (act === 'add-char-greet') {
           const prof = readCharProfile(current());
           if (prof.valid) {
-            await saveCharacterEdits({ world: prof.world === curBook ? '' : curBook });
+            const nextAlts = [...prof.alts, '输入新的备用开场白...'];
+            await saveCharacterEdits({ alternate_greetings: nextAlts });
+            islUI.greetIdx = nextAlts.length;
+            islUI.charEditField = 'first_mes';
+            refreshPanel();
+          }
+        } else if (act === 'save-char-edit') {
+          const prof = readCharProfile(current());
+          const nameVal = $('#isl-ch-name')?.value;
+          const textVal = $('#isl-ch-text')?.value ?? '';
+          const patch = { name: nameVal };
+          if (islUI.charEditField === 'first_mes') {
+            if (islUI.greetIdx === 0) patch.first_mes = textVal;
+            else {
+              const alts = prof.alts.slice();
+              alts[islUI.greetIdx - 1] = textVal;
+              patch.alternate_greetings = alts;
+            }
+          } else patch[islUI.charEditField] = textVal;
+          await saveCharacterEdits(patch);
+        } else if (act === 'export-char-json') {
+          const prof = readCharProfile(current());
+          if (prof.valid && prof.charObj) downloadJsonFile(`${prof.name}.json`, prof.charObj);
+        } else if (act === 'import-char-file') {
+          const nat = native('character_import_button') || native('external_import_button');
+          if (nat) nat.click();
+          else {
+            promptFileUpload('.png,.json', async (file) => {
+              if (typeof w.fetch !== 'function') return;
+              const fd = new w.FormData();
+              fd.append('avatar', file);
+              fd.append('file_type', file.name.endsWith('.json') ? 'json' : 'png');
+              try {
+                const headers = current().c?.getRequestHeaders?.() || {};
+                delete headers['Content-Type'];
+                const res = await w.fetch('/api/characters/import', { method: 'POST', headers, body: fd });
+                if (res.ok) pushIslandToast('mint', '角色卡导入成功，刷新后可见', 2400);
+              } catch (_) {}
+            });
+          }
+        } else if (act === 'save-persona') {
+          const x = current(), pState = readPersonasState(x), id = islUI.editingPersonaId || pState.activeId, pu = pState.pu;
+          const nVal = $('#isl-p-name')?.value?.trim() || '我';
+          const rVal = $('#isl-p-remark')?.value?.trim() || '';
+          const dVal = $('#isl-p-desc')?.value ?? '';
+          pu.personas ||= {}; pu.personas[id] = nVal;
+          pu.persona_descriptions ||= {};
+          const rec = (pu.persona_descriptions[id] ||= { position: 0, connections: [] });
+          rec.title = rVal; rec.description = dVal;
+          if (id === pState.activeId) {
+            x.c.name1 = nVal;
+            if (native('persona_description')) triggerJqChange(native('persona_description'), dVal);
+          }
+          x.c?.saveSettingsDebounced?.();
+          islUI.deep.persona = false;
+          pushIslandToast('mint', `已保存人设 · ${nVal}`, 1900);
+          refreshBar(false);
+          refreshPanel();
+        } else if (act === 'create-persona') {
+          const nm = $('#isl-p-query')?.value?.trim() || '新人设';
+          const x = current(), pu = x.c?.powerUserSettings;
+          if (pu) {
+            const nid = 'persona_' + Date.now().toString(36) + '.png';
+            pu.personas ||= {}; pu.persona_descriptions ||= {};
+            pu.personas[nid] = nm;
+            pu.persona_descriptions[nid] = { title: '', description: '', position: 0, connections: [] };
+            pu.user_avatar = nid; x.c.user_avatar = nid; x.c.name1 = nm;
+            x.c?.saveSettingsDebounced?.();
+            islUI.editingPersonaId = nid; islUI.personaQuery = ''; islUI.sub.persona = 0; islUI.deep.persona = true;
+            refreshBar(false); refreshPanel();
+          }
+        } else if (act === 'dup-persona') {
+          const x = current(), pState = readPersonasState(x), cur = pState.list.find((p) => p.id === islUI.editingPersonaId);
+          if (cur && pState.pu) {
+            const nid = 'persona_' + Date.now().toString(36) + '.png';
+            pState.pu.personas[nid] = cur.name;
+            pState.pu.persona_descriptions[nid] = { title: (cur.title ? cur.title + '·' : '') + '副本', description: cur.description, position: cur.position, connections: [] };
+            islUI.editingPersonaId = nid;
+            x.c?.saveSettingsDebounced?.();
+            refreshPanel();
+          }
+        } else if (act === 'del-persona') {
+          const x = current(), pState = readPersonasState(x), id = islUI.editingPersonaId;
+          if (pState.list.length > 1 && pState.pu) {
+            delete pState.pu.personas?.[id];
+            delete pState.pu.persona_descriptions?.[id];
+            const next = pState.list.find((p) => p.id !== id);
+            if (next) selectPersonaById(next.id);
+            x.c?.saveSettingsDebounced?.();
+            refreshPanel();
           }
         } else if (act === 'add-wi-entry' && islUI.loadedBookData) {
           const entries = (islUI.loadedBookData.entries ||= {});
-          const uid = String(Date.now() % 100000);
-          entries[uid] = {
-            uid: Number(uid),
-            key: [],
-            keysecondary: [],
-            comment: '新条目',
-            content: '',
-            constant: false,
-            selective: true,
-            order: 100,
-            position: 0,
-            disable: false,
-            depth: 4,
-          };
+          const uid = String(Date.now() % 1000000);
+          entries[uid] = { uid: Number(uid), key: [], keysecondary: [], comment: '新世界书条目', content: '', constant: false, selective: true, order: 100, position: 0, disable: false, depth: 4 };
           await persistLoadedWorldBook();
-          islUI.sub.world = 0;
           islUI.editingLoreUid = uid;
           refreshPanel();
-        } else if (act === 'open-native-world') {
-          launch(native('WorldInfo'));
-        } else if (act === 'open-records') {
-          openSidebar(archivePage);
+        } else if (act === 'create-wbook') {
+          const nm = $('#isl-new-wb-name')?.value?.trim();
+          if (nm) {
+            const mod = await primeWorldInfoMod();
+            const empty = { entries: {} };
+            if (Array.isArray(mod?.world_names) && !mod.world_names.includes(nm)) mod.world_names.unshift(nm);
+            if (typeof mod?.saveWorldInfo === 'function') await mod.saveWorldInfo(nm, empty, true);
+            else if (typeof w.fetch === 'function') {
+              const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+              await w.fetch('/api/worldinfo/edit', { method: 'POST', headers, body: JSON.stringify({ name: nm, data: empty }) });
+            }
+            islUI.activeBookName = nm; islUI.loadedBookName = nm; islUI.loadedBookData = empty; islUI.sub.world = 0;
+            refreshPanel();
+          }
+        } else if (act === 'export-wbook' && islUI.loadedBookData) {
+          downloadJsonFile(`${islUI.loadedBookName || 'worldbook'}.json`, islUI.loadedBookData);
+        } else if (act === 'import-wbook') {
+          promptFileUpload('.json,application/json', async (file) => {
+            try {
+              const data = JSON.parse(await file.text());
+              const nm = cleanPresetName(file.name) || '导入世界书';
+              const mod = await primeWorldInfoMod();
+              if (Array.isArray(mod?.world_names) && !mod.world_names.includes(nm)) mod.world_names.unshift(nm);
+              islUI.activeBookName = nm; islUI.loadedBookName = nm; islUI.loadedBookData = data;
+              await persistLoadedWorldBook();
+              islUI.sub.world = 0;
+              pushIslandToast('mint', `已导入《${nm}》`, 2000);
+              refreshPanel();
+            } catch (_) { showError('世界书 JSON 格式错误'); }
+          });
+        } else if (act === 'add-regex') {
+          const x = current();
+          const arr = islUI.regexScope === 'scoped'
+            ? ((x.subject.data ||= {}).extensions ||= {}).regex_scripts ||= []
+            : ((x.c.extensionSettings ||= {}).regex ||= []);
+          const nid = 'rx_' + Date.now().toString(36);
+          arr.unshift({ id: nid, scriptName: '新正则规则', findRegex: '', replaceString: '', disabled: false, markdownOnly: true, placement: [2] });
+          islUI.editingRegexId = nid;
+          x.c?.saveSettingsDebounced?.();
+          refreshPanel();
+        } else if (act === 'tog-qr-enabled') {
+          if (w.quickReplyApi?.settings) {
+            w.quickReplyApi.settings.isEnabled = !w.quickReplyApi.settings.isEnabled;
+            w.quickReplyApi.settings.save?.();
+            refreshPanel();
+          }
+        } else if (act === 'tog-glass') {
+          cfg.material = cfg.material === 'glass' ? 'solid' : 'glass'; saveCfg(); applyTheme(); refreshPanel();
+        } else if (act === 'tog-wall') {
+          cfg.wallpaper = cfg.wallpaper === 'tt' ? 'grid' : 'tt'; saveCfg(); applyTheme(); refreshPanel();
+        } else if (act === 'tog-lowpower') {
+          cfg.lowPower = !cfg.lowPower; saveCfg(); applyTheme(); refreshPanel();
         } else if (act === 'open-appearance') {
           openSheet();
+        } else if (act === 'open-calendar-book') {
+          openSidebar(archivePage);
+        } else if (act === 'start-new-chat') {
+          const x = current();
+          if (typeof x.c?.doNewChat === 'function') await x.c.doNewChat({ deleteCurrentChat: false });
+          else native('option_start_new_chat')?.click();
+          setOpenMenu('');
         }
       });
 
-      /* --- Delegated Select & Input Changes Inside Expanded Surface --- */
-      $('#surface').addEventListener('change', async (e) => {
-        const t = e.target;
-        if (t.id === 'isl-pick-preset') {
-          const src = native('settings_preset_openai');
-          if (src && t.selectedIndex >= 0) {
-            src.selectedIndex = t.selectedIndex;
-            src.dispatchEvent(new w.Event('change', { bubbles: true }));
-            islUI.presetScrollTop = 0;
-            schedulePanel();
-          }
-        } else if (t.id === 'isl-api-main') {
-          const src = native('main_api');
-          if (src) {
-            src.selectedIndex = t.selectedIndex;
-            src.dispatchEvent(new w.Event('change', { bubbles: true }));
-            schedulePanel();
-          }
-        } else if (t.id === 'isl-api-src') {
-          const src = native('chat_completion_source');
-          if (src) {
-            src.selectedIndex = t.selectedIndex;
-            src.dispatchEvent(new w.Event('change', { bubbles: true }));
-            schedulePanel();
-          }
-        } else if (t.id === 'isl-api-model') {
-          const srcSel = native('chat_completion_source');
-          const form = Array.from(apiPane?.querySelectorAll('#openai_api form[data-source]') || []).find((f) =>
-            f.dataset.source.split(',').map((v) => v.trim()).includes(srcSel?.value),
-          );
-          const mSel = form?.querySelector('select[id^=model_]:not([multiple]),select[id$=_model]:not([multiple])');
-          if (mSel) {
-            mSel.selectedIndex = t.selectedIndex;
-            mSel.dispatchEvent(new w.Event('change', { bubbles: true }));
-            schedulePanel();
-          }
-        } else if (t.id === 'isl-st-src') {
-          islUI.stationDraft.source = t.value;
-          refreshPanel();
-        } else if (t.id === 'isl-p-pos') {
-          const posSel = native('persona_description_position');
-          if (posSel) {
-            posSel.value = t.value;
-            posSel.dispatchEvent(new w.Event('change', { bubbles: true }));
-          }
-          refreshPanel();
-        } else if (t.id === 'isl-wi-book') {
-          islUI.activeBookName = t.value;
-          islUI.editingLoreUid = '';
-          await ensureWorldBookLoaded(t.value);
-          refreshPanel();
-        }
-      });
-
+      /* --- Live Input Handling Inside #surface --- */
       $('#surface').addEventListener('input', (e) => {
         const t = e.target;
-        if (t.id === 'isl-char-q') {
+        const keepFocusRender = (key, id) => {
           const pos = t.selectionStart;
-          islUI.charQuery = t.value;
+          islUI[key] = t.value;
           refreshPanel();
-          const box = $('#isl-char-q');
-          if (box) {
-            box.focus();
-            box.setSelectionRange(pos, pos);
-          }
-        } else if (t.id === 'isl-p-query') {
-          const pos = t.selectionStart;
-          islUI.personaQuery = t.value;
-          refreshPanel();
-          const box = $('#isl-p-query');
-          if (box) {
-            box.focus();
-            box.setSelectionRange(pos, pos);
-          }
-        } else if (t.id === 'isl-temp-rng') {
-          const val = Number(t.value);
-          put('isl-temp-val', val.toFixed(2));
-          const x = current();
-          if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.temp_openai = val;
-          const nat = native('temp_openai');
-          if (nat) {
-            nat.value = String(val);
-            nat.dispatchEvent(new w.Event('input', { bubbles: true }));
-          }
-        } else if (t.id === 'isl-st-name') islUI.stationDraft.name = t.value;
-        else if (t.id === 'isl-st-url') islUI.stationDraft.url = t.value;
-        else if (t.id === 'isl-st-key') islUI.stationDraft.key = t.value;
-        else if (t.id === 'isl-st-model') islUI.stationDraft.model = t.value;
+          const el = $('#' + id);
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
+        };
+        if (t.id === 'isl-fm-q') keepFocusRender('floatQuery', 'isl-fm-q');
+        else if (t.id === 'isl-pm-q') keepFocusRender('entryQuery', 'isl-pm-q');
+        else if (t.id === 'isl-char-q') keepFocusRender('charQuery', 'isl-char-q');
+        else if (t.id === 'isl-p-query') keepFocusRender('personaQuery', 'isl-p-query');
+        else if (t.id === 'isl-wi-q') keepFocusRender('worldQuery', 'isl-wi-q');
+        else if (t.id === 'isl-chat-q') keepFocusRender('chatQuery', 'isl-chat-q');
+        else if (t.id === 'isl-api-model-inp') writeLiveApiFields({ model: t.value.trim() });
+        else if (t.id === 'isl-api-url-inp') writeLiveApiFields({ url: t.value.trim() });
+        else if (t.id === 'isl-rng-temp') {
+          const v = Number(t.value);
+          put('isl-val-temp', v.toFixed(2));
+          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.temp_openai = v;
+          if (native('temp_openai')) triggerJqChange(native('temp_openai'), v);
+          x.c?.saveSettingsDebounced?.();
+        } else if (t.id === 'isl-rng-topp') {
+          const v = Number(t.value);
+          put('isl-val-topp', v.toFixed(2));
+          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.top_p_openai = v;
+          if (native('top_p_openai')) triggerJqChange(native('top_p_openai'), v);
+          x.c?.saveSettingsDebounced?.();
+        } else if (t.id === 'isl-oai-prefill') {
+          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.assistant_prefill = t.value; x.c?.saveSettingsDebounced?.(); }
+        }
       });
 
-      // Toast / Popup Notification Integration into Dynamic Island
+      $('#surface').addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.id === 'isl-num-ctx') {
+          const v = clamp(Number(t.value), 512, 2000000);
+          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.max_context_unlocked = true; x.c.chatCompletionSettings.openai_max_context = v; x.c?.saveSettingsDebounced?.(); }
+          refreshPanel();
+        } else if (t.id === 'isl-num-max') {
+          const v = clamp(Number(t.value), 64, 131072);
+          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.openai_max_tokens = v; x.c?.saveSettingsDebounced?.(); }
+          refreshPanel();
+        }
+      });
+
+      // Toast Watcher
       const extractToastSummary = (node) => {
         const title = node.querySelector?.('.toast-title')?.textContent?.trim() || '';
         const msg = node.querySelector?.('.toast-message')?.textContent?.trim() || '';
-        if (title && msg) return `${title}：${msg}`;
-        return msg || title || node.textContent?.trim() || '';
+        return title && msg ? `${title}：${msg}` : (msg || title || node.textContent?.trim() || '');
       };
-
       const toastObs = new w.MutationObserver((changes) => {
         if (d.hidden || !cfg.header) return;
         for (const c of changes) {
@@ -5196,7 +6105,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           }
         }
       });
-
       let toastBox = null;
       function watchToastContainer() {
         const next = d.getElementById('toast-container');
@@ -5209,15 +6117,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       bodyWatch.observe(d.body, { childList: true });
       watchToastContainer();
 
-      // Expose island open helper on __gridThemeStudio for easy external/preview control
-      host._openIsland = (mod = 'char', sub = 0, deep = false) => {
+      host._openIsland = (mod = 'preset', sub = 0, deep = false) => {
         if (decks.includes(mod)) islUI.deep[mod] = Boolean(deep);
         setOpenMenu(mod, sub);
       };
-      host._setIdleAlt = (alt) => {
-        idleAltSlot = Boolean(alt);
-        renderIslandState(true);
-      };
+      host._openFloatMenu = (kind) => openFloatMenu(kind);
 
       unsub.push(() => {
         toastObs.disconnect();
