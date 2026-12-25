@@ -753,23 +753,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   touch-action:none;
   cursor:grab;
 }
-#isl-title-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  font-size:17.5px;
-  font-weight:700;
-  color:var(--isl-ink);
-  letter-spacing:-.02em;
-  padding:2px 6px 2px 0;
-}
-#isl-title-btn svg{
-  width:15px;
-  height:15px;
-  color:var(--isl-sub);
-  transition:transform .18s var(--ease);
-}
-#isl-title-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+
 
 /* Image 4 Clean Sub-Tab Row (Today / Inbox / Scheduled / Projects style!) */
 #isl-subtabs{
@@ -796,12 +780,6 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   font-weight:660;
 }
 
-.isl-head-actions{
-  display:flex;
-  align-items:center;
-  gap:4px;
-  flex:none;
-}
 .isl-icon-btn{
   width:30px;
   height:30px;
@@ -819,33 +797,6 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 /* Collapsible Top-Level Module Switcher Strip */
-#isl-mod-strip{
-  display:flex;
-  align-items:center;
-  gap:3px;
-  background:var(--isl-well);
-  padding:3px;
-  border-radius:12px;
-  overflow-x:auto;
-  scrollbar-width:none;
-}
-#isl-mod-strip::-webkit-scrollbar{display:none}
-#isl-mod-strip button{
-  flex:1;
-  height:27px;
-  padding:0 8px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:580;
-  color:var(--isl-sub);
-  white-space:nowrap;
-}
-#isl-mod-strip button.active{
-  background:var(--isl-in);
-  color:var(--isl-ink);
-  font-weight:660;
-  box-shadow:0 1px 2px rgba(0,0,0,.06);
-}
 
 /* Stage Body */
 #isl-stage{
@@ -862,27 +813,6 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 @keyframes islSlideR{from{opacity:.35;transform:translateX(-14px)}to{opacity:1;transform:none}}
 
 /* Minimal Bottom Dots */
-#isl-dots{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  padding-top:1px;
-}
-#isl-dots button{
-  width:5.5px;
-  height:5.5px;
-  border-radius:99px;
-  background:var(--isl-muted);
-  opacity:.35;
-  transition:width .2s var(--spring),opacity .15s;
-}
-#isl-dots button.active{
-  width:14px;
-  background:var(--isl-ink);
-  opacity:1;
-}
-
 /* =========================================================
    3. Image 7 Floating Rounded White Dropdown Menu (#isl-float-menu)
    ========================================================= */
@@ -1557,6 +1487,341 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   transition:none!important;
   animation:none!important;
 }
+
+#island:not([data-open])[data-state="idle"]{width:min(96vw,412px);height:60px}
+#mini{padding-inline:10px;gap:4px;border-radius:32px}
+#mini-core{gap:clamp(6px,3vw,14px)}
+#mini-directory,.entry-tool{display:grid;place-items:center;flex:none;width:34px;height:34px;color:var(--isl-sub);border-radius:50%}
+#mini-directory svg{width:20px;height:20px;color:var(--isl-ink)}
+#mini:has(#back-chip[hidden]):has(#stop-pill[hidden])::before{content:"";flex:none;width:34px}
+#mini:has(#stop-pill:not([hidden])) #mini-directory{display:none}
+#isl-card{max-height:min(calc(86dvh - 30px),665px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#isl-card:has(#isl-float-menu:not([hidden])){overflow:visible}
+#isl-card>[id]{flex-shrink:0}
+
+@media(hover:hover){.entry-tool:hover,#mini-directory:hover{background:var(--isl-line)}}
+.entry-tool:active{transform:scale(.95)}
+#isl-head{flex-wrap:wrap}
+#isl-head #isl-subtabs{order:3;width:100%;flex:1 0 100%}
+#isl-subtabs button{flex:1;min-height:29px}
+#isl-card #isl-head{padding-bottom:1px}
+
+#isl-preset-entries .entry-item{flex:none}
+.entry-line{padding:1px 0;gap:5px;min-height:43px}
+.entry-line .entry-title-btn{padding:8px 1px}
+.entry-line .chk-circle{margin:0 4px}
+.entry-tool{width:30px;height:32px;border-radius:10px}
+.entry-tool[aria-pressed=true]{color:var(--isl-warn)}
+.entry-tool.drag-grip{touch-action:none;cursor:grab;width:23px;user-select:none;-webkit-touch-callout:none}
+.entry-line.drop-row{box-shadow:inset 0 0 0 1px var(--isl-ok);background:var(--isl-mint-bg)}
+.entry-line.dragging{opacity:.55}
+.prompt-tools{justify-content:space-between;flex-wrap:wrap}
+.quick-row{gap:5px;flex-wrap:wrap;padding:6px 0}
+.quick-row .isl-input{flex:1;min-width:90px;width:0}
+.quick-row button,.prompt-tools button{min-height:29px;font-size:12px;font-weight:550;color:var(--isl-sub);padding:0 9px;border-radius:10px;background:var(--isl-well)}
+.quick-row .danger{color:var(--isl-danger)}
+.quick-row button.active,.prompt-tools button.active{color:var(--isl-mint-fg);background:var(--isl-mint-bg)}
+.grp-head-row{gap:3px;min-height:42px;flex:none}
+.grp-head-row .grp-mint-pill{max-width:none;min-width:0;flex:1;height:31px}
+.grp-head-row .grp-mint-pill small{margin-left:auto;white-space:nowrap;font-size:11.5px;font-variant-numeric:tabular-nums}
+.grp-head-row>.entry-badge{padding:5px 7px;min-height:30px;flex:none}
+#isl-card .prompt-tools .isl-input{width:72px;flex:1;min-width:64px;height:29px;font-size:12px}
+#isl-card .entry-editor>div{flex-wrap:wrap;gap:6px}
+#isl-card .entry-editor .isl-input{min-width:100px}
+#isl-card .entry-editor .isl-input[type=number]{min-width:55px}
+.grp-label{padding:9px 2px 3px;color:var(--isl-sub);font-size:12px;font-weight:600}
+@media(max-width:370px){
+  #isl-card{padding:12px}
+  #mini{padding-inline:6px}
+  #mini-core{gap:6px}
+  .entry-line .entry-badge.tok{display:none}
+  .prompt-tools{gap:3px}
+  .prompt-tools button{padding:0 6px}
+}
+
+
+
+/* Mobile quick access and compact preset controls */
+#island[data-open]{max-height:min(91dvh,860px)}
+#isl-card{max-height:min(calc(91dvh - 32px),828px);gap:12px;padding:14px 17px 15px}
+#isl-head{gap:7px}
+
+#isl-card #isl-subtabs{flex:1 1 auto;width:auto;margin:0;order:0;gap:2px;justify-content:center}
+#isl-subtabs button{padding:0 9px;height:29px;font-size:12px;flex:0 1 auto;font-weight:500}
+#isl-subtabs button.active{color:var(--isl-ink);font-weight:650}
+#isl-head .isl-icon-btn{width:29px;height:32px;background:transparent}
+#isl-head .isl-icon-btn[aria-pressed=true]{color:var(--isl-mint-fg)}
+
+#mini-directory{touch-action:none;-webkit-touch-callout:none}
+#isl-card .prompt-tools{gap:7px;flex-wrap:nowrap}
+#isl-card .prompt-tools .isl-input{height:34px;padding:0 12px;min-width:48px;background:var(--isl-in);border:1px solid var(--isl-line);font-size:13px}
+.prompt-tools button{min-height:32px;white-space:nowrap;background:var(--isl-well);color:var(--isl-ink);font-size:12px}
+.prompt-tools strong{font-size:12px;font-weight:600;color:var(--isl-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prompt-tools button.active{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
+#island .prompt-tools .active svg{fill:currentColor}
+#isl-card .prompt-create{justify-content:flex-start;gap:12px;padding:0 1px 6px;border-bottom:1px solid var(--isl-line);margin-top:-6px}
+.prompt-create button{min-height:29px;background:transparent;color:var(--isl-sub);padding:0 1px}
+.prompt-create button:last-child{margin-left:auto}
+.preset-bar{display:flex;gap:8px;align-items:center}
+#island .preset-bar .isl-sel-btn{flex:1;min-width:0;height:34px;padding:0 11px;border:1px solid var(--isl-line);background:var(--isl-in);border-radius:12px;font-size:13px}
+.preset-bar .isl-sel-btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.preset-bar .isl-pill-btn{height:33px;font-size:12px;padding:0 17px}
+.preset-bar .entry-tool{height:32px;width:32px;border-radius:50%;border:1px solid var(--isl-line)}
+.preset-bar .entry-tool svg{transform:rotate(90deg)}
+.preset-extra{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.preset-extra button{flex:1;font-size:12px;min-width:max-content;min-height:30px;border-radius:10px;background:var(--isl-well)}
+.preset-extra button.bound{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
+#isl-stage{gap:10px}
+#isl-preset-entries{max-height:min(43dvh,394px);min-height:46px;scrollbar-width:none;padding-bottom:4px}
+#isl-preset-entries:has(.entry-editor),#island[data-tall] #isl-preset-entries{max-height:min(59dvh,565px)}
+#island #isl-preset-entries .grp-head-row{gap:8px;min-height:39px;padding:2px 0}
+#island .grp-head-row .grp-mint-pill{flex:0 1 auto;min-width:0;max-width:calc(100% - 79px);height:25px;gap:5px;font-size:12px;border-radius:7px;padding:0 8px}
+.grp-head-row .entry-tool{margin-left:auto;color:var(--isl-muted)}
+.group-count{font-size:11.5px;white-space:nowrap;color:var(--isl-sub);font-variant-numeric:tabular-nums}
+.entry-line{padding:1px 0;gap:10px;min-height:44px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.entry-line .entry-title-btn{font-weight:500;font-size:14px;line-height:1.45;color:var(--isl-ink);padding:10px 0;touch-action:pan-y}
+.entry-line .chk-circle{width:18px;height:18px;border-width:1.2px;margin:0 1px 0 3px;position:relative}
+.entry-line .chk-circle::before{content:'';position:absolute;inset:-8px}
+.entry-line .chk-circle.on{background:var(--isl-btn);border-color:var(--isl-btn);color:var(--isl-btn-fg)}
+#island .entry-line .chk-circle svg{height:11px;width:11px;stroke-width:2.5}
+.entry-line .entry-tool{height:30px;width:30px;border:1px solid var(--isl-line);border-radius:50%}
+.entry-line .entry-tool svg{transform:rotate(90deg)}
+.entry-line.dragging{background:var(--isl-well);opacity:.75}
+.entry-line.drop-row{box-shadow:inset 0 -2px var(--isl-ok)}
+.field-set,.extras34{border:1px solid var(--isl-line);border-radius:16px;padding:0 13px}
+.field34{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:51px;padding:9px 0;font-size:13px;flex-wrap:wrap}
+.field34+.field34{border-top:1px solid var(--isl-line)}
+.field34 input,.field34 textarea,.field34 select,#persona-pos{max-width:65%;border:0;border-radius:10px;color:var(--isl-ink);background:var(--isl-well);padding:7px 9px;font:inherit;min-width:0;accent-color:var(--isl-btn)}
+.field34 input[type=range]{width:100%;max-width:none;padding:0;margin:0}
+.field34 input[type=checkbox]{accent-color:var(--isl-ok);width:18px;height:18px}
+.field34 input[type=number]{width:107px;text-align:right;font-variant-numeric:tabular-nums}
+.field34 select{min-width:88px;text-align:center}
+.field34 textarea{width:100%;max-width:none;resize:vertical}
+.extras34 summary{font-size:13px;padding:13px 0;cursor:pointer}
+.field-end{display:flex;justify-content:flex-end}
+.field-end button{min-height:33px}
+#isl-card:has(.field-set) #isl-stage{max-height:min(62dvh,610px);overflow:auto;overscroll-behavior:contain}
+#isl-detail{display:none}
+
+#isl-card[data-detail]{padding:8px 10px 11px;overflow:hidden}
+#isl-card[data-detail] #isl-detail{display:flex;flex-direction:column;min-width:0}
+
+#detail-error{padding:22px 8px;text-align:center}
+#detail-error button{margin-left:8px;text-decoration:underline}
+#isl-detail #library{position:relative;inset:auto;background:transparent;border-radius:14px}
+#isl-detail .book{padding:2px 4px;background:transparent}
+#isl-detail .book>header{display:none}
+#island #isl-detail .book svg{stroke:currentColor}
+@media(max-width:390px){
+ #isl-card{padding:12px 13px}
+ #isl-head{gap:3px}
+ #isl-head #isl-subtabs button{padding:0 6px}
+
+}
+@media(max-width:357px){
+ #isl-card #isl-subtabs{flex:1 0 100%;order:3}
+ #isl-card #isl-subtabs button{flex:1}
+ #isl-card .prompt-tools{gap:5px}
+}
+
+
+.lore-fields{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px}
+.lore-fields select{background:var(--isl-in);border:1px solid var(--isl-line);color:var(--isl-ink);padding:7px 4px;border-radius:10px;max-width:100%;font:inherit;flex:1}
+.lore-fields label{display:flex;align-items:center;gap:5px;color:var(--isl-sub)}
+#isl-card .lore-fields .isl-input{width:65px;height:32px;padding:0 6px;min-width:0}
+#isl-card .lore-fields [data-lore-outlet]{width:128px}
+#island .entry-line:not([data-id]) .chk-circle.on.blue{background:var(--isl-blue);border-color:var(--isl-blue);color:#fff}
+#island .entry-line:not([data-id]) .chk-circle.on:not(.blue){background:var(--isl-ok);border-color:var(--isl-ok);color:#fff}
+.field34 input[type=checkbox]{appearance:none;background:var(--isl-line);position:relative;display:block;width:36px;height:22px;padding:0;border-radius:14px;margin:0;cursor:pointer}
+.field34 input[type=checkbox]::after{position:absolute;content:'';top:3px;left:3px;width:16px;height:16px;background:white;box-shadow:0 1px 3px #0002;border-radius:50%}
+.field34 input:checked{background:var(--isl-ok)}
+.field34 input:checked::after{left:17px}
+#island .field34 :disabled,#island .fm-item-main:disabled{opacity:.55;cursor:default}
+#island .entry-title-btn.off{color:var(--isl-sub)}
+#island .entry-editor textarea{min-height:112px}
+#island #isl-card .prompt-tools .entry-tool{padding:0}
+#island .isl-row-val{max-width:64%;overflow:hidden}
+#island .isl-row-val>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+#island #isl-card[data-detail]>:not(#isl-head,#isl-detail){display:none!important}
+
+#island #isl-card[data-detail] #isl-detail{flex:0 1 auto;min-height:0}
+
+#island #isl-detail #archive-seg{display:none}
+#island #isl-stage{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#island #isl-stage>*{flex-shrink:0}
+#island #isl-stage #isl-preset-entries{flex:1 1 auto;min-height:100px;max-height:min(52dvh,510px)}
+
+#island .fm-list{min-height:0;overflow:auto}
+#island #isl-stage .entry-line{min-width:0}
+
+/* One card and an independent paged dock */
+#island[data-open]{
+  --cap:min(92dvh,880px);--strip:56px;--dock-gap:10px;
+  --budget:calc(var(--cap) - var(--strip) - var(--dock-gap) - 30px);
+  --pad:17px;--unit:36px;--radius:12px;
+  width:min(calc(100vw - 18px),480px);max-height:var(--cap)
+}
+#surface #isl-ear{flex:none;margin-inline:16px}
+#island #isl-card{
+  max-height:var(--budget);gap:13px;margin:0;padding:14px var(--pad) 15px;
+  border-radius:24px;box-shadow:0 8px 26px #10111b14,0 1px 4px #14141f09;
+  overflow:hidden;border:1px solid var(--isl-line)
+}
+#island #isl-head{
+  display:grid;grid-template-columns:auto minmax(0,1fr) 32px;align-items:center;
+  gap:8px;min-height:34px;padding:0;cursor:default
+}
+#isl-title-txt{font-size:18px;line-height:1.3;font-weight:670;letter-spacing:-.025em;white-space:nowrap}
+#island #isl-card #isl-subtabs{display:flex;justify-content:center;gap:2px;margin:0;min-width:0;width:auto;order:0}
+#island #isl-card #isl-subtabs button{
+  padding:0 clamp(6px,2.15vw,12px);height:32px;flex:0 1 auto;font-size:12.5px;
+  font-weight:500;border-radius:10px;line-height:1.2
+}
+#island #isl-card #isl-subtabs button.active{font-weight:640;background:var(--isl-well)}
+#island #isl-fold-btn{
+  display:grid;place-items:center;justify-self:end;margin-right:-4px;
+  width:34px;height:34px;color:var(--isl-ink);border-radius:50%
+}
+#island #isl-fold-btn svg{width:18px;height:18px;stroke-width:1.7}
+#isl-mod-strip{
+  flex:none;z-index:3;align-self:center;position:relative;
+  height:var(--strip);margin-top:var(--dock-gap);display:flex;align-items:center;
+  padding:6px 8px;gap:6px;border-radius:999px;user-select:none;
+  touch-action:pan-y;-webkit-touch-callout:none;
+  border:1px solid color-mix(in srgb,var(--isl-bg) 68%,transparent);
+  background:color-mix(in srgb,var(--isl-bg) 91%,transparent);
+  box-shadow:0 5px 19px #10111b19,0 1px 3px #10111b0d;
+  backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%)
+}
+#isl-pages{display:flex;align-items:center;gap:7px}
+#isl-mod-strip button{
+  height:42px;width:42px;display:grid;place-items:center;border-radius:50%;
+  color:var(--isl-ink);background:var(--isl-well);
+  transition:transform .14s,background .14s,color .14s;touch-action:pan-y;
+}
+#isl-mod-strip button[aria-pressed=true]{color:var(--isl-btn-fg);background:var(--isl-btn)}
+#island #isl-mod-strip svg{height:20px;width:20px;stroke-width:1.75;pointer-events:none}
+#isl-mod-strip button:active{transform:scale(.93)}
+#isl-mod-strip #isl-next-icons{width:38px;background:none;display:flex;justify-content:center;align-items:center;gap:3px}
+#isl-next-icons i{width:4px;height:4px;background:var(--isl-muted);opacity:.48;border-radius:5px}
+#isl-next-icons .here{width:10px;opacity:1;background:var(--isl-ink)}
+#isl-icon-label{
+  position:absolute;bottom:calc(100% + 6px);padding:6px 10px;transform:translateX(-50%);
+  background:var(--isl-btn);color:var(--isl-btn-fg);box-shadow:var(--isl-sh);
+  white-space:nowrap;border-radius:9px;font-size:12px;pointer-events:none
+}
+@media(hover:hover){
+  #isl-mod-strip button[aria-pressed=false]:hover,#island #isl-fold-btn:hover{background:var(--isl-well-hv)}
+}
+#island #isl-card[data-detail]{padding:14px var(--pad) 12px;gap:10px}
+#island #isl-card[data-detail] #isl-head{display:grid!important;padding:0}
+#island #dock-space,#island #isl-detail #library{height:calc(var(--budget) - 72px);min-height:44px}
+#island #isl-detail{margin-inline:-5px}
+#island #isl-stage{gap:11px}
+#island #isl-stage .isl-well{padding:12px;border:1px solid var(--isl-line);border-radius:16px;background:transparent}
+#island #isl-stage .isl-well.tight{padding:2px 13px}
+#island #isl-stage .isl-row{min-height:46px}
+#island #isl-stage .isl-row-lbl{color:var(--isl-ink);font-size:13px;font-weight:500}
+#island #isl-stage .isl-row-val{font-size:13px;font-weight:540;color:var(--isl-sub)}
+#island #isl-stage .isl-row-val svg{height:14px;width:14px;flex:none}
+#island #isl-stage .isl-input,#island #isl-stage .isl-sel-btn{height:var(--unit);border-radius:var(--radius);font-size:13px}
+#island #isl-stage .isl-pill-btn{font-weight:560;min-height:32px;font-size:12.5px}
+#island #isl-stage .isl-combo-bar{gap:8px}
+#island #isl-stage .isl-combo-bar .isl-pill-btn,#island #isl-stage .preset-bar .isl-pill-btn{min-height:var(--unit)}
+#island #isl-stage .isl-combo-bar .isl-input{flex:1;width:0}
+#island #isl-stage .isl-seg button{font-size:12px;height:28px}
+#island #isl-stage .isl-sw[aria-checked=true]{background:var(--isl-ok)}
+#island #isl-stage .field34{min-height:49px}
+#island #isl-stage .field34 input[type=range]{background:none;height:18px}
+#island #isl-stage .prompt-tools{gap:8px}
+#island #isl-stage .prompt-tools .isl-input{padding-left:12px;padding-right:53px;min-width:0;width:100%;border:0;background:transparent}
+.prompt-filter{display:flex;flex:1;min-width:0;position:relative;align-items:center;background:var(--isl-well);border-radius:var(--radius)}
+.prompt-filter:focus-within{box-shadow:0 0 0 1px var(--isl-muted) inset}
+#island .prompt-filter strong{position:absolute;right:10px;pointer-events:none;font-size:11.5px;font-weight:500}
+#island .prompt-filter:focus-within strong{display:none}
+#island #isl-stage .prompt-filter:focus-within .isl-input{padding-right:7px}
+#island #isl-stage .prompt-tools:not(.prompt-create) button{height:var(--unit);min-width:var(--unit);border-radius:var(--radius)}
+#island #isl-stage .prompt-tools.prompt-create{gap:15px;padding-bottom:6px;margin-top:-7px}
+#island #isl-stage .prompt-create button{font-size:12.5px;font-weight:500}
+#island #isl-stage .preset-bar{gap:8px}
+#island #isl-stage .preset-bar .entry-tool{width:var(--unit);height:var(--unit)}
+#island #isl-stage .entry-line{min-height:45px}
+#island .entry-line .entry-tool{border:none;color:var(--isl-sub);height:34px;width:34px}
+#island .entry-line .entry-tool svg{width:17px;height:17px}
+#island .grp-head-row .entry-tool{width:34px}
+#island #isl-stage .entry-title-btn{font-weight:480}
+#island #isl-stage .entry-line .chk-circle{margin-left:1px}
+#island #isl-stage .grp-label{font-size:12.5px;padding:8px 1px 2px;color:var(--isl-sub)}
+#island #isl-card:has(#isl-float-menu:not([hidden])){overflow:hidden}
+#island #isl-float-menu{left:var(--pad);right:var(--pad);top:56px;max-height:calc(var(--budget) - 68px)}
+@media(max-width:375px){
+  #island[data-open]{--pad:13px}
+  #island #isl-head{gap:3px;grid-template-columns:auto minmax(0,1fr) 28px}
+  #isl-title-txt{font-size:16px}
+  #island #isl-card #isl-subtabs button{padding:0 5px;font-size:12px}
+  #island #isl-stage .isl-pill-btn{padding-inline:10px}
+  #island #isl-stage .isl-seg button{padding-inline:6px;font-size:11.5px}
+  #island #isl-stage .isl-well{padding:10px}
+}
+@media(max-width:339px){
+  #island #isl-card #isl-subtabs button{padding:0 4px;font-size:11.5px}
+  #island #isl-card #isl-subtabs{gap:0}
+  #island #isl-stage .isl-pill-btn{padding-inline:8px}
+  #island #isl-stage .isl-row-lbl{font-size:12px}
+}
+@media(max-height:660px){
+  #island[data-open]{--cap:95dvh;--strip:50px;--dock-gap:7px}
+  #island #isl-card{gap:8px;padding-block:10px}
+  #isl-pages button{height:38px;width:38px}
+  #island #isl-stage{gap:8px}
+  #island #isl-stage .entry-line{min-height:40px}
+}
+@media(max-height:510px){
+  #island #isl-stage #isl-preset-entries{flex:none;max-height:none}
+}
+
+
+#island #isl-card #isl-head{grid-template-columns:1fr auto 1fr}
+#island #isl-card #isl-head #isl-title-txt{justify-self:start}
+#island #isl-card #isl-subtabs button{min-width:42px}
+#island #isl-stage .api-set .isl-row{min-height:38px!important}
+#island #isl-stage .api-set .isl-pill-btn{height:var(--unit)!important;min-width:var(--unit)}
+#island #isl-stage .api-set .isl-row-lbl{font-size:12.5px;color:var(--isl-sub)}
+#island #isl-stage .api-set .isl-row-val{color:var(--isl-ink)}
+#island #isl-stage .api-set #isl-api-model-inp{height:var(--unit)!important}
+#island #isl-stage .api-actions>*{flex:1}
+#island #isl-stage .mini-bind-pill{min-height:28px}
+#island #isl-stage .grp-head-row .grp-mint-pill{height:27px;font-size:12.5px}
+#island #isl-subtabs button:active{background:var(--isl-well)}
+#island #isl-stage .field-end{padding-bottom:1px}
+@media(max-width:375px){
+  #island #isl-card #isl-subtabs button{min-width:36px}
+  #island #isl-card #isl-head{grid-template-columns:minmax(max-content,1fr) auto 1fr}
+}
+@media(max-width:339px){
+  #island #isl-card #isl-subtabs button{min-width:34px}
+}
+
+
+
+
+#island #isl-detail #library{width:100%;max-width:100%;min-width:0}
+#island #isl-detail #library .manage{display:none}
+#island #isl-detail .book{max-width:100%;padding-inline:2px}
+#island #isl-detail .book .scroller{min-width:0}
+#isl-card .prompt-tools,#isl-card .quick-row{display:flex;align-items:center;gap:6px}
+#isl-card .prompt-create{gap:13px}
+#island #isl-stage > .isl-scroll{max-width:100%}
+#island #isl-subtabs button:focus-visible,#island #isl-mod-strip button:focus-visible{outline:2px solid #9589e9}
+#island #isl-stage input,#island #isl-stage select,#island #isl-stage textarea{min-width:0}
+#island #isl-stage>.field-set{padding-inline:10px}
+#island #isl-stage>.field-set .field34 select{min-width:80px}
+#island #isl-head:has(#isl-subtabs:empty){min-height:29px}
+
+
+
 </style>
 
 <div id="dismiss-layer" hidden></div>
@@ -1573,6 +1838,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       </div>
       <button id="mini-user" type="button" aria-label="人设"><span class="face user"><span class="face-clip"></span></span></button>
     </div>
+    <button type="button" id="mini-directory" aria-label="打开功能栏，长按进入设置" title="功能栏"></button>
     <button id="stop-pill" type="button" aria-label="停止生成" hidden><span></span></button>
   </div>
 
@@ -1581,22 +1847,25 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       <span class="ear-side" id="isl-ear-left"></span>
       <span class="ear-side" id="isl-ear-right"></span>
     </div>
+
     <div id="isl-card">
       <div id="isl-head">
-        <button id="isl-title-btn" type="button" aria-expanded="false">
-          <strong id="isl-title-txt">预设</strong>
-          <span id="isl-title-chev"></span>
-        </button>
+        <strong id="isl-title-txt">预设</strong>
         <div id="isl-subtabs"></div>
-        <div class="isl-head-actions">
-          <button id="isl-edit-btn" class="isl-icon-btn" type="button" aria-label="展开更多" aria-pressed="false" hidden></button>
-          <button id="isl-fold-btn" class="isl-icon-btn" type="button" aria-label="关闭"></button>
-        </div>
+      <button id="isl-fold-btn" class="isl-icon-btn" type="button" aria-label="关闭"></button>
       </div>
-      <div id="isl-mod-strip" hidden></div>
+      <section id="isl-detail">
+        <div id="detail-error" hidden>酒馆暂未加载此面板<button type="button" id="detail-retry">重试</button></div>
+        <div id="dock-space"></div>
+      </section>
       <div id="isl-stage"></div>
-      <div id="isl-dots" hidden></div>
+
       <div id="isl-float-menu" hidden></div>
+    </div>
+    <div id="isl-mod-strip" role="navigation" aria-label="功能">
+      <div id="isl-pages" role="group"></div>
+      <button type="button" id="isl-next-icons" title="下一组"></button>
+      <span id="isl-icon-label" role="tooltip" hidden></span>
     </div>
   </div>
   <input id="isl-file-inp" type="file" hidden />
@@ -1745,7 +2014,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <button type="button" data-val="float">加贴边按钮</button>
               <button type="button" data-val="menu">仅顶栏 + 菜单</button>
             </div>
-            <span class="sub">点头像或下拉打开预设，点插头打开连接，点四格打开工具。展开后可在顶部分页栏左右滑动。</span>
+            <span class="sub">轻点四格切换页面，长按直达设置。</span>
           </div>
         </div>
 
@@ -2129,6 +2398,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     const paths = {
+
+      grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+      puzzle:'M3 4h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v5H3v-6a3 3 0 1 0 0-6z',
+      sliders:'M3 7h5m5 0h8M3 17h9m5 0h4M8 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+      landscape:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2zM3 17l5-5 4 4 4-5 5 6M7 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
+      format:'M3 7V4h18v3M12 4v16m-4 0h8',
+      plug:'M9 3v5m6-5v5M5 8h14M7 8v4a5 5 0 0 0 10 0V8m-5 9v4',
+      layers:'m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5',
+      people:'M15 21v-2a6 6 0 0 0-12 0v2M6 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M17 5a3 3 0 0 1 0 6m1 3q4 1 3 7',
+      history:'M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2',
+      code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+      palette:'M12 3a9 9 0 0 0 0 18c5 0-1-6 4-6h2c6 0 4-12-6-12zM7 12h.5M10 8h.5M15 8h.5M17 11h.5',
+      grip:'M5 8h14M5 12h14M5 16h14',
+      star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+
       chev: 'm6 9 6 6 6-6',
       left: 'm15 18-6-6 6-6',
       right: 'm9 6 6 6-6 6',
@@ -2371,7 +2655,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       for (const p of prompts) if (p && typeof p.identifier === 'string') byId.set(p.identifier, p);
 
       const bucket = resolvePromptBucket(oai, pm, false);
-      const orderArr = bucket?.order?.length
+      const orderArr = Array.isArray(bucket?.order)
         ? bucket.order
         : prompts.filter((p) => p?.identifier).map((p) => ({ identifier: p.identifier, enabled: p.enabled !== false }));
 
@@ -2393,6 +2677,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const role = ['system', 'user', 'assistant'].includes(p.role) ? p.role : 'system';
         items.push({
           idx: items.length,
+          star: Boolean(p.gridFavorite),
           identifier: p.identifier,
           name: String(p.name || MARKER_LABELS[p.identifier] || p.identifier),
           enabled,
@@ -2408,7 +2693,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
 
       // Fallback to DOM #completion_prompt_manager_list ONLY if memory arrays were completely absent
-      if (!items.length) {
+      if (!items.length && !bucket) {
         const listDom = native('completion_prompt_manager_list');
         if (listDom) {
           const rows = Array.from(listDom.querySelectorAll('li.completion_prompt_manager_prompt'));
@@ -2452,17 +2737,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             assigned.add(it.identifier);
           }
         }
-        for (const g of gMap.values()) if (g.items.length) groups.push(g);
+        for (const g of gMap.values()) groups.push(g);
       }
 
       return { oai, pm, items, enabledCount, groups, ungrouped: items.filter((it) => !assigned.has(it.identifier)) };
     }
 
     async function syncPromptMutation(changedId = '', structural = false) {
+      const source = readMemoryPromptEntries(current()).oai;
       const x = current();
       const mod = cachedOpenAiMod || (await primeOpenAiMod());
       const pm = mod?.promptManager || x.c?.promptManager || null;
       const oai = x.c?.chatCompletionSettings;
+      if(source && oai && source!==oai && Array.isArray(source.prompts)){
+        oai.prompts=source.prompts;
+        oai.prompt_order=source.prompt_order;
+      }
       if (pm?.serviceSettings && oai && pm.serviceSettings !== oai) {
         pm.serviceSettings.prompts = oai.prompts;
         pm.serviceSettings.prompt_order = oai.prompt_order;
@@ -2508,11 +2798,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'single', label: '单条用户消息 (Single)' },
     ];
 
+    function postOptions(){
+      return native('custom_prompt_post_processing')?hostOptions('custom_prompt_post_processing'):POST_PROC_OPTS;
+    }
     function getSourceSpec(src, fmt = '') {
       if (src === 'custom' && fmt) {
         const hit = API_SOURCES.find((s) => s.id === 'custom' && s.fmt === fmt);
         if (hit) return hit;
       }
+      if(src==='custom'&&fmt){const opt=hostOptions('chat_completion_source').find(o=>o.id==='custom_'+fmt);if(opt)return {...API_SOURCES[0],fmt,label:opt.label}}
       return API_SOURCES.find((s) => s.id === src) || {
         id: src || 'custom',
         fmt: '',
@@ -2715,10 +3009,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
 
-      if (patch.postProc !== undefined) {
+      if (patch.postProc !== undefined && postOptions().some(o=>o.id===patch.postProc&&!o.disabled)) {
         oai.custom_prompt_post_processing = patch.postProc;
         const ppEl = native('custom_prompt_post_processing');
-        if (ppEl) triggerJqChange(ppEl, patch.postProc);
+        if(ppEl){ppEl.value=patch.postProc;ppEl.dispatchEvent(new w.Event('change',{bubbles:true}))}
       }
 
       if (patch.secretId && spec.secretKey && typeof w.fetch === 'function') {
@@ -2996,7 +3290,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'char', title: '角色', tabs: ['速览', '设定', '角色库'] },
       { id: 'persona', title: '人设', tabs: ['当前', '人设库'] },
       { id: 'world', title: '世界书', tabs: ['条目', '书库'] },
-      { id: 'regex', title: '正则·QR', tabs: ['正则', '快回'] },
+      { id: 'regex', title: '脚本', tabs: ['正则', '快回'] },
       { id: 'style', title: '外观', tabs: ['界面', '记录'] },
     ];
     const decks = MODULES.map((m) => m.id);
@@ -3004,7 +3298,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     const islUI = {
       sub: { api: 0, preset: 0, char: 0, persona: 0, world: 0, regex: 0, style: 0 },
       deep: { api: false, preset: false, char: false, persona: false, world: false, regex: false, style: false },
-      stripOpen: false,
+
       slideDir: '',
       lastRightMod: 'persona',
       floatMenu: '',
@@ -3019,7 +3313,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       // Preset
       onlyActiveEntries: false,
       entryQuery: '',
-      collapsedGroups: {},
+      collapsedGroups: Object.create(null),
       editingPromptId: '',
       presetScrollTop: 0,
       presetMoreOpen: false,
@@ -3375,27 +3669,36 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       } else if (kind === 'api-sources') {
         const st = readLiveApiState(x);
         title = '聊天补全来源';
-        for (const s of API_SOURCES) {
+        const sources=hostOptions('chat_completion_source');
+        const options=sources.length?sources.filter(opt=>!opt.disabled).flatMap(opt=>{
+          if(opt.id.startsWith('custom_'))return [{...getSourceSpec('custom','openai_compat'),fmt:opt.id.slice(7),label:opt.label}];
+          const known=API_SOURCES.filter(s=>s.id===opt.id&&(s.id!=='custom'||s.fmt==='openai_compat'));
+          if(known.length)return known;
+          return [{id:opt.id,fmt:'',label:opt.label,nativeOnly:true}];
+        }):API_SOURCES;
+        for (const s of options) {
           items.push({
-            act: 'pick-src',
+            act: s.nativeOnly?'native-api':'pick-src',
             val: s.id + '|' + s.fmt,
             title: s.label,
-            sub: s.urlMode === 'custom_url' ? '自定义端点 URL' : s.urlMode === 'reverse_proxy' ? '官方直连或反代' : '官方平台直连',
+            sub: s.nativeOnly?'酒馆内置':s.urlMode === 'custom_url' ? '自定义端点 URL' : s.urlMode === 'reverse_proxy' ? '官方直连或反代' : '官方平台直连',
             active: st.source === s.id && (s.id !== 'custom' || (st.fmt || 'openai_compat') === s.fmt),
           });
         }
       } else if (kind === 'api-models') {
         const st = readLiveApiState(x);
         title = '可用模型';
-        const pool = islUI.fetchedModels.length ? islUI.fetchedModels : (st.model ? [st.model] : []);
+        const source=st.source==='makersuite'?'google':st.source;
+        const models=hostOptions(source==='custom'?'model_custom_select_fill':'model_'+source+'_select').filter(o=>o.id&&!o.disabled).map(o=>o.id);
+        const pool=Array.from(new Set([st.model,...models,...islUI.fetchedModels].filter(Boolean)));
         for (const m of pool) {
           items.push({ act: 'pick-model', val: m, title: m, sub: '', active: m === st.model });
         }
       } else if (kind === 'api-postproc') {
         const st = readLiveApiState(x);
         title = '提示词后处理';
-        for (const p of POST_PROC_OPTS) {
-          items.push({ act: 'pick-pp', val: p.id, title: p.label, sub: '', active: st.postProc === p.id });
+        for (const p of postOptions()) {
+          items.push({ act: 'pick-pp', disabled:p.disabled, val: p.id, title: p.label, sub: '', active: st.postProc === p.id });
         }
       } else if (kind === 'api-secrets') {
         const st = readLiveApiState(x);
@@ -3461,7 +3764,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         <div class="fm-list">
           ${filtered.map((it) => `
             <div class="fm-item ${it.active ? 'active' : ''}">
-              <button type="button" class="fm-item-main" data-fm-act="${it.act}" data-fm-val="${escHtml(it.val)}">
+              <button type="button" class="fm-item-main" ${it.disabled?"disabled":""} data-fm-act="${it.act}" data-fm-val="${escHtml(it.val)}">
                 <span class="fm-item-title">${it.active ? '✓ ' : ''}${escHtml(it.title)}</span>
                 ${it.sub ? `<span class="fm-item-sub">${escHtml(it.sub)}</span>` : ''}
               </button>
@@ -3482,25 +3785,774 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       const surf = $('#surface');
       const fm = $('#isl-float-menu');
-      let h = surf.offsetHeight || surf.scrollHeight;
-      if (!fm.hidden) {
-        const fmBottom = 29 + fm.offsetTop + fm.offsetHeight + 14;
-        if (fmBottom > h) h = fmBottom;
-      }
-      const maxH = Math.min(w.innerHeight * 0.86, 696);
-      island.style.setProperty('--isl-open-h', Math.max(210, Math.min(Math.ceil(h), Math.floor(maxH))) + 'px');
+      const card=$('#isl-card');
+      const menuHeight=fm.hidden?0:fm.offsetTop+fm.offsetHeight+14;
+      if(menuHeight)card.style.minHeight='min(var(--budget),'+menuHeight+'px)';
+      else card.style.removeProperty('min-height');
+      island.style.setProperty('--isl-open-h',Math.ceil(surf.offsetHeight)+'px');
     }
 
-    function schedulePanel() {
-      if (!openMenu || panelFrame || d.hidden) return;
-      panelFrame = w.requestAnimationFrame(() => {
-        panelFrame = 0;
-        if (openMenu) refreshPanel();
+    // Do not replace the target of an in-flight tap or long press when
+    // a host module finishes loading in the background.
+    let heldPointer=null, deferredPanel=false;
+    function watchPanelPress(){
+      const surface=$('#surface');
+      surface.addEventListener('pointerdown',e=>{
+        if(e.isPrimary)heldPointer=e.pointerId;
+      },true);
+      const released=e=>{
+        if(e.pointerId!==heldPointer)return;
+        heldPointer=null;
+        if(deferredPanel){
+          deferredPanel=false;
+          schedulePanel();
+        }
+      };
+      for(const name of ['pointerup','pointercancel']){
+        w.addEventListener(name,released,true);
+        unsub.push(()=>w.removeEventListener(name,released,true));
+      }
+    }
+    function schedulePanel(){
+      if(!openMenu||panelFrame||d.hidden)return;
+      panelFrame=w.requestAnimationFrame(()=>{
+        panelFrame=0;
+        if(heldPointer!==null){deferredPanel=true;return}
+        if(openMenu&&!shadow.activeElement?.matches('input,textarea,select'))refreshPanel();
       });
     }
 
+
+
+
+
+
+    const nativePages = {
+      extensions: ['扩展管理','rm_extensions_block','puzzle'],
+      settings: ['全局设置','user-settings-block','sliders'],
+      background: ['背景','Backgrounds','landscape'],
+      formatting: ['格式','AdvancedFormatting','format'],
+      preset: ['预设','left-nav-panel','layers'],
+      api: ['API','rm_api_block','plug'],
+      char: ['角色','right-nav-panel','people'],
+      persona: ['人设','PersonaManagement','user'],
+      world: ['世界书','WorldInfo','book'],
+    };
+    const sections=[
+      ['常用',['preset','api','char','persona']],
+      ['更多',['world','regex','style','history']],
+      ['设置',['extensions','settings','background','formatting']],
+    ];
+    const shortcuts = {...nativePages,regex:['正则与快回','','code'],style:['外观','','palette'],history:['聊天记录','','history']};
+    // The shortcut strip and the card share a selection. No intermediate directory.
+    const groupLast = sections.map(([,ids])=>ids[0]);
+    const tabLabels = {preset:'管理', api:'服务', char:'管理', persona:'绑定', world:'配置', regex:'扩展'};
+
+    const isSetting = id => sections[2][1].includes(id);
+    const activeShortcut = () => openMenu==='style'&&islUI.sub.style===1?'history':openMenu;
+    // The dock can be paged without unmounting the form above it.
+    let iconPage=0;
+    function drawIcons(page,delta=0){
+      iconPage=(page+sections.length)%sections.length;
+      const [label,ids]=sections[iconPage],currentId=activeShortcut();
+      const row=$('#isl-pages'),dots=$('#isl-next-icons');
+      const focusSlot=[...row.children].indexOf(shadow.activeElement);
+      row.setAttribute('aria-label',label);
+      row.dataset.page=String(iconPage);
+      row.innerHTML=ids.map(id=>{
+        const [name,,glyph]=shortcuts[id];
+        return '<button type="button" aria-label="'+name+'" title="'+name+'" data-jump="'+id+'" aria-pressed="'+(id===currentId)+'">'+symbol(glyph)+'</button>';
+      }).join('');
+      dots.setAttribute('aria-label','第 '+(iconPage+1)+' 页，下一页 '+sections[(iconPage+1)%sections.length][0]);
+      dots.innerHTML=sections.map((_,i)=>'<i'+(i===iconPage?' class="here"':'')+'></i>').join('');
+      if(focusSlot>=0)row.children[focusSlot]?.focus({preventScroll:true});
+      if(delta&&!quiet())row.animate?.([{transform:'translateX('+(delta*14)+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:165,easing:'ease-out'});
+    }
+    function bindIconDock(){
+      const dock=$('#isl-mod-strip'),tip=$('#isl-icon-label');
+      let start,hold,timer,swallowed=false,lockUntil=0;
+      const hide=()=>{w.clearTimeout(hold);w.clearTimeout(timer);tip.hidden=true};
+      const step=dir=>{hide();drawIcons(iconPage+dir,dir)};
+      $('#isl-next-icons').onclick=()=>step(1);
+      dock.addEventListener('pointerdown',e=>{
+        if(!e.isPrimary||e.button!==0)return;
+        hide();swallowed=false;
+        start={x:e.clientX,y:e.clientY,id:e.pointerId};
+        const btn=e.target.closest('[data-jump]');
+        if(!btn)return;
+        hold=w.setTimeout(()=>{
+          swallowed=true;
+          tip.textContent=btn.getAttribute('aria-label');
+          tip.style.left=(btn.getBoundingClientRect().left-dock.getBoundingClientRect().left+btn.offsetWidth/2)+'px';
+          tip.hidden=false;
+          timer=w.setTimeout(hide,1800);
+        },410);
+      });
+      dock.addEventListener('pointermove',e=>{
+        if(!start||e.pointerId!==start.id)return;
+        if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>8){
+          hide();swallowed=true;
+          if(!dock.hasPointerCapture(e.pointerId))dock.setPointerCapture(e.pointerId);
+        }
+      });
+      dock.addEventListener('pointerup',e=>{
+        if(!start||e.pointerId!==start.id)return;
+        w.clearTimeout(hold);
+        const dx=e.clientX-start.x,dy=e.clientY-start.y;
+        start=null;
+        if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)*1.3){
+          swallowed=true;
+          step(dx<0?1:-1);
+        }else if(!tip.hidden)timer=w.setTimeout(hide,550);
+      });
+      dock.addEventListener('pointercancel',()=>{start=null;hide()});
+      dock.addEventListener('contextmenu',e=>e.preventDefault());
+      dock.addEventListener('click',e=>{
+        if(swallowed&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+        swallowed=false;
+      },true);
+      dock.addEventListener('wheel',e=>{
+        const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+        if(!delta||e.ctrlKey)return;
+        e.preventDefault();
+        if(Date.now()<lockUntil)return;
+        lockUntil=Date.now()+360;step(delta>0?1:-1);
+      },{passive:false});
+      dock.addEventListener('keydown',e=>{
+        if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+        e.preventDefault();step(e.key==='ArrowRight'?1:-1);
+      });
+      unsub.push(hide);
+    }
+    function paintNavigation(){
+      const active=activeShortcut();
+      const index=sections.findIndex(([,ids])=>ids.includes(active));
+      if(index<0)return;
+      groupLast[index]=active;
+      const strip=$('#isl-mod-strip');
+      if(strip.dataset.selection!==active){
+        strip.dataset.selection=active;
+        $('#isl-icon-label').hidden=true;
+        drawIcons(index);
+      }
+
+      const mod=MODULES.find(m=>m.id===openMenu);
+      const sub=islUI.sub[openMenu]||0;
+      const inline=!!dockState;
+      const edit=!!dockState?.editor;
+      put('isl-title-txt',edit?'编辑条目':active==='history'?'聊天记录':mod?.title||shortcuts[active][0]);
+      const tabs=$('#isl-subtabs');
+      const btn=(key,label,selected)=>'<button type="button" '+key+' aria-pressed="'+selected+'" class="'+(selected?'active':'')+'">'+label+'</button>';
+      if(edit)tabs.innerHTML=btn('data-return','返回条目',false);
+      else if(!mod)tabs.replaceChildren();
+      else if(openMenu==='style'){
+        const history=active==='history';
+        tabs.innerHTML=btn('data-isl-sub="'+sub+'"',history?'对话':'界面',!inline);
+        if(!history)tabs.innerHTML+=btn('data-library="appearance"','排版与配色',inline);
+        else if(cfg.archive)tabs.innerHTML+=btn('data-library="profile"','日历',pageShown==='profile')+btn('data-library="history"','检索',pageShown==='history');
+        if(history&&native('shadow_select_chat_popup')&&native('option_select_chat')&&native('select_chat_cross'))tabs.innerHTML+=btn('data-chats','管理',!!dockState?.chats);
+      }else{
+        tabs.innerHTML=mod.tabs.map((label,i)=>btn('data-isl-sub="'+i+'"',label,!inline&&sub===i)).join('')+
+          btn('data-tools="'+(openMenu==='regex'?'extensions':openMenu)+'"',tabLabels[openMenu],inline);
+      }
+    }
+    function selectShortcut(id){
+      if(!Object.hasOwn(shortcuts,id)||activeShortcut()===id)return;
+      const mod=id==='history'?'style':id;
+      setOpenMenu(mod,id==='history'?1:id==='style'?0:islUI.sub[mod]||0);
+    }
+    function selectGroup(index){
+      if(groupLast[index])selectShortcut(groupLast[index]);
+    }
+    function selectSubTab(idx){
+      if(!dockState&&idx===islUI.sub[openMenu])return;
+      if(dockState){
+        closeDetail(false);
+        if(islUI.sub[openMenu]===idx && $('#isl-stage').querySelector('textarea,input[type=text]')&&!['preset','api','regex','world'].includes(openMenu)){
+          paintNavigation();measureAndSyncIslandHeight();return;
+        }
+      }
+      islUI.slideDir=idx>=(islUI.sub[openMenu]||0)?'isl-slide-l':'isl-slide-r';
+      islUI.sub[openMenu]=idx;
+      islUI.floatMenu='';
+      $('#isl-card').scrollTop=0;
+      refreshPanel();
+    }
+
+
+
+    function bindDirectoryShortcut(){
+      const button=$('#mini-directory');
+      let timer,held=false;
+      const cancel=()=>w.clearTimeout(timer);
+      button.onpointerdown=e=>{
+        if(!e.isPrimary||e.button!==0)return;
+        held=false;
+        const x=e.clientX,y=e.clientY;
+        button.onpointermove=ev=>{if(Math.hypot(ev.clientX-x,ev.clientY-y)>9)cancel()};
+        timer=w.setTimeout(()=>{held=true;selectGroup(2)},420);
+      };
+      button.onpointerup=button.onpointerleave=button.onpointercancel=cancel;
+      button.oncontextmenu=e=>e.preventDefault();
+      button.onclick=e=>{if(!held||!e.detail)selectGroup(0);held=false};
+      unsub.push(cancel);
+    }
+
+    // Keep native elements in their TT document. This preserves delegated
+    // listeners, query selectors and controls registered by other extensions.
+    let dockState=null;
+
+    // TT uses its own fixed wrapper for the chat manager, not a .drawer.
+    function dockChats(){
+      if(dockState?.chats)return;
+      const panel=native('shadow_select_chat_popup'),toggle=native('option_select_chat');
+      if(!panel||!toggle||!native('select_chat_cross'))return;
+      if(dockState)closeDetail(false);
+      beginDetail({chats:true,panel});
+      const state=dockState;
+      root.dataset.islandDock='chats';
+      panel.setAttribute('data-island-panel','');
+      alignDrawer();
+      const check=()=>{
+        if(state!==dockState)return;
+        const visible=w.getComputedStyle(panel).display!=='none'&&!panel.hidden;
+        if(visible)state.ready=true;
+        else if(state.ready)closeDetail();
+      };
+      state.observer=new w.MutationObserver(check);
+      state.observer.observe(panel,{attributes:true,attributeFilter:['style','hidden','class']});
+      if(w.getComputedStyle(panel).display==='none'||panel.hidden)toggle.click();
+      check();
+      state.timer=w.setTimeout(()=>{
+        if(dockState!==state||state.ready)return;
+        closeDetail();
+        w.toastr?.warning?.('暂时无法读取聊天管理');
+      },2000);
+    }
+
+
+    function alignDrawer(){
+      if(!dockState?.panel)return;
+      const rect=$('#dock-space').getBoundingClientRect();
+      if(!rect.width)return;
+      for(const k of ['left','top','width','height']){
+        const val=rect[k]+'px',key='--island-'+k;
+        if(dockState.panel.style.getPropertyValue(key)!==val)dockState.panel.style.setProperty(key,val);
+        if(['preset','char'].includes(root.dataset.islandDock))root.style.setProperty(key,val);
+      }
+    }
+    function closeDetail(back=true){
+      if(!dockState)return;
+      const {panel,started,library,observer,timer,scrollY,chats,editor}=dockState;
+      dockState=null;
+      observer?.disconnect();
+      w.clearTimeout(timer);
+      if(chats&&panel&&!panel.hidden&&w.getComputedStyle(panel).display!=='none')native('select_chat_cross')?.click();
+      if(['preset','char'].includes(root.dataset.islandDock))for(const k of ['left','top','width','height'])root.style.removeProperty('--island-'+k);
+      if(editor&&panel?.classList.contains('openDrawer'))editor.hidePopup();
+      if(panel){
+        if(started && panel.classList.contains('openDrawer')&&!panel.classList.contains('pinnedOpen')){
+          const toggle=nativeToggle(panel);
+          (toggle?.querySelector('.drawer-icon')||toggle)?.click();
+        }
+        panel.removeAttribute('data-island-panel');
+        for(const k of ['left','top','width','height'])panel.style.removeProperty('--island-'+k);
+        root.removeAttribute('data-island-dock');
+        drawerState();
+      }
+      if(library){
+        shadow.append(lib);
+        closeBookImmediate();
+      }
+      island.removeAttribute('data-detail');
+      $('#isl-card').removeAttribute('data-detail');
+      $('#dock-space').hidden=false;
+      $('#isl-card').scrollTop=scrollY;
+      if(!back)return;
+      if(isSetting(openMenu))return setOpenMenu('');
+      paintNavigation();
+      if(!library && (openMenu==='preset'||openMenu==='api'||openMenu==='world'||openMenu==='regex'||!$('#isl-stage').querySelector('textarea,input[type=text]')))refreshPanel();
+      measureAndSyncIslandHeight();
+    }
+    function beginDetail(extra={}){
+      const card=$('#isl-card');
+      dockState={scrollY:card.scrollTop,...extra};
+      islUI.floatMenu='';
+      $('#isl-float-menu').hidden=true;
+      card.setAttribute('data-detail','');
+      island.setAttribute('data-detail','');
+      card.scrollTop=0;
+      paintNavigation();
+      $('#detail-error').hidden=true;
+      $('#dock-space').hidden=false;
+      measureAndSyncIslandHeight();
+    }
+    function openNativePage(id) {
+      const [,panelId]=nativePages[id];
+      const panel=native(panelId),toggle=nativeToggle(panel);
+      if(dockState)closeDetail(false);
+      beginDetail({retry:id});
+      const fail=()=>{
+        $('#detail-error').hidden=false;
+        $('#dock-space').hidden=true;
+        measureAndSyncIslandHeight();
+      };
+      if(!panel||!toggle){fail();return}
+      const state=dockState;
+      state.panel=panel;
+      state.started=!panel.classList.contains('openDrawer');
+      root.dataset.islandDock=id;
+      panel.setAttribute('data-island-panel','');
+      alignDrawer();
+      if(id==='preset'){
+        const category=['entries','generation','advanced'][islUI.sub.preset]||'entries';
+        panel.querySelector('.grid-categories [data-cat="'+category+'"]')?.click();
+      }
+      const check=()=>{
+        if(dockState!==state)return;
+        if(panel.classList.contains('openDrawer')){
+          state.ready=true;
+          $('#detail-error').hidden=true;
+          $('#dock-space').hidden=false;
+          alignDrawer();
+        }else if(state.ready)closeDetail();
+      };
+      state.observer=new w.MutationObserver(check);
+      state.observer.observe(panel,{attributes:true,attributeFilter:['class']});
+      if(state.started)(toggle.querySelector('.drawer-icon')||toggle).click();
+      check();
+      state.timer=w.setTimeout(()=>{if(dockState===state&&!state.ready)fail()},1500);
+    }
+    function showLibraryHere(page){
+      if(dockState)closeDetail(false);
+      if(!cfg.archive)page='appearance';
+      beginDetail({library:true});
+      $('#dock-space').hidden=true;
+      $('#isl-detail').append(lib);
+      lib.hidden=false;
+      libOpen=true;
+      lib.removeAttribute('leaving');
+      lib.setAttribute('open','');
+      fadeTab(page);
+      paintNavigation();
+      measureAndSyncIslandHeight();
+    }
+    function bindDetail(){
+      $('#detail-retry').onclick=()=>{
+        const id=dockState?.retry;
+        if(id)openNativePage(id);
+      };
+      const obs=new w.ResizeObserver(()=>{alignDrawer();if(openMenu)measureAndSyncIslandHeight()});
+      obs.observe($('#surface'));
+      obs.observe($('#dock-space'));
+      w.addEventListener('resize',alignDrawer);
+      w.visualViewport?.addEventListener('resize',alignDrawer);
+      unsub.push(()=>{
+        obs.disconnect();
+        w.removeEventListener('resize',alignDrawer);
+        w.visualViewport?.removeEventListener('resize',alignDrawer);
+        closeDetail(false);
+      });
+    }
+
+
+
+    // Mirror only controls the host actually exposes. Identifiers and limits
+    // come from the running TT version, including provider-specific options.
+    const fieldMap={
+      openai_max_context:['上下文','openai_max_context'],openai_max_tokens:['回复上限','openai_max_tokens'],
+      oai_max_context_unlocked:['解锁上下文上限','max_context_unlocked'],temp_openai:['温度','temp_openai'],
+      top_p_openai:['Top P','top_p_openai'],top_k_openai:['Top K','top_k_openai'],min_p_openai:['Min P','min_p_openai'],
+      top_a_openai:['Top A','top_a_openai'],freq_pen_openai:['频率惩罚','freq_pen_openai'],pres_pen_openai:['存在惩罚','pres_pen_openai'],
+      repetition_penalty_openai:['重复惩罚','repetition_penalty_openai'],seed_openai:['种子','seed'],n_openai:['候选数量','n'],
+      openai_reasoning_effort:['思考强度','reasoning_effort'],openai_verbosity:['详细程度','verbosity'],
+      stream_toggle:['流式回复','stream_openai'],openai_show_thoughts:['显示思考过程','show_thoughts'],
+      squash_system_messages:['合并系统消息','squash_system_messages'],openai_function_calling:['函数调用','function_calling'],
+      continue_prefill:['续写预填','continue_prefill'],claude_assistant_prefill:['助手预填','assistant_prefill']
+    };
+    const zhEffort={auto:'自动',min:'最低',low:'低',medium:'中',high:'高',xhigh:'极高',max:'最高'};
+    function hostOptions(id){
+      const el=native(id);
+      return Array.from(el?.options||[]).filter(o=>!o.hidden&&!o.closest('optgroup[hidden]')).map(o=>({
+        id:o.value,label:o.label.trim()||o.value,disabled:el.disabled||o.disabled||!!o.closest('optgroup[disabled]')
+      }));
+    }
+    function choicesHTML(opts,val,labels={}){
+      const v=String(val);
+      const current=opts.some(o=>o.id===v)?'':'<option selected disabled>'+escHtml(v||'未选择')+'</option>';
+      return current+opts.map(o=>{
+        const label=/[\u3400-\u9fff]/.test(o.label)?o.label:Object.hasOwn(labels,o.id)?labels[o.id]:o.label;
+        return '<option value="'+escHtml(o.id)+'" '+(o.id===v?'selected ':'')+(o.disabled?'disabled':'')+'>'+escHtml(label)+'</option>';
+      }).join('');
+    }
+    function hostField(id,oai){
+      const [label,key]=fieldMap[id],src=native(id);
+      const provider=oai.chat_completion_source||native('chat_completion_source')?.value;
+      const supported=src?.closest('[data-source]')?.dataset.source;
+      if(supported&&provider&&!supported.split(',').map(s=>s.trim()).includes(provider))return '';
+      if(src?.hidden||src?.closest('fieldset[disabled]'))return '';
+      const common=' aria-label="'+label+'" data-host-field="'+id+'" '+(src?.disabled||src?.readOnly?'disabled':'');
+      const wrap=control=>'<label class="field34"><span>'+label+'</span>'+control+'</label>';
+      const value=oai[key]??src?.value;
+      if(id==='openai_reasoning_effort'||id==='openai_verbosity'){
+        let opts=hostOptions(id);
+        if(!src){
+          const types=id==='openai_reasoning_effort'?cachedOpenAiMod?.reasoning_effort_types:cachedOpenAiMod?.verbosity_levels;
+          opts=Object.values(types||{}).map(v=>({id:v,label:v}));
+        }
+        if(!opts.length)return value==null?'':wrap('<span>'+escHtml(zhEffort[value]||value)+'</span>');
+        return wrap('<select'+common+'>'+choicesHTML(opts,value??'',zhEffort)+'</select>');
+      }
+      if(!src)return '';
+      if(src.type==='checkbox')return wrap('<input type="checkbox"'+common+(src.checked?' checked':'')+'>');
+      if(src.tagName==='TEXTAREA')return wrap('<textarea rows="2"'+common+'>'+escHtml(value??'')+'</textarea>');
+      if(src.type!=='number'&&src.type!=='range')return '';
+      const attrs=['min','max','step'].map(a=>src.hasAttribute(a)?' '+a+'="'+escHtml(src.getAttribute(a))+'"':'').join('');
+      const number='<input type="number" inputmode="decimal"'+attrs+common+' value="'+escHtml(src.value)+'">';
+      const slider=src.type==='range'?'<input type="range"'+attrs+common+' value="'+escHtml(src.value)+'">':'';
+      return '<div class="field34"><span>'+label+'</span>'+number+slider+'</div>';
+    }
+
+    // Use the host's editor for tool calls, attach positions, triggers and any
+    // future prompt fields. Only the compact text editor is rendered locally.
+    function openPromptEditor(id) {
+      const {pm}=readMemoryPromptEntries(current());
+      const popup=native('completion_prompt_manager_popup');
+      const record=pm?.getPromptById?.(id);
+      if(!record||!popup||!pm?.loadPromptIntoEditForm||!pm?.showPopup||!pm?.hidePopup)return false;
+      const sc=$('#isl-preset-entries');
+      islUI.presetScrollTop=sc?.scrollTop||0;
+      beginDetail({panel:popup,editor:pm});
+      const state=dockState;
+      root.dataset.islandDock='prompt-editor';
+      popup.setAttribute('data-island-panel','');
+      alignDrawer();
+      try{
+        pm.clearEditForm?.();
+        pm.clearInspectForm?.();
+        pm.loadPromptIntoEditForm(record);
+        pm.showPopup();
+        state.observer=new w.MutationObserver(()=>{
+          if(dockState===state && !popup.classList.contains('openDrawer'))closeDetail();
+        });
+        state.observer.observe(popup,{attributes:true,attributeFilter:['class']});
+        quick.more='';islUI.editingPromptId='';
+        return true;
+      }catch(err){
+        console.warn('[Grid] 未能加载原生条目编辑器',err);
+        closeDetail();
+        return false;
+      }
+    }
+    function loreControls(entry){
+      const src=d.querySelector('#entry_edit_template select[name="position"], .world_entry_form select[name="position"]');
+      const currentEntry=islUI.loadedBookData?.entries?.[entry.rawKey]||{};
+      const choices=Array.from(src?.options||[]).map(o=>[Number(o.value),o.dataset.role||'',o.label.trim(),o.disabled]);
+      if(!choices.length)choices.push([0,'','角色前'],[1,'','角色后'],[4,'0','深度 · 系统'],[4,'1','深度 · 用户'],[4,'2','深度 · AI']);
+      const labels={0:'角色前',1:'角色后',2:'作者注释前',3:'作者注释后',5:'示例前',6:'示例后',7:'出口'};
+      const opts=choices.map(([pos,role,title,disabled])=>({
+        id:pos+'|'+role, disabled, label:pos===4?(['深度 · 系统','深度 · 用户','深度 · AI'][role]||title):labels[pos]||title,
+      }));
+      const selected=entry.position+'|'+(entry.position===4?currentEntry.role??0:'');
+      return '<div class="lore-fields"><select aria-label="插入位置" data-lore-pos>'+choicesHTML(opts,selected)+'</select>'+
+        '<label>顺序<input class="isl-input" data-lore-order type="number" value="'+entry.order+'" min="0" max="9999"></label>'+
+        '<label '+(entry.position===4?'':'hidden')+'>深度<input class="isl-input" data-lore-depth type="number" value="'+entry.depth+'" min="0" max="9999"></label>'+
+        '<label '+(entry.position===7?'':'hidden')+'>出口<input class="isl-input" data-lore-outlet value="'+escHtml(currentEntry.outletName||'')+'"></label></div>';
+    }
+    function saveLoreFields(box,entry){
+      const pos=box.querySelector('[data-lore-pos]'),order=box.querySelector('[data-lore-order]'),depth=box.querySelector('[data-lore-depth]');
+      if(!pos||!order||!depth)return false;
+      const [index,role]=pos.value.split('|');
+      if(!order.reportValidity()||(index==='4'&&!depth.reportValidity()))return false;
+      if(!pos.selectedOptions[0]?.disabled && Number.isInteger(Number(index))){
+        entry.position=Number(index);
+        entry.role=index==='4'?Number(role):null;
+      }
+      if(order.value!=='')entry.order=Number(order.value);
+      if(index==='4'&&depth.value!=='')entry.depth=Number(depth.value);
+      if(index==='7')entry.outletName=box.querySelector('[data-lore-outlet]').value.trim();
+      return true;
+    }
+
+
+    function renderGeneration(stage,oai,advanced){
+      const rows=ids=>ids.map(id=>hostField(id,oai)).join('');
+      const top=rows(advanced?['openai_reasoning_effort','openai_verbosity','stream_toggle','openai_show_thoughts']:
+        ['openai_max_context','openai_max_tokens','oai_max_context_unlocked','temp_openai','top_p_openai']);
+      const more=rows(advanced?['openai_function_calling','squash_system_messages','continue_prefill','claude_assistant_prefill']:
+        ['top_k_openai','min_p_openai','top_a_openai','freq_pen_openai','pres_pen_openai','repetition_penalty_openai','seed_openai','n_openai']);
+      stage.innerHTML=(top?'<div class="field-set">'+top+'</div>':'')+
+        (more?'<details class="extras34"><summary>'+(advanced?'更多选项':'更多采样参数')+'</summary>'+more+'</details>':'')+
+        (!top&&!more?'<button class="isl-pill-btn" type="button" data-tools="preset">参数管理</button>':'')+
+        '<div class="field-end"><button type="button" class="isl-pill-btn primary" data-act="save-preset">保存预设</button></div>';
+    }
+    function updateHostField(input,final){
+      const id=input.dataset.hostField;
+      if(!Object.hasOwn(fieldMap,id))return;
+      const src=native(id),key=fieldMap[id][1],ctx=current().c;
+      if(src?.disabled||src?.readOnly)return;
+      if(input.type==='number'&&!final)return;
+      if(input.type==='checkbox'||input.tagName==='SELECT'){
+        if(!final)return;
+        if(input.type==='checkbox'){
+          if(src&&src.checked!==input.checked)src.click();
+          if(src)input.checked=src.checked;
+          if(id==='oai_max_context_unlocked')refreshPanel();
+          return;
+        }
+        const opts=src?hostOptions(id):Object.values((id==='openai_reasoning_effort'?cachedOpenAiMod?.reasoning_effort_types:cachedOpenAiMod?.verbosity_levels)||{}).map(v=>({id:v}));
+        if(!opts.some(o=>o.id===input.value&&!o.disabled))return refreshPanel();
+      }
+      if(!src){
+        if(ctx?.chatCompletionSettings&&input.tagName==='SELECT'){
+          ctx.chatCompletionSettings[key]=input.value;
+          ctx.saveSettingsDebounced?.();
+        }
+        return;
+      }
+      if(input.type==='number'&&(input.value===''||!input.checkValidity())){input.value=src.value;return}
+      if(!final||input.type==='number'||input.tagName==='SELECT'){
+        src.value=input.value;
+        src.dispatchEvent(new w.Event('input',{bubbles:true}));
+      }
+      if(final)src.dispatchEvent(new w.Event('change',{bubbles:true}));
+      if(input.type==='range'||input.type==='number'){
+        for(const el of input.parentElement.querySelectorAll('input'))el.value=src.value;
+      }
+    }
+
+
+
+    // Preserve third-party fields when modifying a compatible grouping record.
+    const quick = { more:'', group:null, shelf:false, stars:false, pending:'', preset:null };
+    function resetQuick() {
+      Object.assign(quick,{more:'',group:null,shelf:false,stars:false,pending:''});
+    }
+    const groupId = (bb,id) => String(bb?.prompts?.[id]?.groupId ?? bb?.prompts?.[id] ?? '');
+    function assignGroup(bb,id,gid) {
+      const prev = bb.prompts[id];
+      const updated = prev && typeof prev === 'object' ? {...prev,groupId:gid} : {groupId:gid};
+      if (!gid && Object.keys(updated).length===1) delete bb.prompts[id];
+      else Object.defineProperty(bb.prompts,id,{value:updated,enumerable:true,writable:true,configurable:true});
+    }
+    function groupStore(mem) {
+      const oai=mem.oai;
+      const old=oai.extensions?.baibaiToolkit?.presetPromptGroups ?? mem.pm?.serviceSettings?.extensions?.baibaiToolkit?.presetPromptGroups;
+      if (old && (!Array.isArray(old.groups) || !old.prompts || Array.isArray(old.prompts) || typeof old.prompts!=='object')) return null;
+      const data=old ? {...old,groups:old.groups.slice(),prompts:{...old.prompts}} : {groups:[],prompts:{}};
+      const targets = new Set([oai,current().c.chatCompletionSettings,mem.pm?.serviceSettings]);
+      for (const dest of targets) {
+        if (!dest) continue;
+        dest.extensions ||= {};
+        dest.extensions.baibaiToolkit ||= {};
+        dest.extensions.baibaiToolkit.presetPromptGroups=data;
+      }
+      return data;
+    }
+    const id33 = ()=>'grid_'+(w.crypto.randomUUID?.() || Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
+    const qa = (op,label,id='',cls='') => '<button type="button" data-quick="'+op+'" data-uid="'+escHtml(id)+'" class="'+cls+'">'+escHtml(label)+'</button>';
+    const qi = (op,icon,label,id,cls='') => '<button type="button" class="entry-tool '+cls+'" aria-label="'+label+'" title="'+label+'" data-quick="'+op+'" data-uid="'+escHtml(id)+'">'+symbol(icon)+'</button>';
+    function promptActions(it,mem) {
+      const id=it.identifier;
+      if(quick.more!==id) return '';
+      const group=mem.groups.find(g=>g.items.includes(it));
+      const optional=!it.isMarker&&!it.isSystem;
+      if(quick.pending==='delete')return '<div class="quick-row">从所有排序中删除此条目？'+qa('cancel','取消')+qa('delete','确认删除',id,'danger')+'</div>';
+      return '<div class="quick-row">'+qa('star',it.star?'取消收藏':'收藏',id)+qa('edit','编辑',id)+
+        (!it.isMarker?qa('copy','复制',id):'')+(optional?qa('detach','移入条目库',id)+qa('ask-delete','删除',id,'danger'):'')+
+        '</div><div class="quick-row"><span class="entry-badge">分组</span>'+qa('assign','未分组','',group?'':'active')+
+        mem.groups.map(g=>qa('assign',g.name,g.id,g===group?'active':'')).join('')+qa('new','＋ 新组')+'</div>';
+    }
+    function groupEditor(g) {
+      if(quick.group!==(g?.id??''))return '';
+      const id=g?.id||'';
+      if(quick.pending==='ungroup')return '<div class="quick-row">解散后保留条目'+qa('cancel','取消')+qa('ungroup','确认解散',id,'danger')+'</div>';
+      return '<div class="quick-row"><input class="isl-input" id="group-name" maxlength="80" placeholder="分组名称" value="'+escHtml(g?.name||'')+'">'+qa('group-save','保存',id,'active')+qa('cancel','取消')+(id?qa('ask-ungroup','解散',id,'danger'):'')+'</div>';
+    }
+    function shelfRows(mem) {
+      const active=new Set(mem.items.map(it=>it.identifier));
+      return (mem.oai?.prompts||[]).filter(p=>p?.identifier&&!active.has(p.identifier)).map(p=>
+        '<div class="quick-row"><span class="entry-title-btn">'+escHtml(p.name||p.identifier)+'</span>'+qa('restore','加入列表',p.identifier)+'</div>').join('') || '<div class="grp-label">暂无移出的条目</div>';
+    }
+    async function quickAction(el) {
+      const {quick:op,uid:id}=el.dataset;
+      const sc=$('#isl-preset-entries');
+      if(sc)islUI.presetScrollTop=sc.scrollTop;
+      const mem=readMemoryPromptEntries(current());
+      const item=mem.items.find(it=>it.identifier===id);
+      const p=mem.oai?.prompts?.find(it=>it?.identifier===id);
+      const group=mem.groups.find(g=>g.id===id);
+      let changed=false;
+      if(op==='more'){
+        quick.more=quick.more===id?'':id;
+        quick.group=null;quick.pending='';islUI.editingPromptId='';
+      }else if(op==='group-edit'||op==='new'){
+        if(op==='group-edit')quick.more='';
+        quick.group=id; quick.pending='';
+        if(!id){quick.shelf=false;islUI.presetScrollTop=0}
+      }else if(op==='cancel'){
+        quick.pending='';quick.group=null;
+      }else if(op==='stars'||op==='shelf'){
+        const active=!quick[op];resetQuick();quick[op]=active;islUI.presetScrollTop=0;
+      }else if(op==='edit'){
+        if(openPromptEditor(id))return;
+        quick.more='';islUI.editingPromptId=id;
+      }else if(op==='ask-delete'||op==='ask-ungroup'){
+        quick.pending=op.slice(4);
+      }else if(op==='group-save'||op==='assign'||op==='ungroup'){
+        const label=$('#group-name')?.value.trim();
+        if(op==='group-save'&&!label){$('#group-name')?.focus();return}
+        if(id&&!group)return;
+        const bb=groupStore(mem);
+        if(!bb){openNativePage('preset');return}
+        if(op==='assign'){
+          if(!mem.items.some(it=>it.identifier===quick.more))return;
+          assignGroup(bb,quick.more,id);
+          if(id)islUI.collapsedGroups[id]=false;
+        }else if(op==='ungroup'){
+          if(quick.pending!=='ungroup')return;
+          bb.groups=bb.groups.filter(g=>String(g?.id)!==id);
+          for(const pid of Object.keys(bb.prompts))if(groupId(bb,pid)===id)assignGroup(bb,pid,'');
+        }else if(id){
+          bb.groups=bb.groups.map(g=>String(g?.id)===id?{...g,name:label}:g);
+        }else{
+          const gid=id33();
+          bb.groups.push({id:gid,name:label});
+          if(quick.more)assignGroup(bb,quick.more,gid);
+        }
+        resetQuick();changed=true;
+      }else if(p){
+        const order=resolvePromptBucket(mem.oai,mem.pm,true)?.order;
+        if(!Array.isArray(order))return;
+        const idx=order.findIndex(r=>r.identifier===id);
+        if(op==='star'){
+          p.gridFavorite=!p.gridFavorite;
+        }else if(op==='copy'&&item&&!item.isMarker&&idx>=0){
+          const dup={...structuredClone(p),identifier:id33(),name:item.name+' · 副本',system_prompt:false,gridFavorite:false};
+          mem.oai.prompts.push(dup);
+          order.splice(idx+1,0,{...order[idx],identifier:dup.identifier,enabled:false});
+          const gid=mem.groups.find(g=>g.items.includes(item))?.id;
+          if(gid){const bb=groupStore(mem);if(bb)assignGroup(bb,dup.identifier,gid)}
+          islUI.onlyActiveEntries=false;quick.stars=false;
+        }else if(op==='restore'&&idx<0){
+          order.push({identifier:id,enabled:false});quick.shelf=false;islUI.onlyActiveEntries=false;islUI.entryQuery='';
+        }else if((op==='detach'||op==='delete')&&item&&!item.isSystem&&!item.isMarker&&idx>=0){
+          if(op==='detach')order.splice(idx,1);
+          else{
+            if(quick.pending!=='delete'||quick.more!==id)return;
+            for(const b of mem.oai.prompt_order)if(Array.isArray(b?.order))b.order=b.order.filter(r=>r.identifier!==id);
+            mem.oai.prompts.splice(mem.oai.prompts.indexOf(p),1);
+            if(mem.groups.some(g=>g.items.includes(item))){const bb=groupStore(mem);if(bb)delete bb.prompts[id]}
+          }
+          islUI.editingPromptId='';
+        }else return;
+        changed=true;quick.more='';quick.pending='';
+      }
+      if(changed)await syncPromptMutation('',true);
+      if(openMenu!=='preset')return;
+      refreshPanel();
+      if(op==='new'||op==='group-edit')$('#group-name')?.focus();
+      if(op==='more'&&quick.more) {
+        const panel=$('#isl-preset-entries');
+        const menu=panel?.querySelector('.entry-item .quick-row');
+        if(menu) {
+          const delta=menu.parentElement.getBoundingClientRect().bottom-panel.getBoundingClientRect().bottom;
+          if(delta>0)panel.scrollTop+=delta+4;
+        }
+      }
+    }
+
+    function bindPromptDrag(){
+      const stage=$('#isl-stage');
+      let gesture=null, suppress=0;
+      function finish(commit){
+        const g=gesture;
+        if(!g)return;
+        gesture=null;
+        w.clearTimeout(g.timer);
+        w.cancelAnimationFrame(g.frame);
+        g.row.classList.remove('dragging');
+        g.target?.classList.remove('drop-row');
+        if(!g.active)return;
+        suppress=Date.now()+450;
+        if(!commit||!g.row.isConnected||!g.target?.isConnected||g.target===g.row)return;
+        const mem=readMemoryPromptEntries(current());
+        const order=resolvePromptBucket(mem.oai,mem.pm,true)?.order;
+        if(!order)return;
+        const a=order.findIndex(r=>r.identifier===g.row.dataset.id);
+        const b=order.findIndex(r=>r.identifier===g.target.dataset.id);
+        if(a<0||b<0||a===b)return;
+        islUI.presetScrollTop=g.sc.scrollTop;
+        order.splice(b,0,order.splice(a,1)[0]);
+        syncPromptMutation('',true).then(()=>{if(openMenu==='preset')refreshPanel()});
+      }
+      function track(g){
+        if(g!==gesture||!g.active)return;
+        if(!g.row.isConnected)return finish(false);
+        const rect=g.sc.getBoundingClientRect();
+        if(g.y<rect.top+18)g.sc.scrollTop-=5;
+        if(g.y>rect.bottom-18)g.sc.scrollTop+=5;
+        const row=shadow.elementFromPoint(g.x,g.y)?.closest('.entry-line');
+        const next=row&&row!==g.row&&row.dataset.group===g.row.dataset.group?row:null;
+        if(next!==g.target){
+          g.target?.classList.remove('drop-row');g.target=next;
+          next?.classList.add('drop-row');
+        }
+        g.frame=w.requestAnimationFrame(()=>track(g));
+      }
+      function begin(target,pt){
+        finish(false);suppress=0;
+        const row=target.closest('#isl-preset-entries .entry-line');
+        if(!row||target.closest('[data-pm-tog],[data-quick]'))return;
+        const g=gesture={row,x:pt.clientX,y:pt.clientY,sc:$('#isl-preset-entries')};
+        g.timer=w.setTimeout(()=>{
+          if(g!==gesture||!g.row.isConnected)return;
+          g.active=true;g.row.classList.add('dragging');
+          track(g);
+        },390);
+      }
+      function move(pt,e){
+        if(!gesture)return;
+        if(!gesture.active){
+          if(Math.hypot(gesture.x-pt.clientX,gesture.y-pt.clientY)>8)finish(false);
+          return;
+        }
+        if(e.cancelable)e.preventDefault();
+        gesture.x=pt.clientX;gesture.y=pt.clientY;
+      }
+      stage.addEventListener('touchstart',e=>{
+        if(e.touches.length===1)begin(e.target,e.touches[0]);else finish(false);
+      },{passive:true});
+      stage.addEventListener('touchmove',e=>{if(e.touches.length===1)move(e.touches[0],e)},{passive:false});
+      stage.addEventListener('touchend',e=>{
+        if(gesture?.active&&e.cancelable)e.preventDefault();
+        finish(true);
+      },{passive:false});
+      stage.addEventListener('touchcancel',()=>finish(false));
+      stage.addEventListener('pointerdown',e=>{
+        if(e.pointerType!=='touch'&&e.button===0)begin(e.target,e);
+      });
+      const mouseMove=e=>{if(e.pointerType!=='touch')move(e,e)};
+      const mouseEnd=e=>{if(e.pointerType!=='touch')finish(e.type==='pointerup')};
+      w.addEventListener('pointermove',mouseMove);
+      w.addEventListener('pointerup',mouseEnd);
+      w.addEventListener('pointercancel',mouseEnd);
+      stage.addEventListener('contextmenu',e=>{if(e.target.closest('.entry-line'))e.preventDefault()});
+      stage.addEventListener('click',e=>{
+        if(Date.now()<suppress){e.preventDefault();e.stopImmediatePropagation()}
+      },true);
+      unsub.push(()=>{
+        finish(false);w.removeEventListener('pointermove',mouseMove);
+        w.removeEventListener('pointerup',mouseEnd);w.removeEventListener('pointercancel',mouseEnd);
+      });
+    }
+
+
+
     function setOpenMenu(next, forcedSub = null, dir = '') {
-      if (!cfg.header || !decks.includes(next)) next = '';
+      if (!cfg.header || (!isSetting(next) && !decks.includes(next))) next = '';
+      if (openMenu===next && forcedSub===null && !dockState)return;
+      if(dockState)closeDetail(false);
       if (openMenu === 'preset') {
         const sc = $('#isl-preset-entries');
         if (sc) islUI.presetScrollTop = sc.scrollTop;
@@ -3510,8 +4562,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       w.cancelAnimationFrame(panelFrame);
       panelFrame = 0;
 
-      if (openMenu === next && forcedSub === null) return;
+      heldPointer=null;deferredPanel=false;
+      if(!next){
+        $('#isl-card').style.removeProperty('min-height');
+        delete $('#isl-mod-strip').dataset.selection;
+        $('#isl-icon-label').hidden=true;
+      }
       openMenu = next;
+      $('#isl-stage').scrollTop=0;
+      $('#isl-card').scrollTop=0;
       islUI.floatMenu = '';
       if (next && forcedSub !== null) islUI.sub[next] = forcedSub;
       if (dir) islUI.slideDir = dir;
@@ -3524,7 +4583,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       $('#surface').setAttribute('aria-hidden', String(!next));
 
       if (!next) {
-        islUI.stripOpen = false;
         delete island.dataset.open;
         island.style.removeProperty('--isl-open-h');
         releaseTimer = w.setTimeout(() => $('#isl-stage').replaceChildren(), quiet() ? 0 : 300);
@@ -3533,10 +4591,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
 
       island.dataset.open = next;
-      // Prime underlying ST modules asynchronously so unmounted drawers still load 100% of data!
-      if (next === 'preset') primeOpenAiMod().then(() => openMenu === 'preset' && schedulePanel());
-      if (next === 'api') refreshSecretsMap().then(() => openMenu === 'api' && schedulePanel());
-      if (next === 'world') primeWorldInfoMod().then(() => openMenu === 'world' && schedulePanel());
+      // Only refresh if new data actually arrives after the first paint.
+      if(next==='preset'&&!cachedOpenAiMod)primeOpenAiMod().then(mod=>mod&&openMenu==='preset'&&schedulePanel());
+      if(next==='world'&&!cachedWorldInfoMod)primeWorldInfoMod().then(mod=>mod&&openMenu==='world'&&schedulePanel());
+      if(next==='api'){
+        const before=cachedSecretsMap;
+        refreshSecretsMap().then(map=>map!==before&&openMenu==='api'&&schedulePanel());
+      }
       if (next === 'style' && islUI.sub.style === 1) loadIslandChatSessions();
 
       refreshPanel();
@@ -3546,7 +4607,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
        2F. Render All 7 Unified Self-Sufficient Pages
        ========================================================= */
     function refreshPanel() {
-      if (!openMenu) return;
+
+      if(!openMenu||dockState)return;
       const x = current();
       const modMeta = MODULES.find((m) => m.id === openMenu) || MODULES[0];
       const sub = clamp(islUI.sub[openMenu] || 0, 0, modMeta.tabs.length - 1);
@@ -3560,33 +4622,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const profOrModel = apiSnap.activeProfile?.name || apiSnap.model || apiSnap.spec.short;
       $('#isl-ear-right').innerHTML = `<i class="ear-dot"></i><span>${escHtml(profOrModel)}${clock ? ' · ' + clock : ''}</span>`;
 
-      // 2) Header + Image 4 Sub-Tabs + Actions
-      put('isl-title-txt', modMeta.title);
-      $('#isl-title-chev').innerHTML = symbol('chev');
-      $('#isl-title-btn').setAttribute('aria-expanded', String(islUI.stripOpen));
-      $('#isl-fold-btn').innerHTML = symbol('close');
-
-      $('#isl-subtabs').innerHTML = modMeta.tabs
-        .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}">${lbl}</button>`)
-        .join('');
-
-      const editBtn = $('#isl-edit-btn');
-      const canExpand = (openMenu === 'api' && sub === 0) || (openMenu === 'preset' && sub === 0) || (openMenu === 'persona' && sub === 0);
-      editBtn.hidden = !canExpand;
-      if (canExpand) {
-        editBtn.innerHTML = symbol(openMenu === 'preset' ? 'expand' : 'edit');
-        editBtn.setAttribute('aria-pressed', String(isDeep));
+      paintNavigation();
+      if(isSetting(openMenu)){
+        $('#isl-stage').replaceChildren();
+        openNativePage(openMenu);
+        return;
       }
-
-      // 3) Collapsible Top-Level Module Strip
-      const strip = $('#isl-mod-strip');
-      strip.hidden = !islUI.stripOpen;
-      if (islUI.stripOpen) {
-        strip.innerHTML = MODULES.map(
-          (m) => `<button type="button" class="${m.id === openMenu ? 'active' : ''}" data-isl-mod="${m.id}">${m.title}</button>`,
-        ).join('');
-      }
-
       // 4) Render Page Stage
       const stage = $('#isl-stage');
       stage.className = islUI.slideDir;
@@ -3600,12 +4641,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       else if (openMenu === 'regex') renderRegexQrPage(stage, x, sub);
       else renderStyleRecordsPage(stage, x, sub);
 
-      // 5) Minimal Bottom Dots
-      const dots = $('#isl-dots');
-      dots.hidden = modMeta.tabs.length <= 1;
-      dots.innerHTML = modMeta.tabs
-        .map((_, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}"></button>`)
-        .join('');
 
       // 6) Image 7 Floating White Dropdown Menu
       renderFloatMenu(x);
@@ -3620,7 +4655,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         // Sub-tab 2: Connection Profiles Directory (Image 5 Invite Teammates style!)
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-new-cm-name" class="isl-input pill" type="text" placeholder="输入配置名保存当前连接..." />
+            <input id="isl-new-cm-name" class="isl-input pill" type="text" placeholder="配置名称" />
             <button type="button" class="isl-pill-btn primary" data-act="create-cm-profile">新建配置</button>
           </div>
           <div class="isl-scroll" style="max-height:330px">
@@ -3648,7 +4683,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   ` : ''}
                 </div>
               `;
-            }).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无已保存连接配置文件</div>'}
+            }).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无连接配置</div>'}
           </div>
         `;
         return;
@@ -3657,13 +4692,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       // Sub-tab 1: Compact-First Core API Controls -> Self-Expands for URL / Key / Post-Processing!
       const needV1 = st.source === 'custom' && st.fmt === 'openai_compat' && st.url && !/\/v\d+\/?$/i.test(st.url);
       const secText = st.activeSec ? (st.activeSec.label || '密钥已保存') : '未检测或使用默认密钥';
-      const ppLabel = POST_PROC_OPTS.find((p) => p.id === st.postProc)?.label || '无后处理 (默认)';
+      const ppLabel = postOptions().find(p=>p.id===st.postProc)?.label || st.postProc || '默认';
 
       stage.innerHTML = `
-        <div class="isl-well" style="gap:9px">
+        <div class="isl-well api-set" style="gap:9px">
           <div style="display:flex;align-items:center;gap:6px">
             <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="api-profiles">
-              <span>${escHtml(st.activeProfile ? st.activeProfile.name : '<None> 连接配置')}</span>
+              <span>${escHtml(st.activeProfile ? st.activeProfile.name : '选择连接配置')}</span>
               ${symbol('chev')}
             </button>
             <button type="button" class="isl-pill-btn white" title="更新当前配置" data-act="update-cm-profile">保存</button>
@@ -3678,7 +4713,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           </div>
 
           <div style="display:flex;align-items:center;gap:6px">
-            <input id="isl-api-model-inp" class="isl-input" style="flex:1;height:34px" type="text" value="${escHtml(st.model)}" placeholder="输入或拉取模型名 (如 gemini-2.5-pro)" />
+            <input id="isl-api-model-inp" class="isl-input" style="flex:1;height:34px" type="text" value="${escHtml(st.model)}" placeholder="输入模型名称" />
             <button type="button" class="isl-pill-btn white" style="height:34px;padding:0 10px" title="拉取可用模型列表" data-act="fetch-models">
               ${symbol('refresh')}<span>模型</span>
             </button>
@@ -3707,7 +4742,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               </div>
               ${islUI.editingKeyOpen ? `
                 <div class="isl-combo-bar">
-                  <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴新 API Key (加密写入酒馆保险箱)" />
+                  <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="输入 API 密钥" />
                   <button type="button" class="isl-pill-btn primary" data-act="write-api-key">写入</button>
                 </div>
               ` : ''}
@@ -3722,9 +4757,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           </div>
         ` : ''}
 
-        <div style="display:flex;align-items:center;gap:8px">
+        <div class="api-actions" style="display:flex;align-items:center;gap:8px">
           <button type="button" class="isl-pill-btn" style="height:36px" data-act="tog-deep">
-            <span>${isDeep ? '收起端点与密钥' : '端点 · 密钥 · 后处理'}</span>
+            <span>${isDeep ? '收起' : '端点与密钥'}</span>
           </button>
           <button type="button" class="isl-pill-btn primary" style="flex:1;height:36px" data-act="connect-test">
             <span>${islUI.apiConnecting ? '连接检测中...' : '连接并验证'}</span>
@@ -3738,109 +4773,42 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const prState = readPresetState(x);
       const oai = prState.oai || {};
 
-      if (sub === 1) {
-        // Sub-tab 2: Core Generation Parameters
-        const curCtx = Number(oai.openai_max_context ?? native('openai_max_context')?.value ?? 65536);
-        const curMax = Number(oai.openai_max_tokens ?? native('openai_max_tokens')?.value ?? 4096);
-        const curTemp = Number(oai.temp_openai ?? native('temp_openai')?.value ?? 1);
-        const curTopP = Number(oai.top_p_openai ?? native('top_p_openai')?.value ?? 1);
-        const ctxTiers = [['16K', 16384], ['32K', 32768], ['64K', 65536], ['128K', 128000], ['200K', 200000], ['1M', 1000000]];
-        const maxTiers = [['2K', 2048], ['4K', 4096], ['8K', 8192], ['16K', 16384], ['32K', 32768]];
+      if(sub===1||sub===2)return renderGeneration(stage,oai,sub===2);
 
-        stage.innerHTML = `
-          <div class="isl-well">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="isl-row-lbl">上下文长度 (自动解锁上限)</span>
-              <input id="isl-num-ctx" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curCtx}" />
-            </div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap">
-              ${ctxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curCtx - v) < 1200 ? 'primary' : 'white'}" style="flex:1;height:28px;padding:0 6px" data-set-ctx="${v}">${l}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="isl-well">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="isl-row-lbl">最大回复 Token</span>
-              <input id="isl-num-max" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curMax}" />
-            </div>
-            <div style="display:flex;gap:5px">
-              ${maxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curMax - v) < 300 ? 'primary' : 'white'}" style="flex:1;height:28px;padding:0 6px" data-set-max="${v}">${l}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="isl-well tight">
-            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:8px 0">
-              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">温度 (Temperature)</span><strong id="isl-val-temp" style="font-size:12.5px">${curTemp.toFixed(2)}</strong></div>
-              <input id="isl-rng-temp" type="range" min="0" max="2" step="0.05" value="${curTemp}" />
-            </div>
-            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:8px 0">
-              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">采样 (Top P)</span><strong id="isl-val-topp" style="font-size:12.5px">${curTopP.toFixed(2)}</strong></div>
-              <input id="isl-rng-topp" type="range" min="0" max="1" step="0.02" value="${curTopP}" />
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (sub === 2) {
-        // Sub-tab 3: Advanced & Reasoning Controls
-        const streamOn = oai.stream_openai !== false;
-        const thoughtsOn = Boolean(oai.show_thoughts);
-        const squashOn = Boolean(oai.squash_system_messages);
-        const effort = String(oai.reasoning_effort || 'medium');
-        const prefill = String(oai.assistant_prefill || '');
-
-        stage.innerHTML = `
-          <div class="isl-well tight">
-            <div class="isl-row">
-              <span class="isl-row-lbl">流式传输回复</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${streamOn}" data-oai-bool="stream_openai"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">显示模型思考过程</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${thoughtsOn}" data-oai-bool="show_thoughts"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">合并连续系统消息</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${squashOn}" data-oai-bool="squash_system_messages"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">思维链强度</span>
-              <div class="isl-seg">
-                ${[['low', '低'], ['medium', '中'], ['high', '高']].map(([v, l]) => `<button type="button" class="${effort === v ? 'active' : ''}" data-oai-effort="${v}">${l}</button>`).join('')}
-              </div>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:5px">
-            <span class="isl-row-lbl">Assistant 预填 (Prefill)</span>
-            <input id="isl-oai-prefill" class="isl-input" type="text" value="${escHtml(prefill)}" placeholder="可选：引导模型开头回复格式..." />
-          </div>
-        `;
-        return;
-      }
-
+      // Keep unsaved text across a role/depth change or a background redraw.
+      const oldEntry = stage.querySelector('[data-pm-ta]');
+      const draft = oldEntry && oldEntry.dataset.pmTa===islUI.editingPromptId && quick.preset===prState.active
+        ? {text:oldEntry.value,name:stage.querySelector('[data-pm-name]')?.value,depth:stage.querySelector('[data-pm-depth]')?.value} : null;
       // Sub-tab 1: Preset Switcher + Image 4 Grouped/Ordered Prompt Entries!
       const mem = readMemoryPromptEntries(x);
       const boundPr = getBoundPresetForKey(x.key);
       const isBound = Boolean(x.key && boundPr === prState.active);
+      if(quick.preset!==prState.active){
+        resetQuick();quick.preset=prState.active;islUI.collapsedGroups=Object.create(null);
+        islUI.editingPromptId='';islUI.presetScrollTop=0;
+      }
       const q = islUI.entryQuery.trim().toLowerCase();
 
       const filterEntry = (it) => {
+        if(quick.stars&&!it.star)return false;
         if (islUI.onlyActiveEntries && !it.enabled) return false;
         if (q && !`${it.name} ${it.content}`.toLowerCase().includes(q)) return false;
         return true;
       };
 
-      const renderEntryRow = (it) => {
+      const renderEntryRow = (it,gid='') => {
         const isEd = islUI.editingPromptId === it.identifier;
         return `
           <div class="entry-item">
-            <div class="entry-line">
+            <div class="entry-line" data-id="${escHtml(it.identifier)}" data-group="${escHtml(gid)}">
+
               <button type="button" class="chk-circle ${it.enabled ? 'on' : ''}" data-pm-tog="${escHtml(it.identifier)}" aria-label="切换">${symbol('check')}</button>
               <button type="button" class="entry-title-btn ${it.enabled ? '' : 'off'}" data-pm-edit="${escHtml(it.identifier)}">${escHtml(it.name)}</button>
-              <span class="entry-badge">${it.isMarker ? '槽位' : it.roleShort}</span>
-              ${it.tok ? `<span class="entry-badge">${it.tok}</span>` : ''}
+
+              ${it.star?'<span style="color:var(--isl-warn)">★</span>':''}
+              ${qi('more','more','条目操作',it.identifier)}
             </div>
+            ${promptActions(it,mem)}
             ${isEd ? `
               <div class="entry-editor">
                 ${it.isMarker ? `<div style="font-size:12px;color:var(--isl-sub)">${escHtml(MARKER_LABELS[it.identifier] || '系统动态上下文槽位')}</div>` : `
@@ -3876,56 +4844,66 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       let listBody = '';
       for (const g of mem.groups) {
         const vis = g.items.filter(filterEntry);
-        if (!vis.length && q) continue;
+        if (!vis.length && (q || quick.stars || islUI.onlyActiveEntries)) continue;
         const gOn = g.items.filter((i) => i.enabled).length;
-        const collapsed = Boolean(islUI.collapsedGroups[g.id]);
+        const collapsed = !q && !quick.stars && Boolean(islUI.collapsedGroups[g.id]);
         listBody += `
           <div class="grp-head-row">
-            <button type="button" class="grp-mint-pill" data-tog-pgrp="${escHtml(g.id)}">
-              ${symbol('cube')}<span>${escHtml(g.name)}</span>
-            </button>
-            <div style="display:flex;align-items:center;gap:6px">
-              <span style="font-size:11.5px;color:var(--isl-sub)">${gOn}/${g.items.length} 启用</span>
-              <button type="button" class="entry-badge" data-bulk-pgrp="${escHtml(g.id)}|${gOn < g.items.length ? '1' : '0'}">${gOn < g.items.length ? '全开' : '全关'}</button>
-            </div>
+            <button type="button" class="grp-mint-pill" aria-expanded="${!collapsed}" data-tog-pgrp="${escHtml(g.id)}">
+              ${symbol(collapsed?'right':'chev')}<span>${escHtml(g.name)}</span>
+            </button><small class="group-count">${gOn} / ${g.items.length}</small>
+            ${qi('group-edit','edit','编辑分组',g.id)}
           </div>
-          ${collapsed ? '' : vis.map(renderEntryRow).join('')}
+          ${groupEditor(g)}
+          ${quick.group===g.id&&g.items.length&&!quick.pending?`<div class="quick-row"><button type="button" data-bulk-pgrp="${escHtml(g.id)}" data-enable="1">全部启用</button><button type="button" data-bulk-pgrp="${escHtml(g.id)}" data-enable="0">全部停用</button></div>`:''}
+          ${collapsed?'':vis.map(it=>renderEntryRow(it,g.id)).join('')}
         `;
       }
-      const visUngrouped = mem.ungrouped.filter(filterEntry);
-      listBody += visUngrouped.map(renderEntryRow).join('');
+      const visUngrouped=mem.ungrouped.filter(filterEntry);
+      if(visUngrouped.length&&mem.groups.length)listBody+='<div class="grp-label">未分组</div>';
+      listBody+=visUngrouped.map(it=>renderEntryRow(it)).join('');
+      if(quick.shelf)listBody=shelfRows(mem);
 
       stage.innerHTML = `
-        <div class="isl-well" style="gap:8px">
-          <div style="display:flex;align-items:center;gap:6px">
-            <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="presets">
-              <span>${escHtml(prState.active)}</span>
-              ${symbol('chev')}
-            </button>
-            ${x.key ? `<button type="button" class="isl-pill-btn ${isBound ? 'mint' : 'white'}" style="height:36px" data-act="bind-preset-char">${isBound ? '✓ 已绑角色' : '绑角色'}</button>` : ''}
+        <div class="prompt-tools" ${quick.shelf?'hidden':''}>
+          <div class="prompt-filter">
+          <input id="isl-pm-q" class="isl-input pill" type="search" aria-label="筛选条目" value="${escHtml(islUI.entryQuery)}" placeholder="搜索条目" />
+          <strong>${mem.enabledCount} / ${mem.items.length}</strong>
           </div>
-          <div style="display:flex;gap:6px">
-            <button type="button" class="isl-pill-btn primary" style="flex:1" data-act="save-preset">保存</button>
-            <button type="button" class="isl-pill-btn white" style="flex:1" data-act="saveas-preset">另存</button>
-            <button type="button" class="isl-pill-btn white" style="flex:1" data-act="import-preset">导入</button>
-            <button type="button" class="isl-pill-btn white" style="flex:1" data-act="export-preset">导出</button>
-          </div>
+          ${qi('stars','star',quick.stars?'显示全部':'仅看收藏','',quick.stars?'active':'')}
+          <button type="button" class="${islUI.onlyActiveEntries?'active':''}" data-act="tog-only-active">仅启用</button>
         </div>
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-          <strong style="font-size:13px">条目 <span style="font-weight:500;color:var(--isl-sub);font-variant-numeric:tabular-nums">${mem.enabledCount} / ${mem.items.length}</span></strong>
-          <input id="isl-pm-q" class="isl-input pill" style="height:27px;width:136px;font-size:12px" type="search" value="${escHtml(islUI.entryQuery)}" placeholder="筛选条目..." />
-          <button type="button" class="entry-badge ${islUI.onlyActiveEntries ? 'mint' : ''}" style="padding:4px 8px" data-act="tog-only-active">${islUI.onlyActiveEntries ? '仅启用 ✓' : '仅启用'}</button>
+        <div class="prompt-tools prompt-create">
+          <button type="button" data-act="add-pm-entry">＋ 条目</button>
+          ${qa('new','＋ 分组')}${qa('shelf',quick.shelf?'返回列表':'条目库','',quick.shelf?'active':'')}
         </div>
+        <div class="preset-bar">
+          <button type="button" class="isl-sel-btn" data-open-fm="presets"><span>${escHtml(prState.active)}</span>${symbol('chev')}</button>
+          <button type="button" class="isl-pill-btn primary" data-act="save-preset">保存</button>
+          <button type="button" class="entry-tool" id="preset-more" aria-label="更多预设操作" aria-expanded="${islUI.presetMoreOpen}">${symbol('more')}</button>
+        </div>
+        <div class="preset-extra" ${islUI.presetMoreOpen?'':'hidden'}>
+          ${x.key? `<button type="button" class="${isBound?'bound':''}" data-act="bind-preset-char">${isBound?'✓ 已绑角色':'绑角色'}</button>`:''}
+          <button type="button" data-act="saveas-preset">另存</button>
+          <button type="button" data-act="import-preset">导入</button>
+          <button type="button" data-act="export-preset">导出</button>
+        </div>
+        <div id="isl-preset-entries" class="isl-scroll">
 
-        <div id="isl-preset-entries" class="isl-scroll" style="max-height:${isDeep ? '410px' : '242px'};gap:1px">
+          ${groupEditor(null)}
           ${listBody || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前无匹配条目</div>'}
-          <button type="button" class="isl-pill-btn" style="margin-top:6px;align-self:flex-start;height:28px;font-size:12px;color:var(--isl-sub)" data-act="add-pm-entry">＋ 新增提示词条目</button>
+
         </div>
       `;
 
       const sc = $('#isl-preset-entries');
       if (sc && islUI.presetScrollTop) sc.scrollTop = islUI.presetScrollTop;
+      if(draft) {
+        for(const [field,v] of Object.entries({ta:draft.text,name:draft.name,depth:draft.depth})){
+          const el=sc?.querySelector('[data-pm-'+field+']');
+          if(el&&v!=null)el.value=v;
+        }
+      }
     }
 
     /* --- PAGE 3: 角色 (Quick Summary + Full V2 Editor + Character Library) --- */
@@ -3947,7 +4925,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-char-q" class="isl-input pill" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色..." />
+            <input id="isl-char-q" class="isl-input pill" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色" />
             <button type="button" class="isl-pill-btn primary" data-act="import-char-file">导入卡</button>
           </div>
           <div style="display:flex;gap:5px;overflow-x:auto;scrollbar-width:none">
@@ -4114,7 +5092,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const filtered = pState.list.filter((p) => !q || `${p.name} ${p.title} ${p.description}`.toLowerCase().includes(q));
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-p-query" class="isl-input pill" type="text" value="${escHtml(islUI.personaQuery)}" placeholder="搜索或输入新人设名称..." />
+            <input id="isl-p-query" class="isl-input pill" type="text" value="${escHtml(islUI.personaQuery)}" placeholder="搜索或新建人设" />
             <button type="button" class="isl-pill-btn primary" data-act="create-persona">新建</button>
           </div>
           <div class="isl-scroll" style="max-height:336px">
@@ -4130,7 +5108,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                       <span>${escHtml(p.name)}</span>
                       ${p.title ? `<span class="entry-badge">${escHtml(p.title)}</span>` : ''}
                     </span>
-                    <span class="dir-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 42) || '暂无设定描述')}</span>
+                    <span class="dir-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 42) || '暂无描述')}</span>
                   </span>
                 </button>
                 ${p.active ? '<span class="entry-badge mint">当前</span>' : ''}
@@ -4169,7 +5147,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         stage.innerHTML = `
           ${headHTML}
           <div class="isl-well" style="cursor:pointer" data-act="tog-deep">
-            <div style="font-size:12.8px;line-height:1.6;color:var(--isl-ink);opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(curP.description || '点击展开编辑人设提示词、备注与角色绑定...')}</div>
+            <div style="font-size:12.8px;line-height:1.6;color:var(--isl-ink);opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(curP.description || '点此编辑人设')}</div>
           </div>
         `;
         return;
@@ -4185,9 +5163,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         <div class="isl-well tight">
           <div class="isl-row">
             <span class="isl-row-lbl">插入位置</span>
-            <div class="isl-seg">
-              ${[[0, '预设槽'], [2, '角色前'], [3, '角色后'], [4, '@D']].map(([v, l]) => `<button type="button" class="${curP.position === v ? 'active' : ''}" data-p-pos="${v}">${l}</button>`).join('')}
-            </div>
+            <select id="persona-pos" aria-label="插入位置" ${native('persona_description_position')?.disabled?'disabled':''}>${choicesHTML(hostOptions('persona_description_position'),curP.position,{'9':'禁用','0':'故事 / 提示词管理器','2':'作者注释顶部','3':'作者注释底部','4':'聊天深度'})}</select>
           </div>
           ${x.subject && !x.group ? `
             <div class="isl-row">
@@ -4220,7 +5196,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (sub === 1) {
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-new-wb-name" class="isl-input pill" type="text" placeholder="输入新世界书名称..." />
+            <input id="isl-new-wb-name" class="isl-input pill" type="text" placeholder="世界书名称" />
             <button type="button" class="isl-pill-btn primary" data-act="create-wbook">新建书</button>
             <button type="button" class="isl-pill-btn white" data-act="import-wbook">导入</button>
           </div>
@@ -4276,7 +5252,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             ${curBook ? `<button type="button" class="isl-pill-btn white" style="height:36px" data-act="export-wbook">导出</button>` : ''}
           </div>
           <div style="display:flex;gap:6px">
-            <input id="isl-wi-q" class="isl-input pill" style="height:30px;flex:1;font-size:12px" type="search" value="${escHtml(islUI.worldQuery)}" placeholder="搜索条目或关键词..." />
+            <input id="isl-wi-q" class="isl-input pill" style="height:30px;flex:1;font-size:12px" type="search" value="${escHtml(islUI.worldQuery)}" placeholder="搜索条目或关键词" />
             ${curBook ? `<button type="button" class="isl-pill-btn primary" style="height:30px" data-act="add-wi-entry">＋ 条目</button>` : ''}
           </div>
         </div>
@@ -4295,15 +5271,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   <div class="entry-editor">
                     <input class="isl-input" style="height:31px" type="text" value="${escHtml(en.comment)}" placeholder="条目标题" data-wi-title="${escHtml(en.rawKey)}" />
                     <input class="isl-input" style="height:31px" type="text" value="${escHtml(en.keys)}" placeholder="触发关键词 (逗号分隔)" data-wi-keys="${escHtml(en.rawKey)}" />
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-                      <div class="isl-seg">
-                        ${[[0, '↑角色前'], [1, '↓角色后'], [4, '@D 深度']].map(([p, l]) => `<button type="button" class="${en.position === p ? 'active' : ''}" data-wi-pos="${escHtml(en.rawKey)}|${p}">${l}</button>`).join('')}
-                      </div>
-                      <div style="display:flex;align-items:center;gap:4px">
-                        <span style="font-size:11px;color:var(--isl-sub)">${en.position === 4 ? '深度' : '顺序'}</span>
-                        <input class="isl-input" style="width:58px;height:27px;text-align:center" type="number" value="${en.position === 4 ? en.depth : en.order}" data-wi-num="${escHtml(en.rawKey)}" />
-                      </div>
-                    </div>
+                    ${loreControls(en)}
                     <textarea class="isl-textarea" data-wi-content="${escHtml(en.rawKey)}" placeholder="输入世界书设定内容...">${escHtml(en.content)}</textarea>
                     <div style="display:flex;justify-content:space-between">
                       <button type="button" class="isl-pill-btn danger" style="height:27px" data-wi-del="${escHtml(en.rawKey)}">删除</button>
@@ -4320,6 +5288,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     /* --- PAGE 6: 正则 · QR (100% Native Global/Scoped Regex & QuickReply v2 Inside Island!) --- */
     function renderRegexQrPage(stage, x, sub) {
+      if(sub===1&&!w.quickReplyApi?.settings){
+        stage.innerHTML='<button class="isl-pill-btn" type="button" data-jump="extensions">管理快速回复扩展</button>';return;
+      }
       if (sub === 1) {
         // Quick Reply v2 Integration
         const qrApi = w.quickReplyApi;
@@ -4331,7 +5302,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         stage.innerHTML = `
           <div class="isl-well tight">
             <div class="isl-row">
-              <span class="isl-row-lbl">启用底部快速回复栏 (QR)</span>
+              <span class="isl-row-lbl">快速回复栏</span>
               <button type="button" class="isl-sw" role="switch" aria-checked="${qrApi?.settings?.isEnabled !== false}" data-act="tog-qr-enabled"></button>
             </div>
           </div>
@@ -4350,7 +5321,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
           ` : `
             <div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">
-              ${sets.length ? `共 ${sets.length} 个 QR 集合可用` : '当前未配置快速回复 (QR) 集合'}
+              ${sets.length ? `共 ${sets.length} 个 QR 集合可用` : '暂无快速回复'}
             </div>
           `}
         `;
@@ -4366,8 +5337,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       stage.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div class="isl-seg">
-            <button type="button" class="${!isScoped ? 'active' : ''}" data-rx-scope="global">全局正则 (${globalList.length})</button>
-            <button type="button" class="${isScoped ? 'active' : ''}" data-rx-scope="scoped">角色局部 (${scopedList.length})</button>
+            <button type="button" class="${!isScoped ? 'active' : ''}" data-rx-scope="global">全局 (${globalList.length})</button>
+            <button type="button" class="${isScoped ? 'active' : ''}" data-rx-scope="scoped">角色 (${scopedList.length})</button>
           </div>
           <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="add-regex">＋ 新建</button>
         </div>
@@ -4400,7 +5371,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 ` : ''}
               </div>
             `;
-          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前分类暂无正则脚本</div>'}
+          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无脚本</div>'}
         </div>
       `;
     }
@@ -4408,7 +5379,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     /* --- PAGE 7: 外观 · 记录 (Unified Theme, Typography, Wallpapers & Chat Sessions Inside Island!) --- */
     async function loadIslandChatSessions() {
       const x = current();
+      if(islUI.chatSessionsToken!==x.token)islUI.chatSessions=[];
       if (!x.key || islUI.chatSessionsToken === x.token) return;
+      if(x.group){
+        islUI.chatSessionsToken=x.token;
+        islUI.chatSessions=[...new Set([x.id,...[...(x.subject?.chats||[])].reverse()])].filter(Boolean).map(id=>({id,mes:'',items:0}));
+        return;
+      }
       islUI.chatSessionsToken = x.token;
       if (Array.isArray(w.__gridMockChats)) {
         islUI.chatSessions = w.__gridMockChats;
@@ -4421,10 +5398,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const res = await w.fetch('/api/characters/chats', {
           method: 'POST',
           headers,
-          body: JSON.stringify({ avatar_url: x.subject.avatar }),
+          body: JSON.stringify({ avatar_url: x.subject.avatar, ch_name:x.name }),
         });
         if (res.ok) {
           const raw = await res.json();
+          if(islUI.chatSessionsToken!==x.token || current().token!==x.token)return;
           const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
           islUI.chatSessions = arr.map((it) => ({
             id: strip(it?.file_name || it?.file_id || ''),
@@ -4445,7 +5423,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色聊天记录..." />
+            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索聊天记录" />
             <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
           </div>
           <div class="isl-scroll" style="max-height:290px">
@@ -4465,7 +5443,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               `;
             }).join('') || `<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '暂无聊天记录'}</div>`}
           </div>
-          <button type="button" class="isl-pill-btn white" style="width:100%" data-act="open-calendar-book">查看相伴日历与完整归档</button>
+
         `;
         return;
       }
@@ -4530,7 +5508,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         <div style="display:flex;gap:7px">
           <button type="button" class="isl-pill-btn" style="flex:1" data-act="tog-style-deep">${isDeep ? '收起更多排版' : '行距 · 头像 · 省电'}</button>
-          <button type="button" class="isl-pill-btn white" data-act="open-appearance">调色盘</button>
+
         </div>
       `;
     }
@@ -4558,7 +5536,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       avatar('user', x.user, userSrc);
       clockTick(false);
       renderIslandState(animate);
-      if (openMenu) schedulePanel();
+      if(openMenu && !shadow.activeElement?.matches('textarea,input,select'))schedulePanel();
       if (lastKey !== x.token) {
         lastKey = x.token;
         islUI.chatSessionsToken = '';
@@ -4793,7 +5771,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function drawerState() {
       const visible = !!holder?.querySelector('.drawer-content.openDrawer,.drawer-icon.openIcon');
-      if (visible && libOpen) {
+      if (visible && libOpen && !dockState) {
         closeBookImmediate();
       }
       syncRail();
@@ -4877,8 +5855,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function onEscape(e) {
       if (e.key !== 'Escape') return;
+      if (dockState && (e.defaultPrevented || d.querySelector('dialog[open],.select2-container--open')))return;
       if (openMenu) {
         e.preventDefault();
+        if(dockState)return closeDetail();
+
         setOpenMenu('');
         return;
       }
@@ -4966,6 +5947,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function openSidebar(page) {
+      if(dead)return;
+      if(cfg.header){
+        if(!cfg.archive)page='appearance';
+        setOpenMenu('style',page==='appearance'?0:1);
+        showLibraryHere(page);
+        return;
+      }
       setOpenMenu('');
       if (dead) return;
       if (!cfg.archive) page = 'appearance';
@@ -5026,16 +6014,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       section = 'entries';
     const nativeToggle = (panel) => panel?.parentElement?.querySelector(':scope > .drawer-toggle');
 
-    function launch(panel) {
-      if (!panel) return;
-      setOpenMenu('');
-      if (libOpen) closeBookImmediate();
-      if (switchingPanel) {
-        queuedToggle = nativeToggle(panel);
-        return;
-      }
-      if (!panel.classList.contains('openDrawer')) nativeToggle(panel)?.click();
-    }
+
 
     function addUI(parent, cls, html, first = true) {
       const node = d.createElement('div');
@@ -5115,7 +6094,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function syncRail() {
       if (switchingPanel && !holder?.querySelector('.drawer-content.openDrawer')) return;
-      side = cfg.header && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
+      side = !dockState && cfg.header && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
       root.toggleAttribute('data-grid-side', !!side);
       island.hidden = !cfg.header || !!side;
 
@@ -5159,16 +6138,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         else native('mes_stop')?.click();
       };
 
-      $('#isl-title-btn').onclick = () => {
-        islUI.stripOpen = !islUI.stripOpen;
-        islUI.floatMenu = '';
-        refreshPanel();
-      };
-      $('#isl-edit-btn').onclick = () => {
-        if (!openMenu) return;
-        islUI.deep[openMenu] = !islUI.deep[openMenu];
-        refreshPanel();
-      };
+      $('#mini-directory').innerHTML=symbol('grid');
+      bindDirectoryShortcut();
+      bindDetail();
+      $('#isl-fold-btn').innerHTML=symbol('close');
+      bindPromptDrag();
+
       dismissLayer.onclick = $('#isl-fold-btn').onclick = () => setOpenMenu('');
 
       $('#isl-file-inp').onchange = (e) => {
@@ -5188,7 +6163,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       function bindSwipe(zone, onHoriz, onVert = null) {
         let start = null, swallow = false;
         const begin = (x, y, time, target) => {
-          if (target?.closest?.('input,textarea,select')) { start = null; return; }
+          if (target?.closest?.('input,textarea,select,#isl-preset-entries .entry-line,#mini-directory')) { start = null; return; }
           start = { x, y, time };
         };
         const end = (x, y, time, ev) => {
@@ -5223,13 +6198,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         },
       );
 
-      // Upper zone swipe (Top Ear + Header) -> Switch 7 Modules!
-      const switchModByDelta = (dx) => {
+      const switchModByDelta = dx => {
         if (!openMenu) return;
-        const idx = decks.indexOf(openMenu);
-        const nextIdx = (idx + (dx < 0 ? 1 : -1) + decks.length) % decks.length;
-        setOpenMenu(decks[nextIdx], null, dx < 0 ? 'isl-slide-l' : 'isl-slide-r');
+        const ids=sections.flatMap(([,pages])=>pages);
+        const idx=ids.indexOf(activeShortcut());
+        selectShortcut(ids[(idx+(dx<0?1:-1)+ids.length)%ids.length]);
       };
+      watchPanelPress();
+      bindIconDock();
       bindSwipe($('#isl-ear'), switchModByDelta, (dy) => { if (dy < 0) setOpenMenu(''); });
       bindSwipe($('#isl-head'), switchModByDelta, (dy) => { if (dy < 0) setOpenMenu(''); });
 
@@ -5249,6 +6225,32 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       $('#surface').addEventListener('click', async (e) => {
         const t = e.target;
 
+
+        const jump=t.closest('[data-jump]')?.dataset.jump;
+        if(jump)return selectShortcut(jump);
+        if(t.closest('[data-return]'))return closeDetail();
+        const subBtn=t.closest('[data-isl-sub]');
+        if(subBtn&&openMenu)return selectSubTab(Number(subBtn.dataset.islSub));
+        const tools=t.closest('[data-tools]')?.dataset.tools;
+        if(tools&&!dockState)return openNativePage(tools);
+        if(t.closest('[data-chats]'))return dockChats();
+        const page=t.closest('[data-library]')?.dataset.library;
+        if(page){
+          if(dockState?.library){if(page!==pageShown){fadeTab(page);paintNavigation()}}
+          else showLibraryHere(page);
+          return;
+        }
+        if(dockState)return;
+        if(t.closest('#preset-more')){
+          islUI.presetMoreOpen=!islUI.presetMoreOpen;
+          $('.preset-extra').hidden=!islUI.presetMoreOpen;
+          $('#preset-more').setAttribute('aria-expanded',String(islUI.presetMoreOpen));
+          measureAndSyncIslandHeight();return;
+        }
+
+        const quickButton=t.closest('[data-quick]');
+        if(quickButton)return quickAction(quickButton);
+
         // Open floating white dropdown
         const fmTrig = t.closest('[data-open-fm]');
         if (fmTrig) {
@@ -5262,6 +6264,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const act = fmItem.dataset.fmAct, val = fmItem.dataset.fmVal;
           islUI.floatMenu = '';
           if (act === 'pick-cm') await applyNativeConnectionProfile(val);
+          else if(act==='native-api'){openNativePage('api');return}
           else if (act === 'pick-src') {
             const [src, fmt] = val.split('|');
             await writeLiveApiFields({ source: src, fmt });
@@ -5301,23 +6304,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
-        // Module & Sub-tab switching
-        const modBtn = t.closest('[data-isl-mod]');
-        if (modBtn) {
-          islUI.stripOpen = false;
-          const next = modBtn.dataset.islMod;
-          setOpenMenu(next, null, decks.indexOf(next) >= decks.indexOf(openMenu) ? 'isl-slide-l' : 'isl-slide-r');
-          return;
-        }
-        const subBtn = t.closest('[data-isl-sub]');
-        if (subBtn && openMenu) {
-          const next = Number(subBtn.dataset.islSub);
-          islUI.slideDir = next >= (islUI.sub[openMenu] || 0) ? 'isl-slide-l' : 'isl-slide-r';
-          islUI.sub[openMenu] = next;
-          islUI.floatMenu = '';
-          refreshPanel();
-          return;
-        }
 
         // Connection Manager Profile Directory actions
         const cmMore = t.closest('[data-cm-more]');
@@ -5373,6 +6359,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
 
         const pGrpTog = t.closest('[data-tog-pgrp]');
+        if(pGrpTog||t.closest('[data-bulk-pgrp]'))islUI.presetScrollTop=$('#isl-preset-entries')?.scrollTop||0;
         if (pGrpTog) {
           const gid = pGrpTog.dataset.togPgrp;
           islUI.collapsedGroups[gid] = !islUI.collapsedGroups[gid];
@@ -5382,7 +6369,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         const pGrpBulk = t.closest('[data-bulk-pgrp]');
         if (pGrpBulk) {
-          const [gid, flag] = pGrpBulk.dataset.bulkPgrp.split('|');
+          const gid=pGrpBulk.dataset.bulkPgrp,flag=pGrpBulk.dataset.enable;
           const enable = flag === '1';
           const x = current(), mem = readMemoryPromptEntries(x);
           const grp = mem.groups.find((g) => g.id === gid);
@@ -5398,7 +6385,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         const pmEdit = t.closest('[data-pm-edit]');
         if (pmEdit) {
+          quick.more='';quick.group=null;quick.pending='';
           const id = pmEdit.dataset.pmEdit;
+          const raw=readMemoryPromptEntries(current()).oai?.prompts?.find(p=>p?.identifier===id);
+          if(raw&&(raw.fields||Number(raw.injection_position)>1||(raw.role&&!['user','assistant','system'].includes(raw.role)))&&openPromptEditor(id))return;
           const sc = $('#isl-preset-entries');
           if (sc) islUI.presetScrollTop = sc.scrollTop;
           islUI.editingPromptId = islUI.editingPromptId === id ? '' : id;
@@ -5432,7 +6422,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
           if (bucket?.order) {
             const idx = bucket.order.findIndex((r) => r?.identifier === id);
-            const swapIdx = idx + delta;
+            const group=mem.groups.find(g=>g.items.some(it=>it.identifier===id));
+            const visible=group?.items || mem.ungrouped;
+            const neighbor=visible[visible.findIndex(it=>it.identifier===id)+delta];
+            const swapIdx=neighbor?bucket.order.findIndex(r=>r?.identifier===neighbor.identifier):-1;
             if (idx >= 0 && swapIdx >= 0 && swapIdx < bucket.order.length) {
               const tmp = bucket.order[idx];
               bucket.order[idx] = bucket.order[swapIdx];
@@ -5444,18 +6437,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
-        const pmDel = t.closest('[data-pm-del]');
-        if (pmDel) {
-          const id = pmDel.dataset.pmDel;
-          const mem = readMemoryPromptEntries(current());
-          if (Array.isArray(mem.oai?.prompts)) mem.oai.prompts = mem.oai.prompts.filter((p) => p?.identifier !== id);
-          if (Array.isArray(mem.oai?.prompt_order)) {
-            for (const b of mem.oai.prompt_order) if (Array.isArray(b?.order)) b.order = b.order.filter((r) => r?.identifier !== id);
-          }
-          islUI.editingPromptId = '';
-          await syncPromptMutation('', true);
-          refreshPanel();
-          return;
+        const pmDel=t.closest('[data-pm-del]');
+        if(pmDel) {
+          quick.more=pmDel.dataset.pmDel;quick.pending='delete';islUI.editingPromptId='';
+          refreshPanel();return;
         }
 
         const pmSave = t.closest('[data-pm-save]');
@@ -5479,42 +6464,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
 
         // Preset Params & Advanced toggles
-        const setCtx = t.closest('[data-set-ctx]');
-        if (setCtx) {
-          const val = Number(setCtx.dataset.setCtx);
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) { oai.max_context_unlocked = true; oai.openai_max_context = val; }
-          const un = native('oai_max_context_unlocked'); if (un && !un.checked) un.click();
-          const inp = native('openai_max_context'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
-          x.c?.saveSettingsDebounced?.();
-          refreshPanel();
-          return;
-        }
-        const setMax = t.closest('[data-set-max]');
-        if (setMax) {
-          const val = Number(setMax.dataset.setMax);
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) oai.openai_max_tokens = val;
-          const inp = native('openai_max_tokens'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
-          x.c?.saveSettingsDebounced?.();
-          refreshPanel();
-          return;
-        }
-        const oaiBool = t.closest('[data-oai-bool]');
-        if (oaiBool) {
-          const k = oaiBool.dataset.oaiBool;
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) { oai[k] = !oai[k]; x.c?.saveSettingsDebounced?.(); }
-          refreshPanel();
-          return;
-        }
-        const oaiEff = t.closest('[data-oai-effort]');
-        if (oaiEff) {
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) { oai.reasoning_effort = oaiEff.dataset.oaiEffort; x.c?.saveSettingsDebounced?.(); }
-          refreshPanel();
-          return;
-        }
+
 
         // Character & Library actions
         const starEl = t.closest('[data-star-av]');
@@ -5569,17 +6519,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           refreshPanel();
           return;
         }
-        const pPos = t.closest('[data-p-pos]');
-        if (pPos) {
-          const posVal = Number(pPos.dataset.pPos);
-          const x = current(), pState = readPersonasState(x), id = islUI.editingPersonaId || pState.activeId;
-          pState.pu.persona_descriptions ||= {};
-          (pState.pu.persona_descriptions[id] ||= {}).position = posVal;
-          if (native('persona_description_position')) triggerJqChange(native('persona_description_position'), posVal);
-          x.c?.saveSettingsDebounced?.();
-          refreshPanel();
-          return;
-        }
 
         // Worldbook actions
         const togGb = t.closest('[data-tog-gbook]');
@@ -5618,13 +6557,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           refreshPanel();
           return;
         }
-        const wiPos = t.closest('[data-wi-pos]');
-        if (wiPos && islUI.loadedBookData?.entries) {
-          const [k, p] = wiPos.dataset.wiPos.split('|');
-          const en = islUI.loadedBookData.entries[k];
-          if (en) { en.position = Number(p); await persistLoadedWorldBook(); refreshPanel(); }
-          return;
-        }
+
         const wiDel = t.closest('[data-wi-del]');
         if (wiDel && islUI.loadedBookData?.entries) {
           delete islUI.loadedBookData.entries[wiDel.dataset.wiDel];
@@ -5639,14 +6572,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (en) {
             const tEl = shadow.querySelector(`[data-wi-title="${CSS.escape(k)}"]`);
             const kEl = shadow.querySelector(`[data-wi-keys="${CSS.escape(k)}"]`);
-            const nEl = shadow.querySelector(`[data-wi-num="${CSS.escape(k)}"]`);
+            if(!saveLoreFields(wiSave.closest('.entry-editor'),en))return;
             const cEl = shadow.querySelector(`[data-wi-content="${CSS.escape(k)}"]`);
             if (tEl) en.comment = tEl.value.trim();
             if (kEl) en.key = kEl.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
-            if (nEl) {
-              if (Number(en.position) === 4) en.depth = Number(nEl.value) || 4;
-              else en.order = Number(nEl.value) || 100;
-            }
+
             if (cEl) en.content = cEl.value;
             await persistLoadedWorldBook();
             pushIslandToast('mint', '已保存世界书条目', 1800);
@@ -5745,7 +6675,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const openChatBtn = t.closest('[data-open-chat]');
         if (openChatBtn) {
           const cid = openChatBtn.dataset.openChat, x = current();
-          try { await x.c?.openCharacterChat?.(cid); } catch (_) {}
+          try {
+            const fn=x.group?x.c.openGroupChat:x.c.openCharacterChat;
+            if(typeof fn!=='function')return dockChats();
+            if(cid!==x.id)await fn.apply(x.c,x.group?[x.c.groupId,cid]:[cid]);
+          } catch (_) {w.toastr?.warning?.('切换对话失败');return}
           setOpenMenu('');
           return;
         }
@@ -5801,48 +6735,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             saveCharPresetBindings(m);
             refreshPanel();
           }
-        } else if (act === 'save-preset') {
-          const x = current(), st = readPresetState(x);
-          if (typeof st.pm?.savePreset === 'function') {
-            await st.pm.savePreset(st.active, st.oai);
-            pushIslandToast('mint', `已保存预设 · ${st.active}`, 2000);
-          } else {
-            native('update_oai_preset')?.click();
-            x.c?.saveSettingsDebounced?.();
-            pushIslandToast('mint', `已保存 · ${st.active}`, 2000);
-          }
-        } else if (act === 'saveas-preset') {
-          const x = current(), st = readPresetState(x);
-          const copyName = st.active + ' · 副本';
-          if (typeof st.pm?.savePreset === 'function') {
-            await st.pm.savePreset(copyName, st.oai);
-            await selectPresetByName(copyName);
-          } else native('new_oai_preset')?.click();
-          pushIslandToast('mint', `已另存 · ${copyName}`, 2000);
-          refreshPanel();
-        } else if (act === 'export-preset') {
-          const st = readPresetState(current());
-          const copy = JSON.parse(JSON.stringify(st.oai || {}));
-          delete copy.reverse_proxy; delete copy.proxy_password; delete copy.custom_url;
-          downloadJsonFile(`${st.active || 'preset'}.json`, copy);
-        } else if (act === 'import-preset') {
-          promptFileUpload('.json,application/json', async (file) => {
-            try {
-              const txt = await file.text();
-              const data = JSON.parse(txt);
-              const name = cleanPresetName(file.name) || '导入预设';
-              const x = current(), st = readPresetState(x);
-              if (typeof st.pm?.savePreset === 'function') {
-                await st.pm.savePreset(name, data);
-                await selectPresetByName(name);
-              } else if (x.c?.chatCompletionSettings) {
-                Object.assign(x.c.chatCompletionSettings, data);
-                await syncPromptMutation('', true);
-              }
-              pushIslandToast('mint', `已导入预设 · ${name}`, 2200);
-              refreshPanel();
-            } catch (_) { showError('预设 JSON 解析失败'); }
-          });
+        } else if (['save-preset','saveas-preset','import-preset','export-preset'].includes(act)) {
+          const target=native({'save-preset':'update_oai_preset','saveas-preset':'new_oai_preset','import-preset':'import_oai_preset','export-preset':'export_oai_preset'}[act]);
+          if(target&&!target.matches('[disabled],.disabled,[aria-disabled="true"]'))target.click();
+          else openNativePage('preset');
         } else if (act === 'tog-only-active') {
           islUI.onlyActiveEntries = !islUI.onlyActiveEntries;
           islUI.presetScrollTop = 0;
@@ -5854,7 +6750,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             mem.oai.prompts ||= [];
             mem.oai.prompts.push({ identifier: id, name: '新提示词条目', role: 'system', content: '', system_prompt: false, marker: false, injection_position: 0, injection_depth: 4 });
             const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
-            bucket?.order?.push({ identifier: id, enabled: true });
+            if (!bucket?.order?.some(r=>r.identifier===id))bucket?.order?.push({ identifier: id, enabled: true });
+            resetQuick();islUI.entryQuery='';islUI.onlyActiveEntries=false;islUI.presetScrollTop=1e7;
             islUI.editingPromptId = id;
             await syncPromptMutation(id, true);
             refreshPanel();
@@ -6026,10 +6923,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           cfg.wallpaper = cfg.wallpaper === 'tt' ? 'grid' : 'tt'; saveCfg(); applyTheme(); refreshPanel();
         } else if (act === 'tog-lowpower') {
           cfg.lowPower = !cfg.lowPower; saveCfg(); applyTheme(); refreshPanel();
-        } else if (act === 'open-appearance') {
-          openSheet();
-        } else if (act === 'open-calendar-book') {
-          openSidebar(archivePage);
+
         } else if (act === 'start-new-chat') {
           const x = current();
           if (typeof x.c?.doNewChat === 'function') await x.c.doNewChat({ deleteCurrentChat: false });
@@ -6049,40 +6943,29 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
         };
         if (t.id === 'isl-fm-q') keepFocusRender('floatQuery', 'isl-fm-q');
-        else if (t.id === 'isl-pm-q') keepFocusRender('entryQuery', 'isl-pm-q');
+        else if (t.id === 'isl-pm-q') {islUI.presetScrollTop=0;keepFocusRender('entryQuery','isl-pm-q');}
         else if (t.id === 'isl-char-q') keepFocusRender('charQuery', 'isl-char-q');
         else if (t.id === 'isl-p-query') keepFocusRender('personaQuery', 'isl-p-query');
         else if (t.id === 'isl-wi-q') keepFocusRender('worldQuery', 'isl-wi-q');
         else if (t.id === 'isl-chat-q') keepFocusRender('chatQuery', 'isl-chat-q');
         else if (t.id === 'isl-api-model-inp') writeLiveApiFields({ model: t.value.trim() });
         else if (t.id === 'isl-api-url-inp') writeLiveApiFields({ url: t.value.trim() });
-        else if (t.id === 'isl-rng-temp') {
-          const v = Number(t.value);
-          put('isl-val-temp', v.toFixed(2));
-          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.temp_openai = v;
-          if (native('temp_openai')) triggerJqChange(native('temp_openai'), v);
-          x.c?.saveSettingsDebounced?.();
-        } else if (t.id === 'isl-rng-topp') {
-          const v = Number(t.value);
-          put('isl-val-topp', v.toFixed(2));
-          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.top_p_openai = v;
-          if (native('top_p_openai')) triggerJqChange(native('top_p_openai'), v);
-          x.c?.saveSettingsDebounced?.();
-        } else if (t.id === 'isl-oai-prefill') {
-          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.assistant_prefill = t.value; x.c?.saveSettingsDebounced?.(); }
-        }
+        else if(t.dataset.hostField)updateHostField(t,false);
       });
-
-      $('#surface').addEventListener('change', (e) => {
-        const t = e.target;
-        if (t.id === 'isl-num-ctx') {
-          const v = clamp(Number(t.value), 512, 2000000);
-          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.max_context_unlocked = true; x.c.chatCompletionSettings.openai_max_context = v; x.c?.saveSettingsDebounced?.(); }
-          refreshPanel();
-        } else if (t.id === 'isl-num-max') {
-          const v = clamp(Number(t.value), 64, 131072);
-          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.openai_max_tokens = v; x.c?.saveSettingsDebounced?.(); }
-          refreshPanel();
+      $('#surface').addEventListener('change',e=>{
+        const t=e.target;
+        if(t.dataset.hostField)updateHostField(t,true);
+        if(t.hasAttribute('data-lore-pos')){const b=t.closest('.lore-fields');b.querySelector('[data-lore-depth]').parentElement.hidden=!t.value.startsWith('4|');b.querySelector('[data-lore-outlet]').parentElement.hidden=!t.value.startsWith('7|');measureAndSyncIslandHeight();return}
+        if(t.id==='persona-pos'){
+          const x=current(),ps=readPersonasState(x),id=islUI.editingPersonaId||ps.activeId;
+          if(!id||!hostOptions('persona_description_position').some(o=>o.id===t.value&&!o.disabled))return;
+          ps.pu.persona_descriptions||={};
+          (ps.pu.persona_descriptions[id]||={}).position=Number(t.value);
+          if(id===ps.activeId){
+            const input=native('persona_description_position');
+            input.value=t.value;input.dispatchEvent(new w.Event('change',{bubbles:true}));
+          }
+          x.c?.saveSettingsDebounced?.();
         }
       });
 
@@ -6400,12 +7283,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       controller = null;
     }
     function nativeAction(id) {
+      if(id==='option_select_chat'&&dockState?.library)return dockChats();
       const btn = d.getElementById(id);
       if (!btn) {
         put('notice', '请在 TT 的聊天菜单中操作');
         return;
       }
-      closeBookImmediate();
+      if(dockState?.library)setOpenMenu('');else closeBookImmediate();
       btn.click();
     }
 
@@ -6414,7 +7298,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     $('#dismiss').onclick = closeSidebar;
     $('#groupMore').onclick = () => loadBook(true);
     $('#newchat').onclick = () => nativeAction('option_start_new_chat');
-    shadow.querySelectorAll('.manage').forEach((b) => (b.onclick = () => nativeAction('option_select_chat')));
+    shadow.querySelectorAll('.manage').forEach(b=>b.onclick=()=>{
+      if(dockState?.library)return dockChats();
+      nativeAction('option_select_chat');
+    });
     $('#refresh').onclick = () => loadBook();
     $('#find').oninput = () => {
       offsets.history = 0;
@@ -6549,7 +7436,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         put('notice', failedCount ? '部分群聊摘要暂不可用' : '');
       } catch (_) {
         if (!fresh(version, x)) return;
-        put('notice', '未能读取全部记录，可刷新或点「管理」打开 TT 原生列表');
+        put('notice', '部分记录未加载，请重试');
       }
       const rows = new Map();
       for (const r of raw)
@@ -6634,7 +7521,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
       if (r.active) {
-        closeBookImmediate();
+        if(dockState?.library)setOpenMenu('');else closeBookImmediate();
         return;
       }
       if (d.body.matches('[data-generating="true"],[data-swiping="true"]')) {
@@ -6647,7 +7534,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
       switching = true;
-      closeBookImmediate();
+      if(dockState?.library)setOpenMenu('');else closeBookImmediate();
       try {
         await run.apply(x.c, x.group ? [x.c.groupId, r.id] : [r.id]);
       } catch (_) {
