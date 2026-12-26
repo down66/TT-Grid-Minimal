@@ -430,42 +430,45 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 #island{
-  /* Dark Obsidian Palette (Exact bc394549.jpg Charcoal & Luminous Rim) */
-  --isl-bg:#1c1d21;
-  --isl-head-bg:#212227;
-  --isl-well:#25272d;
-  --isl-well-hv:#2e3038;
-  --isl-in:#17181c;
-  --isl-pill:#2a2c33;
+  /* Neutral night surfaces and controls. Keep photos and appearance previews in color. */
+  --isl-bg:#1d1d1d;
+  --isl-head-bg:#222;
+  --isl-well:#282828;
+  --isl-well-hv:#333;
+  --isl-in:#181818;
+  --isl-pill:#2c2c2c;
   --isl-pill-edge:rgba(255,255,255,.12);
-  --isl-ink:#f4f5f7;
-  --isl-sub:#9ba0ab;
-  --isl-muted:#686c78;
+  --isl-ink:#f5f5f5;
+  --isl-sub:#aaa;
+  --isl-muted:#828282;
   --isl-line:rgba(255,255,255,.085);
   --isl-edge:rgba(255,255,255,.13);
-  --isl-btn:#f4f5f7;
-  --isl-btn-fg:#141518;
-  --isl-dock-bg:rgba(36,38,44,.94);
-  --isl-dock-edge:rgba(255,255,255,.13);
+  --isl-btn:var(--isl-ink);
+  --isl-btn-fg:#151515;
+  --isl-dock-bg:#242424;
+  --isl-dock-edge:var(--isl-edge);
   --isl-dock-btn:rgba(255,255,255,.065);
   --isl-dock-btn-hv:rgba(255,255,255,.12);
   --isl-dock-act:rgba(255,255,255,.18);
   --isl-dock-ring:rgba(255,255,255,.38);
-  --isl-dock-act-fg:#ffffff;
-  --isl-ok:#22c55e;
-  --isl-ok-bg:rgba(34,197,94,.16);
-  --isl-ok-fg:#86efac;
-  --isl-mint-bg:rgba(34,197,94,.15);
-  --isl-mint-fg:#6ee7b7;
-  --isl-amber-bg:rgba(245,158,11,.16);
-  --isl-amber-fg:#fcd34d;
-  --isl-blue:#60a5fa;
-  --isl-blue-bg:rgba(96,165,250,.16);
-  --isl-rose-bg:rgba(244,114,182,.14);
-  --isl-rose-fg:#f9a8d4;
-  --isl-warn:#f59e0b;
-  --isl-danger:#fb7185;
-  --isl-danger-bg:rgba(251,113,133,.15);
+  --isl-dock-act-fg:#fff;
+  --isl-ok:var(--isl-ink);
+  --isl-ok-bg:#393939;
+  --isl-ok-fg:var(--isl-ink);
+  --isl-mint-bg:var(--isl-ok-bg);
+  --isl-mint-fg:var(--isl-ink);
+  --isl-amber-bg:var(--isl-ok-bg);
+  --isl-amber-fg:#ddd;
+  --isl-blue:var(--isl-ink);
+  --isl-blue-bg:var(--isl-ok-bg);
+  --isl-rose-bg:var(--isl-ok-bg);
+  --isl-rose-fg:#eee;
+  --isl-warn:#ddd;
+  --isl-danger:#eee;
+  --isl-danger-bg:#404040;
+  --isl-tab-active:#3c3c3c;
+  --isl-wave:#fff;
+  --isl-drag:var(--isl-ink);
   --isl-sh:0 10px 28px -6px rgba(0,0,0,.46),0 2px 6px rgba(0,0,0,.26);
   --isl-open-sh:0 28px 64px -12px rgba(0,0,0,.64),0 6px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);
   --isl-dock-sh:0 16px 36px -8px rgba(0,0,0,.56),0 3px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
@@ -478,7 +481,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   z-index:8;
   pointer-events:auto;
   width:var(--isl-idle-w,min(88vw,356px));
-  height:54px;
+  height:46px;
   font:450 13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
   color:var(--isl-ink);
   -webkit-text-size-adjust:100%;
@@ -490,6 +493,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 :host([light]) #island{
   /* Light Porcelain Palette */
+  --isl-tab-active:#ededed;
+  --isl-wave:#000;
+  --isl-drag:#21b87a;
   --isl-bg:#ffffff;
   --isl-head-bg:#fafafa;
   --isl-well:#f3f4f7;
@@ -533,9 +539,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 #island[data-size="wide"]{--isl-idle-w:min(92vw,392px)}
-#island[data-state="typing"]{width:min(92vw,394px);height:56px}
-#island[data-state="done"]{width:min(82vw,332px);height:54px}
-#island[data-state="notice"]{width:min(95vw,422px);height:56px}
+#island[data-state="typing"]{width:min(92vw,394px);height:48px}
+#island[data-state="done"]{width:min(82vw,332px);height:48px}
+#island[data-state="notice"]{width:min(95vw,422px);height:48px}
 
 #island[data-open]{
   width:min(calc(100vw - 20px),432px);
@@ -575,12 +581,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transition:
     opacity .18s ease,
     visibility .18s,
-    transform .28s cubic-bezier(.22,1,.36,1),
-    border-color .2s;
+    transform .28s cubic-bezier(.22,1,.36,1);
 }
-#island[data-state="typing"] #mini{border-color:rgba(96,165,250,.38)}
-#island[data-state="done"] #mini{border-color:rgba(34,197,94,.38)}
-#island[data-state="notice"] #mini{border-color:var(--signal,rgba(96,165,250,.35))}
 #island[data-open] #mini{
   opacity:0;
   visibility:hidden;
@@ -617,7 +619,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transition:transform .15s cubic-bezier(.22,1,.36,1);
 }
 #mini-char:active,#mini-user:active{transform:scale(.9)}
-#mini-char .face,#mini-user .face{width:35px;height:35px}
+#mini-char .face,#mini-user .face{width:31px;height:31px}
 #mini-char .face-clip,#mini-user .face-clip{font-size:13px;border-width:1.5px}
 
 #slot-stage{
@@ -651,7 +653,6 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
-#island[data-state="typing"] #now-title{color:var(--isl-blue)}
 #island[data-state="done"] #now-title{color:var(--isl-ok)}
 
 #status-mark{
@@ -675,7 +676,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:block;
   width:2.5px;
   border-radius:99px;
-  background:var(--isl-blue);
+  background:var(--isl-wave);
   animation:islWave .82s ease-in-out infinite alternate;
 }
 #typing-wave i:nth-child(1){height:6px}
@@ -790,33 +791,29 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   font-variant-numeric:tabular-nums;
 }
 
-/* Compact Segmented Sub-Tabs Inside Header */
+/* Header navigation only. The transparent border keeps a larger tap target. */
 #isl-subtabs{
   display:inline-flex;
   align-items:center;
   gap:2px;
   margin-left:auto;
-  background:var(--isl-well);
-  padding:2px;
-  border-radius:9px;
 }
 #isl-subtabs[hidden]{display:none!important}
 #isl-subtabs button{
-  height:24px;
+  height:34px;
   padding:0 9px;
-  border-radius:7px;
-  font-size:11.5px;
-  font-weight:540;
-  color:var(--isl-sub);
-  white-space:nowrap;
-  transition:background-color .16s ease,color .16s ease;
-}
-#isl-subtabs button:hover{color:var(--isl-ink)}
-#isl-subtabs button.active{
-  background:var(--isl-bg);
+  border-block:4px solid transparent;
+  background-clip:padding-box;
+  border-radius:6px / 10px;
+  font-size:12px;
+  font-weight:450;
   color:var(--isl-ink);
-  font-weight:620;
-  box-shadow:0 1px 2px rgba(0,0,0,.09);
+  white-space:nowrap;
+  transition:background-color .16s ease;
+}
+#isl-subtabs button.active{
+  background-color:var(--isl-tab-active);
+  font-weight:540;
 }
 
 .isl-head-actions{
@@ -1236,7 +1233,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .chk-circle.on{
   background:var(--isl-ok);
   border-color:var(--isl-ok);
-  color:#ffffff;
+  color:var(--isl-btn-fg);
 }
 .chk-circle.on.blue{
   background:var(--isl-blue);
@@ -1405,7 +1402,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   width:36px;
   height:21px;
   border-radius:99px;
-  background:rgba(128,128,138,.28);
+  background:rgba(128,128,128,.28);
   padding:2px;
   display:inline-flex;
   align-items:center;
@@ -1422,7 +1419,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transition:transform .17s cubic-bezier(.22,1,.36,1);
 }
 .isl-sw[aria-checked="true"]{background:var(--isl-ok)}
-.isl-sw[aria-checked="true"]::after{transform:translateX(15px)}
+.isl-sw[aria-checked="true"]::after{transform:translateX(15px);background:var(--isl-btn-fg)}
 
 .isl-seg{
   display:inline-flex;
@@ -1572,7 +1569,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   font-size:11px;
   line-height:1.4;
   color:var(--isl-sub);
-  background:rgba(128,128,138,.1);
+  background:rgba(128,128,128,.1);
   padding:4px 8px;
   border-radius:8px;
   word-break:break-all;
@@ -1776,10 +1773,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   animation:none!important;
 }
 #isl-ear{
+  position:relative;
   width:calc(100% - 32px);height:26px;padding:0 12px;flex:none;
   display:flex;align-items:center;gap:6px;pointer-events:auto;
   color:var(--isl-sub);background:var(--isl-well);border-radius:15px 15px 0 0;
   font-size:11.2px;line-height:1.3;font-weight:560;font-variant-numeric:tabular-nums;
+}
+/* Continue the strip behind the card corners without changing measured height. */
+#isl-ear::before{
+  content:"";
+  position:absolute;
+  top:100%;
+  left:-1px;
+  right:-1px;
+  height:14px;
+  background:inherit;
+  border-inline:1px solid var(--isl-edge);
+  pointer-events:none;
 }
 #isl-ear svg{width:13px;height:13px;flex:none}
 #isl-ear-chat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -1855,8 +1865,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp-row{min-height:43px;gap:5px;position:relative}
 .gp-row[data-drop]{user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;cursor:grab}
 .gp-row.lifting{background:var(--isl-well);border-radius:9px;cursor:grabbing}
-.gp-row.before{box-shadow:inset 0 2px #21b87a}
-.gp-row.after{box-shadow:inset 0 -2px #21b87a}
+.gp-row.before{box-shadow:inset 0 2px var(--isl-drag)}
+.gp-row.after{box-shadow:inset 0 -2px var(--isl-drag)}
 .gp-row.muted .gp-name{color:var(--isl-sub);font-weight:400}
 .gp-name,.gp-tag b,.gp-member small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
 .gp-name{flex:1;font-size:13px;font-weight:540;text-align:left}
@@ -1872,7 +1882,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp-row button.round:before{width:26px;height:26px}
 .gp-row.gp-heading{margin:9px 0 3px;min-height:36px}
 .gp-heading:first-child{margin-top:0}
-.gp-heading.folded button:first-child{transform:rotate(-90deg)}
+
 .gp-tag{display:flex;align-items:center;min-width:0;gap:5px;font-size:12px;padding:4px 8px}
 .gp-tag svg{width:14px;height:14px}
 .gp-count{margin-right:auto;font-size:11px;color:var(--isl-sub);font-variant-numeric:tabular-nums}
@@ -1938,14 +1948,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 /* Compact action menus and typing viewport */
 #island .gp-total{flex:1;color:var(--isl-sub);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#island .gp-row.in-group{padding-left:26px}
-#island .gp-heading .gp-tag{display:inline-flex;justify-content:flex-start;min-height:28px;width:auto;min-width:0;flex:0 1 auto;font:600 12.5px/1.4 inherit;background:#def7eb;color:#10734b;border-radius:7px;padding:4px 8px;gap:6px}
+#island .gp-row.in-group{padding-left:6px}
+#island .gp-heading .gp-tag{display:inline-flex;justify-content:flex-start;min-height:28px;width:auto;min-width:0;flex:0 1 auto;font-size:12.5px;line-height:1.4;font-weight:400;background:#def7eb;color:#10734b;border-radius:7px;padding:4px 8px;gap:6px}
 #island .gp-heading .gp-tag.off{background:var(--isl-well);color:var(--isl-sub)}
-#island .gp-heading.folded .gp-tag{transform:none}
-#island .gp-heading.folded .gp-tag svg{transform:none;fill:currentColor}
+#island .gp-heading .gp-tag svg{transform:none;fill:none;stroke:currentColor;stroke-width:1.8}
 #island .gp-heading{padding-left:2px;gap:7px}
-#island .gp-count{flex:none}
-#island .gp-heading .gp-tag b{font-size:12.5px}
+#island .gp-count{flex:none;padding:2px 7px;border-radius:6px;background:var(--isl-well);color:var(--isl-sub);font-weight:400;line-height:1.4}
+#island .gp-heading .gp-tag b{font-size:12.5px;font-weight:400}
 #island .island-pop{z-index:20;position:absolute;width:min(182px,70%);padding:5px;border:1px solid var(--isl-edge);border-radius:16px;box-shadow:0 9px 28px #10102020,0 1px 4px #10102012;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--isl-bg);color:var(--isl-ink);pointer-events:auto}
 #island .island-pop :is(button,label){display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:none;border-radius:10px;background:none;color:inherit;font-size:13px;font-weight:500;min-height:37px;padding:5px 10px}
 #island .island-pop button:is(:hover,:focus-visible,.chosen){background:var(--isl-well)}
@@ -2023,10 +2032,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 /* 184727.png: Borderless right-aligned inline dropdown */
 #island .preset-controls .setting-line select{margin:0;width:auto;max-width:56%;font-size:12.8px;font-weight:600;color:var(--isl-ink);background:transparent;border:none;padding:4px 4px 4px 8px;text-align:right;cursor:pointer;border-radius:7px}
 #island .preset-controls .setting-line select:hover{background:var(--isl-well)}
-#island :is(.setting-line,.profile-line) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:20px;margin:0;padding:2px;background:rgba(128,128,138,.28);border:0;cursor:pointer;transition:background-color .16s}
+#island :is(.setting-line,.profile-line) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:20px;margin:0;padding:2px;background:rgba(128,128,128,.28);border:0;cursor:pointer;transition:background-color .16s}
 #island :is(.setting-line,.profile-line) input[type=checkbox]:after{content:'';display:block;background:white;border-radius:100%;width:16px;height:16px;box-shadow:0 1px 3px #0002;transition:transform .16s cubic-bezier(.22,1,.36,1)}
 #island :is(.setting-line,.profile-line) input[type=checkbox]:checked{background:var(--isl-ink)}
-#island :is(.setting-line,.profile-line) input[type=checkbox]:checked:after{transform:translateX(16px)}
+#island :is(.setting-line,.profile-line) input[type=checkbox]:checked:after{transform:translateX(16px);background:var(--isl-btn-fg)}
 #island .preset-controls input::-webkit-inner-spin-button{appearance:none}
 .setting-steps{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:4px;padding:0 0 9px}
 #island .setting-steps button{font-size:11px;font-weight:550;min-height:25px;padding:0 2px;background:var(--isl-well);border:1px solid transparent;border-radius:7px;color:var(--isl-sub);min-width:0}
@@ -2085,15 +2094,47 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .api-prof-cta{width:100%;height:34px;border-radius:9px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;background:var(--isl-btn);color:var(--isl-btn-fg);transition:opacity .14s,transform .12s}
 .api-prof-cta:active{transform:scale(.98)}
 .api-prof-cta.cur{background:var(--isl-well);color:var(--isl-sub);border:1px solid var(--isl-line)}
+.api-profile-editor .isl-input{width:100%;min-width:0}
+.api-profile-editor .api-footer{padding-top:4px;border:0}
+#island[data-open=style] #isl-stage{overflow:hidden;padding:10px 12px}
+#isl-stage>#appearance{flex:1 1 auto;height:min(58dvh,500px);min-width:0;padding:0 1px 6px;color:var(--ink);font-size:13px}
+#isl-stage>#appearance .tabs{position:sticky;top:0;background:var(--isl-bg);z-index:2}
+#isl-stage>#appearance .preview-wrap{display:block}
+#isl-stage>#appearance .seg{min-width:0;max-width:100%}
+#isl-stage>#appearance .row>*{max-width:100%}
+#isl-stage>#appearance .swatches{flex-wrap:wrap}
+@media(max-width:365px){
+ #island [data-rx-scope]{padding-inline:6px;font-size:11px}
+ #island [data-act=add-regex]{padding-inline:8px}
+ #isl-stage>#appearance .group{padding:10px}
+}
+
+/* Shared widgets inside the island also use the host's generic color tokens. */
+:host(:not([light])) #island{
+  color-scheme:dark;
+  --bg:var(--isl-in);--card:var(--isl-bg);
+  --surf:var(--isl-well);--surf2:var(--isl-well-hv);
+  --ink:var(--isl-ink);--ink-fg:var(--isl-btn-fg);
+  --sub:var(--isl-sub);--muted:var(--isl-muted);
+  --line:var(--isl-line);
+}
+:host(:not([light])) #status-mark{color:var(--isl-ink)}
+:host(:not([light])) #isl-ear-dot[data-connected]{background:var(--isl-ink)}
+:host(:not([light])) #island .profile-photo.char:after{background:#555}
+:host(:not([light])) #island .char-tile-check{color:#181818}
+:host(:not([light])) #island .char-tile-star{background:rgba(20,20,20,.46)}
+:host(:not([light])) #island .face[data-av="ins"]{background:linear-gradient(45deg,#888,#eee)}
+:host(:not([light])) #island :is(.gp-heading .gp-tag:not(.off),.gp-row:not(.muted) small,.gw-meta button:first-child){
+  background:var(--isl-ok-bg);color:var(--isl-ok-fg)
+}
+:host(:not([light])) #island :is(.gp button.green,.char-tile-star.on){color:var(--isl-ok)}
+:host(:not([light])) #island button.danger{color:var(--isl-danger)}
+:host(:not([light])) #island .island-pop{box-shadow:var(--isl-pop-sh)}
 
 /* Character and persona (185455.png + DC.json + 185734.png + 191059.png + 190313.png) */
 #island[data-open=char] #isl-head{padding:0 12px;gap:6px;min-height:44px}
 #island[data-open=char] .isl-head-title{display:none}
-#island[data-open=char] #isl-subtabs{display:flex;flex:1;justify-content:space-between;align-items:stretch;background:transparent;padding:0;gap:0;overflow:visible}
-#island[data-open=char] #isl-subtabs button{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;padding:0 6px;flex:1;height:44px;font-size:12.8px;font-weight:520;color:var(--isl-sub);background:none;box-shadow:none;border-radius:0}
-#island[data-open=char] #isl-subtabs button.active{color:var(--isl-ink);font-weight:640}
-#island[data-open=char] #isl-subtabs button.active:after{content:"";position:absolute;bottom:0;width:48%;height:2.5px;border-radius:99px;background:var(--isl-ink)}
-#island[data-open=char] #isl-subtabs svg{width:15.5px;height:15.5px;stroke-width:1.65}
+#island[data-open=char] #isl-subtabs{flex:1;justify-content:space-around}
 #island:has(.identity-page) #isl-stage{overflow:hidden;padding:12px 14px 13px}
 .identity-page,.profile-form{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;color:var(--isl-ink);font-size:13px;line-height:1.48}
 .identity-page :is(button,input,textarea,select){font:inherit;min-width:0;color:inherit;background:var(--isl-well);border:1px solid var(--isl-edge);border-radius:11px;padding:8px 10px;box-sizing:border-box}
@@ -2200,7 +2241,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .people-library .dir-row{border:0}
 .identity-page [hidden]{display:none!important}
 @media(max-width:376px){
- #island .gp-row.in-group{padding-left:19px}
+
  #island .gp-total{font-size:11px}
  #island .character-actions button{font-size:11px;padding:0 6px}
  .profile-photo.char .portrait{width:61px;height:61px}
@@ -2477,6 +2518,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       dismissLayer = $('#dismiss-layer'),
       lib = $('#library'),
       fab = $('#fab');
+    const appearancePanel=$('#appearance'), appearanceHome=appearancePanel.parentElement;
     const holder = d.getElementById('top-settings-holder');
     const preset = d.getElementById('left-nav-panel');
     const apiPane = d.getElementById('rm_api_block');
@@ -3161,11 +3203,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
 
-      const selId = cm.selectedItem?.id || cm.selectedProfile || cpSel?.value?.replace(/^(?:profile|modelTarget):/, '') || '';
-      const activeProfile =
-        profiles.find((p) => p.id === selId || p.selectVal === cpSel?.value) ||
-        profiles.find((p) => p.api === source && p.model === model && (!p.url || p.url === url)) ||
-        null;
+      const selected=cpSel?.options?.length ? cpSel.value :
+        (cm.selectedItem?.kind==='modelTarget'?'modelTarget:'+cm.selectedItem.id:cm.selectedProfile ?? cm.selectedItem?.id);
+      const activeProfile=profiles.find(p=>p.selectVal===selected) || profiles.find(p=>p.id===selected) || null;
 
       return {
         source,
@@ -3193,57 +3233,101 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
     }
 
-    async function applyNativeConnectionProfile(profId) {
-      const x = current(),
-        st = readLiveApiState(x);
-      if (!profId || profId === '__none__') {
-        if (st.cm) {
-          st.cm.selectedProfile = null;
-          st.cm.selectedItem = null;
-        }
-        const cpSel = native('connection_profiles');
-        if (cpSel) triggerJqChange(cpSel, '');
-        x.c?.saveSettingsDebounced?.();
+    function profileOption(select,profile) {
+      return Array.from(select?.options||[]).find(o=>o.value===profile.selectVal || o.value===profile.id);
+    }
+
+    async function applyNativeConnectionProfile(key) {
+      const x=current(), st=readLiveApiState(x);
+      const p=st.profiles.find(it=>it.selectVal===key);
+      if(key!=='__none__' && !p) return showError('找不到该配置，请重新打开配置库');
+      islUI.editingKeyOpen=false;
+      islUI.apiStatus='';
+      const select=native('connection_profiles');
+      const opt=p?profileOption(select,p):null;
+      renderFloatMenu(x);
+      if(select && (opt || !p)){
+        // The native change handler applies the entire profile, including its preset and credentials.
+        select.value=opt?.value||'';
+        select.dispatchEvent(new w.Event('change',{bubbles:true}));
         schedulePanel();
         return;
       }
-
-      const p = st.profiles.find((it) => it.id === profId || it.selectVal === profId);
-      if (!p) return;
-
-      const cpSel = native('connection_profiles');
-      let handledByDom = false;
-      if (cpSel?.options?.length) {
-        const opt = Array.from(cpSel.options).find((o) => o.value === p.selectVal || o.value === p.id || o.textContent.trim() === p.name);
-        if (opt) {
-          triggerJqChange(cpSel, opt.value);
-          handledByDom = true;
-        }
+      if(p){
+        const source=x.c?.CONNECT_API_MAP?.[p.api]?.source || p.api;
+        if(!API_SOURCES.some(s=>s.id===source)) return showError('请在酒馆连接管理器中切换该来源');
+        await writeLiveApiFields({
+          source,fmt:source==='custom'?(p.fmt||'openai_compat'):'',
+          url:p.url || (source==='custom'?'':undefined),
+          model:p.model||undefined,postProc:p.postProc,secretId:p.secretId||undefined,
+        },true);
       }
-
-      const mapEntry = x.c?.CONNECT_API_MAP?.[p.api];
-      const resolvedSrc = mapEntry?.source || (API_SOURCES.some((s) => s.id === p.api) ? p.api : 'custom');
-      const resolvedFmt = resolvedSrc === 'custom' ? (p.fmt || 'openai_compat') : '';
-      await writeLiveApiFields({
-        source: resolvedSrc,
-        fmt: resolvedFmt,
-        url: p.url !== '' ? p.url : (resolvedSrc === 'custom' ? '' : undefined),
-        model: p.model || undefined,
-        postProc: p.postProc !== '' ? p.postProc : undefined,
-        secretId: p.secretId || undefined,
-      }, !handledByDom);
-
-      if (st.cm) {
-        if (p.kind === 'modelTarget') st.cm.selectedItem = { kind: 'modelTarget', id: p.id };
-        else {
-          st.cm.selectedProfile = p.id;
-          st.cm.selectedItem = { kind: 'profile', id: p.id };
-        }
-      }
+      st.cm.selectedProfile=p?.kind==='profile'?p.id:null;
+      st.cm.selectedItem=p?{kind:p.kind,id:p.id}:null;
       x.c?.saveSettingsDebounced?.();
-      pushIslandToast('mint', `已切换配置 · ${p.name}`, 2000);
+      if(p) pushIslandToast('mint','已切换配置 · '+p.name,2000);
       schedulePanel();
     }
+
+    // Edit a library record in place. No input here is bound to live API controls.
+    function editSavedProfile(button) {
+      const key=button.dataset.cmEdit, card=button.closest('.api-prof-card');
+      const st=readLiveApiState(current()), p=st.profiles.find(it=>it.selectVal===key);
+      if(!p?.raw) return showError('找不到该配置');
+      const field=(label,name,value)=>`<label class="api-field"><span class="api-lbl">${label}</span>
+        <input class="isl-input" name="${name}" value="${escHtml(value)}" autocomplete="off" ${name==='name'?'required':''}></label>`;
+      const form=d.createElement('form');
+      form.className='api-subbox api-profile-editor';
+      form.innerHTML=field('配置名','name',p.name)+field('模型','model',p.model)+field('端点 URL','url',p.url)+
+        `<div class="api-footer"><button type="button" class="api-btn-sec">取消</button><button type="submit" class="api-btn-pri">保存修改</button></div>`;
+      form.dataset.key=key;
+      card.querySelector('.api-prof-strip').hidden=card.querySelector('.api-prof-cta').hidden=true;
+      card.append(form);
+      form.querySelector('.api-btn-sec').onclick=()=>{
+        const container=form.parentElement;
+        form.remove();
+        container.querySelector('.api-prof-strip').hidden=container.querySelector('.api-prof-cta').hidden=false;
+        container.querySelector('[data-cm-edit]').focus({preventScroll:true});
+      };
+      form.onsubmit=e=>{
+        e.preventDefault();
+        const x=current(), live=readLiveApiState(x);
+        const target=live.profiles.find(it=>it.selectVal===key);
+        if(!target?.raw || target.raw!==p.raw) return showError('配置已变化，请重新打开');
+        const name=form.elements.namedItem('name').value.trim();
+        if(!name || live.profiles.some(it=>it.selectVal!==key && it.name===name)) return showError('配置名不能为空或重复');
+        const model=form.elements.namedItem('model').value.trim(), url=form.elements.namedItem('url').value.trim();
+        target.raw.name=name;
+        if(model!==p.model) target.raw.model=model;
+        if(url!==p.url) target.raw['api-url']=url;
+        const option=profileOption(native('connection_profiles'),target);
+        if(option) option.textContent=name;
+        x.c.saveSettingsDebounced?.();
+        form.remove();
+        refreshPanel();
+        pushIslandToast('mint','已保存配置 · '+name,1800);
+      };
+      form.scrollIntoView({block:'nearest'});
+    }
+
+    function deleteSavedProfile(key) {
+      const x=current(),st=readLiveApiState(x),cm=st.cm;
+      const p=st.profiles.find(it=>it.selectVal===key);
+      if(!p?.raw || !w.confirm('删除配置「'+p.name+'」？')) return;
+      const list=p.kind==='modelTarget'?cm.modelTargets:cm.profiles;
+      const index=list?.indexOf(p.raw);
+      if(!(index>=0)) return;
+      list.splice(index,1);
+      const select=native('connection_profiles');
+      const option=profileOption(select,p);
+      if(option?.selected) select.value='';
+      option?.remove();
+      if(cm.selectedItem?.id===p.id && cm.selectedItem.kind===p.kind) cm.selectedItem=null;
+      if(p.kind==='profile' && cm.selectedProfile===p.id) cm.selectedProfile=null;
+      x.c.saveSettingsDebounced?.();
+      refreshPanel();
+    }
+
 
     async function writeLiveApiFields(patch = {}, triggerConnect = false) {
       const x = current(),
@@ -3614,11 +3698,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         tone = toastInfo.tone;
         glyph = tone === 'mint' ? 'check' : tone === 'lav' ? 'info' : 'warn';
         title = toastInfo.text;
-        detail = typing ? '正在输入 ···' : name;
+        detail = typing ? '对方正在输入中' : name;
       } else if (typing) {
         stateName = 'typing';
         title = x.name;
-        detail = '正在输入 ···';
+        detail = '对方正在输入中';
       } else if (doneInfo) {
         stateName = 'done';
         tone = 'mint';
@@ -3677,7 +3761,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'world', title: '世界书', icon: 'book', page: 0, tabs: ['条目', '书库'] },
       { id: 'regex', title: '正则 · 快回', icon: 'code', page: 1, tabs: ['正则', '快回'] },
       { id: 'records', title: '聊天记录', icon: 'history', page: 1, tabs: [] },
-      { id: 'style', title: '外观主题', icon: 'palette', page: 1, tabs: [] },
+      { id: 'style', title: 'Grid 外观与排版', icon: 'palette', page: 1, tabs: [] },
       { id: 'ext', title: '扩展中心', icon: 'puzzle', page: 1, tabs: ['设置', '工具'] },
       { id: 'sys', title: '系统与格式', icon: 'gear', page: 1, tabs: ['通用', '格式', '背景'] },
     ];
@@ -3699,7 +3783,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       editingKeyOpen: false,
       proxyOpen: false,
       extraParamsOpen: false,
-      profileMenuId: '',
+
 
       // Char
       greetIdx: 0,
@@ -3714,7 +3798,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       activeBookName: '',
       loadedBookName: '',
       loadedBookData: null,
-      loadingBook: false,
+      loadingBook: '', failedBook: '',
       editingLoreUid: '',
       worldQuery: '',
       // Regex & QR
@@ -4181,7 +4265,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       stage.innerHTML=`<div class="gp gw"><div class="gp-bar"><select name="book" aria-label="世界书">${options||'<option>暂无世界书</option>'}</select>
         ${data?'<button data-act="export-wbook">导出</button>'+B('create','新建条目','plus','','primary'):''}</div>
         ${data?`<div class="gp-bar"><input type="search" aria-label="搜索世界书" placeholder="搜索标题、关键词、正文" value="${E(islUI.worldQuery)}">${B('replace','替换')}</div>
-          <div class="gp-bar" hidden data-replace><input placeholder="替换正文为…" name="replacement">${B('apply','替换正文')}</div><div class="gp-list"></div>`:gpEmpty(!curBook?'请先新建或导入世界书':islUI.loadingBook?'正在读取…':'读取失败')+(curBook&&!islUI.loadingBook?B('retry','重试'):'')}</div>`;
+          <div class="gp-bar" hidden data-replace><input placeholder="替换正文为…" name="replacement">${B('apply','替换正文')}</div><div class="gp-list"></div>`:gpEmpty(!curBook?'请先新建或导入世界书':islUI.failedBook===curBook?'读取失败':'正在读取…')+(curBook&&islUI.failedBook===curBook?B('retry','重试'):'')}</div>`;
       const box=stage.firstElementChild, list=box.querySelector('.gp-list');
       box.bookName=curBook; box.bookData=data;
       function renderRows() {
@@ -4273,7 +4357,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if(!op) return;
         const article=e.target.closest('article'),id=article?.dataset.uid,v=data?.entries[id];
         if(['more','enable','mode','remove','duplicate','create','apply'].includes(op) && !leaveWorld()) return;
-        if(op==='retry') {await ensureWorldBookLoaded(curBook);box.remove();schedulePanel();}
+        if(op==='retry') {const request=ensureWorldBookLoaded(curBook);refreshPanel();await request;schedulePanel();}
         if(op==='more') {wiLimit+=40;renderRows();}
         if(op==='expand') {
           if(!leaveWorld()) return;
@@ -4326,19 +4410,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (islUI.loadedBookName === bookName && islUI.loadedBookData) return islUI.loadedBookData;
       const request=++bookRequest;
       islUI.failedBook='';
-      islUI.loadingBook = true;
-      const mod = await primeWorldInfoMod();
-      let data = null;
-      try {
-        if (typeof mod?.loadWorldInfo === 'function') data = await mod.loadWorldInfo(bookName);
-        else if (typeof w.fetch === 'function') {
-          const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-          const res = await w.fetch('/api/worldinfo/get', { method: 'POST', headers, body: JSON.stringify({ name: bookName }) });
-          if (res.ok) data = await res.json();
-        }
-      } catch (_) {}
+      islUI.loadingBook=bookName;
+      const mod=await primeWorldInfoMod();
+      let data=null;
+      try {data=await mod?.loadWorldInfo?.(bookName);} catch (_) {}
+      if(!data && request===bookRequest && typeof w.fetch==='function'){
+        try {
+          const headers=current().c?.getRequestHeaders?.() || {'Content-Type':'application/json'};
+          const res=await w.fetch('/api/worldinfo/get',{method:'POST',headers,body:JSON.stringify({name:bookName})});
+          if(res.ok) data=await res.json();
+        } catch (_) {}
+      }
       if(request!==bookRequest) return null;
-      islUI.loadingBook = false;
+      islUI.loadingBook='';
+      if(!data || typeof data!=='object' || Array.isArray(data) || data.error) data=null;
       if(!data) islUI.failedBook=bookName;
       if (data && typeof data === 'object') {
         data.entries ||= {};
@@ -4384,7 +4469,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function openFloatMenu(kind) {
       islUI.floatMenu = islUI.floatMenu === kind ? '' : kind;
       islUI.floatQuery = '';
-      refreshPanel();
+      if(openMenu==='api'){renderFloatMenu(current());measureAndSyncIslandHeight();}
+      else refreshPanel();
     }
 
     function renderFloatMenu(x) {
@@ -4404,10 +4490,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         for (const p of st.profiles) {
           items.push({
             act: 'pick-cm',
-            val: p.id,
+            val: p.selectVal,
             title: p.name,
             sub: [p.model, p.url].filter(Boolean).join(' · ') || p.api,
-            active: st.activeProfile?.id === p.id,
+            active: st.activeProfile===p,
           });
         }
       } else if (kind === 'api-sources') {
@@ -5520,6 +5606,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (!key || !c?.eventSource?.on) continue;
         const fn = () => {
           if (openMenu==='preset' && name!=='ONLINE_STATUS_CHANGED') schedulePanel();
+          if(openMenu==='api' && name==='CONNECTION_PROFILE_LOADED') schedulePanel();
+          if(openMenu==='regex' && /PRESET|MAIN_API/.test(name)){
+            if(islUI.regexScope==='preset') {presetRegexDraft=null;islUI.editingRegexId='';}
+            schedulePanel();
+          }
           update();
         };
         c.eventSource.on(key, fn);
@@ -5570,7 +5661,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function setOpenMenu(next, forcedSub = null, dir = '') {
-      if (!cfg.header || !decks.includes(next)) next = '';
+      if ((!cfg.header && next!=='style') || !decks.includes(next)) next = '';
       if(['char','persona'].includes(openMenu) && (next!==openMenu || forcedSub!==null) && !leaveIdentity()) return;
       if(next==='persona' && openMenu!==next) {
         islUI.editingPersonaId='';
@@ -5578,8 +5669,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         loadPeople().then(()=>{if(openMenu==='persona') schedulePanel();});
       }
       if(openMenu==='world' && next!==openMenu && !leaveWorld()) return;
-      if(next==='world' && openMenu!=='world') {islUI.loadedBookData=null;islUI.failedBook='';}
+      if(openMenu==='world' && next!=='world'){
+        ++bookRequest;
+        islUI.loadingBook=islUI.failedBook=islUI.loadedBookName='';
+        islUI.loadedBookData=null;
+      }
       if (openMenu==='preset' && (next!==openMenu || forcedSub!==null) && gp.page!=='list' && !gpBack()) return;
+      if(openMenu==='style' && next!=='style'){
+        offsets[activeTab]=appearancePanel.scrollTop;
+        appearancePanel.hidden=true;
+        appearanceHome.append(appearancePanel);
+      }
+      if(next==='style' && libOpen) closeBookImmediate();
       if(next!==openMenu) {
         $('#isl-feedback')?.remove();
         $('#isl-stage').querySelector('.gp')?.dispatchEvent(new Event('grid-cancel'));
@@ -5597,6 +5698,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (openMenu === next && forcedSub === null) return;
       const wasOpen = Boolean(openMenu);
       openMenu = next;
+      if(!cfg.header) island.hidden=next!=='style';
       islUI.floatMenu = '';
       if (next && forcedSub !== null) islUI.sub[next] = forcedSub;
       if (dir) islUI.slideDir = dir;
@@ -5695,7 +5797,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (modMeta.tabs.length > 1 && !(openMenu === 'preset' && native('main_api') && native('main_api').value !== 'openai')) {
         subBox.hidden = false;
         subBox.innerHTML = modMeta.tabs
-          .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}">${openMenu==='char'?gpIcon(['userCircle','chat','grid'][idx]):''}${lbl}</button>`)
+          .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}" aria-pressed="${idx === sub}">${lbl}</button>`)
           .join('');
       } else {
         subBox.hidden = true;
@@ -5728,13 +5830,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       else if (openMenu === 'world') renderWorldPage(stage, x, sub);
       else if (openMenu === 'regex') renderRegexQrPage(stage, x, sub);
       else if (openMenu === 'records') renderRecordsOnlyPage(stage, x);
+      else if (openMenu === 'style') renderStyleOnlyPage(stage);
       if(slide && !quiet() && !w.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const el=useNative ? live?.panel?.querySelector('.scrollableInner') || live?.panel : stage;
         contentMotion?.cancel();
         const start=(slide==='isl-slide-r'?-1:1)*Math.min(52,stage.clientWidth*.14);
         contentMotion=el?.animate([{translate:start+'px 0'},{translate:'0px 0'}],{duration:280,easing:'cubic-bezier(.2,.78,.24,1)'});
       }
-      else if (openMenu === 'style') renderStyleOnlyPage(stage);
+
 
 
       // 3) Detached Bottom Floating Dock
@@ -5747,8 +5850,31 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 
     /* --- MODULE 2: API (185319.png Form Architecture + 185300.png Profile Library Cards) --- */
-    function renderApiPage(stage, x, sub) {
-      const st = readLiveApiState(x);
+    function renderApiPage(stage,x,sub) {
+      const st=readLiveApiState(x);
+      const selector=sub?'.api-lib-list':'.api-scroll';
+      const previous=stage.querySelector(selector);
+      const y=previous?.scrollTop||0, stageY=previous?stage.scrollTop:0;
+      const draft=stage.querySelector('#isl-new-cm-name')?.value;
+      const scope=JSON.stringify([st.source,st.fmt,st.vertexAuthMode,st.activeProfile?.selectVal,st.activeSec?.id]);
+      const pending=previous?.dataset.scope===scope?previous.querySelector('#isl-api-key-inp,#isl-vtx-sa-inp')?.value:null;
+      const editors=previous?.querySelectorAll('.api-profile-editor')||[];
+      renderApiContent(stage,st,sub);
+      const scroller=stage.querySelector(selector);
+      for(const editor of editors){
+        const card=scroller.querySelector('[data-cm-edit="'+CSS.escape(editor.dataset.key)+'"]')?.closest('.api-prof-card');
+        if(!card) continue;
+        card.querySelector('.api-prof-strip').hidden=card.querySelector('.api-prof-cta').hidden=true;
+        card.append(editor);
+      }
+      scroller.dataset.scope=scope;
+      if(sub && draft) stage.querySelector('#isl-new-cm-name').value=draft;
+      const keyInput=scroller.querySelector('#isl-api-key-inp,#isl-vtx-sa-inp');
+      if(keyInput && pending) keyInput.value=pending;
+      scroller.scrollTop=y;
+      stage.scrollTop=stageY;
+    }
+    function renderApiContent(stage,st,sub) {
 
       if (sub === 1) {
         stage.innerHTML = `
@@ -5759,7 +5885,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
             <div class="api-lib-list">
               ${st.profiles.map((p) => {
-                const isCur = st.activeProfile?.id === p.id;
+                const isCur = st.activeProfile===p;
                 const endpoint = [p.model, p.url].filter(Boolean).join(' · ') || '未指定模型/端点';
                 return `
                   <div class="api-prof-card">
@@ -5770,14 +5896,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                       </div>
                       <div class="api-prof-acts">
                         ${isCur ? '<span class="entry-badge mint">当前</span>' : ''}
-                        <button type="button" class="api-prof-del" data-cm-del="${escHtml(p.id)}" title="删除此配置">${gpIcon('bin')}</button>
+                        <button type="button" class="api-prof-del" data-cm-del="${escHtml(p.selectVal)}" ${p.raw?'':'hidden'} title="删除此配置">${gpIcon('bin')}</button>
                       </div>
                     </div>
                     <div class="api-prof-strip">
                       <span title="${escHtml(endpoint)}">${escHtml(endpoint)}</span>
-                      <button type="button" class="api-prof-over" data-cm-over="${escHtml(p.id)}" title="用当前连接覆盖保存">${gpIcon('edit')}</button>
+                      <button type="button" class="api-prof-over" data-cm-edit="${escHtml(p.selectVal)}" ${p.raw?'':'hidden'} title="编辑此配置" aria-label="编辑此配置">${gpIcon('edit')}</button>
                     </div>
-                    <button type="button" class="api-prof-cta ${isCur ? 'cur' : ''}" data-fm-act="pick-cm" data-fm-val="${escHtml(p.id)}">${isCur ? '当前已启用' : '切换到此配置'}</button>
+                    <button type="button" class="api-prof-cta ${isCur ? 'cur' : ''}" data-fm-act="pick-cm" data-fm-val="${escHtml(p.selectVal)}">${isCur ? '当前已启用' : '切换到此配置'}</button>
                   </div>
                 `;
               }).join('') || '<div class="gp-empty">暂无已保存连接配置文件</div>'}
@@ -5855,8 +5981,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           </div>
 
           <div class="api-field">
-            <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${st.url ? '反向代理已启用 · 点击展开' : (islUI.proxyOpen ? '收起反向代理设置' : '＋ 配置反向代理 (可选)')}</button>
-            ${islUI.proxyOpen || st.url ? `
+            <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${islUI.proxyOpen ? '收起反向代理设置' : (st.url ? '反向代理已启用 · 点击展开' : '＋ 配置反向代理 (可选)')}</button>
+            ${islUI.proxyOpen ? `
               <div class="api-subbox">
                 <div class="api-row-pair">
                   <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="可选反代 URL (留空直连)" />
@@ -5928,8 +6054,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           </div>
           ${st.spec.urlMode === 'reverse_proxy' ? `
             <div class="api-field">
-              <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${st.url ? '反向代理已启用 · 点击展开' : (islUI.proxyOpen ? '收起反向代理设置' : '＋ 配置反向代理 (可选)')}</button>
-              ${islUI.proxyOpen || st.url ? `
+              <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${islUI.proxyOpen ? '收起反向代理设置' : (st.url ? '反向代理已启用 · 点击展开' : '＋ 配置反向代理 (可选)')}</button>
+              ${islUI.proxyOpen ? `
                 <div class="api-subbox">
                   <div class="api-row-pair">
                     <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="反代 URL (留空官方直连)" />
@@ -6242,7 +6368,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const sections=worldSections(x,allBooks,prof,globalActives);
       const curBook=allBooks.includes(islUI.activeBookName)?islUI.activeBookName:sections[0]?.[1][0] || '';
 
-      if (!sub && islUI.failedBook!==curBook && curBook && islUI.loadedBookName !== curBook && !islUI.loadingBook) {
+      if (!sub && islUI.failedBook!==curBook && curBook && (islUI.loadedBookName !== curBook || !islUI.loadedBookData) && islUI.loadingBook!==curBook) {
         ensureWorldBookLoaded(curBook).then(() => openMenu === 'world' && schedulePanel());
       }
 
@@ -6279,6 +6405,84 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       renderWorldEntries(stage,x,curBook,sections);
     }
+
+    // Use the current preset manager, never the global/character array for the preset tab.
+    let presetRegexDraft=null, savingPresetRegex=false;
+    function readPresetRegex(x) {
+      const api=native('main_api')?.value || x.c.mainApi || 'openai';
+      const pm=x.c.getPresetManager?.(api) || x.c.getPresetManager?.();
+      const name=pm?.getSelectedPresetName?.() || (api==='openai'?activePresetLabel():'');
+      let scripts;
+      try {
+        scripts=pm?.readPresetExtensionField?.({name,path:'regex_scripts'})
+          ?? pm?.getPresetList?.()?.settings?.extensions?.regex_scripts
+          ?? (api==='openai'?x.c.chatCompletionSettings?.extensions?.regex_scripts:null)
+          ?? pm?.getCompletionPresetByName?.(name)?.extensions?.regex_scripts;
+      } catch (_) { scripts=[]; }
+      return {pm,name,key:JSON.stringify([api,name]),list:Array.isArray(scripts)?scripts:[],
+        writable:!!name && typeof pm?.writePresetExtensionField==='function'};
+    }
+
+    async function handlePresetRegex(button) {
+      if(savingPresetRegex) return;
+      const state=readPresetRegex(current());
+      if(state.key!==button.closest('#isl-stage')?.querySelector('[data-regex-key]')?.dataset.regexKey){
+        presetRegexDraft=null;islUI.editingRegexId='';refreshPanel();
+        return showError('预设已切换，请重新选择脚本');
+      }
+      const attrs=button.dataset;
+      const id=attrs.rxEdit ?? attrs.rxTog ?? attrs.rxDel ?? attrs.rxSave ?? attrs.rxMd;
+      const rows=state.list.slice();
+      const i=rows.findIndex((r,n)=>String(r?.id||n)===id);
+      if(attrs.rxEdit!==undefined){
+        presetRegexDraft=null;
+        islUI.editingRegexId=islUI.editingRegexId===id?'':id;
+        return refreshPanel();
+      }
+      if(!state.writable) return showError('当前预设只支持查看');
+      if(attrs.act==='add-regex'){
+        const draft={id:'rx_'+Date.now().toString(36),scriptName:'新正则规则',findRegex:'',replaceString:'',disabled:false,markdownOnly:true,placement:[2],trimStrings:[]};
+        presetRegexDraft={key:state.key,draft};
+        islUI.editingRegexId=draft.id;
+        return refreshPanel();
+      }
+      if(attrs.rxMd!==undefined) {
+        const on=button.getAttribute('aria-pressed')!=='true';
+        button.setAttribute('aria-pressed',String(on));
+        button.classList.toggle('mint',on);
+        button.textContent=on?'✓ 仅格式显示':'持久改写消息';
+        return;
+      }
+      const draft=presetRegexDraft?.key===state.key && presetRegexDraft.draft.id===id?presetRegexDraft.draft:null;
+      if(i<0 && !draft) return refreshPanel();
+      if(attrs.rxTog!==undefined){
+        if(draft){
+          draft.disabled=!draft.disabled;
+          button.classList.toggle('on',!draft.disabled);
+          return;
+        }
+        rows[i]={...rows[i],disabled:!rows[i].disabled};
+      } else if(attrs.rxDel!==undefined){
+        if(draft) {presetRegexDraft=null;islUI.editingRegexId='';return refreshPanel();}
+        if(!w.confirm('删除这条预设正则？')) return;
+        rows.splice(i,1);
+      } else if(attrs.rxSave!==undefined){
+        const box=button.closest('.entry-editor');
+        const patch={...(draft||rows[i]),scriptName:box.querySelector('[data-rx-name]').value.trim()||'正则脚本',
+          findRegex:box.querySelector('[data-rx-find]').value,replaceString:box.querySelector('[data-rx-rep]').value,
+          markdownOnly:box.querySelector('[data-rx-md]').getAttribute('aria-pressed')==='true'};
+        if(draft) rows.unshift(patch);else rows[i]=patch;
+      } else return;
+      savingPresetRegex=true;
+      try{
+        await state.pm.writePresetExtensionField({name:state.name,path:'regex_scripts',value:rows});
+        if(openMenu==='regex' && islUI.regexScope==='preset' && readPresetRegex(current()).key===state.key){
+          presetRegexDraft=null;islUI.editingRegexId='';refreshPanel();
+        }
+      } catch(err){showError(err.message||'预设正则保存失败');}
+      finally {savingPresetRegex=false;}
+    }
+
 
     /* --- MODULE 6: 正则 · 快回 --- */
     function renderRegexQrPage(stage, x, sub) {
@@ -6320,21 +6524,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       const globalList = Array.isArray(x.c?.extensionSettings?.regex) ? x.c.extensionSettings.regex : [];
       const scopedList = Array.isArray(x.subject?.data?.extensions?.regex_scripts) ? x.subject.data.extensions.regex_scripts : [];
-      const isScoped = islUI.regexScope === 'scoped';
-      const list = isScoped ? scopedList : globalList;
+      const preset=readPresetRegex(x),isPreset=islUI.regexScope==='preset',isScoped=islUI.regexScope==='scoped';
+      const draft=presetRegexDraft?.key===preset.key?presetRegexDraft.draft:null;
+      const list=isPreset?(draft?[draft,...preset.list]:preset.list):isScoped?scopedList:globalList;
 
       stage.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between">
-          <div class="isl-seg">
-            <button type="button" class="${!isScoped ? 'active' : ''}" data-rx-scope="global">全局 (${globalList.length})</button>
+          <div class="isl-seg" data-regex-key="${escHtml(preset.key)}">
+            <button type="button" class="${!isScoped && !isPreset ? 'active' : ''}" data-rx-scope="global">全局 (${globalList.length})</button>
             <button type="button" class="${isScoped ? 'active' : ''}" data-rx-scope="scoped">角色 (${scopedList.length})</button>
+            <button type="button" class="${isPreset?'active':''}" data-rx-scope="preset">预设 (${preset.list.length})</button>
           </div>
-          <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="add-regex">＋ 新建</button>
+          <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="add-regex" ${isPreset&&!preset.writable?'disabled':''}>＋ 新建</button>
         </div>
 
         <div class="isl-scroll" style="max-height:${islUI.editingRegexId ? '360px' : '295px'};gap:1px">
           ${list.map((rx, idx) => {
-            const id = String(rx?.id || idx);
+            const id = String(rx?.id || (isPreset && draft ? idx-1 : idx));
             const on = !rx?.disabled;
             const isEd = islUI.editingRegexId === id;
             return `
@@ -6350,7 +6556,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                     <input class="isl-input" style="height:31px;font-family:monospace" type="text" value="${escHtml(rx?.findRegex || '')}" placeholder="/查找正则/g" data-rx-find="${escHtml(id)}" />
                     <textarea class="isl-textarea" style="min-height:76px;font-family:monospace" placeholder="替换为..." data-rx-rep="${escHtml(id)}">${escHtml(rx?.replaceString || '')}</textarea>
                     <div style="display:flex;justify-content:space-between;align-items:center">
-                      <button type="button" class="entry-badge ${rx?.markdownOnly ? 'mint' : ''}" data-rx-md="${escHtml(id)}">${rx?.markdownOnly ? '✓ 仅格式显示' : '持久改写消息'}</button>
+                      <button type="button" class="entry-badge ${rx?.markdownOnly ? 'mint' : ''}" aria-pressed="${!!rx?.markdownOnly}" data-rx-md="${escHtml(id)}">${rx?.markdownOnly ? '✓ 仅格式显示' : '持久改写消息'}</button>
                       <div style="display:flex;gap:5px">
                         <button type="button" class="isl-pill-btn danger" style="height:26px" data-rx-del="${escHtml(id)}">删除</button>
                         <button type="button" class="isl-pill-btn primary" style="height:26px" data-rx-save="${escHtml(id)}">保存</button>
@@ -6430,68 +6636,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     /* --- MODULE 8: 外观主题 --- */
     function renderStyleOnlyPage(stage) {
-      const isDeep = Boolean(islUI.deep.style);
-      stage.innerHTML = `
-        <div class="isl-well tight">
-          <div class="isl-row">
-            <span class="isl-row-lbl">主题配色</span>
-            <div class="isl-seg">
-              <button type="button" class="${cfg.mode === 'day' ? 'active' : ''}" data-set-mode="day">浅色</button>
-              <button type="button" class="${cfg.mode === 'night' ? 'active' : ''}" data-set-mode="night">深色</button>
-              <button type="button" class="${cfg.mode === 'auto' ? 'active' : ''}" data-set-mode="auto">自动</button>
-            </div>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">正文字号</span>
-            <div style="display:flex;align-items:center;gap:6px">
-              <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-font-delta="-0.5">−</button>
-              <span style="min-width:40px;text-align:center;font-weight:630;font-variant-numeric:tabular-nums">${cfg.chatSize}px</span>
-              <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-font-delta="0.5">＋</button>
-            </div>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">对话引号</span>
-            <div class="isl-seg">
-              ${[['pill', '胶囊'], ['threads', '虚线'], ['pure', '纯净'], ['outline', '描边']].map(([v, l]) => `<button type="button" class="${cfg.qtPreset === v ? 'active' : ''}" data-set-qt="${v}">${l}</button>`).join('')}
-            </div>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">质感与背景</span>
-            <div style="display:flex;gap:5px">
-              <button type="button" class="entry-badge ${cfg.material === 'glass' ? 'mint' : ''}" style="padding:4px 9px" data-act="tog-glass">${cfg.material === 'glass' ? '✓ 毛玻璃' : '纯色卡'}</button>
-              <button type="button" class="entry-badge ${cfg.wallpaper === 'tt' ? 'blue' : ''}" style="padding:4px 9px" data-act="tog-wall">${cfg.wallpaper === 'tt' ? '✓ 酒馆壁纸' : '纯净底色'}</button>
-            </div>
-          </div>
-        </div>
-
-        ${isDeep ? `
-          <div class="isl-well tight">
-            <div class="isl-row">
-              <span class="isl-row-lbl">正文行距</span>
-              <div style="display:flex;align-items:center;gap:6px">
-                <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-lh-delta="-0.04">−</button>
-                <span style="min-width:40px;text-align:center;font-weight:630">${cfg.chatLh}</span>
-                <button type="button" class="isl-pill-btn white" style="width:28px;height:26px;padding:0" data-lh-delta="0.04">＋</button>
-              </div>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">头像角标</span>
-              <div class="isl-seg">
-                ${[['threads', '＋号'], ['ins', '彩环'], ['circle', '纯圆'], ['square', '方角']].map(([v, l]) => `<button type="button" class="${cfg.avatarStyle === v ? 'active' : ''}" data-set-av="${v}">${l}</button>`).join('')}
-              </div>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">省电模式</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${cfg.lowPower}" data-act="tog-lowpower"></button>
-            </div>
-          </div>
-        ` : ''}
-
-        <div style="display:flex;gap:7px">
-          <button type="button" class="isl-pill-btn" style="flex:1" data-act="tog-style-deep">${isDeep ? '收起排版细项' : '行距 · 头像 · 省电'}</button>
-          <button type="button" class="isl-pill-btn white" data-act="open-appearance">完整调色盘</button>
-        </div>
-      `;
+      const entering=appearancePanel.parentElement!==stage;
+      if(entering){
+        stage.replaceChildren(appearancePanel);
+        appearancePanel.hidden=false;
+        stage.scrollTop=0;
+      }
+      syncSheetUI();
+      if(entering) appearancePanel.scrollTop=offsets[activeTab]||0;
     }
 
 
@@ -6566,7 +6718,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function pushIslandToast(tone, rawText, duration = 3000) {
       if (!cfg.header || d.hidden) return;
       const cleaned = String(rawText || '').replace(/\s+/g, ' ').trim();
-      if(openMenu && ['persona','char','preset'].includes(openMenu)) {
+      if(openMenu && ['persona','char','preset','api','regex'].includes(openMenu)) {
         $('#isl-feedback')?.remove();
         const notice=d.createElement('div');
         notice.id='isl-feedback';
@@ -6653,10 +6805,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.dataset.gridMotion = quiet() ? 'quiet' : 'normal';
       host.toggleAttribute('quiet', quiet());
 
-      island.hidden = !cfg.header;
+      island.hidden = !cfg.header && openMenu!=='style';
 
 
-      if (!cfg.header) setOpenMenu('');
+      if (!cfg.header && openMenu!=='style') setOpenMenu('');
 
       const recTile = $('#pod-records');
       if (recTile) recTile.hidden = !cfg.archive;
@@ -7014,7 +7166,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function openSheet() {
-      openSidebar('appearance');
+      if(dead) return;
+      closeNative();
+      setOpenMenu('style');
     }
     function openBook(profile) {
       openSidebar(profile ? 'profile' : 'history');
@@ -7117,7 +7271,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (switchingPanel && !holder?.querySelector('.drawer-content.openDrawer')) return;
       side = cfg.header && !live && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
       root.toggleAttribute('data-grid-side', !!side);
-      island.hidden = !cfg.header || !!side;
+      island.hidden = (!cfg.header && openMenu!=='style') || !!side;
 
 
       if (preset?.matches('.openDrawer')) {
@@ -7359,37 +7513,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
 
         // Connection Manager Profile Directory actions
-        const cmMore = t.closest('[data-cm-more]');
-        if (cmMore) {
-          islUI.profileMenuId = islUI.profileMenuId === cmMore.dataset.cmMore ? '' : cmMore.dataset.cmMore;
-          refreshPanel();
-          return;
-        }
-        const cmOver = t.closest('[data-cm-over]');
-        if (cmOver) {
-          const x = current(), st = readLiveApiState(x);
-          const hit = st.profiles.find((p) => p.id === cmOver.dataset.cmOver);
-          if (hit) {
-            st.cm.selectedProfile = hit.id;
-            await saveOrCreateConnectionProfile(false, hit.name);
-          }
-          islUI.profileMenuId = '';
-          return;
-        }
-        const cmDel = t.closest('[data-cm-del]');
-        if (cmDel) {
-          const x = current(), cm = x.c?.extensionSettings?.connectionManager;
-          const id = cmDel.dataset.cmDel;
-          if (cm) {
-            if (Array.isArray(cm.profiles)) cm.profiles = cm.profiles.filter((p) => p?.id !== id);
-            if (Array.isArray(cm.modelTargets)) cm.modelTargets = cm.modelTargets.filter((p) => p?.id !== id);
-            if (cm.selectedProfile === id) cm.selectedProfile = null;
-            x.c?.saveSettingsDebounced?.();
-          }
-          islUI.profileMenuId = '';
-          refreshPanel();
-          return;
-        }
+        const cmEdit=t.closest('[data-cm-edit]');
+        if(cmEdit) return editSavedProfile(cmEdit);
+        const cmDel=t.closest('[data-cm-del]');
+        if(cmDel) return deleteSavedProfile(cmDel.dataset.cmDel);
 
 
         // Character & Library actions
@@ -7451,7 +7578,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         // Regex & QR actions
         const rxScope = t.closest('[data-rx-scope]');
-        if (rxScope) { islUI.regexScope = rxScope.dataset.rxScope; islUI.editingRegexId = ''; refreshPanel(); return; }
+        if (rxScope) { presetRegexDraft=null; islUI.regexScope = rxScope.dataset.rxScope; islUI.editingRegexId = ''; refreshPanel(); return; }
+        const presetAction=t.closest('[data-rx-tog],[data-rx-del],[data-rx-edit],[data-rx-save],[data-rx-md],[data-act=add-regex]');
+        if(islUI.regexScope==='preset' && presetAction) return handlePresetRegex(presetAction);
         const getRegexArr = (x) => {
           if (islUI.regexScope === 'scoped') {
             if (!x.subject) return null;
@@ -7549,7 +7678,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (!actEl) return;
         const act = actEl.dataset.act;
 
-        if (act === 'close-fm') { islUI.floatMenu = ''; refreshPanel(); }
+        if (act === 'close-fm') { islUI.floatMenu = ''; renderFloatMenu(current());measureAndSyncIslandHeight(); }
         else if (act === 'tog-deep' && openMenu) { islUI.deep[openMenu] = !islUI.deep[openMenu]; refreshPanel(); }
         else if (act === 'tog-style-deep') { islUI.deep.style = !islUI.deep.style; refreshPanel(); }
 
@@ -7557,12 +7686,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         else if (act === 'tog-extra-params') { islUI.extraParamsOpen = !islUI.extraParamsOpen; refreshPanel(); }
         else if (act === 'tog-auto-connect') {
           const x = current(), pu = x.c?.powerUserSettings;
-          if (pu) {
-            pu.auto_connect = !pu.auto_connect;
-            if (native('auto_connect')) triggerJqChange(native('auto_connect'), pu.auto_connect);
-            x.c?.saveSettingsDebounced?.();
-          }
-          refreshPanel();
+          const toggle=native('auto_connect'), enabled=!readLiveApiState(x).autoConnect;
+          if(toggle?.disabled) return;
+          if(toggle && toggle.checked!==enabled) toggle.click();
+          if(pu) pu.auto_connect=toggle?toggle.checked:enabled;
+          x.c?.saveSettingsDebounced?.();
+          actEl.querySelector('[role=switch]')?.setAttribute('aria-checked',String(readLiveApiState(x).autoConnect));
         }
         else if (act === 'apply-custom-model') {
           const val = $('#isl-fm-model-inp')?.value?.trim() || '';
@@ -7744,7 +7873,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const el = $('#' + id);
           if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
         };
-        if (t.id === 'isl-fm-q') keepFocusRender('floatQuery', 'isl-fm-q');
+        if(t.id==='isl-fm-q' && openMenu==='api'){
+          const pos=t.selectionStart;
+          islUI.floatQuery=t.value;
+          renderFloatMenu(current());
+          const search=$('#isl-fm-q');
+          search?.focus({preventScroll:true});
+          search?.setSelectionRange(pos,pos);
+        } else if(t.id==='isl-fm-q') keepFocusRender('floatQuery','isl-fm-q');
 
         else if (t.id === 'isl-char-q') keepFocusRender('charQuery', 'isl-char-q');
         else if (t.id === 'isl-p-query') keepFocusRender('personaQuery', 'isl-p-query');
@@ -8666,6 +8802,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     shadow.querySelectorAll('.tab').forEach((btn) =>
       btn.addEventListener('click', () => {
+        if(openMenu==='style'){
+          offsets[activeTab]=appearancePanel.scrollTop;
+          selectPane(btn.dataset.tab);
+          appearancePanel.scrollTop=offsets[activeTab]||0;
+          return;
+        }
         rememberPage();
         selectPane(btn.dataset.tab);
         restorePage();
