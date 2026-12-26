@@ -411,7 +411,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .face[data-av="square"] .face-clip{border-radius:8px}
 /* One shell, four sizes. Keep list gestures native and reserve the header for swipes. */
 /* =========================================================
-   Grid Minimal 3.8 · Complete Native-Free Dynamic Island Overhaul
+  Grid Minimal 3.8.2 · Dynamic Island
    - Modeled strictly after bc394549.jpg:
      1) Single Unified 28px Rounded Card + Crisp Hairline Header Strip
      2) Detached Bottom Floating Capsule Dock with Circular Orbs & 2x3 Pager
@@ -1773,6 +1773,55 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   transition:none!important;
   animation:none!important;
 }
+#isl-ear{
+  width:calc(100% - 32px);height:29px;padding:0 13px;flex:none;
+  display:flex;align-items:center;gap:6px;pointer-events:auto;
+  color:var(--isl-sub);background:var(--isl-well);border-radius:17px 17px 0 0;
+  font-size:12px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;
+}
+#isl-ear svg{width:14px;height:14px;flex:none}
+#isl-ear-chat,#isl-ear-api{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#isl-ear-chat{flex:1}
+#isl-ear-api{max-width:38%}
+#isl-ear-dot{height:7px;width:7px;border-radius:50%;background:var(--isl-muted);flex:none}
+#isl-ear-dot[data-connected]{background:#14b56c}
+#isl-ear-time{flex:none}
+#isl-card{max-height:calc(min(90dvh,760px) - 101px)}
+#isl-head{flex:none;gap:6px}
+#isl-head-orb{padding:0}
+#isl-head-orb:disabled{opacity:1;cursor:default}
+#isl-head-orb[aria-pressed=true]{color:var(--isl-bg);background:var(--isl-ink)}
+#isl-stage{overflow:auto;overscroll-behavior:contain}
+#island[data-live],#island[data-live] #isl-card{transition:none}
+#island[data-live] #isl-card{max-height:calc(min(90dvh,760px,var(--isl-visible-height,100dvh) - 18px) - 101px)}
+#isl-wall{width:100%;height:34px;flex:none;background:var(--isl-well);color:var(--isl-ink)}
+#isl-wall[aria-pressed=true]{color:var(--isl-bg);background:var(--isl-ink)}
+#isl-ear{background:color-mix(in srgb,var(--isl-well) 92%,var(--isl-ink));border:1px solid var(--isl-edge);border-bottom:none}
+:host([light]) #isl-ear{background:#eaeaf0;color:#656573}
+#island[data-live] #isl-stage{overflow:hidden;animation:none;padding:9px 12px 13px;gap:7px}
+#isl-live-slot{width:100%;height:min(64dvh,560px);min-height:0;flex:1 1 auto;color:var(--isl-sub);text-align:center}
+#isl-live-slot[data-short]{height:min(49dvh,402px)}
+.isl-live-tools{display:flex;gap:9px;align-items:center;flex:none}
+#isl-live-q{min-width:0;flex:1;height:34px;font-size:13px}
+#isl-bind{height:34px;background:var(--isl-well);color:var(--isl-ink)}
+#isl-bind[aria-pressed=true]{background:var(--isl-ink);color:var(--isl-bg)}
+@media(max-width:390px){
+ #isl-head{padding-inline:9px;gap:5px}
+ .isl-head-title{gap:6px}
+ #isl-title-txt{font-size:14px}
+ #isl-subtabs button{padding-inline:7px}
+ #isl-title-meta{display:none}
+}
+@media(max-width:355px){
+ #isl-head-orb:disabled{display:none}
+ #isl-subtabs button{padding-inline:5px}
+ #isl-ear{padding-inline:9px;gap:4px;font-size:11px}
+}
+
+#island[data-editing] #isl-live-slot{height:min(69dvh,574px)}
+#island[data-live=left-nav-panel] #isl-stage{padding:12px 13px 13px}
+@media(min-width:382px){#island[data-open=preset] #isl-title-meta:not([hidden]){display:block;font-size:10px;max-width:64px;padding-inline:5px}}
+@media(min-width:370px){#island[data-open=api] #isl-title-meta:not([hidden]){display:block;max-width:76px}}
 </style>
 
 <div id="dismiss-layer" hidden></div>
@@ -1793,10 +1842,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   </div>
 
   <div id="surface" inert aria-hidden="true">
+    <div id="isl-ear">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h11M2 15h14"/></svg>
+      <span id="isl-ear-chat"></span><i id="isl-ear-dot"></i><span id="isl-ear-api"></span>·<time id="isl-ear-time"></time>
+    </div>
     <div id="isl-card">
       <div id="isl-head">
         <div class="isl-head-title">
-          <span id="isl-head-orb" aria-hidden="true"></span>
+          <button type="button" id="isl-head-orb" disabled></button>
           <strong id="isl-title-txt">预设</strong>
           <span id="isl-title-meta" hidden></span>
         </div>
@@ -2523,64 +2576,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         st = readPresetState(x),
         hit = st.entries.find((e) => e.name === targetName);
       if (!hit) return;
-      if (st.oai) st.oai.bind_preset_to_connection = false;
-      const bindChk = native('bind_preset_to_connection');
-      if (bindChk) bindChk.checked = false;
 
       if (typeof st.pm?.selectPreset === 'function') {
         await st.pm.selectPreset(hit.value);
       } else if (st.sel) {
         triggerJqChange(st.sel, hit.value);
       }
-      islUI.presetScrollTop = 0;
-      islUI.editingPromptId = '';
-      islUI.quickMoreId = '';
+
       schedulePanel();
     }
 
-    function resolvePromptBucket(oai, promptMgr, createIfMissing = false) {
-      if (!oai || typeof oai !== 'object') return null;
-      if (!Array.isArray(oai.prompts)) oai.prompts = [];
-      if (!Array.isArray(oai.prompt_order)) oai.prompt_order = [];
-      const list = oai.prompt_order;
-      const findId = (id) => {
-        const hits = list.filter((b) => b && String(b.character_id) === String(id));
-        return hits.find((b) => Array.isArray(b.order) && b.order.length > 0) || hits[0] || null;
-      };
-      const pmCharId = promptMgr?.activeCharacter?.id;
-      let bucket = (pmCharId != null && findId(pmCharId)) || findId(100001) || findId(100000) || list.find((b) => Array.isArray(b?.order) && b.order.length > 0) || list[0] || null;
-      if (!bucket && createIfMissing && oai.prompts.length) {
-        bucket = {
-          character_id: pmCharId ?? 100001,
-          order: oai.prompts.filter((p) => p?.identifier).map((p) => ({ identifier: p.identifier, enabled: p.enabled !== false })),
-        };
-        oai.prompt_order.push(bucket);
-      }
-      return bucket;
-    }
-
-    const MARKER_LABELS = {
-      charDescription: '角色描述 (Marker)',
-      charPersonality: '性格特征 (Marker)',
-      scenario: '场景背景 (Marker)',
-      personaDescription: '用户人设 (Marker)',
-      worldInfoBefore: '世界书 ↑角色前 (Marker)',
-      worldInfoAfter: '世界书 ↓角色后 (Marker)',
-      dialogueExamples: '对话示例 (Marker)',
-      chatHistory: '聊天历史记录 (Marker)',
-      main: '主系统提示词 (Main)',
-      nsfw: '辅助/NSFW 提示词',
-      jailbreak: '后置指令 (Post-History)',
-      enhanceDefinitions: '增强角色定义',
-    };
-
-    const PROMPT_TRIGGERS = [
-      ['normal', '常规'],
-      ['continue', '续写'],
-      ['impersonate', '扮演'],
-      ['quiet', '静默'],
-      ['swipe', '重Roll'],
-    ];
 
     function estimateTokens(txt) {
       const s = String(txt || '').trim();
@@ -2590,147 +2595,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       return Math.max(1, Math.round(cjk * 0.65 + (s.length - cjk) * 0.28));
     }
 
-    function readMemoryPromptEntries(x) {
-      const st = readPresetState(x);
-      const pm = cachedOpenAiMod?.promptManager || x.c?.promptManager || null;
-      let oai = st.oai;
-      if ((!Array.isArray(oai?.prompts) || !oai.prompts.length) && Array.isArray(pm?.serviceSettings?.prompts) && pm.serviceSettings.prompts.length) {
-        oai = pm.serviceSettings;
-      }
-      if ((!Array.isArray(oai?.prompts) || !oai.prompts.length) && cachedOpenAiMod?.openai_settings && cachedOpenAiMod?.openai_setting_names) {
-        const idx = cachedOpenAiMod.openai_setting_names[st.active];
-        if (idx !== undefined && cachedOpenAiMod.openai_settings[idx]?.prompts?.length) {
-          oai = cachedOpenAiMod.openai_settings[idx];
-        }
-      }
-
-      const prompts = Array.isArray(oai?.prompts) ? oai.prompts : [];
-      const byId = new Map();
-      for (const p of prompts) if (p && typeof p.identifier === 'string') byId.set(p.identifier, p);
-
-      const bucket = resolvePromptBucket(oai, pm, false);
-      const orderArr = bucket?.order?.length
-        ? bucket.order
-        : prompts.filter((p) => p?.identifier).map((p) => ({ identifier: p.identifier, enabled: p.enabled !== false }));
-
-      const tokCounts = pm?.tokenHandler?.getCounts?.() || {};
-      const items = [];
-      const orderedIds = new Set();
-      let enabledCount = 0, totalChars = 0, totalTok = 0;
-
-      for (let i = 0; i < orderArr.length; i++) {
-        const ref = orderArr[i];
-        if (!ref?.identifier) continue;
-        const p = byId.get(ref.identifier);
-        if (!p) continue;
-        orderedIds.add(p.identifier);
-        const enabled = Boolean(ref.enabled);
-        const isMarker = Boolean(p.marker);
-        const content = typeof p.content === 'string' ? p.content : '';
-        const rawTok = Number(tokCounts[p.identifier]);
-        const tok = Number.isFinite(rawTok) && rawTok > 0 ? rawTok : (isMarker ? 0 : estimateTokens(content));
-        if (enabled) {
-          enabledCount++;
-          totalChars += content.length;
-          totalTok += tok;
-        }
-        const role = ['system', 'user', 'assistant'].includes(p.role) ? p.role : 'system';
-        const triggers = Array.isArray(p.injection_trigger) ? p.injection_trigger.slice() : [];
-        items.push({
-          idx: items.length,
-          identifier: p.identifier,
-          name: String(p.name || MARKER_LABELS[p.identifier] || p.identifier),
-          enabled,
-          star: Boolean(p.gridFavorite),
-          isMarker,
-          isSystem: Boolean(p.system_prompt) || Object.prototype.hasOwnProperty.call(MARKER_LABELS, p.identifier),
-          role,
-          roleShort: role === 'user' ? 'USER' : role === 'assistant' ? 'AI' : 'SYS',
-          pos: Number(p.injection_position) === 1 ? 1 : 0,
-          depth: Number.isFinite(Number(p.injection_depth)) ? Number(p.injection_depth) : 4,
-          order: Number.isFinite(Number(p.injection_order)) ? Number(p.injection_order) : 100,
-          triggers,
-          content,
-          tok,
-        });
-      }
-
-      // Detached prompts in global pool/shelf (Screenshot 3 全局库!)
-      const shelfItems = prompts.filter((p) => p?.identifier && !orderedIds.has(p.identifier));
-
-      // Prompt Groups (compatible with baibaiToolkit.presetPromptGroups!)
-      const groups = [];
-      const assigned = new Set();
-      const bb = oai?.extensions?.baibaiToolkit?.presetPromptGroups || pm?.serviceSettings?.extensions?.baibaiToolkit?.presetPromptGroups;
-      if (bb && Array.isArray(bb.groups) && bb.prompts && typeof bb.prompts === 'object') {
-        const gMap = new Map();
-        for (const g of bb.groups) {
-          if (g?.id && g?.name) gMap.set(String(g.id), { id: String(g.id), name: String(g.name), items: [] });
-        }
-        for (const it of items) {
-          const gid = String(bb.prompts[it.identifier]?.groupId ?? bb.prompts[it.identifier] ?? '');
-          if (gid && gMap.has(gid)) {
-            gMap.get(gid).items.push(it);
-            assigned.add(it.identifier);
-          }
-        }
-        for (const g of gMap.values()) groups.push(g);
-      }
-
-      return {
-        oai,
-        pm,
-        items,
-        shelfItems,
-        enabledCount,
-        totalChars,
-        totalTok,
-        groups,
-        ungrouped: items.filter((it) => !assigned.has(it.identifier)),
-      };
-    }
-
-    function ensurePromptGroupStore(mem) {
-      const oai = mem.oai;
-      if (!oai) return null;
-      const old = oai.extensions?.baibaiToolkit?.presetPromptGroups ?? mem.pm?.serviceSettings?.extensions?.baibaiToolkit?.presetPromptGroups;
-      const data = old && Array.isArray(old.groups) && old.prompts && typeof old.prompts === 'object'
-        ? { ...old, groups: old.groups.slice(), prompts: { ...old.prompts } }
-        : { groups: [], prompts: {} };
-      for (const dest of new Set([oai, current().c?.chatCompletionSettings, mem.pm?.serviceSettings])) {
-        if (!dest) continue;
-        dest.extensions ||= {};
-        dest.extensions.baibaiToolkit ||= {};
-        dest.extensions.baibaiToolkit.presetPromptGroups = data;
-      }
-      return data;
-    }
-
-    async function syncPromptMutation(changedId = '', structural = false) {
-      const x = current();
-      const mod = cachedOpenAiMod || (await primeOpenAiMod());
-      const pm = mod?.promptManager || x.c?.promptManager || null;
-      const oai = x.c?.chatCompletionSettings;
-      if (pm?.serviceSettings && oai && pm.serviceSettings !== oai) {
-        pm.serviceSettings.prompts = oai.prompts;
-        pm.serviceSettings.prompt_order = oai.prompt_order;
-      }
-      if (pm?.tokenHandler) {
-        try {
-          const counts = pm.tokenHandler.getCounts?.();
-          if (changedId && counts) counts[changedId] = null;
-          else pm.tokenHandler.resetCounts?.();
-        } catch (_) {}
-      }
-      if (pm && structural) {
-        try { pm.sanitizeServiceSettings?.(); } catch (_) {}
-      }
-      const isBaiBaiPatched = Boolean(pm?.renderPromptManagerListItems?.__baiBaiToolkitPresetVueListPatched);
-      if (pm && !isBaiBaiPatched && typeof pm.render === 'function') {
-        try { pm.render(false); } catch (_) {}
-      }
-      x.c?.saveSettingsDebounced?.();
-    }
 
     /* --- 2) Complete Source-Aware API Engine (Full Vertex AI SA/Express + Custom + All Providers!) --- */
     const API_SOURCES = [
@@ -3332,6 +3196,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         clock = cfg.lowPower ? '' : new Date().toTimeString().slice(0, 5),
         st = computeChatStats(x);
 
+      if (openMenu) updateEar(x);
       let title = name,
         detail = page ? `${page}  ·  ${clock || ''}`.replace(/\s+·\s+$/, '') : (clock || (st.floors ? st.floors + ' 楼' : '')),
         stateName = 'idle',
@@ -3408,7 +3273,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'regex', title: '正则 · 快回', icon: 'code', page: 1, tabs: ['正则', '快回'] },
       { id: 'records', title: '聊天记录', icon: 'history', page: 1, tabs: [] },
       { id: 'style', title: '外观主题', icon: 'palette', page: 1, tabs: [] },
-      { id: 'ext', title: '扩展中心', icon: 'puzzle', page: 1, tabs: ['已装', '工具', '安装'] },
+      { id: 'ext', title: '扩展中心', icon: 'puzzle', page: 1, tabs: ['设置', '工具'] },
       { id: 'sys', title: '系统与格式', icon: 'gear', page: 1, tabs: ['通用', '格式', '背景'] },
     ];
     const decks = MODULES.map((m) => m.id);
@@ -3430,20 +3295,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       proxyOpen: false,
       extraParamsOpen: false,
       profileMenuId: '',
-      // Preset
-      onlyActiveEntries: false,
-      onlyStarEntries: false,
-      shelfOpen: false,
-      entryQuery: '',
-      collapsedGroups: {},
-      editingGroupId: null,
-      editingPromptId: '',
-      tallPromptEditor: false,
-      quickMoreId: '',
-      presetScrollTop: 0,
-      presetMoreOpen: false,
-      presetRenaming: false,
-      moreSamplingOpen: false,
+
       // Char
       greetIdx: 0,
       greetCharKey: '',
@@ -3467,13 +3319,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       chatSessions: [],
       chatSessionsToken: '',
       chatQuery: '',
-      // Extensions Hub
-      openExtId: '',
-      extQuery: '',
+
     };
 
-    let watchPanel = null,
-      panelFrame = 0,
+    let panelFrame = 0,
       releaseTimer = 0;
 
     function loadCharPresetBindings() {
@@ -3946,6 +3795,646 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     /* =========================================================
        2E. Dynamic Height Sync & Island Open/Close Lifecycle
        ========================================================= */
+    // Leave live controls in their original drawers. Their owners keep all events,
+    // sortables, Vue instances and data. Only the visible rectangle belongs to Grid.
+    const extraViews = { api: 'rm_api_block', char: 'right-nav-panel', persona: 'PersonaManagement', world: 'WorldInfo' };
+    let nativeView = false, live = null;
+    function liveId(sub) {
+      if (nativeView) return extraViews[openMenu];
+      if (openMenu === 'preset') return 'left-nav-panel';
+      if (openMenu === 'ext') return sub ? 'extensionsMenu' : 'rm_extensions_block';
+      if (openMenu === 'sys') return ['user-settings-block', 'AdvancedFormatting', 'Backgrounds'][sub];
+    }
+
+    function updateEar(x = current()) {
+      if (!openMenu) return;
+      const main = native('main_api');
+      const completion = !main || main.value === 'openai';
+      const label = completion ? activePresetLabel() :
+        (x.c?.getPresetManager?.(main.value)?.getSelectedPresetName?.()?.trim() || '');
+      const oai = x.c?.chatCompletionSettings || {};
+      const source = completion ? getSourceSpec(oai.chat_completion_source || native('chat_completion_source')?.value || 'custom', oai.custom_api_format || 'openai_compat').short : main.selectedOptions[0]?.textContent?.trim();
+      const state = x.c?.onlineStatus ?? w.online_status;
+      const connected = state ? state !== 'no_connection' : !!d.querySelector('#online_status_indicator.success,.online_status_indicator.success');
+      put('isl-ear-chat', [computeChatStats(x).floors + ' 楼', label].filter(Boolean).join(' · '));
+      put('isl-ear-api', source || 'API');
+      put('isl-ear-time', new Date().toTimeString().slice(0, 5));
+      $('#isl-ear-dot').toggleAttribute('data-connected', connected);
+      const bind = native('grid-bind');
+      if (bind) {
+        bind.hidden = !completion || !x.key;
+        const bound = !!x.key && getBoundPresetForKey(x.key) === label;
+        bind.textContent = bound ? '已绑定' : '绑角色';
+        bind.setAttribute('aria-pressed', String(bound));
+      }
+    }
+
+    function positionLive() {
+      if (!live?.panel || !live.slot.isConnected) return;
+      const viewportHeight = Math.round(w.visualViewport?.height || w.innerHeight) + 'px';
+      if (island.style.getPropertyValue('--isl-visible-height') !== viewportHeight) island.style.setProperty('--isl-visible-height', viewportHeight);
+      const rect = live.slot.getBoundingClientRect();
+      for (const key of ['left', 'top', 'width', 'height']) {
+        const value = rect[key] + 'px';
+        const name = '--grid-live-' + key;
+        if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
+      }
+    }
+
+    // Decorate a native select without inventing choices or writing preset data.
+    function segmented(select, labels, signal) {
+      if (!select?.options.length || select.classList.contains('grid-segment-source')) return null;
+      const bar = d.createElement('div');
+      bar.className = 'grid-segments';
+      const sync = () => {
+        for (const b of bar.children) {
+          const option = select.options[b.dataset.index];
+          b.disabled = select.disabled || !!option?.disabled;
+          b.setAttribute('aria-pressed', String(b.dataset.index === '-1' ? !select.selectedOptions.length : !!option?.selected));
+        }
+      };
+      function add(i, text) {
+        const button = d.createElement('button');
+        button.type = 'button';
+        button.textContent = text;
+        button.dataset.index = String(i);
+        button.onclick = () => {
+          if (i === -1) select.selectedIndex = -1;
+          else if (select.multiple) select.options[i].selected = !select.options[i].selected;
+          else select.selectedIndex = i;
+          notifyControl(select);
+          sync();
+        };
+        bar.append(button);
+      }
+      if (select.multiple) add(-1, '全部');
+      Array.from(select.options).forEach((o,i) => {
+        if (!o.hidden) add(i, labels[o.value] || o.textContent.trim());
+      });
+      select.addEventListener('change', sync, { signal });
+      sync();
+      return bar;
+    }
+    function notifyControl(control) {
+      for (const type of ['input','change']) control.dispatchEvent(new w.Event(type, { bubbles:true }));
+    }
+
+    function presetTokens() {
+      const source = preset?.querySelector('.bai-bai-preset-effective-token-header') || preset?.querySelector('.completion_prompt_manager_header > div:last-child');
+      const raw = source?.textContent?.match(/[0-9][0-9, ]*/)?.[0];
+      if (!raw) return '';
+      const total = Number(raw.replace(/[, ]/g,''));
+      return total >= 10000 ? (total / 10000).toFixed(1) + 'w tok' : total + ' tok';
+    }
+
+    function installEntryView(panel, signal) {
+      const manager = native('completion_prompt_manager');
+      const picker = native('respective-presets-block');
+      const scroller = panel.querySelector('.scrollableInner');
+      const popup = native('completion_prompt_manager_popup');
+      if (!manager || !picker || !scroller) return;
+      const tools = d.createElement('div');
+      tools.className = 'grid-entry-tools';
+      tools.innerHTML = '<input type="search" id="isl-live-q" placeholder="搜索条目" aria-label="搜索条目"><button type="button" data-flag="star" aria-label="仅收藏" aria-pressed="false">★</button><button type="button" data-flag="active" aria-pressed="false">仅启用</button><button type="button" data-cmd="library">库</button><button type="button" data-cmd="group">＋组</button><button type="button" data-cmd="add">＋条目</button><button type="button" id="grid-bind"></button>';
+      picker.after(tools);
+      const search = tools.querySelector('input');
+      const bind = tools.querySelector('#grid-bind');
+      const more = panel.querySelector('#openai_api-presets > div');
+      if (more) more.append(bind);
+      bind.onclick = () => {
+        const x = current(), pr = activePresetLabel();
+        if (!x.key || !pr) return;
+        const map = loadCharPresetBindings();
+        if (map[x.key] === pr) delete map[x.key]; else map[x.key] = pr;
+        saveCharPresetBindings(map);
+        updateEar(x);
+      };
+      const listSelector = '#completion_prompt_manager_list';
+      const rowSelector = listSelector + ' li[data-pm-identifier]';
+      const editSelector = '.prompt-manager-edit-action,[data-preset-prompt-action="edit"]';
+      const toggleSelector = '.prompt-manager-toggle-action';
+      const actions = {
+        group: '.bai-bai-preset-list-head-actions :is(.fa-folder-plus,.fa-xmark)',
+        add: '.completion_prompt_manager_footer :is(.fa-plus-square,.fa-square-plus)',
+        library: '.bai-bai-preset-global-library,.completion_prompt_manager_footer',
+      };
+      let editing, pending, frame = 0, inspecting = false;
+      function stickyHeight() {
+        return scroller.clientHeight >= 430 && !more?.hasAttribute('data-actions') ? picker.offsetHeight + tools.offsetHeight : 0;
+      }
+      const toolbarSize = new w.ResizeObserver(()=>{
+        const h = stickyHeight();
+        scroller.toggleAttribute('data-grid-sticky',h > 0);
+        scroller.style.setProperty('--grid-toolbar',picker.offsetHeight+'px');
+        scroller.style.setProperty('--grid-inset',h+'px');
+        if (editing) place();
+      });
+      toolbarSize.observe(picker);toolbarSize.observe(tools);toolbarSize.observe(scroller);
+      function reveal(row) {
+        w.requestAnimationFrame(()=>{
+          if (editing?.row !== row) return;
+          place();
+          const delta = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+          if (delta < stickyHeight() || delta + row.offsetHeight > scroller.clientHeight) scroller.scrollTop += delta - stickyHeight() - 5;
+        });
+      }
+      const field = name => native('completion_prompt_manager_popup_entry_form_' + name);
+      const activeFlag = name => tools.querySelector('[data-flag="'+name+'"]').getAttribute('aria-pressed') === 'true';
+      function filter() {
+        const tokens = presetTokens();
+        $('#isl-title-meta').hidden = !tokens;
+        if (tokens) put('isl-title-meta',tokens);
+        const text = search.value.toLowerCase().trim(), active = activeFlag('active'), star = activeFlag('star');
+        const unique = new Map();
+        for (const row of manager.querySelectorAll(rowSelector)) {
+          const name = row.querySelector('.completion_prompt_manager_prompt_name');
+          const toggle = row.querySelector(toggleSelector);
+          const enabled = toggle ? !toggle.classList.contains('fa-toggle-off') : !row.classList.contains('completion_prompt_manager_prompt_disabled');
+          const favorite = !!row.querySelector('.bai-bai-preset-prompt-favorite-toggle-active,.bai-bai-preset-favorite-row-marker');
+          const id = row.dataset.pmIdentifier;
+          if (id) unique.set(id, enabled);
+          const hidden = (text && !String(name?.dataset.pmName || name?.textContent || '').toLowerCase().includes(text)) || (active && !enabled) || (star && !favorite);
+          row.toggleAttribute('data-grid-filtered', !!hidden && row !== editing?.row);
+        }
+        for (const group of manager.querySelectorAll(listSelector+' .bai-bai-preset-group')) {
+          group.toggleAttribute('data-grid-filtered', !!(text || active || star) && !!group.querySelector('li[data-pm-identifier]') && !group.querySelector('li[data-pm-identifier]:not([data-grid-filtered])'));
+        }
+        const hint = unique.size ? '搜索 (' + [...unique.values()].filter(Boolean).length + '/' + unique.size + ')' : '搜索条目';
+        if (search.placeholder !== hint) search.placeholder = hint;
+        for (const [key, selector] of Object.entries(actions)) tools.querySelector('[data-cmd="'+key+'"]').hidden = !manager.querySelector(selector);
+        tools.querySelector('[data-flag=star]').hidden = !manager.querySelector('.bai-bai-preset-prompt-favorite-toggle,.bai-bai-preset-favorite-row-marker');
+        if (editing) {
+          const folded = !editing.row.getClientRects().length || editing.row.closest('.bai-bai-preset-group-collapsed,[aria-hidden="true"]') || editing.row.hasAttribute('data-grid-folded');
+          popup.toggleAttribute('data-grid-folded',!!folded);
+          place();
+        }
+      }
+      search.oninput = filter;
+      tools.onclick = ev => {
+        const {flag,cmd} = ev.target.dataset;
+        if (flag) {
+          ev.target.setAttribute('aria-pressed', String(!activeFlag(flag)));
+          filter();
+        }
+        if (cmd) {
+          const target = manager.querySelector(actions[cmd]);
+          if (cmd === 'library') target?.scrollIntoView({block:'nearest'});
+          else target?.click();
+        }
+      };
+      function place() {
+        if (!editing || !editing.row.isConnected || popup.hasAttribute('data-grid-folded')) return;
+        const {row} = editing;
+        const r = row.getBoundingClientRect(), s = scroller.getBoundingClientRect();
+        if (!r.width) return;
+        const width = Math.max(0, Math.min(s.width - 4, r.width - 4));
+        popup.style.setProperty('--grid-edit-width',width+'px');
+        const height = popup.offsetHeight;
+        if (height && row.style.getPropertyValue('--grid-edit-height') !== height + 'px') row.style.setProperty('--grid-edit-height',height+'px');
+        const rect = row.getBoundingClientRect();
+        popup.style.setProperty('--grid-edit-left', Math.max(0,rect.left - s.left + 2)+'px');
+        popup.style.setProperty('--grid-edit-top', (rect.bottom - s.top + scroller.scrollTop - height - 5)+'px');
+      }
+      function restore() {
+        if (!editing) return;
+        const {row, anchor, controls, size} = editing;
+        editing = null;
+        size.disconnect();
+        controls.abort();
+        row.removeAttribute('data-grid-editing');
+        row.removeAttribute('data-grid-folded');
+        popup.removeAttribute('data-grid-folded');
+        row.style.removeProperty('--grid-edit-height');
+        popup.removeAttribute('data-grid-inline');
+        for (const prop of ['width','left','top']) popup.style.removeProperty('--grid-edit-'+prop);
+        if (anchor.parentNode) anchor.replaceWith(popup);
+        else d.body.append(popup);
+        island.removeAttribute('data-editing');
+        measureAndSyncIslandHeight();
+      }
+      function syncPopup() {
+        if (!popup?.classList.contains('openDrawer')) {
+          restore();
+          return;
+        }
+        const id = field('save')?.dataset.pmPrompt;
+        if (!id || !field('prompt') || native('completion_prompt_manager_popup_edit')?.style.display === 'none') { restore(); return; }
+        if (editing && editing.row.dataset.pmIdentifier === id && !pending) { place(); return; }
+        const row = pending;
+        pending = null;
+        if (!row?.isConnected || row.dataset.pmIdentifier !== id) { restore(); return; }
+        restore();
+        const anchor = d.createComment('Grid: native prompt editor');
+        const controls = new w.AbortController();
+        const size = new w.ResizeObserver(place);
+        editing = {row,anchor,controls,size};
+        popup.before(anchor);
+        popup.setAttribute('data-grid-inline','');
+        row.setAttribute('data-grid-editing','');
+        island.setAttribute('data-editing','');
+        scroller.append(popup);
+        for (const [key, labels] of Object.entries({
+          role:{system:'系统',user:'用户',assistant:'AI'},
+          injection_position:{0:'相对位置',1:'聊天深度'},
+          injection_trigger:{normal:'常规',continue:'续写',impersonate:'扮演',swipe:'滑动',regenerate:'重生成',quiet:'静默'},
+        })) {
+          const sel = field(key);
+          const bar = segmented(sel, labels, controls.signal);
+          if (!bar) continue;
+          sel.classList.add('grid-segment-source');
+          sel.parentNode.append(bar);
+          controls.signal.addEventListener('abort',()=>{bar.remove();sel.classList.remove('grid-segment-source');});
+        }
+        const inspect = row.querySelector('.prompt-manager-inspect-action,[data-preset-prompt-action="inspect"]');
+        if (inspect) {
+          const btn = d.createElement('button');
+          btn.type = 'button';
+          btn.textContent = '查看';
+          btn.className = 'grid-inspect';
+          btn.onclick = () => {
+            inspecting = true;
+            try { inspect.click(); } finally { inspecting = false; }
+            syncPopup();
+          };
+          field('save').before(btn);
+          controls.signal.addEventListener('abort',()=>btn.remove());
+        }
+        const textarea = field('prompt');
+        function grow() {
+          if (!textarea.clientWidth) return;
+          textarea.style.setProperty('--grid-body-h','auto');
+          const h = Math.max(w.innerHeight < 640 ? 86 : 106,Math.min(textarea.scrollHeight+3,Math.min(w.innerHeight * .37,290)));
+          textarea.style.setProperty('--grid-body-h',h+'px');
+        }
+        textarea.addEventListener('input',grow,{signal:controls.signal});
+        controls.signal.addEventListener('abort',()=>textarea.style.removeProperty('--grid-body-h'));
+        size.observe(popup);
+        size.observe(scroller);
+        size.observe(manager);
+        measureAndSyncIslandHeight();
+        positionLive();
+        place(); grow(); place();
+        reveal(row);
+      }
+      const popupObserver = new w.MutationObserver(syncPopup);
+      if (popup) popupObserver.observe(popup,{attributes:true,attributeFilter:['class']});
+      manager.addEventListener('click', ev => {
+        const row = ev.target.closest(rowSelector);
+        if (inspecting || !row || !popup || ev.target.closest('.bai-bai-preset-global-library')) return;
+        const name = ev.target.closest('.completion_prompt_manager_prompt_name');
+        const edit = row.querySelector(editSelector);
+        if (ev.target.closest(editSelector)) { pending = row; w.queueMicrotask(syncPopup); return; }
+        if (!name || !edit || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.target.closest('[data-preset-prompt-action]:not([data-preset-prompt-action="inspect"])')) return;
+        if (manager.querySelector('.bai-bai-preset-list-head-actions .fa-xmark')) return;
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        if (editing?.row === row) {
+          const folded = row.toggleAttribute('data-grid-folded');
+          popup.toggleAttribute('data-grid-folded',folded);
+          if (!folded) { place(); reveal(row); }
+          return;
+        }
+        pending = row;
+        edit.click();
+        syncPopup();
+      }, {capture:true,signal});
+      const listObserver = new w.MutationObserver(()=>{
+        if (frame) return;
+        frame = w.requestAnimationFrame(()=>{
+          frame = 0;
+          if (editing && !editing.row.isConnected) {
+            const id = editing.row.dataset.pmIdentifier;
+            const replacement = [...manager.querySelectorAll(rowSelector)].find(r=>r.dataset.pmIdentifier===id);
+            if (replacement) {pending = replacement;syncPopup();}
+            else restore();
+          }
+          filter();
+        });
+      });
+      listObserver.observe(manager,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
+      filter();
+      signal.addEventListener('abort',()=>{
+        w.cancelAnimationFrame(frame);
+        listObserver.disconnect();
+        toolbarSize.disconnect();
+        scroller.removeAttribute('data-grid-sticky');
+        scroller.style.removeProperty('--grid-toolbar');
+        scroller.style.removeProperty('--grid-inset');
+        popupObserver.disconnect();
+        if (editing) field('close')?.click();
+        restore();
+        tools.remove();bind.remove();
+      });
+    }
+
+
+    function installQuickSettings(panel, sub, signal) {
+      const scroller = panel.querySelector('.scrollableInner');
+      if (!scroller || !native('update_oai_preset')) return;
+      const box = d.createElement('section');
+      box.className = 'grid-preset-quick';
+      const group = () => {
+        const el = d.createElement('div');
+        el.className = 'g-well';
+        box.append(el);
+        return el;
+      };
+      const refresh = [];
+      const sync = () => { for (const fn of refresh) fn(); };
+      const makeButton = (text, fn) => {
+        const b = d.createElement('button');
+        b.type = 'button'; b.textContent = text; b.onclick = fn;
+        return b;
+      };
+      function row(parent, title) {
+        const line = d.createElement('div');
+        line.className = 'g-line';
+        const label = d.createElement('span');
+        label.textContent = title;
+        line.append(label); parent.append(line);
+        return line;
+      }
+      const enabledForSource = control => {
+        if (!control) return false;
+        const source = native('chat_completion_source')?.value || current().c?.chatCompletionSettings?.chat_completion_source;
+        const sources = control.closest('[data-source]')?.dataset.source;
+        return !sources || !source || sources.split(',').map(s=>s.trim()).includes(source);
+      };
+      function toggle(parent,id,title) {
+        const input = native(id);
+        if (!enabledForSource(input)) return;
+        const btn = makeButton('',()=>{input.click();sync();});
+        btn.className = 'g-switch';
+        btn.setAttribute('role','switch');
+        btn.setAttribute('aria-label',title);
+        refresh.push(()=>{btn.setAttribute('aria-checked',String(input.checked));btn.disabled=input.disabled;});
+        row(parent,title).append(btn);
+      }
+      function tiers(id, title, sizes) {
+        const input = native(id);
+        if (!input) return;
+        const block = group();
+        const number = d.createElement('input');
+        number.type = 'number';
+        number.inputMode = 'numeric';
+        number.setAttribute('aria-label',title);
+        row(block,title).append(number);
+        const options = d.createElement('div');
+        options.className = 'g-tiers';
+        const commit = value => {
+          if (!Number.isFinite(value) || value < 1 || input.disabled) {sync();return;}
+          const unlock = native('oai_max_context_unlocked');
+          if (id === 'openai_max_context' && input.max && value > Number(input.max) && unlock && !unlock.checked && !unlock.disabled) unlock.click();
+          input.value = String(Math.min(Number(input.max || Infinity),Math.max(Number(input.min || 1),value)));
+          notifyControl(input);
+          sync();
+          if (Number(input.value) !== value) pushIslandToast('lav','酒馆当前限制为 ' + input.value,2000);
+        };
+        number.onchange = ()=>commit(number.valueAsNumber);
+        for (const [label,value] of sizes) {
+          const btn = makeButton(label,()=>commit(value));
+          options.append(btn);
+          refresh.push(()=>{
+            btn.disabled = input.disabled || !!(input.max && value > Number(input.max) && (id !== 'openai_max_context' || !native('oai_max_context_unlocked') || native('oai_max_context_unlocked').checked));
+            btn.setAttribute('aria-pressed',String(Number(input.value)===value));
+          });
+        }
+        refresh.push(()=>{number.value = input.value;number.disabled=input.disabled;});
+        block.append(options);
+      }
+      if (sub === 1) {
+        tiers('openai_max_context','上下文长度',[['16K',16384],['32K',32768],['64K',65536],['128K',128000],['200K',200000],['1M',1000000]]);
+        tiers('openai_max_tokens','最大回复 Token',[['2K',2048],['4K',4096],['8K',8192],['16K',16384],['32K',32768]]);
+        const ranges = group();
+        for (const [id,label] of [['temp_openai','温度 (Temperature)'],['top_p_openai','核采样 (Top P)']]) {
+          const input = native(id);
+          if (!input) continue;
+          const line = row(ranges,label), val = d.createElement('strong'), slider = d.createElement('input');
+          slider.type = 'range';
+          slider.setAttribute('aria-label',label);
+          line.append(val,slider);
+          slider.oninput = ()=>{input.value=slider.value; input.dispatchEvent(new w.Event('input',{bubbles:true})); sync();};
+          slider.onchange = ()=>input.dispatchEvent(new w.Event('change',{bubbles:true}));
+          refresh.push(()=>{
+            for (const k of ['min','max','step','disabled','value']) slider[k] = input[k];
+            val.textContent = Number(input.value).toFixed(2);
+          });
+        }
+      } else {
+        const options = group();
+        const effort = native('openai_reasoning_effort');
+        if (enabledForSource(effort)) {
+          const bar = segmented(effort,{auto:'自动',min:'最低',low:'低',medium:'中',high:'高',max:'最高'},signal);
+          if (bar) row(options,'思考强度').append(bar);
+        }
+        for (const [id,label] of [['stream_toggle','流式回复'],['openai_show_thoughts','显示思考过程'],['openai_function_calling','函数调用（工具支持）'],['squash_system_messages','合并连续系统消息'],['openai_media_inlining','发送内联图片 / 媒体'],['continue_prefill','续写预填 (Continue Prefill)']]) toggle(options,id,label);
+        const prefill = native('claude_assistant_prefill') || native('assistant_prefill');
+        if (enabledForSource(prefill)) {
+          const text = d.createElement('textarea');
+          text.rows = 1;
+          text.placeholder = 'Assistant 预填';
+          text.value = prefill.value;
+          text.disabled = prefill.disabled;
+          text.oninput = ()=>{prefill.value=text.value;notifyControl(prefill);};
+          box.append(text);
+        }
+      }
+      const more = makeButton(sub===1?'Top K · 惩罚 · 种子':'更多选项',()=>{
+        const collapsed = panel.toggleAttribute('data-grid-quick');
+        more.setAttribute('aria-expanded',String(!collapsed));
+        more.textContent=collapsed?(sub===1?'Top K · 惩罚 · 种子':'更多选项'):'收起选项';
+        fit();
+        if (!collapsed) scroller.scrollTop = Math.max(0,box.offsetHeight-56);
+      });
+      more.setAttribute('aria-expanded','false');
+      const save = makeButton('保存预设',()=>native('update_oai_preset')?.click());
+      save.className='g-save';
+      const footer = d.createElement('footer');
+      footer.append(more,save);
+      box.append(footer);
+      scroller.prepend(box);
+      panel.setAttribute('data-grid-quick','');
+      function fit() {
+        if (signal.aborted || !live) return;
+        live.slot.style.height = panel.hasAttribute('data-grid-quick') ? Math.ceil(box.getBoundingClientRect().height + 8)+'px' : '';
+        measureAndSyncIslandHeight();
+        positionLive();
+      }
+      const size = new w.ResizeObserver(fit);
+      size.observe(box);
+      const original = native('ai_response_configuration');
+      original?.addEventListener('input',sync,{signal});
+      original?.addEventListener('change',sync,{signal});
+      sync();fit();
+      signal.addEventListener('abort',()=>{
+        size.disconnect();
+        panel.removeAttribute('data-grid-quick');
+        box.remove();
+      });
+    }
+
+
+    function filterLive() {
+      if (!live?.panel) return;
+      const query = ($('#isl-live-q')?.value || '').trim().toLowerCase();
+      const targets = live.id === 'rm_extensions_block'
+        ? '#extensions_settings > *, #extensions_settings2 > *'
+        : '#completion_prompt_manager_list li[data-pm-identifier]';
+      for (const el of live.panel.querySelectorAll(targets)) {
+        const name = el.querySelector('.completion_prompt_manager_prompt_name,.inline-drawer-header') || el;
+        el.toggleAttribute('data-grid-filtered', !!query && !(el.id + ' ' + name.textContent).toLowerCase().includes(query));
+      }
+    }
+
+    // Use the actual toggle when available so ST's lazy rendering and third-party
+    // click listeners run. Never close a pre-existing pinned panel or popup.
+    let forwardingToggle = false;
+    function toggleLiveDrawer(panel) {
+      const toggle = nativeToggle(panel);
+      const icon = toggle?.querySelector('.drawer-icon');
+      if (!icon || !holder?.contains(toggle)) return;
+      forwardingToggle = true;
+      try { icon.click(); } finally { forwardingToggle = false; }
+    }
+
+    function releaseLive(keepPanel = null) {
+      if (!live) return;
+      live.scope.abort();
+      live.watcher.disconnect();
+      live.resize.disconnect();
+      live.extras?.remove();
+      live.panel?.removeAttribute('data-grid-extras-folded');
+      island.style.removeProperty('--isl-visible-height');
+      if (live.panel !== keepPanel && live.opened && live.panel?.matches('.openDrawer:not(.pinnedOpen)')) {
+        toggleLiveDrawer(live.panel);
+      }
+      live.panel?.removeAttribute('data-grid-live-panel');
+      for (const item of live.panel?.querySelectorAll('[data-grid-filtered]') || []) item.removeAttribute('data-grid-filtered');
+      delete root.dataset.gridLive;
+      delete root.dataset.gridTab;
+      delete island.dataset.live;
+      for (const prop of ['left','top','width','height']) root.style.removeProperty('--grid-live-' + prop);
+      live = null;
+    }
+
+    function renderLive(stage, id, sub, deep) {
+      const panel = native(id);
+      const key = id + ':' + sub + (openMenu === 'preset' ? ':' + native('main_api')?.value : '');
+      if (live?.key !== key || live.panel !== panel) {
+        const opened = !!live?.opened && live.panel === panel;
+        releaseLive(panel);
+        island.dataset.live = id;
+        const entries = openMenu === 'preset' && sub === 0 && (!native('main_api') || native('main_api').value === 'openai');
+        const search = id === 'rm_extensions_block';
+        stage.innerHTML = (panel && search ? '<div class="isl-live-tools"><input class="isl-input pill" type="search" id="isl-live-q" placeholder="搜索扩展" aria-label="搜索扩展"></div>' : '') +
+          (panel && id === 'Backgrounds' ? '<button class="isl-pill-btn" type="button" data-act="tog-wall" id="isl-wall"></button>' : '') +
+          '<div id="isl-live-slot">' + (panel ? '' : '等待酒馆加载控件…') + '</div>';
+        const slot = $('#isl-live-slot');
+        const resize = new w.ResizeObserver(positionLive);
+        const watcher = new w.MutationObserver(() => {
+          if (!live || live.key !== key) return;
+          if (native(id) !== panel) { schedulePanel(); return; }
+          if ($('#isl-live-q')?.value) filterLive();
+        });
+        live = { id, key, panel, slot, watcher, resize, opened, scope: new w.AbortController() };
+        if (panel) {
+          root.dataset.gridLive = openMenu;
+          root.dataset.gridTab = String(sub);
+          panel.setAttribute('data-grid-live-panel', '');
+          if (openMenu === 'preset') {
+            panel.toggleAttribute('data-grid-completion', native('main_api')?.value === 'openai' && !!native('completion_prompt_manager'));
+            const cat = ['entries','generation','advanced'][sub];
+            if (panel.dataset.gridCat !== cat) panel.querySelector('.grid-categories [data-cat="' + cat + '"]')?.click();
+          }
+          if (id === 'rm_extensions_block') {
+            const extra = panel.querySelector('#extensions_status')?.closest('.extensions_block > div');
+            if (extra && panel.querySelector('#extensions_url')) {
+              const btn = d.createElement('button');
+              btn.className = 'grid-live-extras';
+              btn.type = 'button';
+              btn.textContent = 'Extras API';
+              btn.setAttribute('aria-expanded', 'false');
+              panel.setAttribute('data-grid-extras-folded', '');
+              btn.onclick = () => btn.setAttribute('aria-expanded', String(!panel.toggleAttribute('data-grid-extras-folded')));
+              extra.before(btn);
+              live.extras = btn;
+            }
+          }
+          if (entries) installEntryView(panel,live.scope.signal);
+          if (openMenu === 'preset' && sub && panel.hasAttribute('data-grid-completion')) installQuickSettings(panel,sub,live.scope.signal);
+          watcher.observe(panel.parentElement, { childList: true });
+          if (search) {
+            watcher.observe(panel, { childList: true, subtree: true, characterData: true });
+            $('#isl-live-q').oninput = filterLive;
+          }
+          resize.observe(slot);
+          resize.observe($('#isl-head'));
+          positionLive();
+          if (panel.matches('.drawer-content.closedDrawer:not(.pinnedOpen)') && !d.querySelector('.openDrawer:not(.pinnedOpen)')) {
+            toggleLiveDrawer(panel);
+            live.opened = panel.classList.contains('openDrawer');
+          }
+          updateEar();
+        } else {
+          watcher.observe(d.body, { childList: true, subtree: true });
+        }
+      }
+      const wall = $('#isl-wall');
+      if (wall) {
+        wall.setAttribute('aria-pressed', String(cfg.wallpaper === 'tt'));
+        wall.textContent = cfg.wallpaper === 'tt' ? '✓ 显示酒馆背景' : '显示酒馆背景';
+      }
+      live.slot.toggleAttribute('data-short', openMenu === 'preset' && !sub && !deep);
+      positionLive();
+    }
+
+    function initLive() {
+      const orb = $('#isl-head-orb');
+      orb.onclick = () => {
+        if (!extraViews[openMenu]) return;
+        nativeView = !nativeView;
+        islUI.floatMenu = '';
+        refreshPanel();
+      };
+      const update = () => {
+        if (!openMenu) return;
+        updateEar();
+        positionLive();
+      };
+      const changed = (e) => {
+        if (!openMenu) return;
+        if (e.target.id === 'main_api') schedulePanel();
+        if (e.target.matches?.('select')) w.requestAnimationFrame(update);
+      };
+      const { c } = current();
+      const events = c?.eventTypes || c?.event_types;
+      for (const name of ['OAI_PRESET_CHANGED_AFTER','PRESET_CHANGED','PRESET_RENAMED','ONLINE_STATUS_CHANGED','CONNECTION_PROFILE_LOADED','MAIN_API_CHANGED']) {
+        const key = events?.[name];
+        if (!key || !c?.eventSource?.on) continue;
+        const fn = () => {
+          if (openMenu === 'preset' && name === 'MAIN_API_CHANGED') schedulePanel();
+          update();
+        };
+        c.eventSource.on(key, fn);
+        unsub.push(() => c.eventSource.removeListener?.(key, fn));
+      }
+      const status = new w.MutationObserver(update);
+      for (const el of d.querySelectorAll('.online_status_indicator,#online_status_indicator,#online_status_text')) {
+        status.observe(el, { attributes: true, attributeFilter: ['class'], childList: true });
+      }
+      d.addEventListener('change', changed, true);
+      w.addEventListener('resize', positionLive);
+      w.visualViewport?.addEventListener('resize', positionLive);
+      unsub.push(() => {
+        releaseLive();
+        status.disconnect();
+        d.removeEventListener('change', changed, true);
+        w.removeEventListener('resize', positionLive);
+        w.visualViewport?.removeEventListener('resize', positionLive);
+      });
+    }
+
+
     function measureAndSyncIslandHeight() {
       if (!openMenu) {
         island.style.removeProperty('--isl-open-h');
@@ -3960,7 +4449,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (fmBottom > cardH) cardH = fmBottom;
       }
       const dockH = (dock.offsetHeight || 54) + 12;
-      const totalH = cardH + dockH;
+      const totalH = cardH + dockH + $('#isl-ear').offsetHeight;
       const maxH = Math.min(w.innerHeight * 0.9, 760);
       island.style.setProperty('--isl-open-h', Math.max(250, Math.min(Math.ceil(totalH), Math.floor(maxH))) + 'px');
     }
@@ -3975,12 +4464,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function setOpenMenu(next, forcedSub = null, dir = '') {
       if (!cfg.header || !decks.includes(next)) next = '';
-      if (openMenu === 'preset') {
-        const sc = $('#isl-preset-entries');
-        if (sc) islUI.presetScrollTop = sc.scrollTop;
+      if (next !== openMenu) {
+        releaseLive();
+        nativeView = false;
       }
       w.clearTimeout(releaseTimer);
-      watchPanel?.disconnect();
+
       w.cancelAnimationFrame(panelFrame);
       panelFrame = 0;
 
@@ -4053,15 +4542,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const sub = clamp(islUI.sub[openMenu] || 0, 0, maxSub);
       const isDeep = Boolean(islUI.deep[openMenu]);
 
+      const useNative = liveId(sub);
+      if (!useNative) releaseLive();
+      const orb = $('#isl-head-orb');
+      orb.disabled = !extraViews[openMenu];
+      orb.title = orb.disabled ? '' : (nativeView ? '返回快捷操作' : '使用酒馆控件');
+      orb.setAttribute('aria-label', orb.title || modMeta.title);
+      orb.setAttribute('aria-pressed', String(nativeView));
+      updateEar(x);
       // 1) Crisp bc394549.jpg Header Bar (Left Circle Emblem + Title + Compact Chip + Sub-Tabs + Solid Right Close)
       $('#isl-head-orb').innerHTML = symbol(modMeta.icon);
       put('isl-title-txt', modMeta.title);
       const metaEl = $('#isl-title-meta');
-      let metaText = '';
-      if (openMenu === 'preset') {
-        const mem = readMemoryPromptEntries(x);
-        metaText = mem.totalTok ? `~${fmtNum(mem.totalTok)} tok` : (mem.totalChars ? `${fmtNum(mem.totalChars)} 字` : '');
-      } else if (openMenu === 'api') {
+      let metaText = openMenu === 'preset' ? presetTokens() : '';
+      if (openMenu === 'api') {
         const apiSnap = readLiveApiState(x);
         metaText = apiSnap.spec.short;
       } else if (openMenu === 'records' && x.name) {
@@ -4073,7 +4567,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       $('#isl-fold-btn').innerHTML = symbol('close');
 
       const subBox = $('#isl-subtabs');
-      if (modMeta.tabs.length > 1) {
+      if (modMeta.tabs.length > 1 && !nativeView && !(openMenu === 'preset' && native('main_api') && native('main_api').value !== 'openai')) {
         subBox.hidden = false;
         subBox.innerHTML = modMeta.tabs
           .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}">${lbl}</button>`)
@@ -4085,7 +4579,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       const editBtn = $('#isl-edit-btn');
       const canExpand = (openMenu === 'preset' && sub === 0) || (openMenu === 'persona' && sub === 0);
-      editBtn.hidden = !canExpand;
+      editBtn.hidden = !canExpand || nativeView;
       if (canExpand) {
         editBtn.innerHTML = symbol(openMenu === 'preset' ? 'expand' : 'edit');
         editBtn.setAttribute('aria-pressed', String(isDeep));
@@ -4096,7 +4590,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       stage.className = islUI.slideDir;
       islUI.slideDir = '';
 
-      if (openMenu === 'preset') renderPresetPage(stage, x, sub, isDeep);
+      if (useNative) renderLive(stage, useNative, sub, isDeep);
       else if (openMenu === 'api') renderApiPage(stage, x, sub);
       else if (openMenu === 'char') renderCharPage(stage, x, sub);
       else if (openMenu === 'persona') renderPersonaPage(stage, x, sub, isDeep);
@@ -4104,8 +4598,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       else if (openMenu === 'regex') renderRegexQrPage(stage, x, sub);
       else if (openMenu === 'records') renderRecordsOnlyPage(stage, x);
       else if (openMenu === 'style') renderStyleOnlyPage(stage);
-      else if (openMenu === 'ext') renderExtensionsHubPage(stage, x, sub);
-      else renderSystemFormatBgPage(stage, x, sub);
+
 
       // 3) Detached Bottom Floating Dock
       renderDetachedDock();
@@ -4115,360 +4608,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       measureAndSyncIslandHeight();
     }
 
-    /* --- MODULE 1: 预设 (Complete Groups, Shelf, Triggers, Order/Depth, Sampling & Advanced!) --- */
-    function renderPresetPage(stage, x, sub, isDeep) {
-      const prState = readPresetState(x);
-      const oai = prState.oai || {};
-
-      if (sub === 1) {
-        const curCtx = Number(oai.openai_max_context ?? native('openai_max_context')?.value ?? 65536);
-        const curMax = Number(oai.openai_max_tokens ?? native('openai_max_tokens')?.value ?? 4096);
-        const curTemp = Number(oai.temp_openai ?? native('temp_openai')?.value ?? 1);
-        const curTopP = Number(oai.top_p_openai ?? native('top_p_openai')?.value ?? 1);
-        const curTopK = Number(oai.top_k_openai ?? native('top_k_openai')?.value ?? 0);
-        const curMinP = Number(oai.min_p_openai ?? native('min_p_openai')?.value ?? 0);
-        const curFreq = Number(oai.freq_pen_openai ?? native('freq_pen_openai')?.value ?? 0);
-        const curPres = Number(oai.pres_pen_openai ?? native('pres_pen_openai')?.value ?? 0);
-        const curRep = Number(oai.repetition_penalty_openai ?? native('repetition_penalty_openai')?.value ?? 1);
-        const curSeed = Number(oai.seed ?? native('seed_openai')?.value ?? -1);
-
-        const ctxTiers = [['16K', 16384], ['32K', 32768], ['64K', 65536], ['128K', 128000], ['200K', 200000], ['1M', 1000000]];
-        const maxTiers = [['2K', 2048], ['4K', 4096], ['8K', 8192], ['16K', 16384], ['32K', 32768]];
-
-        stage.innerHTML = `
-          <div class="isl-well">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="isl-row-lbl">上下文长度 (自动解锁上限)</span>
-              <input id="isl-num-ctx" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curCtx}" />
-            </div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap">
-              ${ctxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curCtx - v) < 1200 ? 'primary' : 'white'}" style="flex:1;height:27px;padding:0 5px" data-set-ctx="${v}">${l}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="isl-well">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="isl-row-lbl">最大回复 Token</span>
-              <input id="isl-num-max" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curMax}" />
-            </div>
-            <div style="display:flex;gap:5px">
-              ${maxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curMax - v) < 300 ? 'primary' : 'white'}" style="flex:1;height:27px;padding:0 5px" data-set-max="${v}">${l}</button>`).join('')}
-            </div>
-          </div>
-
-          <div class="isl-well tight">
-            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:7px 0">
-              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">温度 (Temperature)</span><strong id="isl-val-temp" style="font-size:12.5px">${curTemp.toFixed(2)}</strong></div>
-              <input id="isl-rng-temp" type="range" min="0" max="2" step="0.05" value="${curTemp}" />
-            </div>
-            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:7px 0">
-              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">核采样 (Top P)</span><strong id="isl-val-topp" style="font-size:12.5px">${curTopP.toFixed(2)}</strong></div>
-              <input id="isl-rng-topp" type="range" min="0" max="1" step="0.02" value="${curTopP}" />
-            </div>
-          </div>
-
-          ${islUI.moreSamplingOpen ? `
-            <div class="isl-well tight">
-              <div class="isl-row">
-                <span class="isl-row-lbl">Top K / Min P</span>
-                <div style="display:flex;gap:6px">
-                  <input id="isl-num-topk" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="0" max="500" value="${curTopK}" title="Top K" />
-                  <input id="isl-num-minp" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="0" max="1" step="0.01" value="${curMinP}" title="Min P" />
-                </div>
-              </div>
-              <div class="isl-row">
-                <span class="isl-row-lbl">频率 / 存在惩罚</span>
-                <div style="display:flex;gap:6px">
-                  <input id="isl-num-freq" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="-2" max="2" step="0.05" value="${curFreq}" title="频率惩罚" />
-                  <input id="isl-num-pres" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="-2" max="2" step="0.05" value="${curPres}" title="存在惩罚" />
-                </div>
-              </div>
-              <div class="isl-row">
-                <span class="isl-row-lbl">重复惩罚 / 种子 Seed</span>
-                <div style="display:flex;gap:6px">
-                  <input id="isl-num-rep" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="1" max="2" step="0.02" value="${curRep}" title="重复惩罚" />
-                  <input id="isl-num-seed" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" value="${curSeed}" title="Seed (-1随机)" />
-                </div>
-              </div>
-            </div>
-          ` : ''}
-
-          <div class="isl-footer-bar">
-            <button type="button" class="isl-pill-btn" data-act="tog-more-sampling">${islUI.moreSamplingOpen ? '收起附加采样' : 'TopK · 惩罚 · 种子'}</button>
-            <button type="button" class="isl-pill-btn primary" data-act="save-preset">保存预设</button>
-          </div>
-        `;
-        return;
-      }
-
-      if (sub === 2) {
-        // Screenshot 7 Complete Advanced Options!
-        const streamOn = oai.stream_openai !== false;
-        const thoughtsOn = Boolean(oai.show_thoughts);
-        const fnCallOn = Boolean(oai.function_calling ?? native('openai_function_calling')?.checked);
-        const squashOn = Boolean(oai.squash_system_messages);
-        const mediaOn = Boolean(oai.image_inlining ?? native('image_inlining')?.checked);
-        const contPrefillOn = Boolean(oai.continue_prefill ?? native('continue_prefill')?.checked);
-        const effort = String(oai.reasoning_effort || 'auto');
-        const prefill = String(oai.assistant_prefill || '');
-
-        stage.innerHTML = `
-          <div class="isl-well tight">
-            <div class="isl-row">
-              <span class="isl-row-lbl">思考强度</span>
-              <div class="isl-seg">
-                ${[['auto', '自动'], ['min', '最低'], ['low', '低'], ['medium', '中'], ['high', '高'], ['max', '最高']].map(([v, l]) => `<button type="button" class="${effort === v ? 'active' : ''}" data-oai-effort="${v}">${l}</button>`).join('')}
-              </div>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">流式回复</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${streamOn}" data-oai-bool="stream_openai|stream_toggle"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">显示思考过程</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${thoughtsOn}" data-oai-bool="show_thoughts|openai_show_thoughts"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">函数调用 (工具支持)</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${fnCallOn}" data-oai-bool="function_calling|openai_function_calling"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">合并连续系统消息</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${squashOn}" data-oai-bool="squash_system_messages|squash_system_messages"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">发送内联图片 / 媒体</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${mediaOn}" data-oai-bool="image_inlining|image_inlining"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">续写预填 (Continue Prefill)</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${contPrefillOn}" data-oai-bool="continue_prefill|continue_prefill"></button>
-            </div>
-          </div>
-
-          <div style="display:flex;align-items:center;gap:6px">
-            <input id="isl-oai-prefill" class="isl-input" style="flex:1" type="text" value="${escHtml(prefill)}" placeholder="Assistant 预填 (可选引导模型开头)..." />
-            <button type="button" class="isl-pill-btn primary" style="height:34px" data-act="save-preset">保存预设</button>
-          </div>
-        `;
-        return;
-      }
-
-      // Preserve unsaved draft text across role/trigger/position clicks
-      const oldTa = stage.querySelector('[data-pm-ta]');
-      const draft = oldTa && oldTa.dataset.pmTa === islUI.editingPromptId
-        ? {
-            text: oldTa.value,
-            name: stage.querySelector('[data-pm-name]')?.value,
-            depth: stage.querySelector('[data-pm-depth]')?.value,
-            order: stage.querySelector('[data-pm-order]')?.value,
-          }
-        : null;
-
-      const mem = readMemoryPromptEntries(x);
-      const boundPr = getBoundPresetForKey(x.key);
-      const isBound = Boolean(x.key && boundPr === prState.active);
-      const q = islUI.entryQuery.trim().toLowerCase();
-
-      const filterEntry = (it) => {
-        if (islUI.onlyStarEntries && !it.star) return false;
-        if (islUI.onlyActiveEntries && !it.enabled) return false;
-        if (q && !`${it.name} ${it.content}`.toLowerCase().includes(q)) return false;
-        return true;
-      };
-
-      const renderEntryRow = (it, gid = '') => {
-        const isEd = islUI.editingPromptId === it.identifier;
-        const isTray = islUI.quickMoreId === it.identifier;
-        return `
-          <div class="entry-item">
-            <div class="entry-line" data-id="${escHtml(it.identifier)}" data-group="${escHtml(gid)}">
-              <span class="drag-grip" title="长按拖动排序">≡</span>
-              <button type="button" class="chk-circle ${it.enabled ? 'on' : ''}" data-pm-tog="${escHtml(it.identifier)}" aria-label="切换">${symbol('check')}</button>
-              <button type="button" class="entry-title-btn ${it.enabled ? '' : 'off'}" data-pm-edit="${escHtml(it.identifier)}">${escHtml(it.name)}</button>
-              ${it.star ? '<span style="color:var(--isl-warn);font-size:11px">★</span>' : ''}
-              <span class="entry-badge">${it.isMarker ? '槽位' : it.roleShort}</span>
-              ${it.tok ? `<span class="entry-badge">${it.tok}</span>` : ''}
-              <button type="button" class="entry-mini-act" data-pm-tray="${escHtml(it.identifier)}" title="更多操作">${symbol('moreH')}</button>
-            </div>
-            ${isTray ? `
-              <div class="quick-tray">
-                <button type="button" class="entry-badge ${it.star ? 'amber' : ''}" data-pm-star="${escHtml(it.identifier)}">${it.star ? '★ 已收藏' : '☆ 收藏'}</button>
-                ${!it.isMarker ? `<button type="button" class="entry-badge" data-pm-dup="${escHtml(it.identifier)}">复制副本</button>` : ''}
-                ${!it.isSystem && !it.isMarker ? `<button type="button" class="entry-badge" data-pm-detach="${escHtml(it.identifier)}">移入全局库</button>` : ''}
-                ${!it.isSystem && !it.isMarker ? `<button type="button" class="entry-badge rose" data-pm-del="${escHtml(it.identifier)}">删除</button>` : ''}
-                ${mem.groups.length ? `
-                  <div style="width:100%;display:flex;gap:4px;flex-wrap:wrap;padding-top:3px;border-top:1px solid var(--isl-line)">
-                    <span style="font-size:11px;color:var(--isl-sub)">分组:</span>
-                    <button type="button" class="entry-badge ${!gid ? 'mint' : ''}" data-pm-assign="${escHtml(it.identifier)}|">未分组</button>
-                    ${mem.groups.map((g) => `<button type="button" class="entry-badge ${gid === g.id ? 'mint' : ''}" data-pm-assign="${escHtml(it.identifier)}|${escHtml(g.id)}">${escHtml(g.name)}</button>`).join('')}
-                  </div>
-                ` : ''}
-              </div>
-            ` : ''}
-            ${isEd ? `
-              <div class="entry-editor">
-                ${it.isMarker ? `<div style="font-size:12px;color:var(--isl-sub)">${escHtml(MARKER_LABELS[it.identifier] || '系统动态上下文注入槽位')}</div>` : `
-                  <div style="display:flex;gap:6px;align-items:center">
-                    <input class="isl-input" style="flex:1;height:31px" type="text" value="${escHtml(it.name)}" data-pm-name="${escHtml(it.identifier)}" placeholder="提示词名称" />
-                    <div class="isl-seg">
-                      ${[['system', '系统'], ['user', '用户'], ['assistant', 'AI']].map(([r, l]) => `<button type="button" class="${it.role === r ? 'active' : ''}" data-pm-role="${escHtml(it.identifier)}|${r}">${l}</button>`).join('')}
-                    </div>
-                  </div>
-
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap">
-                    <div class="isl-seg">
-                      <button type="button" class="${it.pos === 0 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|0">相对位置</button>
-                      <button type="button" class="${it.pos === 1 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|1">聊天 @深度</button>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:4px">
-                      ${it.pos === 1 ? `<span style="font-size:11px;color:var(--isl-sub)">深度</span><input class="isl-input" style="width:52px;height:26px;text-align:center;padding:0 4px" type="number" min="0" max="999" value="${it.depth}" data-pm-depth="${escHtml(it.identifier)}" />` : ''}
-                      <span style="font-size:11px;color:var(--isl-sub)">顺序</span>
-                      <input class="isl-input" style="width:54px;height:26px;text-align:center;padding:0 4px" type="number" min="0" max="9999" value="${it.order}" data-pm-order="${escHtml(it.identifier)}" />
-                    </div>
-                  </div>
-
-                  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
-                    <span style="font-size:11px;color:var(--isl-sub)">触发器:</span>
-                    <button type="button" class="entry-badge ${!it.triggers.length ? 'mint' : ''}" data-pm-trig="${escHtml(it.identifier)}|__all__">全部默认</button>
-                    ${PROMPT_TRIGGERS.map(([tv, tl]) => `<button type="button" class="entry-badge ${it.triggers.includes(tv) ? 'blue' : ''}" data-pm-trig="${escHtml(it.identifier)}|${tv}">${tl}</button>`).join('')}
-                  </div>
-
-                  <div style="display:flex;justify-content:space-between;align-items:center">
-                    <span style="font-size:11px;color:var(--isl-sub)">提示词内容 (${it.content.length} 字 · ~${it.tok} tok)</span>
-                    <button type="button" class="entry-badge" data-act="tog-tall-pm">${islUI.tallPromptEditor ? '收起高度' : '⤢ 放大编辑'}</button>
-                  </div>
-                  <textarea class="isl-textarea ${islUI.tallPromptEditor ? 'tall' : ''}" data-pm-ta="${escHtml(it.identifier)}" placeholder="输入提示词内容...">${escHtml(it.content)}</textarea>
-                `}
-                <div style="display:flex;justify-content:space-between;align-items:center">
-                  <div style="display:flex;gap:5px">
-                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|-1">↑ 上移</button>
-                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|1">↓ 下移</button>
-                  </div>
-                  ${!it.isMarker ? `<button type="button" class="isl-pill-btn primary" style="height:27px" data-pm-save="${escHtml(it.identifier)}">保存条目</button>` : ''}
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      };
-
-      let listBody = '';
-      if (islUI.shelfOpen) {
-        listBody = mem.shelfItems.map((p) => `
-          <div class="dir-row">
-            <span class="dir-txt"><span class="dir-name">${escHtml(p.name || p.identifier)}</span></span>
-            <button type="button" class="isl-pill-btn mint" style="height:26px" data-pm-restore="${escHtml(p.identifier)}">＋ 加入预设</button>
-          </div>
-        `).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">全局条目库暂无移出的条目</div>';
-      } else {
-        for (const g of mem.groups) {
-          const vis = g.items.filter(filterEntry);
-          if (!vis.length && (q || islUI.onlyActiveEntries || islUI.onlyStarEntries)) continue;
-          const gOn = g.items.filter((i) => i.enabled).length;
-          const allOn = g.items.length > 0 && gOn === g.items.length;
-          const collapsed = !q && Boolean(islUI.collapsedGroups[g.id]);
-          const isEditGrp = islUI.editingGroupId === g.id;
-          listBody += `
-            <div class="grp-block">
-              <div class="grp-head-row">
-                <button type="button" class="grp-mint-pill" data-tog-pgrp="${escHtml(g.id)}">
-                  ${symbol(collapsed ? 'right' : 'chev')}<span>${escHtml(g.name)} (${gOn}/${g.items.length})</span>
-                </button>
-                <div style="display:flex;align-items:center;gap:6px">
-                  <button type="button" class="entry-mini-act" data-edit-pgrp="${escHtml(g.id)}" title="重命名或解散分组">${symbol('edit')}</button>
-                  <button type="button" class="isl-sw" style="transform:scale(.86)" role="switch" aria-checked="${allOn}" data-bulk-pgrp="${escHtml(g.id)}|${gOn < g.items.length ? '1' : '0'}" title="整组开关"></button>
-                </div>
-              </div>
-              ${isEditGrp ? `
-                <div class="isl-combo-bar" style="padding:2px 4px 6px">
-                  <input id="isl-grp-name-inp" class="isl-input" style="height:29px" type="text" value="${escHtml(g.name)}" placeholder="分组名称" />
-                  <button type="button" class="isl-pill-btn primary" style="height:29px" data-save-pgrp="${escHtml(g.id)}">保存</button>
-                  <button type="button" class="isl-pill-btn danger" style="height:29px" data-del-pgrp="${escHtml(g.id)}">解散</button>
-                </div>
-              ` : ''}
-              ${collapsed ? '' : `<div class="grp-children">${vis.map((it) => renderEntryRow(it, g.id)).join('')}</div>`}
-            </div>
-          `;
-        }
-        const visUngrouped = mem.ungrouped.filter(filterEntry);
-        if (visUngrouped.length && mem.groups.length) {
-          listBody += `<div style="font-size:11px;color:var(--isl-sub);padding:6px 4px 2px">未分组条目 (${visUngrouped.length})</div>`;
-        }
-        listBody += visUngrouped.map((it) => renderEntryRow(it, '')).join('');
-      }
-
-      stage.innerHTML = `
-        <div style="display:flex;align-items:center;gap:6px">
-          <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="presets">
-            <span>${escHtml(prState.active)}${isBound ? ' · 已绑' : ''}</span>
-            ${symbol('chev')}
-          </button>
-          <button type="button" class="isl-pill-btn primary" style="height:36px;padding:0 14px" data-act="save-preset">保存</button>
-          <button type="button" class="isl-icon-btn" style="width:36px;height:36px;background:var(--isl-well)" aria-pressed="${islUI.presetMoreOpen}" data-act="tog-preset-more" title="预设管理菜单">${symbol('moreH')}</button>
-        </div>
-
-        ${islUI.presetMoreOpen ? `
-          <div class="isl-well" style="padding:9px 10px;gap:7px">
-            <div style="display:flex;gap:5px;flex-wrap:wrap">
-              ${x.key ? `<button type="button" class="isl-pill-btn ${isBound ? 'mint' : 'white'}" style="flex:1;height:29px" data-act="bind-preset-char">${isBound ? '✓ 已绑角色' : '绑角色'}</button>` : ''}
-              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="tog-rename-preset">重命名</button>
-              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="saveas-preset">另存</button>
-              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="import-preset">导入</button>
-              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="export-preset">导出</button>
-              <button type="button" class="isl-pill-btn danger" style="height:29px;padding:0 10px" data-act="delete-preset">删除</button>
-            </div>
-            ${islUI.presetRenaming ? `
-              <div class="isl-combo-bar">
-                <input id="isl-preset-rename-inp" class="isl-input" style="height:30px" type="text" value="${escHtml(prState.active)}" placeholder="输入新预设名称..." />
-                <button type="button" class="isl-pill-btn primary" style="height:30px" data-act="confirm-rename-preset">确认</button>
-              </div>
-            ` : ''}
-          </div>
-        ` : ''}
-
-        <div style="display:flex;align-items:center;gap:4.5px;flex-wrap:nowrap">
-          <input id="isl-pm-q" class="isl-input pill" style="height:28px;flex:1;min-width:72px;padding:0 10px;font-size:12px" type="search" value="${escHtml(islUI.entryQuery)}" placeholder="搜索 (${mem.enabledCount}/${mem.items.length})" />
-          <button type="button" class="entry-badge ${islUI.onlyStarEntries ? 'amber' : ''}" style="padding:4.5px 6.5px" data-act="tog-only-star" title="仅看收藏">★</button>
-          <button type="button" class="entry-badge ${islUI.onlyActiveEntries ? 'mint' : ''}" style="padding:4.5px 7px" data-act="tog-only-active">仅启用</button>
-          <button type="button" class="entry-badge ${islUI.shelfOpen ? 'blue' : ''}" style="padding:4.5px 7px" data-act="tog-shelf">库${mem.shelfItems.length ? `(${mem.shelfItems.length})` : ''}</button>
-          <button type="button" class="entry-badge" style="padding:4.5px 7px" data-act="new-pgrp">＋组</button>
-          <button type="button" class="entry-badge blue" style="padding:4.5px 7.5px" data-act="add-pm-entry">＋条目</button>
-        </div>
-
-        ${islUI.editingGroupId === '__new__' ? `
-          <div class="isl-combo-bar">
-            <input id="isl-grp-name-inp" class="isl-input" style="height:30px" type="text" placeholder="输入新分组名称 (如 思维链COT)..." />
-            <button type="button" class="isl-pill-btn primary" style="height:30px" data-save-pgrp="__new__">创建分组</button>
-            <button type="button" class="isl-pill-btn" style="height:30px" data-act="cancel-pgrp">取消</button>
-          </div>
-        ` : ''}
-
-        <div id="isl-preset-entries" class="isl-scroll" style="max-height:${isDeep ? '430px' : (islUI.editingPromptId ? '364px' : '256px')};gap:1px">
-          ${listBody || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前无匹配条目</div>'}
-        </div>
-      `;
-
-      const sc = $('#isl-preset-entries');
-      if (sc && islUI.presetScrollTop) sc.scrollTop = islUI.presetScrollTop;
-      if (sc && islUI.editingPromptId) {
-        const edBox = sc.querySelector('.entry-editor');
-        if (edBox) {
-          const over = edBox.getBoundingClientRect().bottom - sc.getBoundingClientRect().bottom;
-          if (over > 0) sc.scrollTop += over + 8;
-        }
-      }
-      if (draft && sc) {
-        const ta = sc.querySelector('[data-pm-ta]');
-        const nm = sc.querySelector('[data-pm-name]');
-        const dp = sc.querySelector('[data-pm-depth]');
-        const od = sc.querySelector('[data-pm-order]');
-        if (ta && draft.text != null) ta.value = draft.text;
-        if (nm && draft.name != null) nm.value = draft.name;
-        if (dp && draft.depth != null) dp.value = draft.depth;
-        if (od && draft.order != null) od.value = draft.order;
-      }
-    }
 
     /* --- MODULE 2: API (100% Source-Aware: Full Vertex AI SA/Express + Custom URL Preview + All Providers!) --- */
     function renderApiPage(stage, x, sub) {
@@ -5316,294 +5455,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       `;
     }
 
-    /* --- MODULE 9: 扩展中心 (100% Native-Free Rebuilt Extensions Hub Inside Island!) --- */
-    function readInstalledExtensions(x) {
-      const disabledArr = Array.isArray(x.c?.extensionSettings?.disabledExtensions)
-        ? x.c.extensionSettings.disabledExtensions
-        : [];
-      const items = [];
-      const seen = new Set();
-
-      // 1) Mock extensions in preview harness
-      if (Array.isArray(w.__gridMockExtensions)) {
-        for (const m of w.__gridMockExtensions) {
-          items.push({
-            id: m.id,
-            title: m.title,
-            sub: m.sub || '已安装扩展',
-            enabled: !disabledArr.includes(m.id) && m.enabled !== false,
-            actions: m.actions || [],
-            toggles: m.toggles || [],
-            isMock: true,
-            raw: m,
-          });
-          seen.add(m.id);
-        }
-      }
-
-      // 2) Scan real DOM #extensions_settings & #extensions_settings2 .inline-drawer panels!
-      const drawers = d.querySelectorAll('#extensions_settings .inline-drawer, #extensions_settings2 .inline-drawer');
-      drawers.forEach((dr, idx) => {
-        if (dr.closest('#' + PANEL_ID) || dr.id === PANEL_ID) return;
-        const hdr = dr.querySelector('.inline-drawer-header');
-        const title = hdr?.textContent?.replace(/\s+/g, ' ')?.trim();
-        if (!title || seen.has(title)) return;
-        seen.add(title);
-        const extId = dr.id || `dom_ext_${idx}`;
-
-        // Extract clean toggles & action buttons from inside the extension's drawer!
-        const toggles = [];
-        dr.querySelectorAll('input[type="checkbox"]').forEach((chk, ci) => {
-          const lbl = (
-            chk.closest('label')?.textContent ||
-            (chk.id && dr.querySelector(`label[for="${CSS.escape(chk.id)}"]`)?.textContent) ||
-            chk.parentElement?.textContent ||
-            ''
-          ).replace(/\s+/g, ' ').trim();
-          if (lbl && lbl.length <= 36 && toggles.length < 6) {
-            chk.dataset.gridMirrorChk = `${extId}_c${ci}`;
-            toggles.push({ key: `${extId}_c${ci}`, label: lbl, checked: chk.checked });
-          }
-        });
-
-        const actions = [];
-        dr.querySelectorAll('button, .menu_button, input[type="button"]').forEach((btn, bi) => {
-          if (btn.classList.contains('inline-drawer-toggle')) return;
-          const lbl = (btn.textContent || btn.value || btn.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
-          if (lbl && lbl.length >= 2 && lbl.length <= 20 && actions.length < 6) {
-            btn.dataset.gridMirrorBtn = `${extId}_b${bi}`;
-            actions.push({ key: `${extId}_b${bi}`, label: lbl });
-          }
-        });
-
-        items.push({
-          id: extId,
-          title,
-          sub: `${toggles.length ? toggles.length + ' 项开关' : ''}${toggles.length && actions.length ? ' · ' : ''}${actions.length ? actions.length + ' 个操作' : ''}` || '已加载扩展模块',
-          enabled: !disabledArr.includes(extId),
-          toggles,
-          actions,
-        });
-      });
-
-      return items;
-    }
-
-    function readWandExtensionTools() {
-      if (Array.isArray(w.__gridMockWandTools)) return w.__gridMockWandTools;
-      const tools = [];
-      d.querySelectorAll('#extensionsMenu > *, #extensionsMenu .list-group-item, #extensionsMenu .extension_container > *').forEach((el, idx) => {
-        if (!(el instanceof w.HTMLElement) || el.id === EXT_ITEM_ID) return;
-        const lbl = el.textContent?.replace(/\s+/g, ' ')?.trim();
-        if (!lbl || lbl.length > 28) return;
-        el.dataset.gridWandIdx = String(idx);
-        tools.push({ key: String(idx), label: lbl });
-      });
-      return tools;
-    }
-
-    function renderExtensionsHubPage(stage, x, sub) {
-      if (sub === 1) {
-        const tools = readWandExtensionTools();
-        stage.innerHTML = `
-          <div class="isl-well">
-            <span class="isl-row-lbl">扩展快捷动作 (魔法棒工具箱)</span>
-            <div style="display:flex;gap:7px;flex-wrap:wrap">
-              ${tools.map((t) => `<button type="button" class="isl-pill-btn white" style="height:32px" data-fire-wand="${escHtml(t.key)}">${escHtml(t.label)}</button>`).join('') || '<span style="font-size:12.5px;color:var(--isl-sub)">当前暂无挂载在魔法棒菜单的扩展动作</span>'}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (sub === 2) {
-        stage.innerHTML = `
-          <div class="isl-well" style="gap:9px">
-            <span class="isl-row-lbl">从 Git 仓库安装新扩展</span>
-            <input id="isl-ext-git-url" class="isl-input" type="url" placeholder="https://github.com/作者/扩展仓库名" />
-            <div style="display:flex;gap:6px">
-              <button type="button" class="isl-pill-btn primary" style="flex:1;height:34px" data-act="install-git-ext">安装扩展</button>
-              <button type="button" class="isl-pill-btn white" style="height:34px" data-act="update-all-ext">检查更新</button>
-            </div>
-          </div>
-
-          <div class="isl-well tight">
-            <div class="isl-row">
-              <span class="isl-row-lbl">TauriTavern 客户端底层设置</span>
-              <button type="button" class="isl-pill-btn white" style="height:28px" data-act="open-tauri-client">打开客户端项</button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const exts = readInstalledExtensions(x);
-      const q = islUI.extQuery.trim().toLowerCase();
-      const filtered = exts.filter((it) => !q || `${it.title} ${it.sub}`.toLowerCase().includes(q));
-
-      stage.innerHTML = `
-        <input id="isl-ext-q" class="isl-input pill" style="height:31px;font-size:12.4px" type="search" value="${escHtml(islUI.extQuery)}" placeholder="搜索已安装扩展 (${exts.length})..." />
-        <div class="isl-scroll" style="max-height:296px;gap:2px">
-          ${filtered.map((it) => {
-            const isOpen = islUI.openExtId === it.id;
-            return `
-              <div class="entry-item">
-                <div class="entry-line">
-                  <button type="button" class="chk-circle ${it.enabled ? 'on' : ''}" data-ext-tog="${escHtml(it.id)}">${symbol('check')}</button>
-                  <button type="button" class="entry-title-btn ${it.enabled ? '' : 'off'}" data-ext-open="${escHtml(it.id)}">${escHtml(it.title)}</button>
-                  <span class="entry-badge">${escHtml(it.sub)}</span>
-                </div>
-                ${isOpen && (it.toggles.length || it.actions.length) ? `
-                  <div class="entry-editor">
-                    ${it.toggles.map((tg) => `
-                      <div class="isl-row" style="min-height:31px">
-                        <span class="isl-row-lbl" style="white-space:normal">${escHtml(tg.label)}</span>
-                        <button type="button" class="isl-sw" role="switch" aria-checked="${tg.checked}" data-mirror-chk="${escHtml(tg.key)}"></button>
-                      </div>
-                    `).join('')}
-                    ${it.actions.length ? `
-                      <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:2px">
-                        ${it.actions.map((ac) => `<button type="button" class="isl-pill-btn white" style="height:28px" data-mirror-btn="${escHtml(ac.key)}">${escHtml(ac.label)}</button>`).join('')}
-                      </div>
-                    ` : ''}
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">未检索到匹配扩展</div>'}
-        </div>
-      `;
-    }
-
-    /* --- MODULE 10: 系统与格式 (100% Native-Free Rebuilt User Settings + Formatting + Backgrounds!) --- */
-    function readChatBackgrounds() {
-      if (Array.isArray(w.__gridMockBgs)) return w.__gridMockBgs;
-      const items = [];
-      d.querySelectorAll('#bg_menu_content .bg_example').forEach((el, idx) => {
-        const bgFile = el.getAttribute('bgfile') || '';
-        const title = el.querySelector('.BGSampleTitle')?.textContent?.trim() || bgFile || `背景 #${idx + 1}`;
-        const rawBg = el.style.backgroundImage || w.getComputedStyle(el).backgroundImage || '';
-        el.dataset.gridBgIdx = String(idx);
-        items.push({ key: String(idx), file: bgFile, title, cssBg: rawBg });
-      });
-      return items;
-    }
-
-    function renderSystemFormatBgPage(stage, x, sub) {
-      const pu = x.c?.powerUserSettings || {};
-
-      if (sub === 1) {
-        // Advanced Formatting (Instruct / System Prompt Override / Stop Strings / Macros)
-        const swipesOn = pu.swipes !== false;
-        const autoFixMd = pu.auto_fix_generated_markdown !== false;
-        const trimSpaces = Boolean(pu.trim_spaces);
-        const instructOn = Boolean(pu.instruct?.enabled);
-        const sysPrompt = String(pu.sysprompt?.content || '');
-        const stopStr = String(pu.custom_stopping_strings || '');
-
-        stage.innerHTML = `
-          <div class="isl-well tight">
-            <div class="isl-row">
-              <span class="isl-row-lbl">显示消息重Roll箭头 (Swipes)</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${swipesOn}" data-pu-bool="swipes"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">自动修复生成 Markdown</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${autoFixMd}" data-pu-bool="auto_fix_generated_markdown"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">清理首尾多余空白字符</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${trimSpaces}" data-pu-bool="trim_spaces"></button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">指令格式化模板 (Instruct)</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${instructOn}" data-act="tog-pu-instruct"></button>
-            </div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:5px">
-            <span class="isl-row-lbl">自定义停止字符串 (JSON 数组或逗号分隔)</span>
-            <input id="isl-pu-stops" class="isl-input" type="text" value="${escHtml(stopStr)}" placeholder='例如 ["\\n{{user}}:"]' />
-          </div>
-          ${sysPrompt ? `
-            <div style="display:flex;flex-direction:column;gap:5px">
-              <span class="isl-row-lbl">全局系统提示词覆写</span>
-              <textarea id="isl-pu-sysprompt" class="isl-textarea" style="min-height:72px">${escHtml(sysPrompt)}</textarea>
-            </div>
-          ` : ''}
-        `;
-        return;
-      }
-
-      if (sub === 2) {
-        // Chat Backgrounds Gallery
-        const bgs = readChatBackgrounds();
-        stage.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div class="isl-seg">
-              <button type="button" class="${cfg.wallpaper === 'grid' ? 'active' : ''}" data-set-wall="grid">纯净底色</button>
-              <button type="button" class="${cfg.wallpaper === 'tt' ? 'active' : ''}" data-set-wall="tt">显示背景壁纸</button>
-            </div>
-            <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="upload-chat-bg">＋ 上传图</button>
-          </div>
-          <div class="isl-scroll" style="max-height:290px">
-            <div class="char-grid-3">
-              ${bgs.map((b) => `
-                <button type="button" class="char-tile" data-pick-bg="${escHtml(b.key)}">
-                  <div class="char-tile-box" style="${b.cssBg && b.cssBg !== 'none' ? `background-image:${escHtml(b.cssBg)}` : ''}">
-                    ${!b.cssBg || b.cssBg === 'none' ? `<span>${escHtml(Array.from(b.title)[0] || '图')}</span>` : ''}
-                  </div>
-                  <span class="char-tile-name">${escHtml(b.title)}</span>
-                </button>
-              `).join('') || '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--isl-sub);font-size:12.5px">点击右上角可上传自定义聊天背景图</div>'}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // Sub-tab 0: Core User Settings (powerUserSettings)
-      const autoScroll = pu.autoscroll !== false;
-      const autoLoadChat = pu.auto_load_chat !== false;
-      const sendOnEnter = Boolean(pu.send_on_enter);
-      const timestamps = pu.timestamps_enabled !== false;
-      const mesTimer = Boolean(pu.timer_enabled);
-      const mdHotkeys = pu.enable_md_hotkeys !== false;
-
-      stage.innerHTML = `
-        <div class="isl-well tight">
-          <div class="isl-row">
-            <span class="isl-row-lbl">新消息自动滚动到底部</span>
-            <button type="button" class="isl-sw" role="switch" aria-checked="${autoScroll}" data-pu-bool="autoscroll"></button>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">启动时自动恢复上次聊天</span>
-            <button type="button" class="isl-sw" role="switch" aria-checked="${autoLoadChat}" data-pu-bool="auto_load_chat"></button>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">回车键直接发送消息</span>
-            <button type="button" class="isl-sw" role="switch" aria-checked="${sendOnEnter}" data-pu-bool="send_on_enter"></button>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">显示消息时间与楼层信息</span>
-            <button type="button" class="isl-sw" role="switch" aria-checked="${timestamps}" data-pu-bool="timestamps_enabled"></button>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">显示回复生成耗时计时器</span>
-            <button type="button" class="isl-sw" role="switch" aria-checked="${mesTimer}" data-pu-bool="timer_enabled"></button>
-          </div>
-          <div class="isl-row">
-            <span class="isl-row-lbl">输入框 Markdown 快捷键</span>
-            <button type="button" class="isl-sw" role="switch" aria-checked="${mdHotkeys}" data-pu-bool="enable_md_hotkeys"></button>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:7px">
-          <button type="button" class="isl-pill-btn white" style="flex:1" data-act="reload-window">刷新重载界面</button>
-          <button type="button" class="isl-pill-btn white" style="flex:1" data-act="open-tauri-client">TT 客户端设置</button>
-        </div>
-      `;
-    }
 
     function refreshBar(animate = false) {
       if (dead || d.hidden) return;
@@ -5642,6 +5493,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function clockTick(shouldRender = true) {
       w.clearTimeout(minuteTimer);
       if (dead || d.hidden || !cfg.header) return;
+      if (shouldRender && openMenu) updateEar();
       if (shouldRender && !openMenu && !typing && !toastInfo && !doneInfo) renderIslandState(false);
       if (!cfg.lowPower) minuteTimer = w.setTimeout(() => clockTick(true), 60020 - (Date.now() % 60000));
     }
@@ -5862,6 +5714,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function drawerState() {
+      if (live?.panel && cfg.header) return;
       const visible = !!holder?.querySelector('.drawer-content.openDrawer,.drawer-icon.openIcon');
       if (visible && libOpen) {
         closeBookImmediate();
@@ -5902,14 +5755,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     };
 
     function beforeToggle(e) {
+      if (forwardingToggle) return;
       const toggle = e.target.closest?.('.drawer-toggle');
       if (!toggle || !holder?.contains(toggle)) return;
+      if (toggle.parentElement?.parentElement !== holder) return;
       if (cfg.header) {
         const content = toggle.parentElement?.querySelector?.(':scope > .drawer-content');
         const mapped = content?.id && NATIVE_TO_ISLAND[content.id];
         if (mapped) {
+          if (content.classList.contains('openDrawer')) return;
           e.preventDefault();
           e.stopImmediatePropagation();
+          if (live?.panel === content) { setOpenMenu(''); return; }
           closeNative();
           setOpenMenu(mapped[0], mapped[1]);
           return;
@@ -5970,6 +5827,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function onEscape(e) {
       if (e.key !== 'Escape') return;
+      if (e.defaultPrevented || d.querySelector('dialog[open],.select2-container--open,#completion_prompt_manager_popup.openDrawer')) return;
       if (openMenu) {
         e.preventDefault();
         setOpenMenu('');
@@ -6208,7 +6066,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function syncRail() {
       if (switchingPanel && !holder?.querySelector('.drawer-content.openDrawer')) return;
-      side = cfg.header && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
+      side = cfg.header && !live && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
       root.toggleAttribute('data-grid-side', !!side);
       island.hidden = !cfg.header || !!side;
 
@@ -6227,8 +6085,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
        5. Dynamic Island Gestures, Drag-Sort & All 10 Modules Actions
        ========================================================= */
     function initIslandAndCC() {
+      initLive();
       $('#back-chip').innerHTML = symbol('back');
-      watchPanel = new w.MutationObserver(() => schedulePanel());
+
 
       w.setTimeout(() => {
         if (!dead) {
@@ -6280,80 +6139,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
 
-      /* --- Long-Press Drag-to-Reorder for Preset Prompt Entries --- */
-      let dragGesture = null, dragSuppressUntil = 0;
-      function finishPromptDrag(commit) {
-        const g = dragGesture;
-        if (!g) return;
-        dragGesture = null;
-        w.clearTimeout(g.timer);
-        w.cancelAnimationFrame(g.frame);
-        g.row.classList.remove('dragging');
-        g.target?.classList.remove('drop-row');
-        if (!g.active) return;
-        dragSuppressUntil = Date.now() + 380;
-        if (!commit || !g.row.isConnected || !g.target?.isConnected || g.target === g.row) return;
-        const mem = readMemoryPromptEntries(current());
-        const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
-        if (!order) return;
-        const a = order.findIndex((r) => r.identifier === g.row.dataset.id);
-        const b = order.findIndex((r) => r.identifier === g.target.dataset.id);
-        if (a < 0 || b < 0 || a === b) return;
-        if (g.sc) islUI.presetScrollTop = g.sc.scrollTop;
-        order.splice(b, 0, order.splice(a, 1)[0]);
-        syncPromptMutation('', true).then(() => openMenu === 'preset' && refreshPanel());
-      }
-      function trackPromptDrag(g) {
-        if (g !== dragGesture || !g.active) return;
-        if (!g.row.isConnected || !g.sc) return finishPromptDrag(false);
-        const rect = g.sc.getBoundingClientRect();
-        if (g.y < rect.top + 20) g.sc.scrollTop -= 5;
-        if (g.y > rect.bottom - 20) g.sc.scrollTop += 5;
-        const over = shadow.elementFromPoint(g.x, g.y)?.closest?.('.entry-line[data-id]');
-        const next = over && over !== g.row && over.dataset.group === g.row.dataset.group ? over : null;
-        if (next !== g.target) {
-          g.target?.classList.remove('drop-row');
-          g.target = next;
-          next?.classList.add('drop-row');
-        }
-        g.frame = w.requestAnimationFrame(() => trackPromptDrag(g));
-      }
-      function beginPromptDrag(target, pt) {
-        finishPromptDrag(false);
-        if (openMenu !== 'preset') return;
-        const row = target?.closest?.('#isl-preset-entries .entry-line[data-id]');
-        if (!row || target.closest('[data-pm-tog],[data-pm-tray]')) return;
-        const isGrip = Boolean(target.closest('.drag-grip'));
-        const g = (dragGesture = { row, x: pt.clientX, y: pt.clientY, sc: $('#isl-preset-entries'), active: false });
-        g.timer = w.setTimeout(() => {
-          if (g !== dragGesture || !g.row.isConnected) return;
-          g.active = true;
-          g.row.classList.add('dragging');
-          trackPromptDrag(g);
-        }, isGrip ? 110 : 380);
-      }
-      function movePromptDrag(pt, e) {
-        if (!dragGesture) return;
-        if (!dragGesture.active) {
-          if (Math.hypot(dragGesture.x - pt.clientX, dragGesture.y - pt.clientY) > 9) finishPromptDrag(false);
-          return;
-        }
-        if (e.cancelable) e.preventDefault();
-        dragGesture.x = pt.clientX;
-        dragGesture.y = pt.clientY;
-      }
-      const stgEl = $('#isl-stage');
-      stgEl.addEventListener('touchstart', (e) => { if (e.touches.length === 1) beginPromptDrag(e.target, e.touches[0]); else finishPromptDrag(false); }, { passive: true });
-      stgEl.addEventListener('touchmove', (e) => { if (e.touches.length === 1) movePromptDrag(e.touches[0], e); }, { passive: false });
-      stgEl.addEventListener('touchend', (e) => { if (dragGesture?.active && e.cancelable) e.preventDefault(); finishPromptDrag(true); }, { passive: false });
-      stgEl.addEventListener('touchcancel', () => finishPromptDrag(false));
-      stgEl.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch' && e.button === 0) beginPromptDrag(e.target, e); });
-      const onWinPtrMove = (e) => { if (e.pointerType !== 'touch') movePromptDrag(e, e); };
-      const onWinPtrUp = (e) => { if (e.pointerType !== 'touch') finishPromptDrag(e.type === 'pointerup'); };
-      w.addEventListener('pointermove', onWinPtrMove);
-      w.addEventListener('pointerup', onWinPtrUp);
-      w.addEventListener('pointercancel', onWinPtrUp);
-      stgEl.addEventListener('click', (e) => { if (Date.now() < dragSuppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
       /* --- Touch + Pointer Swipe Helper --- */
       function bindSwipe(zone, onHoriz, onVert = null) {
@@ -6364,7 +6149,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         };
         const end = (x, y, time, ev) => {
           const s = start; start = null;
-          if (!s || dragGesture?.active) return;
+          if (!s) return;
           const dx = x - s.x, dy = y - s.y;
           if (Math.hypot(dx, dy) < 16 || time - s.time > 800) return;
           if (onHoriz && Math.abs(dx) >= 34 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
@@ -6394,12 +6179,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         },
       );
 
-      // 2) Card Header (#isl-head): NO horizontal module swipe! Only upward swipe to collapse.
-      bindSwipe($('#isl-head'), null, (dy) => { if (dy < 0) setOpenMenu(''); });
+      // Header swipes also work above live controls, without intercepting drag or slider events.
+      bindSwipe($('#isl-head'), changeSub, (dy) => { if (dy < 0) setOpenMenu(''); });
 
       // 3) Card Body (#isl-stage): Horizontal swipe switches Sub-Tabs within the current module!
-      bindSwipe($('#isl-stage'), (dx) => {
-        if (!openMenu) return;
+      function changeSub(dx) {
+        if (!openMenu || nativeView || $('#isl-subtabs').hidden) return;
         const modMeta = MODULES.find((m) => m.id === openMenu);
         if (!modMeta || modMeta.tabs.length <= 1) return;
         const cur = islUI.sub[openMenu] || 0;
@@ -6407,7 +6192,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         islUI.floatMenu = '';
         islUI.slideDir = dx < 0 ? 'isl-slide-l' : 'isl-slide-r';
         refreshPanel();
-      });
+      }
+      bindSwipe($('#isl-stage'), changeSub);
 
       // 4) Detached Bottom Dock (#isl-dock): Horizontal swipe flips between Icon Page 1 & Icon Page 2!
       bindSwipe($('#isl-dock'), (dx) => {
@@ -6548,313 +6334,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
-        // Preset Prompt Groups & Quick Tray actions
-        const pmTray = t.closest('[data-pm-tray]');
-        if (pmTray) {
-          const sc = $('#isl-preset-entries');
-          if (sc) islUI.presetScrollTop = sc.scrollTop;
-          islUI.quickMoreId = islUI.quickMoreId === pmTray.dataset.pmTray ? '' : pmTray.dataset.pmTray;
-          refreshPanel();
-          return;
-        }
-        const pmStar = t.closest('[data-pm-star]');
-        if (pmStar) {
-          const mem = readMemoryPromptEntries(current());
-          const p = mem.oai?.prompts?.find((it) => it?.identifier === pmStar.dataset.pmStar);
-          if (p) { p.gridFavorite = !p.gridFavorite; await syncPromptMutation('', false); refreshPanel(); }
-          return;
-        }
-        const pmDup = t.closest('[data-pm-dup]');
-        if (pmDup) {
-          const id = pmDup.dataset.pmDup, mem = readMemoryPromptEntries(current());
-          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
-          const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
-          if (p && order) {
-            const nid = 'grid_pm_' + Date.now().toString(36);
-            const clone = { ...JSON.parse(JSON.stringify(p)), identifier: nid, name: (p.name || id) + ' · 副本', system_prompt: false };
-            mem.oai.prompts.push(clone);
-            const idx = order.findIndex((r) => r.identifier === id);
-            order.splice(idx >= 0 ? idx + 1 : order.length, 0, { identifier: nid, enabled: false });
-            islUI.quickMoreId = '';
-            await syncPromptMutation(nid, true);
-            refreshPanel();
-          }
-          return;
-        }
-        const pmDetach = t.closest('[data-pm-detach]');
-        if (pmDetach) {
-          const id = pmDetach.dataset.pmDetach, mem = readMemoryPromptEntries(current());
-          const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
-          if (order) {
-            const idx = order.findIndex((r) => r.identifier === id);
-            if (idx >= 0) order.splice(idx, 1);
-            islUI.quickMoreId = '';
-            await syncPromptMutation('', true);
-            pushIslandToast('mint', '已移入全局条目库', 1800);
-            refreshPanel();
-          }
-          return;
-        }
-        const pmRestore = t.closest('[data-pm-restore]');
-        if (pmRestore) {
-          const id = pmRestore.dataset.pmRestore, mem = readMemoryPromptEntries(current());
-          const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
-          if (order && !order.some((r) => r.identifier === id)) {
-            order.push({ identifier: id, enabled: true });
-            islUI.shelfOpen = false;
-            await syncPromptMutation(id, true);
-            refreshPanel();
-          }
-          return;
-        }
-        const pmAssign = t.closest('[data-pm-assign]');
-        if (pmAssign) {
-          const [pid, gid] = pmAssign.dataset.pmAssign.split('|');
-          const mem = readMemoryPromptEntries(current());
-          const bb = ensurePromptGroupStore(mem);
-          if (bb) {
-            if (!gid) delete bb.prompts[pid];
-            else bb.prompts[pid] = { groupId: gid };
-            islUI.quickMoreId = '';
-            await syncPromptMutation('', false);
-            refreshPanel();
-          }
-          return;
-        }
-        const editPgrp = t.closest('[data-edit-pgrp]');
-        if (editPgrp) {
-          islUI.editingGroupId = islUI.editingGroupId === editPgrp.dataset.editPgrp ? null : editPgrp.dataset.editPgrp;
-          refreshPanel();
-          return;
-        }
-        const savePgrp = t.closest('[data-save-pgrp]');
-        if (savePgrp) {
-          const gid = savePgrp.dataset.savePgrp;
-          const nm = $('#isl-grp-name-inp')?.value?.trim();
-          if (nm) {
-            const mem = readMemoryPromptEntries(current());
-            const bb = ensurePromptGroupStore(mem);
-            if (bb) {
-              if (gid === '__new__') bb.groups.push({ id: 'grp_' + Date.now().toString(36), name: nm });
-              else bb.groups = bb.groups.map((g) => String(g.id) === gid ? { ...g, name: nm } : g);
-              islUI.editingGroupId = null;
-              await syncPromptMutation('', false);
-              refreshPanel();
-            }
-          }
-          return;
-        }
-        const delPgrp = t.closest('[data-del-pgrp]');
-        if (delPgrp) {
-          const gid = delPgrp.dataset.delPgrp;
-          const mem = readMemoryPromptEntries(current());
-          const bb = ensurePromptGroupStore(mem);
-          if (bb) {
-            bb.groups = bb.groups.filter((g) => String(g.id) !== gid);
-            for (const k of Object.keys(bb.prompts)) {
-              const curG = String(bb.prompts[k]?.groupId ?? bb.prompts[k] ?? '');
-              if (curG === gid) delete bb.prompts[k];
-            }
-            islUI.editingGroupId = null;
-            await syncPromptMutation('', false);
-            refreshPanel();
-          }
-          return;
-        }
-
-        // Preset Prompt Entry Toggle / Edit / Triggers / Save
-        const pmTog = t.closest('[data-pm-tog]');
-        if (pmTog) {
-          const id = pmTog.dataset.pmTog;
-          const sc = $('#isl-preset-entries');
-          if (sc) islUI.presetScrollTop = sc.scrollTop;
-          const x = current(), mem = readMemoryPromptEntries(x);
-          const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
-          const ref = bucket?.order?.find((r) => r?.identifier === id);
-          if (ref) {
-            ref.enabled = !ref.enabled;
-            await syncPromptMutation(id, false);
-          }
-          refreshPanel();
-          return;
-        }
-
-        const pGrpTog = t.closest('[data-tog-pgrp]');
-        if (pGrpTog) {
-          const gid = pGrpTog.dataset.togPgrp;
-          islUI.collapsedGroups[gid] = !islUI.collapsedGroups[gid];
-          refreshPanel();
-          return;
-        }
-
-        const pGrpBulk = t.closest('[data-bulk-pgrp]');
-        if (pGrpBulk) {
-          const [gid, flag] = pGrpBulk.dataset.bulkPgrp.split('|');
-          const enable = flag === '1';
-          const x = current(), mem = readMemoryPromptEntries(x);
-          const grp = mem.groups.find((g) => g.id === gid);
-          const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
-          if (grp && bucket?.order) {
-            const ids = new Set(grp.items.map((i) => i.identifier));
-            for (const r of bucket.order) if (ids.has(r.identifier)) r.enabled = enable;
-            await syncPromptMutation('', false);
-            refreshPanel();
-          }
-          return;
-        }
-
-        const pmEdit = t.closest('[data-pm-edit]');
-        if (pmEdit) {
-          const id = pmEdit.dataset.pmEdit;
-          const sc = $('#isl-preset-entries');
-          if (sc) islUI.presetScrollTop = sc.scrollTop;
-          islUI.quickMoreId = '';
-          islUI.editingPromptId = islUI.editingPromptId === id ? '' : id;
-          refreshPanel();
-          return;
-        }
-
-        const pmRole = t.closest('[data-pm-role]');
-        if (pmRole) {
-          const [id, role] = pmRole.dataset.pmRole.split('|');
-          const mem = readMemoryPromptEntries(current());
-          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
-          if (p) { p.role = role; await syncPromptMutation(id); refreshPanel(); }
-          return;
-        }
-
-        const pmPos = t.closest('[data-pm-pos]');
-        if (pmPos) {
-          const [id, pos] = pmPos.dataset.pmPos.split('|');
-          const mem = readMemoryPromptEntries(current());
-          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
-          if (p) { p.injection_position = Number(pos); await syncPromptMutation(id); refreshPanel(); }
-          return;
-        }
-
-        const pmTrig = t.closest('[data-pm-trig]');
-        if (pmTrig) {
-          const [id, trig] = pmTrig.dataset.pmTrig.split('|');
-          const mem = readMemoryPromptEntries(current());
-          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
-          if (p) {
-            if (trig === '__all__') p.injection_trigger = [];
-            else {
-              const cur = Array.isArray(p.injection_trigger) ? p.injection_trigger.slice() : [];
-              const i = cur.indexOf(trig);
-              if (i >= 0) cur.splice(i, 1);
-              else cur.push(trig);
-              p.injection_trigger = cur;
-            }
-            await syncPromptMutation(id);
-            refreshPanel();
-          }
-          return;
-        }
-
-        const pmMove = t.closest('[data-pm-move]');
-        if (pmMove) {
-          const [id, dirStr] = pmMove.dataset.pmMove.split('|');
-          const delta = Number(dirStr);
-          const mem = readMemoryPromptEntries(current());
-          const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
-          if (bucket?.order) {
-            const idx = bucket.order.findIndex((r) => r?.identifier === id);
-            const swapIdx = idx + delta;
-            if (idx >= 0 && swapIdx >= 0 && swapIdx < bucket.order.length) {
-              const tmp = bucket.order[idx];
-              bucket.order[idx] = bucket.order[swapIdx];
-              bucket.order[swapIdx] = tmp;
-              await syncPromptMutation(id);
-              refreshPanel();
-            }
-          }
-          return;
-        }
-
-        const pmDel = t.closest('[data-pm-del]');
-        if (pmDel) {
-          const id = pmDel.dataset.pmDel;
-          const mem = readMemoryPromptEntries(current());
-          if (Array.isArray(mem.oai?.prompts)) mem.oai.prompts = mem.oai.prompts.filter((p) => p?.identifier !== id);
-          if (Array.isArray(mem.oai?.prompt_order)) {
-            for (const b of mem.oai.prompt_order) if (Array.isArray(b?.order)) b.order = b.order.filter((r) => r?.identifier !== id);
-          }
-          islUI.editingPromptId = '';
-          islUI.quickMoreId = '';
-          await syncPromptMutation('', true);
-          refreshPanel();
-          return;
-        }
-
-        const pmSave = t.closest('[data-pm-save]');
-        if (pmSave) {
-          const id = pmSave.dataset.pmSave;
-          const mem = readMemoryPromptEntries(current());
-          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
-          if (p) {
-            const nEl = shadow.querySelector(`[data-pm-name="${CSS.escape(id)}"]`);
-            const dEl = shadow.querySelector(`[data-pm-depth="${CSS.escape(id)}"]`);
-            const oEl = shadow.querySelector(`[data-pm-order="${CSS.escape(id)}"]`);
-            const tEl = shadow.querySelector(`[data-pm-ta="${CSS.escape(id)}"]`);
-            if (nEl?.value?.trim()) p.name = nEl.value.trim();
-            if (dEl) p.injection_depth = clamp(Number(dEl.value), 0, 999);
-            if (oEl) p.injection_order = clamp(Number(oEl.value), 0, 9999);
-            if (tEl) p.content = tEl.value;
-            await syncPromptMutation(id);
-            pushIslandToast('mint', '已保存提示词条目', 1800);
-          }
-          islUI.editingPromptId = '';
-          refreshPanel();
-          return;
-        }
-
-        // Preset Params & Advanced toggles
-        const setCtx = t.closest('[data-set-ctx]');
-        if (setCtx) {
-          const val = Number(setCtx.dataset.setCtx);
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) { oai.max_context_unlocked = true; oai.openai_max_context = val; }
-          const un = native('oai_max_context_unlocked'); if (un && !un.checked) un.click();
-          const inp = native('openai_max_context'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
-          x.c?.saveSettingsDebounced?.();
-          refreshPanel();
-          return;
-        }
-        const setMax = t.closest('[data-set-max]');
-        if (setMax) {
-          const val = Number(setMax.dataset.setMax);
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) oai.openai_max_tokens = val;
-          const inp = native('openai_max_tokens'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
-          x.c?.saveSettingsDebounced?.();
-          refreshPanel();
-          return;
-        }
-        const oaiBool = t.closest('[data-oai-bool]');
-        if (oaiBool) {
-          const [k, domId] = oaiBool.dataset.oaiBool.split('|');
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) {
-            oai[k] = !oai[k];
-            if (domId && native(domId)) triggerJqChange(native(domId), oai[k]);
-            x.c?.saveSettingsDebounced?.();
-          }
-          refreshPanel();
-          return;
-        }
-        const oaiEff = t.closest('[data-oai-effort]');
-        if (oaiEff) {
-          const val = oaiEff.dataset.oaiEffort;
-          const x = current(), oai = x.c?.chatCompletionSettings;
-          if (oai) {
-            oai.reasoning_effort = val;
-            if (native('openai_reasoning_effort')) triggerJqChange(native('openai_reasoning_effort'), val);
-            x.c?.saveSettingsDebounced?.();
-          }
-          refreshPanel();
-          return;
-        }
 
         // Character & Library actions
         const starEl = t.closest('[data-star-av]');
@@ -7067,90 +6546,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
-        // Extensions Hub actions
-        const extOpen = t.closest('[data-ext-open]');
-        if (extOpen) {
-          islUI.openExtId = islUI.openExtId === extOpen.dataset.extOpen ? '' : extOpen.dataset.extOpen;
-          refreshPanel();
-          return;
-        }
-        const extTog = t.closest('[data-ext-tog]');
-        if (extTog) {
-          const id = extTog.dataset.extTog, x = current();
-          const mockHit = w.__gridMockExtensions?.find((m) => m.id === id);
-          if (mockHit) mockHit.enabled = mockHit.enabled === false;
-          if (x.c) {
-            x.c.extensionSettings ||= {};
-            const dis = (x.c.extensionSettings.disabledExtensions ||= []);
-            const i = dis.indexOf(id);
-            if (i >= 0) dis.splice(i, 1);
-            else dis.push(id);
-            x.c.saveSettingsDebounced?.();
-          }
-          refreshPanel();
-          return;
-        }
-        const mirrorChk = t.closest('[data-mirror-chk]');
-        if (mirrorChk) {
-          const key = mirrorChk.dataset.mirrorChk;
-          const domChk = d.querySelector(`[data-grid-mirror-chk="${CSS.escape(key)}"]`);
-          if (domChk) domChk.click();
-          else {
-            for (const m of w.__gridMockExtensions || []) {
-              const tg = m.toggles?.find((x) => x.key === key);
-              if (tg) tg.checked = !tg.checked;
-            }
-          }
-          refreshPanel();
-          return;
-        }
-        const mirrorBtn = t.closest('[data-mirror-btn]');
-        if (mirrorBtn) {
-          const key = mirrorBtn.dataset.mirrorBtn;
-          const domBtn = d.querySelector(`[data-grid-mirror-btn="${CSS.escape(key)}"]`);
-          if (domBtn) { setOpenMenu(''); domBtn.click(); }
-          else pushIslandToast('mint', `已执行 · ${mirrorBtn.textContent.trim()}`, 1800);
-          return;
-        }
-        const fireWand = t.closest('[data-fire-wand]');
-        if (fireWand) {
-          const key = fireWand.dataset.fireWand;
-          const domTool = d.querySelector(`[data-grid-wand-idx="${CSS.escape(key)}"]`);
-          setOpenMenu('');
-          if (domTool) domTool.click();
-          else pushIslandToast('mint', `已触发 · ${fireWand.textContent.trim()}`, 1800);
-          return;
-        }
-
-        // System, Formatting & Backgrounds actions
-        const puBool = t.closest('[data-pu-bool]');
-        if (puBool) {
-          const k = puBool.dataset.puBool, x = current(), pu = x.c?.powerUserSettings;
-          if (pu) {
-            pu[k] = pu[k] === false ? true : !pu[k];
-            if (native(k)) triggerJqChange(native(k), pu[k]);
-            x.c?.saveSettingsDebounced?.();
-          }
-          refreshPanel();
-          return;
-        }
-        const setWall = t.closest('[data-set-wall]');
-        if (setWall) {
-          cfg.wallpaper = setWall.dataset.setWall;
-          saveCfg(); applyTheme(); refreshPanel();
-          return;
-        }
-        const pickBg = t.closest('[data-pick-bg]');
-        if (pickBg) {
-          const key = pickBg.dataset.pickBg;
-          const domBg = d.querySelector(`#bg_menu_content .bg_example[data-grid-bg-idx="${CSS.escape(key)}"]`);
-          cfg.wallpaper = 'tt';
-          saveCfg(); applyTheme();
-          if (domBg) domBg.click();
-          else pushIslandToast('mint', '已切换聊天背景图', 1800);
-          refreshPanel();
-          return;
-        }
 
         // Style & Records actions
         const setMode = t.closest('[data-set-mode]');
@@ -7179,38 +6574,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (act === 'close-fm') { islUI.floatMenu = ''; refreshPanel(); }
         else if (act === 'tog-deep' && openMenu) { islUI.deep[openMenu] = !islUI.deep[openMenu]; refreshPanel(); }
         else if (act === 'tog-style-deep') { islUI.deep.style = !islUI.deep.style; refreshPanel(); }
-        else if (act === 'tog-preset-more') { islUI.presetMoreOpen = !islUI.presetMoreOpen; islUI.presetRenaming = false; refreshPanel(); }
-        else if (act === 'tog-rename-preset') { islUI.presetRenaming = !islUI.presetRenaming; refreshPanel(); }
-        else if (act === 'confirm-rename-preset') {
-          const newNm = cleanPresetName($('#isl-preset-rename-inp')?.value);
-          const x = current(), st = readPresetState(x);
-          if (newNm && newNm !== st.active && typeof st.pm?.savePreset === 'function') {
-            await st.pm.savePreset(newNm, st.oai);
-            if (typeof st.pm?.deletePreset === 'function') try { await st.pm.deletePreset(st.active); } catch (_) {}
-            await selectPresetByName(newNm);
-            pushIslandToast('mint', `已重命名为 · ${newNm}`, 2000);
-          } else native('rename_oai_preset')?.click();
-          islUI.presetRenaming = false;
-          refreshPanel();
-        }
-        else if (act === 'delete-preset') {
-          const x = current(), st = readPresetState(x);
-          if (st.entries.length > 1) {
-            if (typeof st.pm?.deletePreset === 'function') await st.pm.deletePreset(st.active);
-            else native('delete_oai_preset')?.click();
-            const fallback = st.entries.find((e) => e.name !== st.active);
-            if (fallback) await selectPresetByName(fallback.name);
-            pushIslandToast('mint', '已删除预设', 1800);
-          }
-          refreshPanel();
-        }
-        else if (act === 'tog-more-sampling') { islUI.moreSamplingOpen = !islUI.moreSamplingOpen; refreshPanel(); }
-        else if (act === 'tog-only-star') { islUI.onlyStarEntries = !islUI.onlyStarEntries; islUI.shelfOpen = false; refreshPanel(); }
-        else if (act === 'tog-only-active') { islUI.onlyActiveEntries = !islUI.onlyActiveEntries; islUI.shelfOpen = false; islUI.presetScrollTop = 0; refreshPanel(); }
-        else if (act === 'tog-shelf') { islUI.shelfOpen = !islUI.shelfOpen; refreshPanel(); }
-        else if (act === 'new-pgrp') { islUI.editingGroupId = '__new__'; islUI.shelfOpen = false; refreshPanel(); }
-        else if (act === 'cancel-pgrp') { islUI.editingGroupId = null; refreshPanel(); }
-        else if (act === 'tog-tall-pm') { islUI.tallPromptEditor = !islUI.tallPromptEditor; refreshPanel(); }
+
         else if (act === 'tog-proxy-box') { islUI.proxyOpen = !islUI.proxyOpen; refreshPanel(); }
         else if (act === 'tog-extra-params') { islUI.extraParamsOpen = !islUI.extraParamsOpen; refreshPanel(); }
         else if (act === 'tog-auto-connect') {
@@ -7296,61 +6660,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             saveCharPresetBindings(m);
             refreshPanel();
           }
-        } else if (act === 'save-preset') {
-          const x = current(), st = readPresetState(x);
-          if (typeof st.pm?.savePreset === 'function') {
-            await st.pm.savePreset(st.active, st.oai);
-            pushIslandToast('mint', `已保存预设 · ${st.active}`, 2000);
-          } else {
-            native('update_oai_preset')?.click();
-            x.c?.saveSettingsDebounced?.();
-            pushIslandToast('mint', `已保存 · ${st.active}`, 2000);
-          }
-        } else if (act === 'saveas-preset') {
-          const x = current(), st = readPresetState(x);
-          const copyName = st.active + ' · 副本';
-          if (typeof st.pm?.savePreset === 'function') {
-            await st.pm.savePreset(copyName, st.oai);
-            await selectPresetByName(copyName);
-          } else native('new_oai_preset')?.click();
-          pushIslandToast('mint', `已另存 · ${copyName}`, 2000);
-          refreshPanel();
-        } else if (act === 'export-preset') {
-          const st = readPresetState(current());
-          const copy = JSON.parse(JSON.stringify(st.oai || {}));
-          delete copy.reverse_proxy; delete copy.proxy_password; delete copy.custom_url;
-          downloadJsonFile(`${st.active || 'preset'}.json`, copy);
-        } else if (act === 'import-preset') {
-          promptFileUpload('.json,application/json', async (file) => {
-            try {
-              const txt = await file.text();
-              const data = JSON.parse(txt);
-              const name = cleanPresetName(file.name) || '导入预设';
-              const x = current(), st = readPresetState(x);
-              if (typeof st.pm?.savePreset === 'function') {
-                await st.pm.savePreset(name, data);
-                await selectPresetByName(name);
-              } else if (x.c?.chatCompletionSettings) {
-                Object.assign(x.c.chatCompletionSettings, data);
-                await syncPromptMutation('', true);
-              }
-              pushIslandToast('mint', `已导入预设 · ${name}`, 2200);
-              refreshPanel();
-            } catch (_) { showError('预设 JSON 解析失败'); }
-          });
-        } else if (act === 'add-pm-entry') {
-          const mem = readMemoryPromptEntries(current());
-          if (mem.oai) {
-            const id = 'grid_pm_' + Date.now().toString(36);
-            mem.oai.prompts ||= [];
-            mem.oai.prompts.push({ identifier: id, name: '新提示词条目', role: 'system', content: '', system_prompt: false, marker: false, injection_position: 0, injection_depth: 4, injection_order: 100, injection_trigger: [] });
-            const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
-            bucket?.order?.push({ identifier: id, enabled: true });
-            islUI.shelfOpen = false;
-            islUI.editingPromptId = id;
-            await syncPromptMutation(id, true);
-            refreshPanel();
-          }
+
         } else if (act === 'apply-greet-floor0') {
           const x = current(), prof = readCharProfile(x);
           const chat = x.c?.chat;
@@ -7512,38 +6822,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             w.quickReplyApi.settings.save?.();
             refreshPanel();
           }
-        } else if (act === 'install-git-ext') {
-          const gitUrl = $('#isl-ext-git-url')?.value?.trim();
-          if (!gitUrl) return showError('请输入扩展 Git 仓库 URL');
-          if (typeof w.fetch === 'function' && !w.__gridMockExtensions) {
-            try {
-              const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-              const res = await w.fetch('/api/extensions/install', { method: 'POST', headers, body: JSON.stringify({ url: gitUrl }) });
-              if (res.ok) pushIslandToast('mint', '扩展安装成功，请刷新页面', 2600);
-              else showError('扩展安装失败，请检查仓库地址');
-            } catch (_) { showError('安装请求失败'); }
-          } else pushIslandToast('mint', '已提交扩展安装请求', 2000);
-        } else if (act === 'update-all-ext') {
-          native('extensions_update_all')?.click();
-          pushIslandToast('mint', '已触发扩展更新检查', 2000);
-        } else if (act === 'open-tauri-client') {
-          setOpenMenu('');
-          const btn = native('tauritavern_settings_button');
-          if (btn) btn.click();
-          else pushIslandToast('lav', '仅在 TauriTavern 客户端环境可用', 2000);
-        } else if (act === 'tog-pu-instruct') {
-          const x = current(), pu = x.c?.powerUserSettings;
-          if (pu) {
-            pu.instruct ||= {};
-            pu.instruct.enabled = !pu.instruct.enabled;
-            if (native('instruct_enabled')) triggerJqChange(native('instruct_enabled'), pu.instruct.enabled);
-            x.c?.saveSettingsDebounced?.();
-          }
-          refreshPanel();
-        } else if (act === 'upload-chat-bg') {
-          const bgInp = native('add_bg_button');
-          if (bgInp) bgInp.click();
-          else promptFileUpload('image/*', () => pushIslandToast('mint', '已选择背景图片', 1800));
+
         } else if (act === 'reload-window') {
           w.location.reload();
         } else if (act === 'tog-glass') {
@@ -7575,37 +6854,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
         };
         if (t.id === 'isl-fm-q') keepFocusRender('floatQuery', 'isl-fm-q');
-        else if (t.id === 'isl-pm-q') keepFocusRender('entryQuery', 'isl-pm-q');
+
         else if (t.id === 'isl-char-q') keepFocusRender('charQuery', 'isl-char-q');
         else if (t.id === 'isl-p-query') keepFocusRender('personaQuery', 'isl-p-query');
         else if (t.id === 'isl-wi-q') keepFocusRender('worldQuery', 'isl-wi-q');
         else if (t.id === 'isl-chat-q') keepFocusRender('chatQuery', 'isl-chat-q');
-        else if (t.id === 'isl-ext-q') keepFocusRender('extQuery', 'isl-ext-q');
+
         else if (t.id === 'isl-api-url-inp') writeLiveApiFields({ url: t.value.trim() });
         else if (t.id === 'isl-api-proxypass-inp') writeLiveApiFields({ proxyPass: t.value });
         else if (t.id === 'isl-vtx-proj-inp') writeLiveApiFields({ vertexProjectId: t.value.trim() });
         else if (t.id === 'isl-inc-body') writeLiveApiFields({ includeBody: t.value });
         else if (t.id === 'isl-exc-body') writeLiveApiFields({ excludeBody: t.value });
         else if (t.id === 'isl-inc-hdr') writeLiveApiFields({ includeHeaders: t.value });
-        else if (t.id === 'isl-rng-temp') {
-          const v = Number(t.value);
-          put('isl-val-temp', v.toFixed(2));
-          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.temp_openai = v;
-          if (native('temp_openai')) triggerJqChange(native('temp_openai'), v);
-          x.c?.saveSettingsDebounced?.();
-        } else if (t.id === 'isl-rng-topp') {
-          const v = Number(t.value);
-          put('isl-val-topp', v.toFixed(2));
-          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.top_p_openai = v;
-          if (native('top_p_openai')) triggerJqChange(native('top_p_openai'), v);
-          x.c?.saveSettingsDebounced?.();
-        } else if (t.id === 'isl-oai-prefill') {
-          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.assistant_prefill = t.value; x.c?.saveSettingsDebounced?.(); }
-        } else if (t.id === 'isl-pu-stops') {
-          const x = current(); if (x.c?.powerUserSettings) { x.c.powerUserSettings.custom_stopping_strings = t.value; x.c?.saveSettingsDebounced?.(); }
-        } else if (t.id === 'isl-pu-sysprompt') {
-          const x = current(); if (x.c?.powerUserSettings?.sysprompt) { x.c.powerUserSettings.sysprompt.content = t.value; x.c?.saveSettingsDebounced?.(); }
-        }
+
       });
 
       $('#surface').addEventListener('keydown', async (e) => {
@@ -7624,26 +6885,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       });
 
-      $('#surface').addEventListener('change', (e) => {
-        const t = e.target;
-        const x = current(), oai = x.c?.chatCompletionSettings;
-        if (!oai) return;
-        const setNum = (field, domId, minV, maxV) => {
-          const v = clamp(Number(t.value), minV, maxV);
-          oai[field] = v;
-          if (domId && native(domId)) triggerJqChange(native(domId), v);
-          x.c?.saveSettingsDebounced?.();
-          refreshPanel();
-        };
-        if (t.id === 'isl-num-ctx') { oai.max_context_unlocked = true; setNum('openai_max_context', 'openai_max_context', 512, 2000000); }
-        else if (t.id === 'isl-num-max') setNum('openai_max_tokens', 'openai_max_tokens', 64, 131072);
-        else if (t.id === 'isl-num-topk') setNum('top_k_openai', 'top_k_openai', 0, 500);
-        else if (t.id === 'isl-num-minp') setNum('min_p_openai', 'min_p_openai', 0, 1);
-        else if (t.id === 'isl-num-freq') setNum('freq_pen_openai', 'freq_pen_openai', -2, 2);
-        else if (t.id === 'isl-num-pres') setNum('pres_pen_openai', 'pres_pen_openai', -2, 2);
-        else if (t.id === 'isl-num-rep') setNum('repetition_penalty_openai', 'repetition_penalty_openai', 1, 2);
-        else if (t.id === 'isl-num-seed') setNum('seed', 'seed_openai', -1, 2147483647);
-      });
+
 
       // Toast Watcher
       const extractToastSummary = (node) => {
@@ -7683,10 +6925,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       host._openFloatMenu = (kind) => openFloatMenu(kind);
 
       unsub.push(() => {
-        finishPromptDrag(false);
-        w.removeEventListener('pointermove', onWinPtrMove);
-        w.removeEventListener('pointerup', onWinPtrUp);
-        w.removeEventListener('pointercancel', onWinPtrUp);
+
         toastObs.disconnect();
         bodyWatch.disconnect();
         w.clearTimeout(alertTimer);
