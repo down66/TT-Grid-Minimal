@@ -4617,3 +4617,5 @@ html[data-grid-live=preset] #left-nav-panel .grid-preset-quick .g-line input[typ
 html[data-grid-live=preset] #left-nav-panel .grid-preset-quick input::-webkit-inner-spin-button {appearance:none}
 html[data-grid-live=preset] #left-nav-panel .g-line input[type=range]::-webkit-slider-runnable-track {background:var(--g-fade)!important;height:5px!important;border:0!important}
 html[data-grid-live=preset] #left-nav-panel .g-line input[type=range]::-webkit-slider-thumb {margin-top:-6px!important}
+
+html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important;pointer-events:none!important}
