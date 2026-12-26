@@ -430,49 +430,50 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 #island{
-  /* Neutral night surfaces and controls. Keep photos and appearance previews in color. */
-  --isl-bg:#1d1d1d;
-  --isl-head-bg:#222;
-  --isl-well:#282828;
-  --isl-well-hv:#333;
-  --isl-in:#181818;
-  --isl-pill:#2c2c2c;
-  --isl-pill-edge:rgba(255,255,255,.12);
-  --isl-ink:#f5f5f5;
-  --isl-sub:#aaa;
-  --isl-muted:#828282;
-  --isl-line:rgba(255,255,255,.085);
-  --isl-edge:rgba(255,255,255,.13);
-  --isl-btn:var(--isl-ink);
-  --isl-btn-fg:#151515;
-  --isl-dock-bg:#242424;
-  --isl-dock-edge:var(--isl-edge);
-  --isl-dock-btn:rgba(255,255,255,.065);
-  --isl-dock-btn-hv:rgba(255,255,255,.12);
-  --isl-dock-act:rgba(255,255,255,.18);
-  --isl-dock-ring:rgba(255,255,255,.38);
-  --isl-dock-act-fg:#fff;
-  --isl-ok:var(--isl-ink);
-  --isl-ok-bg:#393939;
-  --isl-ok-fg:var(--isl-ink);
-  --isl-mint-bg:var(--isl-ok-bg);
-  --isl-mint-fg:var(--isl-ink);
-  --isl-amber-bg:var(--isl-ok-bg);
-  --isl-amber-fg:#ddd;
-  --isl-blue:var(--isl-ink);
-  --isl-blue-bg:var(--isl-ok-bg);
-  --isl-rose-bg:var(--isl-ok-bg);
-  --isl-rose-fg:#eee;
-  --isl-warn:#ddd;
-  --isl-danger:#eee;
-  --isl-danger-bg:#404040;
-  --isl-tab-active:#3c3c3c;
-  --isl-wave:#fff;
-  --isl-drag:var(--isl-ink);
-  --isl-sh:0 10px 28px -6px rgba(0,0,0,.46),0 2px 6px rgba(0,0,0,.26);
-  --isl-open-sh:0 28px 64px -12px rgba(0,0,0,.64),0 6px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);
-  --isl-dock-sh:0 16px 36px -8px rgba(0,0,0,.56),0 3px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
-  --isl-pop-sh:0 22px 48px -8px rgba(0,0,0,.68),0 4px 14px rgba(0,0,0,.34);
+  /* Soft Retro-Modern Graphite Palette (图5 + 图6: Gentle Gradients & Softer Ink Hierarchy) */
+  --isl-bg:#1e1e22;
+  --isl-head-bg:linear-gradient(180deg,#26262b 0%,#1f1f24 100%);
+  --isl-well:#27272c;
+  --isl-well-hv:#313138;
+  --isl-in:#19191d;
+  --isl-pill:#2c2c32;
+  --isl-pill-edge:rgba(255,255,255,.11);
+  --isl-ink:#e8e8ee;
+  --isl-sub:#9c9ca6;
+  --isl-muted:#72727c;
+  --isl-line:rgba(255,255,255,.08);
+  --isl-edge:rgba(255,255,255,.12);
+  --isl-btn:linear-gradient(180deg,#52525c 0%,#3e3e46 100%);
+  --isl-btn-fg:#f8f8fa;
+  --isl-btn-soft:linear-gradient(180deg,#2d2d33 0%,#242429 100%);
+  --isl-dock-bg:transparent;
+  --isl-dock-edge:rgba(255,255,255,.1);
+  --isl-dock-btn:rgba(42,42,48,.88);
+  --isl-dock-btn-hv:rgba(54,54,62,.94);
+  --isl-dock-act:#f2f2f5;
+  --isl-dock-ring:rgba(255,255,255,.18);
+  --isl-dock-act-fg:#1e1e22;
+  --isl-ok:#34c759;
+  --isl-ok-bg:rgba(52,199,89,.16);
+  --isl-ok-fg:#86efac;
+  --isl-mint-bg:rgba(52,199,89,.15);
+  --isl-mint-fg:#86efac;
+  --isl-amber-bg:rgba(245,158,11,.14);
+  --isl-amber-fg:#e9d5a1;
+  --isl-blue:#93a8c8;
+  --isl-blue-bg:rgba(147,168,200,.16);
+  --isl-rose-bg:rgba(220,160,175,.16);
+  --isl-rose-fg:#e6b8c4;
+  --isl-warn:#d8c49a;
+  --isl-danger:#e08c96;
+  --isl-danger-bg:rgba(224,140,150,.15);
+  --isl-tab-active:#1e1e22;
+  --isl-wave:#e8e8ee;
+  --isl-drag:#8ea89c;
+  --isl-sh:0 8px 24px -6px rgba(0,0,0,.42),0 1px 4px rgba(0,0,0,.22);
+  --isl-open-sh:0 20px 48px -12px rgba(0,0,0,.56),0 4px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
+  --isl-dock-sh:0 8px 22px -6px rgba(0,0,0,.44),0 1px 4px rgba(0,0,0,.22);
+  --isl-pop-sh:0 18px 40px -8px rgba(0,0,0,.6),0 3px 12px rgba(0,0,0,.3);
 
   position:fixed;
   left:50%;
@@ -482,7 +483,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   pointer-events:auto;
   width:var(--isl-idle-w,min(88vw,356px));
   height:46px;
-  font:450 13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  font:440 12.5px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
   color:var(--isl-ink);
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
@@ -492,49 +493,50 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 :host([light]) #island{
-  /* Light Porcelain Palette */
-  --isl-tab-active:#ededed;
-  --isl-wave:#000;
-  --isl-drag:#21b87a;
+  /* Soft Porcelain & Silver-Gradient Palette (图5 + 图6: Non-iOS Soft Monochrome) */
+  --isl-tab-active:#ffffff;
+  --isl-wave:#3a3a42;
+  --isl-drag:#38a169;
   --isl-bg:#ffffff;
-  --isl-head-bg:#fafafa;
-  --isl-well:#f3f4f7;
-  --isl-well-hv:#e9ebf0;
+  --isl-head-bg:linear-gradient(180deg,#f6f6f9 0%,#ededf2 100%);
+  --isl-well:#f4f4f7;
+  --isl-well-hv:#eaeaf0;
   --isl-in:#ffffff;
-  --isl-pill:#f4f5f8;
-  --isl-pill-edge:rgba(24,24,27,.09);
-  --isl-ink:#18181b;
-  --isl-sub:#71717a;
-  --isl-muted:#a1a1aa;
-  --isl-line:rgba(24,24,27,.075);
-  --isl-edge:rgba(24,24,27,.09);
-  --isl-btn:#18181b;
+  --isl-pill:#f5f5f8;
+  --isl-pill-edge:rgba(32,32,40,.09);
+  --isl-ink:#32323a;
+  --isl-sub:#7c7c88;
+  --isl-muted:#a6a6b0;
+  --isl-line:rgba(32,32,40,.075);
+  --isl-edge:rgba(32,32,40,.1);
+  --isl-btn:linear-gradient(180deg,#52525c 0%,#3a3a42 100%);
   --isl-btn-fg:#ffffff;
-  --isl-dock-bg:rgba(255,255,255,.95);
-  --isl-dock-edge:rgba(24,24,27,.09);
-  --isl-dock-btn:#f1f2f6;
-  --isl-dock-btn-hv:#e5e7ee;
-  --isl-dock-act:#18181b;
-  --isl-dock-ring:rgba(24,24,27,.16);
-  --isl-dock-act-fg:#ffffff;
-  --isl-ok:#16a34a;
-  --isl-ok-bg:#e8f8ee;
-  --isl-ok-fg:#15803d;
-  --isl-mint-bg:#e4f7ec;
-  --isl-mint-fg:#0f7a43;
-  --isl-amber-bg:#fef3c7;
-  --isl-amber-fg:#b45309;
-  --isl-blue:#2563eb;
-  --isl-blue-bg:#edf3ff;
-  --isl-rose-bg:#fdf0f6;
-  --isl-rose-fg:#be185d;
-  --isl-warn:#d97706;
-  --isl-danger:#e11d48;
-  --isl-danger-bg:#fff1f3;
-  --isl-sh:0 8px 24px -6px rgba(20,24,36,.1),0 1px 4px rgba(20,24,36,.04);
-  --isl-open-sh:0 24px 56px -12px rgba(20,24,36,.16),0 4px 14px rgba(20,24,36,.05),inset 0 1px 0 rgba(255,255,255,.9);
-  --isl-dock-sh:0 14px 32px -8px rgba(20,24,36,.15),0 2px 8px rgba(20,24,36,.06);
-  --isl-pop-sh:0 20px 44px -8px rgba(20,24,36,.19),0 3px 10px rgba(20,24,36,.06);
+  --isl-btn-soft:linear-gradient(180deg,#ffffff 0%,#f2f2f6 100%);
+  --isl-dock-bg:transparent;
+  --isl-dock-edge:rgba(32,32,40,.08);
+  --isl-dock-btn:rgba(232,232,237,.9);
+  --isl-dock-btn-hv:rgba(222,222,229,.95);
+  --isl-dock-act:#ffffff;
+  --isl-dock-ring:rgba(32,32,40,.08);
+  --isl-dock-act-fg:#2c2c34;
+  --isl-ok:#22b55b;
+  --isl-ok-bg:#eaf8ef;
+  --isl-ok-fg:#1a7f42;
+  --isl-mint-bg:#eaf8ef;
+  --isl-mint-fg:#1d7a44;
+  --isl-amber-bg:#f8f3e6;
+  --isl-amber-fg:#8a6b2f;
+  --isl-blue:#5b6e8c;
+  --isl-blue-bg:#eef2f7;
+  --isl-rose-bg:#f8eef2;
+  --isl-rose-fg:#9e5a72;
+  --isl-warn:#9a7b3c;
+  --isl-danger:#c25260;
+  --isl-danger-bg:#fcf0f2;
+  --isl-sh:0 6px 20px -6px rgba(24,24,36,.09),0 1px 3px rgba(24,24,36,.04);
+  --isl-open-sh:0 18px 44px -12px rgba(24,24,36,.14),0 3px 12px rgba(24,24,36,.05),inset 0 1px 0 rgba(255,255,255,.95);
+  --isl-dock-sh:0 8px 20px -6px rgba(24,24,36,.12),0 1px 4px rgba(24,24,36,.05);
+  --isl-pop-sh:0 16px 36px -8px rgba(24,24,36,.15),0 3px 10px rgba(24,24,36,.05);
   color-scheme:light;
 }
 
@@ -729,14 +731,14 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transform:translateY(-14px) scale(.88);
 }
 
-/* Upper Main Card (bc394549.jpg Rounded Frame + Hairline Header) */
+/* Upper Main Card (Soft Retro-Modern 20px Frame + Browser Tab Bar) */
 #isl-card{
   pointer-events:auto;
   position:relative;
   width:100%;
   background:var(--isl-bg);
   border:1px solid var(--isl-edge);
-  border-radius:28px;
+  border-radius:20px;
   box-shadow:var(--isl-open-sh);
   display:flex;
   flex-direction:column;
@@ -748,72 +750,116 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
     transform .32s cubic-bezier(.22,1,.36,1);
 }
 
-/* Crisp Minimal Header Bar (185212.png + 185227.png: Clean Title Stack + Compact Sub-Tabs + Linear Actions | Hairline | Linear X) */
+/* Browser-Tab Header Bar (图4: 3 Fading Micro-Dots + Connected Active White Tab + Recessed Pill Sub-Tabs + Compact Tools) */
 #isl-head{
   display:flex;
-  align-items:center;
+  align-items:flex-end;
   justify-content:space-between;
-  gap:8px;
-  min-height:44px;
-  padding:5px 12px 5px 14px;
-  background:var(--isl-bg);
+  gap:6px;
+  min-height:38px;
+  padding:5px 8px 0 10px;
+  background:var(--isl-head-bg);
   border-bottom:1px solid var(--isl-line);
   user-select:none;
 }
 .isl-head-title{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:5px;
   min-width:0;
+  height:32px;
+  margin-bottom:-1px;
+  padding:0 10px 0 8px;
+  background:var(--isl-bg);
+  border:1px solid var(--isl-line);
+  border-bottom-color:var(--isl-bg);
+  border-radius:10px 10px 0 0;
+  position:relative;
 }
+/* 3 subtle browser dots to the left of the active tab (图4) */
+#isl-head::before{
+  content:"";
+  width:24px;
+  height:6px;
+  flex:none;
+  align-self:center;
+  margin-bottom:3px;
+  background:
+    radial-gradient(circle at 3px 3px,var(--isl-muted) 2.2px,transparent 2.5px),
+    radial-gradient(circle at 11.5px 3px,color-mix(in srgb,var(--isl-muted) 65%,transparent) 2.2px,transparent 2.5px),
+    radial-gradient(circle at 20px 3px,color-mix(in srgb,var(--isl-muted) 35%,transparent) 2.2px,transparent 2.5px);
+}
+#island[data-detail] #isl-head::before{display:none}
 #isl-head-orb{
-  display:none!important;
+  display:grid!important;
+  place-items:center;
+  width:14px;
+  height:14px;
+  background:transparent!important;
+  border:none!important;
+  color:var(--isl-sub)!important;
+  flex:none;
 }
+#isl-head-orb svg{width:13px;height:13px;stroke-width:1.65}
 #isl-title-txt{
-  font-size:14.5px;
-  font-weight:660;
+  font-size:12px;
+  font-weight:620;
   color:var(--isl-ink);
-  letter-spacing:-.015em;
-  line-height:1.25;
+  letter-spacing:-.01em;
+  line-height:1.2;
   white-space:nowrap;
 }
 #isl-title-meta{
-  font-size:11px;
-  font-weight:480;
+  font-size:10.5px;
+  font-weight:500;
   color:var(--isl-sub);
-  padding:1px 6px;
-  border-radius:6px;
+  padding:1px 5px;
+  border-radius:5px;
   background:var(--isl-well);
-  max-width:98px;
+  max-width:74px;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
 
-/* Header navigation only. The transparent border keeps a larger tap target. */
+/* Browser Sub-Tabs (图4: Recessed Pill Tabs & Active Raised Tab) */
 #isl-subtabs{
   display:inline-flex;
-  align-items:center;
-  gap:2px;
-  margin-left:auto;
+  align-items:flex-end;
+  gap:4px;
+  margin-left:2px;
+  margin-right:auto;
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-width:none;
 }
+#isl-subtabs::-webkit-scrollbar{display:none}
 #isl-subtabs[hidden]{display:none!important}
 #isl-subtabs button{
-  height:34px;
+  height:24px;
+  margin-bottom:4px;
   padding:0 9px;
-  border-block:4px solid transparent;
-  background-clip:padding-box;
-  border-radius:6px / 10px;
-  font-size:12px;
-  font-weight:450;
-  color:var(--isl-ink);
+  border-radius:7px;
+  background:rgba(128,128,144,.1);
+  border:1px solid transparent;
+  font-size:11.2px;
+  font-weight:500;
+  color:var(--isl-sub);
   white-space:nowrap;
-  transition:background-color .16s ease;
+  transition:background-color .15s ease,color .15s ease;
 }
+#isl-subtabs button:hover{color:var(--isl-ink);background:rgba(128,128,144,.16)}
 #isl-subtabs button.active{
-  background-color:var(--isl-tab-active);
-  font-weight:540;
+  height:32px;
+  margin-bottom:-1px;
+  padding:0 10px;
+  border-radius:9px 9px 0 0;
+  background:var(--isl-bg);
+  border:1px solid var(--isl-line);
+  border-bottom-color:var(--isl-bg);
+  color:var(--isl-ink);
+  font-weight:600;
 }
 
 .isl-head-actions{
@@ -821,164 +867,136 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   align-items:center;
   gap:2px;
   flex:none;
+  align-self:center;
+  margin-bottom:3px;
 }
 .isl-icon-btn{
-  width:28px;
-  height:28px;
-  border-radius:8px;
+  width:24px;
+  height:24px;
+  border-radius:6px;
   color:var(--isl-sub);
   display:grid;
   place-items:center;
-  transition:background-color .15s,color .15s,transform .14s cubic-bezier(.22,1,.36,1);
+  transition:background-color .15s,color .15s,transform .14s;
 }
-.isl-icon-btn svg{width:15.5px;height:15.5px;stroke-width:1.65}
-.isl-icon-btn:hover{background:var(--isl-well);color:var(--isl-ink)}
+.isl-icon-btn svg{width:13.5px;height:13.5px;stroke-width:1.65}
+.isl-icon-btn:hover{background:rgba(128,128,144,.14);color:var(--isl-ink)}
 .isl-icon-btn:active{transform:scale(.92)}
 .isl-icon-btn[aria-pressed="true"]{
-  background:var(--isl-well);
+  background:var(--isl-bg);
   color:var(--isl-ink);
+  border:1px solid var(--isl-line);
 }
-/* 185227.png: Vertical Hairline Divider + Minimal Linear Close */
 #isl-fold-btn{
   position:relative;
-  width:28px;
-  height:28px;
-  margin-left:5px;
-  border-radius:8px;
-  background:transparent;
+  width:24px;
+  height:24px;
+  margin-left:2px;
+  border-radius:6px;
+  background:var(--isl-bg);
+  border:1px solid var(--isl-line);
   color:var(--isl-sub);
   box-shadow:none;
 }
-#isl-fold-btn::before{
-  content:"";
-  position:absolute;
-  left:-4px;
-  top:50%;
-  transform:translateY(-50%);
-  width:1px;
-  height:14px;
-  background:var(--isl-line);
-  pointer-events:none;
-}
-#isl-fold-btn:hover{background:var(--isl-well);color:var(--isl-ink)}
-#isl-fold-btn svg{width:15.5px;height:15.5px;stroke-width:1.7}
+#isl-fold-btn::before{display:none}
+#isl-fold-btn:hover{color:var(--isl-ink);background:var(--isl-well)}
+#isl-fold-btn svg{width:12.5px;height:12.5px;stroke-width:1.75}
 
 /* Card Content Stage */
 #isl-stage{
   position:relative;
-  padding:13px 15px 15px;
+  padding:11px 13px 12px;
   display:flex;
   flex-direction:column;
-  gap:10px;
+  gap:9px;
   min-height:0;
   touch-action:pan-y;
 }
 
 
 /* =========================================================
-   3. Detached Bottom Floating Capsule Dock (#isl-dock — bc394549.jpg!)
+   3. Detached Bottom Floating Capsule Strip (#isl-dock — 图3!)
    ========================================================= */
 #isl-dock{
   pointer-events:auto;
-  margin-top:10px;
-  padding:6px 9px;
-  border-radius:999px;
-  background:var(--isl-dock-bg);
-  border:1px solid var(--isl-dock-edge);
-  box-shadow:var(--isl-dock-sh);
-  backdrop-filter:blur(20px) saturate(145%);
-  -webkit-backdrop-filter:blur(20px) saturate(145%);
-  display:inline-flex;
+  margin-top:8px;
+  padding:2px 2px 4px;
+  width:100%;
+  border-radius:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  display:flex;
   align-items:center;
-  gap:7px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
   user-select:none;
-  touch-action:none;
+  touch-action:pan-x;
   opacity:1;
   transform:none;
   transition:
-    opacity .24s ease .03s,
-    transform .36s cubic-bezier(.22,1,.36,1) .03s;
+    opacity .22s ease .02s,
+    transform .32s cubic-bezier(.22,1,.36,1) .02s;
 }
+#isl-dock::-webkit-scrollbar{display:none}
 
 #isl-dock-track{
   display:inline-flex;
   align-items:center;
-  gap:7px;
+  gap:6px;
+  padding:0 2px;
+  margin:0 auto;
 }
-#isl-dock-track.dock-slide-l{animation:dockSlideL .28s cubic-bezier(.2,.78,.24,1)}
-#isl-dock-track.dock-slide-r{animation:dockSlideR .28s cubic-bezier(.2,.78,.24,1)}
-@keyframes dockSlideL{from{transform:translateX(32px)}to{transform:none}}
-@keyframes dockSlideR{from{transform:translateX(-32px)}to{transform:none}}
 
 .dock-orb{
   position:relative;
-  width:40px;
-  height:40px;
-  border-radius:50%;
+  height:30px;
+  padding:0 11px;
+  border-radius:999px;
   background:var(--isl-dock-btn);
-  border:1.2px solid transparent;
+  border:1px solid var(--isl-dock-edge);
   color:var(--isl-sub);
-  display:grid;
-  place-items:center;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  flex:none;
+  white-space:nowrap;
+  font-size:11.5px;
+  font-weight:500;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
   transition:
-    background-color .18s ease,
-    color .18s ease,
-    border-color .18s ease,
-    transform .18s cubic-bezier(.22,1,.36,1),
-    box-shadow .18s ease;
+    background-color .16s ease,
+    color .16s ease,
+    border-color .16s ease,
+    transform .15s cubic-bezier(.22,1,.36,1),
+    box-shadow .16s ease;
 }
 .dock-orb svg{
-  width:18px;
-  height:18px;
-  stroke-width:1.85;
+  width:13.5px;
+  height:13.5px;
+  stroke-width:1.7;
+  flex:none;
 }
 .dock-orb:hover{
   background:var(--isl-dock-btn-hv);
   color:var(--isl-ink);
 }
-.dock-orb:active{transform:scale(.9)}
+.dock-orb:active{transform:scale(.95)}
 .dock-orb.active{
   background:var(--isl-dock-act);
   border-color:var(--isl-dock-ring);
   color:var(--isl-dock-act-fg);
-  box-shadow:0 3px 10px rgba(0,0,0,.2);
-  transform:scale(1.03);
+  font-weight:600;
+  box-shadow:var(--isl-dock-sh);
 }
 
-/* bc394549.jpg 2x3 Micro-Dot Pager Inside Dock (⋮⋮) */
-#isl-dock-pager{
-  width:26px;
-  height:36px;
-  border-radius:99px;
-  display:grid;
-  place-items:center;
-  padding:0 4px;
-  color:var(--isl-sub);
-  transition:background-color .15s,transform .14s;
-}
-#isl-dock-pager:hover{background:var(--isl-dock-btn)}
-#isl-dock-pager:active{transform:scale(.9)}
-.pager-grid{
-  display:grid;
-  grid-template-columns:repeat(2,4px);
-  grid-template-rows:repeat(3,4px);
-  gap:3.5px;
-}
-.pager-grid i{
-  display:block;
-  width:4px;
-  height:4px;
-  border-radius:50%;
-  background:var(--isl-muted);
-  opacity:.36;
-  transition:opacity .18s,background-color .18s,transform .18s;
-}
-#isl-dock-pager[data-page="0"] .pager-grid i:nth-child(odd),
-#isl-dock-pager[data-page="1"] .pager-grid i:nth-child(even){
-  background:var(--isl-ink);
-  opacity:.95;
-  transform:scale(1.12);
-}
+#isl-dock-pager{display:none!important}
 
 /* =========================================================
    4. Floating Rounded Dropdown Menu (#isl-float-menu)
@@ -1818,16 +1836,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-bind{height:34px;background:var(--isl-well);color:var(--isl-ink)}
 #isl-bind[aria-pressed=true]{background:var(--isl-ink);color:var(--isl-bg)}
 @media(max-width:390px){
- #isl-head{padding-inline:9px;gap:5px}
- .isl-head-title{gap:6px}
- #isl-title-txt{font-size:14px}
- #isl-subtabs button{padding-inline:7px}
+ #isl-head{padding:5px 7px 0 8px;gap:4px}
+ .isl-head-title{padding:0 8px 0 7px;gap:4px}
+ #isl-title-txt{font-size:11.5px}
+ #isl-subtabs button{padding-inline:7px;font-size:11px}
  #isl-title-meta{display:none}
 }
 @media(max-width:355px){
- #isl-head-orb:disabled{display:none}
- #isl-subtabs button{padding-inline:5px}
- #isl-ear{padding-inline:9px;gap:4px;font-size:11px}
+ #isl-head::before{display:none}
+ #isl-subtabs button{padding-inline:6px}
+ #isl-ear{padding-inline:9px;gap:4px;font-size:10.8px}
 }
 
 
@@ -2045,53 +2063,66 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .preset-controls footer .pc-foot-hint{font-size:11px;color:var(--isl-sub)}
 #island .preset-controls footer button.primary{min-height:33px;padding:0 16px;border-radius:999px;font-size:12.5px}
 
-/* API Page Redesign (185319.png Form Modal + 185300.png Card Library) */
-.api-page{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
-.api-scroll{display:flex;flex-direction:column;gap:10px;max-height:min(54dvh,430px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 1px 4px}
+/* API Page Redesign (图1 + 图2: Compact 2-Column Property Sheet + Native System Pickers) */
+.api-page{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.api-scroll{display:flex;flex-direction:column;gap:0;max-height:min(54dvh,420px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:0 1px 2px}
 .api-scroll::-webkit-scrollbar{width:3px}
 .api-scroll::-webkit-scrollbar-thumb{background:var(--isl-line);border-radius:99px}
-.api-field{display:flex;flex-direction:column;gap:5px;min-width:0}
-.api-lbl-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.api-lbl{font-size:12px;font-weight:600;color:var(--isl-ink);line-height:1.3}
-.api-help{font-size:11px;color:var(--isl-sub);line-height:1.4;word-break:break-all}
-.api-row-pair{display:flex;align-items:center;gap:6px;min-width:0}
-.api-row-pair>.isl-sel-btn,.api-row-pair>.isl-input{flex:1;min-width:0}
-.api-out-btn{height:35px;padding:0 12px;border-radius:10px;background:var(--isl-in);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:12.5px;font-weight:560;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background-color .14s,transform .12s}
-.api-out-btn:hover{background:var(--isl-well)}
-.api-out-btn:active{transform:scale(.98)}
-.api-out-btn.full{width:100%}
-.api-out-btn.icon{width:35px;padding:0}
-.api-toggle-row{display:flex;align-items:center;gap:9px;padding:4px 1px;cursor:pointer}
-.api-toggle-row span{font-size:12.5px;font-weight:500;color:var(--isl-ink)}
-.api-toggle-row .isl-sw[aria-checked="true"]{background:var(--isl-ink)}
-.api-subbox{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border-radius:11px;background:var(--isl-well);border:1px solid var(--isl-line)}
-.api-status{font-size:11.5px;font-weight:520;color:var(--isl-mint-fg);background:var(--isl-mint-bg);padding:6px 10px;border-radius:9px}
-.api-footer{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;padding-top:9px;border-top:1px solid var(--isl-line)}
-.api-footer button{height:37px;border-radius:10px;font-size:12.8px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .14s,transform .12s}
-.api-footer button:active{transform:scale(.98)}
-.api-footer .api-btn-sec{background:var(--isl-in);border:1px solid var(--isl-edge);color:var(--isl-ink)}
+.api-kv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:3px 1px}
+.api-kv-row+.api-kv-row{border-top:1px solid var(--isl-line)}
+.api-kv-lbl{display:inline-flex;align-items:center;gap:6px;flex:0 0 86px;min-width:0;font-size:11.8px;font-weight:450;color:var(--isl-sub);white-space:nowrap}
+.api-kv-lbl svg{width:13.5px;height:13.5px;color:var(--isl-muted);stroke-width:1.6;flex:none}
+.api-kv-val{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0}
+/* Compact pill-styled native system <select> (图1 & 图2) */
+.api-pill-sel{appearance:none;-webkit-appearance:none;height:26px;max-width:100%;min-width:0;flex:0 1 auto;padding:0 20px 0 10px;border-radius:999px;background:var(--isl-in) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%238c8c96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center/11px 11px no-repeat;border:1px solid var(--isl-edge);color:var(--isl-ink);font:500 11.8px/1 inherit;text-overflow:ellipsis;cursor:pointer;transition:border-color .14s,background-color .14s}
+.api-pill-sel:hover{background-color:var(--isl-well)}
+.api-pill-sel:focus{outline:none;border-color:var(--isl-muted)}
+.api-pill-inp{height:26px;min-width:0;flex:1;padding:0 10px;border-radius:999px;background:var(--isl-in);border:1px solid var(--isl-edge);color:var(--isl-ink);font:450 11.8px/1 inherit;outline:none}
+.api-pill-inp:focus{border-color:var(--isl-muted)}
+.api-mini-btn{height:26px;padding:0 9px;border-radius:999px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.2px;font-weight:520;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;flex:none;transition:background-color .14s,transform .12s}
+.api-mini-btn:hover{background:var(--isl-well)}
+.api-mini-btn:active{transform:scale(.96)}
+.api-mini-btn.icon{width:26px;padding:0}
+.api-mini-btn.icon svg{width:12.5px;height:12.5px;stroke-width:1.7}
+.api-mini-btn.pri{background:var(--isl-btn);color:var(--isl-btn-fg);border-color:transparent}
+/* 图1 style compact On/Off pill toggle */
+.api-state-pill{height:25px;padding:0 4px 0 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:11.2px;font-weight:560;border:1px solid var(--isl-edge);background:var(--isl-well);color:var(--isl-sub);transition:background-color .15s,color .15s,border-color .15s}
+.api-state-pill i{width:14px;height:14px;border-radius:50%;background:var(--isl-muted);opacity:.45;display:block;transition:background-color .15s,opacity .15s}
+.api-state-pill[aria-checked="true"]{background:var(--isl-mint-bg);border-color:color-mix(in srgb,var(--isl-ok) 32%,transparent);color:var(--isl-mint-fg)}
+.api-state-pill[aria-checked="true"] i{background:var(--isl-ok);opacity:1}
+.api-help{font-size:10.5px;color:var(--isl-muted);line-height:1.35;padding:0 2px 5px;word-break:break-all;text-align:right}
+.api-subbox{display:flex;flex-direction:column;gap:6px;padding:8px 9px;margin:2px 0 6px;border-radius:10px;background:var(--isl-well);border:1px solid var(--isl-line)}
+.api-row-pair{display:flex;align-items:center;gap:5px;min-width:0}
+.api-row-pair>.isl-input{flex:1;min-width:0;height:28px;font-size:11.8px;border-radius:8px}
+.api-footer{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:7px;border-top:1px solid var(--isl-line)}
+.api-foot-status{font-size:11px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.api-foot-status.ok{color:var(--isl-mint-fg)}
+.api-foot-acts{display:flex;align-items:center;gap:5px;flex:none}
+.api-footer button{height:28px;padding:0 12px;border-radius:999px;font-size:11.8px;font-weight:560;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;transition:opacity .14s,transform .12s}
+.api-footer button:active{transform:scale(.96)}
+.api-footer .api-btn-sec{background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);box-shadow:0 1px 2px rgba(0,0,0,.03)}
 .api-footer .api-btn-sec:hover{background:var(--isl-well)}
 .api-footer .api-btn-pri{background:var(--isl-btn);color:var(--isl-btn-fg);border:none}
-/* 185300.png: Profile Library Cards */
+/* Compact Profile Library Cards */
 .api-lib-bar{display:flex;align-items:center;gap:6px}
-.api-lib-bar .isl-input{height:35px;border-radius:10px;font-size:12.5px}
-.api-lib-bar .api-btn-pri{height:35px;padding:0 13px;border-radius:10px;background:var(--isl-btn);color:var(--isl-btn-fg);font-size:12.5px;font-weight:600;white-space:nowrap}
-.api-lib-list{display:flex;flex-direction:column;gap:9px;max-height:min(54dvh,420px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 1px 4px}
-.api-prof-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.api-prof-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.api-prof-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
-.api-prof-name{font-size:13.5px;font-weight:640;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.api-prof-sub{font-size:11.5px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-lib-bar .isl-input{height:30px;border-radius:999px;font-size:12px;padding:0 11px}
+.api-lib-bar .api-btn-pri{height:30px;padding:0 12px;border-radius:999px;background:var(--isl-btn);color:var(--isl-btn-fg);font-size:11.8px;font-weight:560;white-space:nowrap}
+.api-lib-list{display:flex;flex-direction:column;gap:7px;max-height:min(54dvh,420px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 1px 4px}
+.api-prof-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:6px}
+.api-prof-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.api-prof-meta{min-width:0;display:flex;flex-direction:column;gap:1px}
+.api-prof-name{font-size:12.5px;font-weight:600;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-prof-sub{font-size:10.8px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .api-prof-acts{display:flex;align-items:center;gap:4px;flex:none}
-.api-prof-del{width:26px;height:26px;border-radius:7px;color:var(--isl-sub);display:grid;place-items:center}
+.api-prof-del{width:24px;height:24px;border-radius:6px;color:var(--isl-sub);display:grid;place-items:center}
 .api-prof-del:hover{background:var(--isl-danger-bg);color:var(--isl-danger)}
-.api-prof-del svg{width:14px;height:14px}
-.api-prof-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 10px;border-radius:9px;background:var(--isl-well)}
-.api-prof-strip span{font-size:11.8px;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
-.api-prof-over{width:26px;height:26px;border-radius:7px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);display:grid;place-items:center;flex:none}
+.api-prof-del svg{width:13px;height:13px}
+.api-prof-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px 4px 9px;border-radius:8px;background:var(--isl-well)}
+.api-prof-strip span{font-size:11.2px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.api-prof-over{width:24px;height:24px;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);display:grid;place-items:center;flex:none}
 .api-prof-over:hover{background:var(--isl-well-hv)}
-.api-prof-over svg{width:13.5px;height:13.5px}
-.api-prof-cta{width:100%;height:34px;border-radius:9px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;background:var(--isl-btn);color:var(--isl-btn-fg);transition:opacity .14s,transform .12s}
+.api-prof-over svg{width:12.5px;height:12.5px}
+.api-prof-cta{width:100%;height:28px;border-radius:999px;font-size:11.8px;font-weight:560;display:flex;align-items:center;justify-content:center;background:var(--isl-btn);color:var(--isl-btn-fg);transition:opacity .14s,transform .12s}
 .api-prof-cta:active{transform:scale(.98)}
 .api-prof-cta.cur{background:var(--isl-well);color:var(--isl-sub);border:1px solid var(--isl-line)}
 .api-profile-editor .isl-input{width:100%;min-width:0}
@@ -2131,19 +2162,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 :host(:not([light])) #island button.danger{color:var(--isl-danger)}
 :host(:not([light])) #island .island-pop{box-shadow:var(--isl-pop-sh)}
 
-/* Character and persona (185455.png + DC.json + 185734.png + 191059.png + 190313.png) */
-#island[data-open=char] #isl-head{padding:0 12px;gap:6px;min-height:44px}
-#island[data-open=char] .isl-head-title{display:none}
-#island[data-open=char] #isl-subtabs{flex:1;justify-content:space-around}
-#island:has(.identity-page) #isl-stage{overflow:hidden;padding:12px 14px 13px}
-.identity-page,.profile-form{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;color:var(--isl-ink);font-size:13px;line-height:1.48}
-.identity-page :is(button,input,textarea,select){font:inherit;min-width:0;color:inherit;background:var(--isl-well);border:1px solid var(--isl-edge);border-radius:11px;padding:8px 10px;box-sizing:border-box}
-.identity-page button{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;background:var(--isl-bg);font-size:12px;font-weight:580;border-radius:999px;min-height:32px;padding:5px 12px}
-.identity-page button.solid{background:var(--isl-ink);color:var(--isl-bg);margin-left:auto;padding-inline:15px;border-color:var(--isl-ink)}
-.identity-page button.danger{color:#dc484f;border:0;background:transparent}
-.identity-page footer,.person-head,.profile-top,.character-actions,.char-name,.profile-tags,.greet-tools{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
-.identity-page footer{gap:6px;border-top:1px solid var(--isl-line);padding-top:9px}
-.identity-page small{font-size:11.5px;color:var(--isl-sub);font-weight:420}
+/* Character and persona (unified browser-tab header + DC bubble + soft gradient buttons) */
+#island:has(.identity-page) #isl-stage{overflow:hidden;padding:11px 13px 12px}
+.identity-page,.profile-form{display:flex;flex-direction:column;gap:9px;min-height:0;min-width:0;color:var(--isl-ink);font-size:12.5px;line-height:1.48}
+.identity-page :is(button,input,textarea,select){font:inherit;min-width:0;color:inherit;background:var(--isl-well);border:1px solid var(--isl-edge);border-radius:10px;padding:7px 10px;box-sizing:border-box}
+.identity-page button{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;background:var(--isl-btn-soft);font-size:11.8px;font-weight:540;color:var(--isl-ink);border-radius:999px;min-height:30px;padding:4px 11px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.identity-page button.solid{background:var(--isl-btn);color:var(--isl-btn-fg);margin-left:auto;padding-inline:14px;border-color:transparent}
+.identity-page button.danger{color:var(--isl-danger);border:0;background:transparent;box-shadow:none}
+.identity-page footer,.person-head,.profile-top,.character-actions,.char-name,.profile-tags,.greet-tools{display:flex;align-items:center;gap:7px;flex:none;min-width:0}
+.identity-page footer{gap:6px;border-top:1px solid var(--isl-line);padding-top:8px}
+.identity-page small{font-size:11px;color:var(--isl-sub);font-weight:420}
 .identity-page :is(input:not([type=checkbox]),textarea){font-size:13.5px;line-height:1.62;width:100%;padding:9px 11px;margin-top:5px;border-color:transparent}
 .identity-page textarea{display:block;height:clamp(170px,30dvh,310px);resize:vertical}
 .identity-page label{font-weight:600;font-size:12px;color:var(--isl-ink)}
@@ -2864,17 +2892,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       info: 'M12 7v.5m0 4V17M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0',
       expand: 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',
       key: 'm21 2-2 2m-7.6 7.6a6.5 6.5 0 1 1-5.3-5.3L15 5v3h3l3-3',
-      // 10 Dock Module Icons (5 on Page 1 + 5 on Page 2 — 100% Native-Free!)
-      sliders: 'M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M11 16v4',
-      bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
-      sparkUser: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0',
-      idCard: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm5 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-3 5a3.5 3.5 0 0 1 6 0m3-6h3m-3 4h2',
-      book: 'M12 6c-2.5-2-6.5-2-9-1v13c2.5-1 6.5-1 9 1 2.5-2 6.5-2 9-1V5c-2.5-1-6.5-1-9 1zm0 0v13',
+      // 10 Dock Module Linear Icons (modeled after Cupertino 浅色.json)
+      sliders: 'M4 6h16M4 12h16M4 18h16',
+      bolt: 'M9 3v6M15 3v6M6 9h12v3.5a6 6 0 0 1-12 0V9ZM12 18.5V21',
+      sparkUser: 'M12 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5.5 20c1.2-3.8 3.6-5.8 6.5-5.8s5.3 2 6.5 5.8',
+      idCard: 'M3.5 5.5h17a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 17V7a1.5 1.5 0 0 1 1.5-1.5ZM8.5 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5.5 16c.6-1.8 1.7-2.8 3-2.8s2.4 1 3 2.8M14.5 9.5h4M14.5 13.5h3',
+      book: 'M12 6c-2.4-2-5.8-2.4-8.5-.8v13.6c2.7-1.6 6.1-1.2 8.5.8 2.4-2 5.8-2.4 8.5-.8V5.2c-2.7-1.6-6.1-1.2-8.5.8Zm0 0v13.6',
       code: 'm8 8-4 4 4 4m8-8 4 4-4 4m-2-10-4 12',
-      history: 'M3 12a9 9 0 1 0 3-6.7M3 3v5h5m4-1v5l3.5 2',
-      palette: 'M12 3a9 9 0 0 0 0 18c1.3 0 2.2-.9 2.2-2.1 0-.6-.2-1.1-.6-1.5-.3-.4-.5-.9-.5-1.4 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7zm-4.5 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm3-3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z',
-      puzzle: 'M19 11h-1.5a1.5 1.5 0 0 1 0-3H19V5a1 1 0 0 0-1-1h-3v1.5a1.5 1.5 0 0 1-3 0V4H8a1 1 0 0 0-1 1v3.5h1.5a1.5 1.5 0 0 1 0 3H7V18a1 1 0 0 0 1 1h3.5v-1.5a1.5 1.5 0 0 1 3 0V19H18a1 1 0 0 0 1-1z',
-      gear: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z',
+      history: 'M3.5 12a8.5 8.5 0 1 0 2.5-6M3.5 4v4.5H8m4-1v4.8l3.2 1.8',
+      palette: 'M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13ZM8.5 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM5 17l4.8-4.5 3.2 2.8 2.8-3.4L19 17',
+      puzzle: 'M12 9.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM7.4 18.8a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM16.6 18.8a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z',
+      gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.4 0a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3 1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8 1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.6 1.6 0 0 0-1.4 1Z',
     };
     const symbol = (key) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + (paths[key] || '') + '"/></svg>';
     const native = (id) => d.getElementById(id);
@@ -4776,6 +4804,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       pin:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
       heart:'M12 21 3.5 12.5C-2 6 6 0 12 6c6-6 14 0 8.5 6.5Z',
       sparkle:'M10 3q0 9 8 10-8 1-8 9-1-8-8-9 7-1 8-10M19 2v6M16 5h6',
+      link:'M10 13a4.5 4.5 0 0 0 6.4 0l2.4-2.4a4.5 4.5 0 0 0-6.4-6.4L11 5.6M14 11a4.5 4.5 0 0 0-6.4 0L5.2 13.4a4.5 4.5 0 1 0 6.4 6.4L13 18.4',
+      globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18',
+      key:'M15 9a4 4 0 1 0-3.5 3.96L4 20.5V22h3v-2h2v-2h2l1.6-1.6A4 4 0 0 0 15 9Z',
+      plug:'M9 3v6M15 3v6M6 9h12v3.5a6 6 0 0 1-12 0V9ZM12 18.5V21',
       userCircle:'M12 12a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM5.8 18.6a6.8 6.8 0 0 1 12.4 0M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z',
       chat:'M20 11.5a8 8 0 0 1-11.9 7L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z',
       grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
@@ -5735,27 +5767,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function renderDetachedDock() {
       const track = $('#isl-dock-track');
-      const pager = $('#isl-dock-pager');
-      const pageItems = MODULES.filter((it) => it.page === islUI.dockPage);
-      if (pager.dataset.page===String(islUI.dockPage) && track.firstElementChild && !islUI.dockSlideDir) {
-        for(const btn of track.children) btn.classList.toggle('active',btn.dataset.islMod===openMenu);
-        return;
-      }
-      track.className = islUI.dockSlideDir || '';
-      islUI.dockSlideDir = '';
-      track.innerHTML = pageItems.map((it) => {
-        const isAct = it.id === openMenu;
-        return `
+      const shortLabels = { preset:'预设', api:'API', char:'角色', persona:'人设', world:'世界书', regex:'正则', records:'记录', style:'外观', ext:'扩展', sys:'系统' };
+      if (!track.firstElementChild) {
+        track.innerHTML = MODULES.map((it) => `
           <button
             type="button"
-            class="dock-orb ${isAct ? 'active' : ''}"
+            class="dock-orb ${it.id === openMenu ? 'active' : ''}"
             data-isl-mod="${escHtml(it.id)}"
             aria-label="${escHtml(it.title)}"
             title="${escHtml(it.title)}"
-          >${symbol(it.icon)}</button>
-        `;
-      }).join('');
-      pager.dataset.page = String(islUI.dockPage);
+          >${symbol(it.icon)}<span>${escHtml(shortLabels[it.id] || it.title)}</span></button>
+        `).join('');
+      } else {
+        for (const btn of track.children) {
+          btn.classList.toggle('active', btn.dataset.islMod === openMenu);
+        }
+      }
+      const actBtn = track.querySelector('.dock-orb.active');
+      actBtn?.scrollIntoView({ behavior: quiet() ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
     }
 
     /* =========================================================
@@ -5875,7 +5904,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       stage.scrollTop=stageY;
     }
     function renderApiContent(stage,st,sub) {
-
       if (sub === 1) {
         stage.innerHTML = `
           <div class="api-page">
@@ -5913,210 +5941,137 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
 
+      const kv = (icon, label, rightHtml) => `<div class="api-kv-row"><span class="api-kv-lbl">${gpIcon(icon)}<span>${label}</span></span><div class="api-kv-val">${rightHtml}</div></div>`;
       const ppOpts = readPostProcOptions();
-      const ppLabel = ppOpts.find((p) => p.id === st.postProc)?.label || '无后处理 (默认)';
-      const secText = st.activeSec ? (st.activeSec.label || '密钥已保存') : '未保存密钥';
-      let sourceSpecificRows = '';
+      const availModels = Array.from(new Set([st.model, ...readAvailableModelsForSource(st)].filter(Boolean)));
+      const secText = st.activeSec ? (st.activeSec.label || '已保存') : '未配置';
+      const curSrcVal = `${st.spec.id}|${st.spec.fmt || ''}`;
 
+      const profileSel = `<select class="api-pill-sel" data-api-sel="profile" aria-label="连接配置">
+        <option value="" ${!st.activeProfile ? 'selected' : ''}>&lt;None&gt; 手动</option>
+        ${st.profiles.map((p) => `<option value="${escHtml(p.selectVal)}" ${st.activeProfile === p ? 'selected' : ''}>${escHtml(p.name)}</option>`).join('')}
+      </select>`;
+
+      const sourceSel = `<select class="api-pill-sel" data-api-sel="source" aria-label="补全来源">
+        ${API_SOURCES.map((s) => {
+          const v = `${s.id}|${s.fmt || ''}`;
+          return `<option value="${escHtml(v)}" ${v === curSrcVal ? 'selected' : ''}>${escHtml(s.label)}</option>`;
+        }).join('')}
+      </select>`;
+
+      const modelSel = `<select class="api-pill-sel" data-api-sel="model" aria-label="模型">
+        ${!availModels.length ? '<option value="">选择或输入模型</option>' : ''}
+        ${availModels.map((m) => `<option value="${escHtml(m)}" ${m === st.model ? 'selected' : ''}>${escHtml(m)}</option>`).join('')}
+      </select>`;
+
+      const secretSel = st.secList.length > 1
+        ? `<select class="api-pill-sel" data-api-sel="secret" aria-label="密钥">${st.secList.map((s) => `<option value="${escHtml(s.id)}" ${st.activeSec?.id === s.id ? 'selected' : ''}>${escHtml(s.label || s.value || '密钥')}</option>`).join('')}</select>`
+        : `<span style="font-size:11.2px;color:var(--isl-sub);max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`;
+
+      let sourceSpecificRows = '';
       if (st.source === 'vertexai') {
         const isSA = st.vertexAuthMode === 'full';
-        const hasSA = Boolean(st.activeSec);
+        const regionSel = `<select class="api-pill-sel" data-api-sel="vregion" aria-label="地区">${VERTEX_REGIONS.map((r) => `<option value="${escHtml(r)}" ${r === st.vertexRegion ? 'selected' : ''}>${escHtml(r)}</option>`).join('')}</select>`;
         sourceSpecificRows = `
-          <div class="api-field">
-            <div class="api-lbl-row">
-              <span class="api-lbl">验证模式</span>
-              <div class="isl-seg">
-                <button type="button" class="${isSA ? 'active' : ''}" data-vtx-mode="full">服务账号 JSON</button>
-                <button type="button" class="${!isSA ? 'active' : ''}" data-vtx-mode="express">Express 密钥</button>
+          ${kv('filter', '验证模式', `<select class="api-pill-sel" data-api-sel="vtx-mode" aria-label="验证模式"><option value="full" ${isSA ? 'selected' : ''}>服务账号 JSON</option><option value="express" ${!isSA ? 'selected' : ''}>Express 密钥</option></select>`)}
+          ${kv('key', isSA ? '服务账号' : 'Express 密钥', `${secretSel}<button type="button" class="api-mini-btn" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : (isSA ? '配置' : '新密钥')}</button>`)}
+          ${islUI.editingKeyOpen ? (isSA ? `
+            <div class="api-subbox">
+              <textarea id="isl-vtx-sa-inp" class="isl-textarea" style="min-height:72px;font-family:monospace;font-size:11px" placeholder='粘贴 Google Cloud Service Account JSON'></textarea>
+              <div style="display:flex;justify-content:space-between;gap:6px">
+                <button type="button" class="api-mini-btn" data-act="upload-vtx-json">上传 .json</button>
+                <button type="button" class="api-mini-btn pri" data-act="validate-vtx-json">验证保存</button>
               </div>
-            </div>
-          </div>
-
-          ${isSA ? `
-            <div class="api-field">
-              <div class="api-lbl-row">
-                <span class="api-lbl">服务账号 JSON</span>
-                <div style="display:flex;gap:5px;align-items:center">
-                  ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="entry-badge ${hasSA ? 'mint' : ''}" style="max-width:136px;overflow:hidden;text-overflow:ellipsis">${escHtml(hasSA ? secText.replace(/^密钥已保存\s*/, '✓ ') : '未配置')}</span>`}
-                  <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '配置'}</button>
-                </div>
-              </div>
-              ${islUI.editingKeyOpen ? `
-                <div class="api-subbox">
-                  <textarea id="isl-vtx-sa-inp" class="isl-textarea" style="min-height:80px;font-family:monospace;font-size:11.5px" placeholder='粘贴 Google Cloud Service Account JSON ({"type":"service_account",...})'></textarea>
-                  <div style="display:flex;justify-content:space-between;gap:6px">
-                    <button type="button" class="api-out-btn" style="height:30px;font-size:12px" data-act="upload-vtx-json">上传 .json</button>
-                    <button type="button" class="isl-pill-btn primary" style="height:30px;border-radius:9px" data-act="validate-vtx-json">验证并保存</button>
-                  </div>
-                </div>
-              ` : ''}
             </div>
           ` : `
-            <div class="api-field">
-              <div class="api-lbl-row">
-                <span class="api-lbl">Express 密钥</span>
-                <div style="display:flex;gap:5px;align-items:center">
-                  ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="api-help">${escHtml(secText)}</span>`}
-                  <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
-                </div>
+            <div class="api-subbox">
+              <div class="api-row-pair">
+                <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 Vertex Express Key..." />
+                <button type="button" class="api-mini-btn pri" data-act="write-api-key">保存</button>
               </div>
-              ${islUI.editingKeyOpen ? `
-                <div class="api-row-pair">
-                  <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 Vertex Express API Key..." />
-                  <button type="button" class="isl-pill-btn primary" style="height:34px;border-radius:10px" data-act="write-api-key">保存</button>
-                </div>
-              ` : ''}
             </div>
-            <div class="api-field">
-              <span class="api-lbl">项目 ID (可选)</span>
-              <input id="isl-vtx-proj-inp" class="isl-input" type="text" value="${escHtml(st.vertexProjectId)}" placeholder="GCP Project ID" />
-            </div>
-          `}
-
-          <div class="api-field">
-            <span class="api-lbl">地区 (Region)</span>
-            <button type="button" class="isl-sel-btn" data-open-fm="vertex-regions">
-              <span>${escHtml(st.vertexRegion)}</span>${symbol('chev')}
-            </button>
-          </div>
-
-          <div class="api-field">
-            <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${islUI.proxyOpen ? '收起反向代理设置' : (st.url ? '反向代理已启用 · 点击展开' : '＋ 配置反向代理 (可选)')}</button>
-            ${islUI.proxyOpen ? `
-              <div class="api-subbox">
-                <div class="api-row-pair">
-                  <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="可选反代 URL (留空直连)" />
-                  <input id="isl-api-proxypass-inp" class="isl-input" style="width:88px;flex:none" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
-                </div>
+          `) : ''}
+          ${!isSA ? kv('folder', '项目 ID', `<input id="isl-vtx-proj-inp" class="api-pill-inp" type="text" value="${escHtml(st.vertexProjectId)}" placeholder="GCP Project ID" />`) : ''}
+          ${kv('pin', '地区', regionSel)}
+          ${kv('link', '反向代理', `<button type="button" class="api-mini-btn" data-act="tog-proxy-box">${islUI.proxyOpen ? '收起' : (st.url ? '已启用' : '直连 ＋')}</button>`)}
+          ${islUI.proxyOpen ? `
+            <div class="api-subbox">
+              <div class="api-row-pair">
+                <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="可选反代 URL" />
+                <input id="isl-api-proxypass-inp" class="isl-input" style="width:82px;flex:none" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
               </div>
-            ` : ''}
-          </div>
+            </div>
+          ` : ''}
         `;
       } else if (st.source === 'custom') {
         const cleanBase = st.url.replace(/\/+$/, '');
         const needV1 = st.fmt === 'openai_compat' && cleanBase && !/\/v\d+$/i.test(cleanBase);
         const suffix = st.fmt === 'claude_messages' ? '/messages' : st.fmt === 'gemini_generate_content' ? '/models/{model}:generateContent' : '/chat/completions';
         const previewUrl = cleanBase ? `${cleanBase}${suffix}` : '';
-
         sourceSpecificRows = `
-          <div class="api-field">
-            <div class="api-lbl-row">
-              <span class="api-lbl">自定义端点 (Base URL)</span>
-              ${needV1 ? `<button type="button" class="entry-badge blue" data-act="append-v1">＋ 补全 /v1</button>` : ''}
-            </div>
-            <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="https://api.example.com/v1" />
-            ${previewUrl ? `<div class="api-help">端点预览：${escHtml(previewUrl)}</div>` : ''}
-          </div>
-
-          <div class="api-field">
-            <div class="api-lbl-row">
-              <span class="api-lbl">API 密钥</span>
-              <div style="display:flex;gap:5px;align-items:center">
-                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="api-help" style="max-width:142px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
-                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
-              </div>
-            </div>
-            ${islUI.editingKeyOpen ? `
+          ${kv('link', '基础端点', `<input id="isl-api-url-inp" class="api-pill-inp" type="url" value="${escHtml(st.url)}" placeholder="https://api.example.com/v1" />${needV1 ? `<button type="button" class="api-mini-btn" data-act="append-v1">+v1</button>` : ''}`)}
+          ${previewUrl ? `<div class="api-help">${escHtml(previewUrl)}</div>` : ''}
+          ${kv('key', 'API 密钥', `${secretSel}<button type="button" class="api-mini-btn" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>`)}
+          ${islUI.editingKeyOpen ? `
+            <div class="api-subbox">
               <div class="api-row-pair">
-                <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 API Key (写入酒馆保险箱)" />
-                <button type="button" class="isl-pill-btn primary" style="height:34px;border-radius:10px" data-act="write-api-key">写入</button>
+                <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 API Key (写入保险箱)" />
+                <button type="button" class="api-mini-btn pri" data-act="write-api-key">写入</button>
               </div>
-            ` : ''}
-          </div>
-
-          <div class="api-field">
-            <button type="button" class="api-out-btn full" data-act="tog-extra-params">${islUI.extraParamsOpen ? '收起附加请求参数' : ((st.includeBody || st.excludeBody || st.includeHeaders) ? '附加请求参数 (已配置) · 点击展开' : '＋ 配置附加请求参数')}</button>
-            ${islUI.extraParamsOpen ? `
-              <div class="api-subbox">
-                <textarea id="isl-inc-body" class="isl-textarea" style="min-height:54px;font-family:monospace;font-size:11.5px" placeholder="附加 Body 参数 (YAML / JSON，如 enable_thinking: true)">${escHtml(st.includeBody)}</textarea>
-                <input id="isl-exc-body" class="isl-input" style="height:30px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.excludeBody)}" placeholder="排除参数 (逗号分隔，如 frequency_penalty)" />
-                <input id="isl-inc-hdr" class="isl-input" style="height:30px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.includeHeaders)}" placeholder='附加请求头 JSON (如 {"X-Custom":"1"})' />
-              </div>
-            ` : ''}
-          </div>
+            </div>
+          ` : ''}
+          ${kv('library', '附加参数', `<button type="button" class="api-mini-btn" data-act="tog-extra-params">${islUI.extraParamsOpen ? '收起' : ((st.includeBody || st.excludeBody || st.includeHeaders) ? '已配置' : '配置 ＋')}</button>`)}
+          ${islUI.extraParamsOpen ? `
+            <div class="api-subbox">
+              <textarea id="isl-inc-body" class="isl-textarea" style="min-height:48px;font-family:monospace;font-size:11px" placeholder="附加 Body (YAML/JSON)">${escHtml(st.includeBody)}</textarea>
+              <input id="isl-exc-body" class="isl-input" style="height:27px;font-family:monospace;font-size:11px" type="text" value="${escHtml(st.excludeBody)}" placeholder="排除参数 (逗号分隔)" />
+              <input id="isl-inc-hdr" class="isl-input" style="height:27px;font-family:monospace;font-size:11px" type="text" value="${escHtml(st.includeHeaders)}" placeholder='附加请求头 JSON' />
+            </div>
+          ` : ''}
         `;
       } else {
         sourceSpecificRows = `
-          <div class="api-field">
-            <div class="api-lbl-row">
-              <span class="api-lbl">API 密钥</span>
-              <div style="display:flex;gap:5px;align-items:center">
-                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="api-help" style="max-width:142px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
-                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
-              </div>
-            </div>
-            ${islUI.editingKeyOpen ? `
+          ${kv('key', 'API 密钥', `${secretSel}<button type="button" class="api-mini-btn" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>`)}
+          ${islUI.editingKeyOpen ? `
+            <div class="api-subbox">
               <div class="api-row-pair">
                 <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 ${escHtml(st.spec.short)} API Key..." />
-                <button type="button" class="isl-pill-btn primary" style="height:34px;border-radius:10px" data-act="write-api-key">写入</button>
+                <button type="button" class="api-mini-btn pri" data-act="write-api-key">写入</button>
+              </div>
+            </div>
+          ` : ''}
+          ${st.spec.urlMode === 'reverse_proxy' ? `
+            ${kv('link', '反向代理', `<button type="button" class="api-mini-btn" data-act="tog-proxy-box">${islUI.proxyOpen ? '收起' : (st.url ? '已启用' : '直连 ＋')}</button>`)}
+            ${islUI.proxyOpen ? `
+              <div class="api-subbox">
+                <div class="api-row-pair">
+                  <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="反代 URL (留空直连)" />
+                  <input id="isl-api-proxypass-inp" class="isl-input" style="width:82px;flex:none" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
+                </div>
               </div>
             ` : ''}
-          </div>
-          ${st.spec.urlMode === 'reverse_proxy' ? `
-            <div class="api-field">
-              <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${islUI.proxyOpen ? '收起反向代理设置' : (st.url ? '反向代理已启用 · 点击展开' : '＋ 配置反向代理 (可选)')}</button>
-              ${islUI.proxyOpen ? `
-                <div class="api-subbox">
-                  <div class="api-row-pair">
-                    <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="反代 URL (留空官方直连)" />
-                    <input id="isl-api-proxypass-inp" class="isl-input" style="width:86px;flex:none" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
-                  </div>
-                </div>
-              ` : ''}
-            </div>
           ` : ''}
         `;
       }
 
+      const ppSel = `<select class="api-pill-sel" data-api-sel="postproc" aria-label="后处理">${ppOpts.map((p) => `<option value="${escHtml(p.id)}" ${p.id === st.postProc ? 'selected' : ''}>${escHtml(p.label)}</option>`).join('')}</select>`;
+
       stage.innerHTML = `
         <div class="api-page">
           <div class="api-scroll">
-            <div class="api-field">
-              <span class="api-lbl">连接配置</span>
-              <div class="api-row-pair">
-                <button type="button" class="isl-sel-btn" data-open-fm="api-profiles">
-                  <span>${escHtml(st.activeProfile ? st.activeProfile.name : '<None> 手动当前连接')}</span>
-                  ${symbol('chev')}
-                </button>
-                <button type="button" class="api-out-btn" data-act="update-cm-profile">保存</button>
-                <button type="button" class="api-out-btn icon" data-isl-sub="1" title="新建或管理连接配置">${gpIcon('plus')}</button>
-              </div>
-            </div>
-
-            <div class="api-field">
-              <span class="api-lbl">补全来源</span>
-              <button type="button" class="isl-sel-btn" data-open-fm="api-sources">
-                <span>${escHtml(st.spec.label)}</span>${symbol('chev')}
-              </button>
-            </div>
-
-            <div class="api-field">
-              <span class="api-lbl">当前模型</span>
-              <button type="button" class="isl-sel-btn" data-open-fm="api-models" title="点击切换或输入模型">
-                <span>${escHtml(st.model || '选择模型')}</span>${symbol('chev')}
-              </button>
-            </div>
-
+            ${kv('plug', '连接配置', `${profileSel}<button type="button" class="api-mini-btn" data-act="update-cm-profile">存</button><button type="button" class="api-mini-btn icon" data-isl-sub="1" title="管理配置库">${gpIcon('plus')}</button>`)}
+            ${kv('globe', '补全来源', sourceSel)}
+            ${kv('sparkle', '当前模型', `${modelSel}<button type="button" class="api-mini-btn icon" data-act="prompt-custom-model" title="手动输入模型 ID">${gpIcon('edit')}</button>`)}
             ${sourceSpecificRows}
-
-            <div class="api-field">
-              <span class="api-lbl">提示词后处理</span>
-              <button type="button" class="isl-sel-btn" data-open-fm="api-postproc">
-                <span>${escHtml(ppLabel)}</span>${symbol('chev')}
-              </button>
-            </div>
-
-            <div class="api-toggle-row" data-act="tog-auto-connect">
-              <button type="button" class="isl-sw" role="switch" aria-checked="${st.autoConnect}"></button>
-              <span>自动连接上次服务</span>
-            </div>
-
-            ${islUI.apiStatus ? `<div class="api-status">${escHtml(islUI.apiStatus)}</div>` : ''}
+            ${kv('filter', '后处理', ppSel)}
+            ${kv('power', '自动连接', `<button type="button" class="api-state-pill" role="switch" aria-checked="${st.autoConnect}" data-act="tog-auto-connect"><span>${st.autoConnect ? '开启' : '关闭'}</span><i></i></button>`)}
           </div>
-
           <div class="api-footer">
-            <button type="button" class="api-btn-sec" data-act="send-test-msg" title="发送测试消息验证密钥与区域">测试消息</button>
-            <button type="button" class="api-btn-pri" data-act="connect-test">${islUI.apiConnecting ? '连接中...' : '连接'}</button>
+            <span class="api-foot-status ${islUI.apiStatus ? 'ok' : ''}">${escHtml(islUI.apiStatus || st.spec.short)}</span>
+            <div class="api-foot-acts">
+              <button type="button" class="api-btn-sec" data-act="send-test-msg" title="发送测试消息">测试</button>
+              <button type="button" class="api-btn-pri" data-act="connect-test">${islUI.apiConnecting ? '连接中...' : '连接'}</button>
+            </div>
           </div>
         </div>
       `;
@@ -7402,13 +7357,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       bindSwipe($('#isl-stage'), changeSub);
 
-      // 4) Detached Bottom Dock (#isl-dock): Horizontal swipe flips between Icon Page 1 & Icon Page 2!
-      bindSwipe($('#isl-dock'), (dx) => {
-        const nextPage = dx < 0 ? 1 : 0;
-        islUI.dockPage = nextPage === islUI.dockPage ? (islUI.dockPage === 0 ? 1 : 0) : nextPage;
-        islUI.dockSlideDir = dx < 0 ? 'dock-slide-l' : 'dock-slide-r';
-        renderDetachedDock();
-      });
+      // 4) Detached Bottom Dock (#isl-dock): Native smooth horizontal scroll across floating capsules (图3)
 
       /* --- Delegated Clicks Inside #surface (#isl-card + #isl-dock) --- */
       $('#surface').addEventListener('click', async (e) => {
@@ -7855,11 +7804,48 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           openSheet();
         } else if (act === 'open-calendar-book') {
           openSidebar(archivePage);
+        } else if (act === 'prompt-custom-model') {
+          const st = readLiveApiState(current());
+          const nextModel = w.prompt('输入自定义模型 ID：', st.model || '');
+          if (nextModel !== null && nextModel.trim()) {
+            await writeLiveApiFields({ model: nextModel.trim() });
+            refreshPanel();
+          }
         } else if (act === 'start-new-chat') {
           const x = current();
           if (typeof x.c?.doNewChat === 'function') await x.c.doNewChat({ deleteCurrentChat: false });
           else native('option_start_new_chat')?.click();
           setOpenMenu('');
+        }
+      });
+
+      /* --- Native System <select> Handling for API Property Sheet --- */
+      $('#surface').addEventListener('change', async (e) => {
+        const sel = e.target.closest?.('[data-api-sel]');
+        if (!sel) return;
+        const kind = sel.dataset.apiSel, val = sel.value;
+        if (kind === 'profile') await applyNativeConnectionProfile(val);
+        else if (kind === 'source') {
+          const [src, fmt] = val.split('|');
+          islUI.editingKeyOpen = false;
+          await writeLiveApiFields({ source: src, fmt });
+          refreshPanel();
+        } else if (kind === 'model') {
+          await writeLiveApiFields({ model: val });
+          refreshPanel();
+        } else if (kind === 'vregion') {
+          await writeLiveApiFields({ vertexRegion: val });
+          refreshPanel();
+        } else if (kind === 'vtx-mode') {
+          islUI.editingKeyOpen = false;
+          await writeLiveApiFields({ vertexAuthMode: val });
+          refreshPanel();
+        } else if (kind === 'postproc') {
+          await writeLiveApiFields({ postProc: val });
+          refreshPanel();
+        } else if (kind === 'secret') {
+          await writeLiveApiFields({ secretId: val });
+          refreshPanel();
         }
       });
 
