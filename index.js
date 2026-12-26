@@ -411,7 +411,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .face[data-av="square"] .face-clip{border-radius:8px}
 /* One shell, four sizes. Keep list gestures native and reserve the header for swipes. */
 /* =========================================================
-  Grid Minimal 3.8.2 · Dynamic Island
+  Grid Minimal 3.9.0 · Dynamic Island
    - Modeled strictly after bc394549.jpg:
      1) Single Unified 28px Rounded Card + Crisp Hairline Header Strip
      2) Detached Bottom Floating Capsule Dock with Circular Orbs & 2x3 Pager
@@ -869,12 +869,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   min-height:0;
   touch-action:pan-y;
 }
-.isl-slide-l{animation:islSlideL .22s cubic-bezier(.22,1,.36,1) both}
-.isl-slide-r{animation:islSlideR .22s cubic-bezier(.22,1,.36,1) both}
-.isl-mod-in{animation:islModIn .22s cubic-bezier(.22,1,.36,1) both}
-@keyframes islSlideL{from{opacity:.3;transform:translateX(16px)}to{opacity:1;transform:none}}
-@keyframes islSlideR{from{opacity:.3;transform:translateX(-16px)}to{opacity:1;transform:none}}
-@keyframes islModIn{from{opacity:.35;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
+
 
 /* =========================================================
    3. Detached Bottom Floating Capsule Dock (#isl-dock — bc394549.jpg!)
@@ -906,10 +901,10 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   align-items:center;
   gap:7px;
 }
-#isl-dock-track.dock-slide-l{animation:dockSlideL .22s cubic-bezier(.22,1,.36,1) both}
-#isl-dock-track.dock-slide-r{animation:dockSlideR .22s cubic-bezier(.22,1,.36,1) both}
-@keyframes dockSlideL{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:none}}
-@keyframes dockSlideR{from{opacity:.35;transform:translateX(-12px)}to{opacity:1;transform:none}}
+#isl-dock-track.dock-slide-l{animation:dockSlideL .28s cubic-bezier(.2,.78,.24,1)}
+#isl-dock-track.dock-slide-r{animation:dockSlideR .28s cubic-bezier(.2,.78,.24,1)}
+@keyframes dockSlideL{from{transform:translateX(32px)}to{transform:none}}
+@keyframes dockSlideR{from{transform:translateX(-32px)}to{transform:none}}
 
 .dock-orb{
   position:relative;
@@ -1780,9 +1775,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   font-size:12px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;
 }
 #isl-ear svg{width:14px;height:14px;flex:none}
-#isl-ear-chat,#isl-ear-api{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#isl-ear-chat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #isl-ear-chat{flex:1}
-#isl-ear-api{max-width:38%}
+
 #isl-ear-dot{height:7px;width:7px;border-radius:50%;background:var(--isl-muted);flex:none}
 #isl-ear-dot[data-connected]{background:#14b56c}
 #isl-ear-time{flex:none}
@@ -1818,10 +1813,120 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
  #isl-ear{padding-inline:9px;gap:4px;font-size:11px}
 }
 
-#island[data-editing] #isl-live-slot{height:min(69dvh,574px)}
+
 #island[data-live=left-nav-panel] #isl-stage{padding:12px 13px 13px}
 @media(min-width:382px){#island[data-open=preset] #isl-title-meta:not([hidden]){display:block;font-size:10px;max-width:64px;padding-inline:5px}}
 @media(min-width:370px){#island[data-open=api] #isl-title-meta:not([hidden]){display:block;max-width:76px}}
+
+/* Shared page grid. Only the list or the form scrolls. */
+#isl-detail-back{display:none}
+#island[data-detail] #isl-detail-back{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--isl-edge);border-radius:50%;background:var(--isl-bg);color:var(--isl-ink)}
+#isl-detail-back svg{width:17px;height:17px}
+#island[data-detail] :is(#isl-head-orb,#isl-title-meta,#isl-subtabs,#isl-edit-btn){display:none!important}
+#island:has(.gp) #isl-stage{padding:12px 14px;overflow:hidden}
+.gp{display:flex;flex-direction:column;min-height:0;min-width:0;gap:10px;color:var(--isl-ink);font-size:13px;line-height:1.5}
+.gp :is(button,select,input,textarea){color:inherit;font:inherit;min-width:0;box-sizing:border-box}
+.gp button,.gp select,.gp input:not([type=checkbox]),.gp textarea{border:1px solid var(--isl-edge);background:var(--isl-bg);border-radius:12px;padding:7px 10px}
+.gp button{display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:600;min-height:34px;cursor:pointer;border-radius:20px;gap:5px}
+.gp svg{width:16px;height:16px;flex:none}
+.gp button:has(svg){padding:0;width:33px;border:0;background:transparent;color:var(--isl-sub)}
+.gp button:hover,.gp button:active,.gp .soft,.gp button.active{color:var(--isl-ink);background:var(--isl-well)}
+.gp button.active svg{fill:currentColor}
+.gp button.active[data-gp=only]{background:var(--isl-ink);color:var(--isl-bg)}
+.gp button.primary,.gp button.add{background:var(--isl-ink);color:var(--isl-bg);border:0;padding:0 16px;min-height:36px}
+.gp button.add{padding:0;border-radius:11px;min-height:31px;width:31px}
+.gp button.add svg{width:19px;height:19px}
+.gp-bar,.gp-row,.gp footer,.gw-meta,.gp-member{display:flex;align-items:center;gap:7px;flex:none;min-width:0}
+.gp-bar>:is(select,input){flex:1;width:0;height:37px;font-size:14px;border-radius:20px}
+.gp-bar select{background:var(--isl-well);font-weight:650;text-overflow:ellipsis}
+.gp-bar.gp-search{gap:2px;border-bottom:1px solid var(--isl-edge);padding-bottom:10px}
+.gp-bar.gp-search input{font-size:12px;border-radius:11px;background:var(--isl-well);height:32px;border-color:transparent;margin-right:3px}
+.gp-list,.gp-form{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:var(--isl-edge) transparent;overflow-anchor:none}
+.gp-list{max-height:min(48dvh,394px);padding:0 1px 5px}
+.gp.deep .gp-list,.gw .gp-list{max-height:min(65dvh,570px)}
+.gp-row{min-height:43px;gap:5px;position:relative}
+.gp-row[data-drop]{user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;cursor:grab}
+.gp-row.lifting{background:var(--isl-well);border-radius:9px;cursor:grabbing}
+.gp-row.before{box-shadow:inset 0 2px #21b87a}
+.gp-row.after{box-shadow:inset 0 -2px #21b87a}
+.gp-row.muted .gp-name{color:var(--isl-sub);font-weight:400}
+.gp-name,.gp-tag b,.gp-member small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
+.gp-name{flex:1;font-size:13.5px;font-weight:550;text-align:left}
+.gp-row small,.gp-tag{font-size:11px;color:#10734b;background:#def7eb;border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.gp-row.muted small,.gp-tag.off{background:var(--isl-well);color:var(--isl-sub)}
+.gp-anchor,.gp-row button.tick,.gp-row button[data-gp=collapse]{width:28px;min-height:36px;display:grid;place-items:center;color:var(--isl-sub);padding:0;background:none;border:0;font-size:0}
+.gp-row button.tick:before,.gp-row button.round:before{content:"";grid-area:1/1;border:1px solid var(--isl-edge);border-radius:50%;width:17px;height:17px}
+.gp-row button.tick:before{border-color:var(--isl-muted)}
+.gp-row button.tick.on:before{background:var(--isl-ink);border-color:var(--isl-ink)}
+.gp-row button.tick svg,.gp-row button.round svg{grid-area:1/1;width:14px;height:14px}
+.gp-row button.tick.on svg{color:var(--isl-bg)}
+.gp-row button.round{display:grid;place-items:center}
+.gp-row button.round:before{width:26px;height:26px}
+.gp-row.gp-heading{margin:9px 0 3px;min-height:36px}
+.gp-heading:first-child{margin-top:0}
+.gp-heading.folded button:first-child{transform:rotate(-90deg)}
+.gp-tag{display:flex;align-items:center;min-width:0;gap:5px;font-size:12px;padding:4px 8px}
+.gp-tag svg{width:14px;height:14px}
+.gp-count{margin-right:auto;font-size:11px;color:var(--isl-sub);font-variant-numeric:tabular-nums}
+.gp button.green{color:#13ab72}
+.gp h4{font-size:14px;margin:6px 0;overflow-wrap:anywhere}
+.gp-empty{text-align:center;font-size:12px;color:var(--isl-sub);padding:12px 0}
+.gp-actions,.gp-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.gp-actions button{border-radius:12px;min-height:42px}
+.gp button.danger{color:#dc5056}
+.gp-editor{display:flex;flex-direction:column;min-height:0;gap:10px}
+.gp-form{padding:4px 2px}
+.gp label{display:block;font-weight:600;font-size:13px}
+.gp label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.gp .gp-member{min-height:37px}
+.gp label input[type=checkbox]{accent-color:var(--isl-ink);width:16px;height:16px;flex:none}
+.gp label :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;font-size:14px;font-weight:400;line-height:1.65;background:var(--isl-well);padding:9px 12px;margin:6px 0 14px;border-color:transparent}
+.gp label textarea{resize:vertical;height:clamp(135px,30dvh,300px);white-space:pre-wrap}
+.gp summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;min-height:34px;list-style:none}
+.gp summary::-webkit-details-marker{display:none}
+.gp details[open] summary svg{transform:rotate(180deg)}
+.gp-triggers{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.gp footer{justify-content:space-between;border-top:1px solid var(--isl-edge);padding-top:11px}
+.gp footer button{min-width:66px}
+.gp footer button.primary{min-width:99px}
+.gw article{border-bottom:1px solid var(--isl-edge);padding-bottom:10px}
+.gw article button.gp-name{display:block;text-align:left;border:0;background:none;padding:4px 0;flex:1}
+.gw article summary{display:none}
+.gw-meta{font-size:11px;color:var(--isl-sub);gap:6px;flex-wrap:wrap;padding-left:31px}
+.gw-meta button{padding:3px 6px;background:var(--isl-well);min-height:27px;border:0;border-radius:6px;font-weight:500}
+.gw-meta button:first-child{color:#10734b;background:#def7eb}
+.gw-meta span:first-of-type{margin-left:auto}
+.gw .gp-form{margin-top:12px}
+.gp [hidden]{display:none!important}
+@media(max-width:360px){
+ #island:has(.gp) #isl-stage{padding:9px 10px}
+ .gp-bar.gp-search button{width:29px}
+ .gp-row{gap:2px}
+ .gw-meta{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #isl-dock-track,#isl-stage{animation:none!important}
+}
+
+#island .gp svg{width:16px;height:16px}
+#island .gp button:is([data-gp=tools],[data-gp=menu]) svg{stroke-width:4}
+#island .gp .gp-tag svg{width:13px;height:13px}
+#island .gp button[data-gp=stars].active svg{fill:currentColor}
+#island:has(.gp) #isl-card{max-height:calc(min(90dvh,760px) - 113px)}
+#island .gp-row button.tick svg{width:14px;height:14px}
+#island .gp-row button.tick:not(.on){color:transparent}
+#island .gp .gp-member small:empty{display:none}
+#island .gp label textarea,#island .gp input[type=search],#island .gp label input:not([type=checkbox]){font-size:16px}
+#island .gp input[type=search]::placeholder{font-size:12px}
+#island .gp .gp-form label{font-size:14px}
+#island .gp-editor details[open]{padding-bottom:10px}
+#island .gp .gp-form details input[type=checkbox]{margin:0}
+#island .gp .gp-form details label:has(input[type=checkbox]){font-size:12px}
+.gp-folder summary{font-size:12px;color:var(--isl-sub);border-bottom:1px solid var(--isl-edge)}
+.gp-folder[open] summary svg{transform:none}
+.gp-folder:not([open]) summary svg{transform:rotate(-90deg)}
+.gp-folder .gp-row button.danger{font-weight:500;font-size:12px;min-height:30px;border:0}
+
 </style>
 
 <div id="dismiss-layer" hidden></div>
@@ -1844,11 +1949,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   <div id="surface" inert aria-hidden="true">
     <div id="isl-ear">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h11M2 15h14"/></svg>
-      <span id="isl-ear-chat"></span><i id="isl-ear-dot"></i><span id="isl-ear-api"></span>·<time id="isl-ear-time"></time>
+      <span id="isl-ear-chat"></span><i id="isl-ear-dot"></i><time id="isl-ear-time"></time>
     </div>
     <div id="isl-card">
       <div id="isl-head">
         <div class="isl-head-title">
+          <button type="button" id="isl-detail-back" aria-label="返回条目"></button>
           <button type="button" id="isl-head-orb" disabled></button>
           <strong id="isl-title-txt">预设</strong>
           <span id="isl-title-meta" hidden></span>
@@ -3570,9 +3676,175 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       return sel ? Array.from(sel.selectedOptions || []).map((o) => o.textContent.trim()).filter(Boolean) : [];
     }
 
+    function leaveWorld(){
+      const editor=$('#isl-stage .gw [data-unsaved]');
+      if(editor && !w.confirm('放弃世界书未保存的修改？')) return false;
+      editor?.removeAttribute('data-unsaved');
+      return true;
+    }
+
+    let bookRequest=0, wiLimit=40, wiScroll=0, wiBusy=false;
+    function worldSections(x,books,prof,globals) {
+      const mod=cachedWorldInfoMod;
+      const extra=mod?.world_info?.charLore?.find(l=>l.name===x.c.getCharaFilename?.())?.extraBooks || [];
+      const used=new Set();
+      return [['角色主书',[prof.world]],['角色附加',extra],['当前聊天',[x.c.chatMetadata?.[mod?.METADATA_KEY||'world_info']]],['全局开启',globals],['其他',books]]
+        .map(([name,names])=>[name,names.filter(b=>books.includes(b) && !used.has(b) && used.add(b))]).filter(([,names])=>names.length);
+    }
+    function renderWorldEntries(stage,x,curBook,sections) {
+      const E=escHtml, B=gpBtn, mod=cachedWorldInfoMod;
+      const data=islUI.loadedBookName===curBook?islUI.loadedBookData:null;
+      const prev=stage.querySelector('.gw');
+      if(prev && prev.bookData===data && prev.bookName===curBook && (prev.contains(shadow.activeElement)||prev.querySelector('details[open]'))) return;
+      const options=sections.map(([title,names])=>`<optgroup label="${title}">${names.map(b=>gpOption(b,b,b===curBook)).join('')}</optgroup>`).join('');
+      stage.innerHTML=`<div class="gp gw"><div class="gp-bar"><select name="book" aria-label="世界书">${options||'<option>暂无世界书</option>'}</select>
+        ${data?'<button data-act="export-wbook">导出</button>'+B('create','新建条目','plus','','primary'):''}</div>
+        ${data?`<div class="gp-bar"><input type="search" aria-label="搜索世界书" placeholder="搜索标题、关键词、正文" value="${E(islUI.worldQuery)}">${B('replace','替换')}</div>
+          <div class="gp-bar" hidden data-replace><input placeholder="替换正文为…" name="replacement">${B('apply','替换正文')}</div><div class="gp-list"></div>`:gpEmpty(!curBook?'请先新建或导入世界书':islUI.loadingBook?'正在读取…':'读取失败')+(curBook&&!islUI.loadingBook?B('retry','重试'):'')}</div>`;
+      const box=stage.firstElementChild, list=box.querySelector('.gp-list');
+      box.bookName=curBook; box.bookData=data;
+      function renderRows() {
+        if(!list) return;
+        const q=islUI.worldQuery.trim().toLowerCase();
+        const rows=Object.entries(data.entries).filter(([,v])=>v && (!q || [v.comment,v.key,v.keysecondary,v.content].join(' ').toLowerCase().includes(q)))
+          .sort(([,a],[,b])=>(a.displayIndex??a.uid)-(b.displayIndex??b.uid));
+        list.innerHTML=rows.slice(0,wiLimit).map(([id,v])=>{
+          const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
+          const places=[...LORE_POSITIONS,{val:'7|0',label:'出口'}];
+          const mode=v.constant?'常驻':v.vectorized?'向量':'关键词';
+          const position=places.find(a=>a.val===pos+'|'+role)?.label || '位置 '+pos;
+          return `<article data-uid="${E(id)}">
+            <div class="gp-row">${B('enable',v.disable?'启用':'停用',v.disable?'':'check',id,'tick '+(v.disable?'':'on'))}
+            <button class="gp-name" data-gp="expand">${E(v.comment||v.key?.[0]||'未命名条目')}</button>${B('expand','编辑','edit',id)}</div>
+            <div class="gw-meta"><button data-gp="mode">${mode}</button><button data-gp="expand">${E(position)}${pos===4?' '+Number(v.depth??4):''}</button><span>序 ${Number(v.order??100)}</span><span>${Number(v.probability??100)}%</span></div>
+            <details ${islUI.editingLoreUid===id?'open':''}><summary>编辑</summary></details>
+          </article>`;
+        }).join('') || gpEmpty('暂无匹配条目');
+        if(rows.length>wiLimit) list.insertAdjacentHTML('beforeend',B('more','继续显示 · '+(rows.length-wiLimit)));
+        for(const det of list.querySelectorAll('details[open]')) fill(det);
+        list.scrollTop=wiScroll;
+      }
+      function fill(det) {
+        if(det.querySelector('form')) return;
+        const v=data.entries[det.closest('article').dataset.uid];
+        const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
+        const positions=[...LORE_POSITIONS,{val:'7|0',label:'出口'}];
+        const val=pos+'|'+role;
+        if(!positions.some(p=>p.val===val)) positions.push({val,label:'位置 '+pos});
+        det.insertAdjacentHTML('beforeend',`<form class="gp-form">
+          <label>标题<input name="comment" value="${E(v.comment)}"></label>
+          <label>关键词<input name="key" value="${E(v.key?.join(', '))}"></label>
+          <label>次要关键词<input name="keysecondary" value="${E(v.keysecondary?.join(', '))}"></label>
+          <label>正文<textarea name="content">${E(v.content)}</textarea></label>
+          <div class="gp-controls"><label>位置<select name="pos">${positions.map(p=>gpOption(p.val,p.label,p.val===val)).join('')}</select></label>
+          <label>深度<input type="number" min="0" required name="depth" value="${Number(v.depth??4)}"></label>
+          <label>顺序<input type="number" required name="order" value="${Number(v.order??100)}"></label>
+          <label>概率 %<input type="number" min="0" max="100" required name="probability" value="${Number(v.probability??100)}"></label></div>
+          <label>出口名称<input name="outletName" value="${E(v.outletName)}"></label>
+          <footer>${B('remove','删除','','','danger')}${B('duplicate','复制')}<button type="submit" class="primary">保存</button></footer></form>`);
+      }
+      renderRows();
+      if(list) list.onscroll=()=>wiScroll=list.scrollTop;
+      async function change(mutator) {
+        if(wiBusy || !data || data!==islUI.loadedBookData || curBook!==islUI.loadedBookName) return;
+        wiBusy=true;
+        const draft=structuredClone(data);
+        try {
+          const focus=mutator(draft);
+          await persistLoadedWorldBook(curBook,draft);
+          if(data===islUI.loadedBookData) {
+            islUI.loadedBookData=draft;
+            islUI.editingLoreUid=focus || '';
+            if(focus) {wiLimit=Math.max(wiLimit,Object.keys(draft.entries).length);islUI.worldQuery='';}
+            if(box.isConnected) {
+              refreshPanel();
+              if(focus) stage.querySelector(`[data-uid="${CSS.escape(focus)}"]`)?.scrollIntoView({block:'nearest'});
+            }
+          }
+        } catch(err) { showError(err.message||'世界书保存失败'); }
+        finally { wiBusy=false; }
+      }
+      function patch(draft,id,values) {
+        const v=draft.entries[id];
+        const paths={order:'insertion_order',disable:'enabled',key:'keys',keysecondary:'secondary_keys',comment:'comment',content:'content',constant:'constant'};
+        for(const [k,value] of Object.entries(values)) {
+          v[k]=value;
+          mod?.setWIOriginalDataValue?.(draft,v.uid,paths[k]||'extensions.'+k.replace(/[A-Z]/g,m=>'_'+m.toLowerCase()),k==='disable'?!value:value);
+        }
+      }
+      box.oninput=e=>{
+        if(e.target.form) e.target.form.setAttribute('data-unsaved','');
+        if(e.target.type==='search') {
+          if(!leaveWorld()) { e.target.value=islUI.worldQuery;return; }
+          islUI.worldQuery=e.target.value;wiLimit=40;wiScroll=0;renderRows();}
+      };
+      box.onchange=async e=>{
+        if(e.target.name!=='book') return;
+        if(!leaveWorld()) {e.target.value=curBook;return;}
+        islUI.activeBookName=e.target.value;
+        islUI.worldQuery=islUI.editingLoreUid='';
+        wiLimit=40;wiScroll=0;
+        const p=ensureWorldBookLoaded(islUI.activeBookName);
+        refreshPanel(); await p; schedulePanel();
+      };
+      box.onclick=async e=>{
+        const op=e.target.closest('[data-gp]')?.dataset.gp;
+        if(!op) return;
+        const article=e.target.closest('article'),id=article?.dataset.uid,v=data?.entries[id];
+        if(['more','enable','mode','remove','duplicate','create','apply'].includes(op) && !leaveWorld()) return;
+        if(op==='retry') {await ensureWorldBookLoaded(curBook);box.remove();schedulePanel();}
+        if(op==='more') {wiLimit+=40;renderRows();}
+        if(op==='expand') {
+          if(!leaveWorld()) return;
+          for(const opened of list.querySelectorAll('details[open]')) if(opened.parentNode!==article) {opened.open=false;opened.replaceChildren(d.createElement('summary'));}
+          const det=article.querySelector('details');
+          fill(det);det.open=!det.open;islUI.editingLoreUid=det.open?id:'';
+          measureAndSyncIslandHeight();
+        }
+        if(op==='enable') change(draft=>patch(draft,id,{disable:!v.disable}));
+        if(op==='mode') change(draft=>patch(draft,id,{constant:!v.constant&&!v.vectorized,vectorized:!!v.constant}));
+        if(op==='remove' && w.confirm('删除此世界书条目？')) change(draft=>{
+          mod?.deleteWIOriginalDataValue?.(draft,v.uid);
+          delete draft.entries[id];
+        });
+        if(op==='duplicate'||op==='create') change(draft=>{
+          const entry=mod?.createWorldInfoEntry?.(curBook,draft);
+          if(!entry) throw Error('酒馆无法创建条目');
+          if(v) Object.assign(entry,structuredClone(v),{uid:entry.uid,comment:(v.comment||'条目')+' · 副本'});
+          return String(entry.uid);
+        });
+        if(op==='replace') {const area=box.querySelector('[data-replace]');area.hidden=!area.hidden;measureAndSyncIslandHeight();}
+        if(op==='apply') {
+          const search=islUI.worldQuery, replacement=box.querySelector('[name=replacement]').value;
+          if(!search) return showError('请先输入要查找的正文');
+          const ids=Object.keys(data.entries).filter(k=>data.entries[k].content?.includes(search));
+          if(!ids.length) return showError('正文中没有匹配内容');
+          if(w.confirm('在 '+ids.length+' 条正文中替换「'+search+'」为「'+replacement+'」？')) change(draft=>{
+            for(const k of ids) patch(draft,k,{content:data.entries[k].content.split(search).join(replacement)});
+          });
+        }
+      };
+      box.onsubmit=e=>{
+        e.preventDefault();
+        const id=e.target.closest('article').dataset.uid;
+        const fields=Object.fromEntries(new FormData(e.target));
+        const [position,role]=fields.pos.split('|').map(Number);
+        delete fields.pos;
+        for(const k of ['key','keysecondary']) {
+          const keys=data.entries[id][k]||[];
+          fields[k]=fields[k]===keys.join(', ')?keys:fields[k].split(/[,，]/).map(t=>t.trim()).filter(Boolean);
+        }
+        for(const k of ['depth','probability','order']) fields[k]=Number(fields[k]);
+        change(draft=>patch(draft,id,{...fields,position,role:position===4?role:null}));
+      };
+    }
+
+
     async function ensureWorldBookLoaded(bookName) {
       if (!bookName) return (islUI.loadedBookName = '', islUI.loadedBookData = null);
       if (islUI.loadedBookName === bookName && islUI.loadedBookData) return islUI.loadedBookData;
+      const request=++bookRequest;
+      islUI.failedBook='';
       islUI.loadingBook = true;
       const mod = await primeWorldInfoMod();
       let data = null;
@@ -3584,7 +3856,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (res.ok) data = await res.json();
         }
       } catch (_) {}
+      if(request!==bookRequest) return null;
       islUI.loadingBook = false;
+      if(!data) islUI.failedBook=bookName;
       if (data && typeof data === 'object') {
         data.entries ||= {};
         islUI.loadedBookName = bookName;
@@ -3593,17 +3867,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       return data;
     }
 
-    async function persistLoadedWorldBook() {
-      const name = islUI.loadedBookName, data = islUI.loadedBookData;
-      if (!name || !data) return;
+    async function persistLoadedWorldBook(name=islUI.loadedBookName,data=islUI.loadedBookData) {
+      if (!name || !data) throw Error('未选择世界书');
       const mod = await primeWorldInfoMod();
-      try {
-        if (typeof mod?.saveWorldInfo === 'function') await mod.saveWorldInfo(name, data, true);
-        else if (typeof w.fetch === 'function') {
-          const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-          await w.fetch('/api/worldinfo/edit', { method: 'POST', headers, body: JSON.stringify({ name, data }) });
-        }
-      } catch (_) {}
+      if (typeof mod?.saveWorldInfo === 'function') return mod.saveWorldInfo(name, data, true);
+      const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+      const res=await w.fetch('/api/worldinfo/edit', { method: 'POST', headers, body: JSON.stringify({ name, data }) });
+      if(!res.ok) throw Error('保存世界书失败');
     }
 
     function downloadJsonFile(filename, obj) {
@@ -3801,7 +4071,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     let nativeView = false, live = null;
     function liveId(sub) {
       if (nativeView) return extraViews[openMenu];
-      if (openMenu === 'preset') return 'left-nav-panel';
+      if (openMenu==='preset') return !sub && (!native('main_api') || native('main_api').value==='openai') && presetData() ? '' : 'left-nav-panel';
       if (openMenu === 'ext') return sub ? 'extensionsMenu' : 'rm_extensions_block';
       if (openMenu === 'sys') return ['user-settings-block', 'AdvancedFormatting', 'Backgrounds'][sub];
     }
@@ -3812,12 +4082,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const completion = !main || main.value === 'openai';
       const label = completion ? activePresetLabel() :
         (x.c?.getPresetManager?.(main.value)?.getSelectedPresetName?.()?.trim() || '');
-      const oai = x.c?.chatCompletionSettings || {};
-      const source = completion ? getSourceSpec(oai.chat_completion_source || native('chat_completion_source')?.value || 'custom', oai.custom_api_format || 'openai_compat').short : main.selectedOptions[0]?.textContent?.trim();
+
       const state = x.c?.onlineStatus ?? w.online_status;
       const connected = state ? state !== 'no_connection' : !!d.querySelector('#online_status_indicator.success,.online_status_indicator.success');
       put('isl-ear-chat', [computeChatStats(x).floors + ' 楼', label].filter(Boolean).join(' · '));
-      put('isl-ear-api', source || 'API');
+
       put('isl-ear-time', new Date().toTimeString().slice(0, 5));
       $('#isl-ear-dot').toggleAttribute('data-connected', connected);
       const bind = native('grid-bind');
@@ -3887,244 +4156,541 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       return total >= 10000 ? (total / 10000).toFixed(1) + 'w tok' : total + ' tok';
     }
 
-    function installEntryView(panel, signal) {
-      const manager = native('completion_prompt_manager');
-      const picker = native('respective-presets-block');
-      const scroller = panel.querySelector('.scrollableInner');
-      const popup = native('completion_prompt_manager_popup');
-      if (!manager || !picker || !scroller) return;
-      const tools = d.createElement('div');
-      tools.className = 'grid-entry-tools';
-      tools.innerHTML = '<input type="search" id="isl-live-q" placeholder="搜索条目" aria-label="搜索条目"><button type="button" data-flag="star" aria-label="仅收藏" aria-pressed="false">★</button><button type="button" data-flag="active" aria-pressed="false">仅启用</button><button type="button" data-cmd="library">库</button><button type="button" data-cmd="group">＋组</button><button type="button" data-cmd="add">＋条目</button><button type="button" id="grid-bind"></button>';
-      picker.after(tools);
-      const search = tools.querySelector('input');
-      const bind = tools.querySelector('#grid-bind');
-      const more = panel.querySelector('#openai_api-presets > div');
-      if (more) more.append(bind);
-      bind.onclick = () => {
-        const x = current(), pr = activePresetLabel();
-        if (!x.key || !pr) return;
-        const map = loadCharPresetBindings();
-        if (map[x.key] === pr) delete map[x.key]; else map[x.key] = pr;
-        saveCharPresetBindings(map);
-        updateEar(x);
-      };
-      const listSelector = '#completion_prompt_manager_list';
-      const rowSelector = listSelector + ' li[data-pm-identifier]';
-      const editSelector = '.prompt-manager-edit-action,[data-preset-prompt-action="edit"]';
-      const toggleSelector = '.prompt-manager-toggle-action';
-      const actions = {
-        group: '.bai-bai-preset-list-head-actions :is(.fa-folder-plus,.fa-xmark)',
-        add: '.completion_prompt_manager_footer :is(.fa-plus-square,.fa-square-plus)',
-        library: '.bai-bai-preset-global-library,.completion_prompt_manager_footer',
-      };
-      let editing, pending, frame = 0, inspecting = false;
-      function stickyHeight() {
-        return scroller.clientHeight >= 430 && !more?.hasAttribute('data-actions') ? picker.offsetHeight + tools.offsetHeight : 0;
+
+    // Native order remains authoritative. Metadata uses the existing preset extension keys.
+    const groupKey = 'presetPromptGroups', starKey = 'presetPromptFavorites';
+    let gp = { page:'list', query:'', only:false, stars:false, y:0 };
+    let dragging = false, groupWrites = Promise.resolve();
+    const gridManager = () => cachedOpenAiMod?.promptManager || current().c?.promptManager;
+
+    function legacyGroups(source,order) {
+      const entries=[source,source?.groups,source?.entries,source?.entryGroups,source?.items].find(Array.isArray)||[];
+      const ids=order.map(r=>r.identifier), state={groups:[],prompts:Object.create(null)};
+      for(const [index,item] of entries.entries()) {
+        if(!item) continue;
+        let members=item.memberIdentifiers;
+        if(!Array.isArray(members)) {
+          const a=ids.indexOf(item.startIdentifier), b=ids.indexOf(item.endIdentifier);
+          if(a<0 || b<0) continue;
+          const offset=item.mode==='exclusive'?1:0;
+          members=ids.slice(Math.min(a,b)+offset,Math.max(a,b)+1-offset);
+        }
+        const id=String(item.id||'legacy-'+index);
+        const valid=members.filter(k=>ids.includes(k)&&!state.prompts[k]);
+        if(!valid.length) continue;
+        state.groups.push({id,name:String(item.name||'未命名分组'),order:index,enabled:true,collapsed:true});
+        for(const k of valid) state.prompts[k]={groupId:id};
       }
-      const toolbarSize = new w.ResizeObserver(()=>{
-        const h = stickyHeight();
-        scroller.toggleAttribute('data-grid-sticky',h > 0);
-        scroller.style.setProperty('--grid-toolbar',picker.offsetHeight+'px');
-        scroller.style.setProperty('--grid-inset',h+'px');
-        if (editing) place();
-      });
-      toolbarSize.observe(picker);toolbarSize.observe(tools);toolbarSize.observe(scroller);
-      function reveal(row) {
-        w.requestAnimationFrame(()=>{
-          if (editing?.row !== row) return;
-          place();
-          const delta = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
-          if (delta < stickyHeight() || delta + row.offsetHeight > scroller.clientHeight) scroller.scrollTop += delta - stickyHeight() - 5;
-        });
+      return state;
+    }
+    function presetData(pm = gridManager()) {
+      if (!pm?.getPromptOrderForCharacter || !pm.serviceSettings?.prompts) return null;
+      const who = pm.activeCharacter || {id:pm.configuration?.promptOrder?.dummyId};
+      if (who.id == null) return null;
+      const order = pm.getPromptOrderForCharacter(who);
+      if (!Array.isArray(order)) return null;
+      const settings = pm.serviceSettings, mgr = current().c?.getPresetManager?.('openai');
+      const name = mgr?.getSelectedPresetName?.() || settings.preset_settings_openai;
+      const stored = name && mgr?.getCompletionPresetByName?.(name)?.extensions;
+      const saved = stored?.baibaiToolkit;
+      const meta = settings.extensions?.baibaiToolkit;
+      const raw = meta?.[groupKey] ?? saved?.[groupKey] ?? legacyGroups(settings.extensions?.entryGrouping ?? stored?.entryGrouping,order);
+      const fav = meta?.[starKey] ?? saved?.[starKey] ?? {};
+      const groups = Array.isArray(raw.groups) ? raw.groups.filter(g=>g?.id) : [];
+      const links = raw.prompts || {};
+      const stars = new Set(Array.isArray(fav) ? fav : fav.promptIds || []);
+      return {pm,who,settings,mgr,name,order,groups,links,stars,raw,fav};
+    }
+    function storeMeta(s, key=groupKey) {
+      const value = key===groupKey ? {...s.raw,groups:s.groups.map((g,order)=>({...g,order})),prompts:s.links}
+        : {...(Array.isArray(s.fav)?{}:s.fav),version:1,promptIds:[...s.stars]};
+      s.settings.extensions ||= {};
+      (s.settings.extensions.baibaiToolkit ||= {})[key] = value;
+      if (!s.name || !s.mgr?.writePresetExtensionField) return;
+      const spec = {name:s.name,path:'baibaiToolkit.'+key,value:structuredClone(value)};
+      groupWrites = groupWrites.then(()=>s.mgr.writePresetExtensionField(spec))
+        .catch(()=>showError('分组或收藏写入失败，请重新保存预设'));
+    }
+    function groupGate() {
+      const pm = gridManager();
+      if (!pm?.getPromptCollection || dead || groupGate.pm === pm) return;
+      groupGate.pm = pm;
+      function muted() {
+        if(dead) return new Set();
+        const s = presetData(pm);
+        if (!s) return new Set();
+        const off = new Set(s.groups.filter(g=>g.enabled===false).map(g=>g.id));
+        return new Set(Object.keys(s.links).filter(id=>off.has(s.links[id]?.groupId)));
       }
-      const field = name => native('completion_prompt_manager_popup_entry_form_' + name);
-      const activeFlag = name => tools.querySelector('[data-flag="'+name+'"]').getAttribute('aria-pressed') === 'true';
-      function filter() {
-        const tokens = presetTokens();
-        $('#isl-title-meta').hidden = !tokens;
-        if (tokens) put('isl-title-meta',tokens);
-        const text = search.value.toLowerCase().trim(), active = activeFlag('active'), star = activeFlag('star');
-        const unique = new Map();
-        for (const row of manager.querySelectorAll(rowSelector)) {
-          const name = row.querySelector('.completion_prompt_manager_prompt_name');
-          const toggle = row.querySelector(toggleSelector);
-          const enabled = toggle ? !toggle.classList.contains('fa-toggle-off') : !row.classList.contains('completion_prompt_manager_prompt_disabled');
-          const favorite = !!row.querySelector('.bai-bai-preset-prompt-favorite-toggle-active,.bai-bai-preset-favorite-row-marker');
-          const id = row.dataset.pmIdentifier;
-          if (id) unique.set(id, enabled);
-          const hidden = (text && !String(name?.dataset.pmName || name?.textContent || '').toLowerCase().includes(text)) || (active && !enabled) || (star && !favorite);
-          row.toggleAttribute('data-grid-filtered', !!hidden && row !== editing?.row);
-        }
-        for (const group of manager.querySelectorAll(listSelector+' .bai-bai-preset-group')) {
-          group.toggleAttribute('data-grid-filtered', !!(text || active || star) && !!group.querySelector('li[data-pm-identifier]') && !group.querySelector('li[data-pm-identifier]:not([data-grid-filtered])'));
-        }
-        const hint = unique.size ? '搜索 (' + [...unique.values()].filter(Boolean).length + '/' + unique.size + ')' : '搜索条目';
-        if (search.placeholder !== hint) search.placeholder = hint;
-        for (const [key, selector] of Object.entries(actions)) tools.querySelector('[data-cmd="'+key+'"]').hidden = !manager.querySelector(selector);
-        tools.querySelector('[data-flag=star]').hidden = !manager.querySelector('.bai-bai-preset-prompt-favorite-toggle,.bai-bai-preset-favorite-row-marker');
-        if (editing) {
-          const folded = !editing.row.getClientRects().length || editing.row.closest('.bai-bai-preset-group-collapsed,[aria-hidden="true"]') || editing.row.hasAttribute('data-grid-folded');
-          popup.toggleAttribute('data-grid-folded',!!folded);
-          place();
-        }
-      }
-      search.oninput = filter;
-      tools.onclick = ev => {
-        const {flag,cmd} = ev.target.dataset;
-        if (flag) {
-          ev.target.setAttribute('aria-pressed', String(!activeFlag(flag)));
-          filter();
-        }
-        if (cmd) {
-          const target = manager.querySelector(actions[cmd]);
-          if (cmd === 'library') target?.scrollIntoView({block:'nearest'});
-          else target?.click();
-        }
-      };
-      function place() {
-        if (!editing || !editing.row.isConnected || popup.hasAttribute('data-grid-folded')) return;
-        const {row} = editing;
-        const r = row.getBoundingClientRect(), s = scroller.getBoundingClientRect();
-        if (!r.width) return;
-        const width = Math.max(0, Math.min(s.width - 4, r.width - 4));
-        popup.style.setProperty('--grid-edit-width',width+'px');
-        const height = popup.offsetHeight;
-        if (height && row.style.getPropertyValue('--grid-edit-height') !== height + 'px') row.style.setProperty('--grid-edit-height',height+'px');
-        const rect = row.getBoundingClientRect();
-        popup.style.setProperty('--grid-edit-left', Math.max(0,rect.left - s.left + 2)+'px');
-        popup.style.setProperty('--grid-edit-top', (rect.bottom - s.top + scroller.scrollTop - height - 5)+'px');
-      }
-      function restore() {
-        if (!editing) return;
-        const {row, anchor, controls, size} = editing;
-        editing = null;
-        size.disconnect();
-        controls.abort();
-        row.removeAttribute('data-grid-editing');
-        row.removeAttribute('data-grid-folded');
-        popup.removeAttribute('data-grid-folded');
-        row.style.removeProperty('--grid-edit-height');
-        popup.removeAttribute('data-grid-inline');
-        for (const prop of ['width','left','top']) popup.style.removeProperty('--grid-edit-'+prop);
-        if (anchor.parentNode) anchor.replaceWith(popup);
-        else d.body.append(popup);
-        island.removeAttribute('data-editing');
-        measureAndSyncIslandHeight();
-      }
-      function syncPopup() {
-        if (!popup?.classList.contains('openDrawer')) {
-          restore();
-          return;
-        }
-        const id = field('save')?.dataset.pmPrompt;
-        if (!id || !field('prompt') || native('completion_prompt_manager_popup_edit')?.style.display === 'none') { restore(); return; }
-        if (editing && editing.row.dataset.pmIdentifier === id && !pending) { place(); return; }
-        const row = pending;
-        pending = null;
-        if (!row?.isConnected || row.dataset.pmIdentifier !== id) { restore(); return; }
-        restore();
-        const anchor = d.createComment('Grid: native prompt editor');
-        const controls = new w.AbortController();
-        const size = new w.ResizeObserver(place);
-        editing = {row,anchor,controls,size};
-        popup.before(anchor);
-        popup.setAttribute('data-grid-inline','');
-        row.setAttribute('data-grid-editing','');
-        island.setAttribute('data-editing','');
-        scroller.append(popup);
-        for (const [key, labels] of Object.entries({
-          role:{system:'系统',user:'用户',assistant:'AI'},
-          injection_position:{0:'相对位置',1:'聊天深度'},
-          injection_trigger:{normal:'常规',continue:'续写',impersonate:'扮演',swipe:'滑动',regenerate:'重生成',quiet:'静默'},
-        })) {
-          const sel = field(key);
-          const bar = segmented(sel, labels, controls.signal);
-          if (!bar) continue;
-          sel.classList.add('grid-segment-source');
-          sel.parentNode.append(bar);
-          controls.signal.addEventListener('abort',()=>{bar.remove();sel.classList.remove('grid-segment-source');});
-        }
-        const inspect = row.querySelector('.prompt-manager-inspect-action,[data-preset-prompt-action="inspect"]');
-        if (inspect) {
-          const btn = d.createElement('button');
-          btn.type = 'button';
-          btn.textContent = '查看';
-          btn.className = 'grid-inspect';
-          btn.onclick = () => {
-            inspecting = true;
-            try { inspect.click(); } finally { inspecting = false; }
-            syncPopup();
-          };
-          field('save').before(btn);
-          controls.signal.addEventListener('abort',()=>btn.remove());
-        }
-        const textarea = field('prompt');
-        function grow() {
-          if (!textarea.clientWidth) return;
-          textarea.style.setProperty('--grid-body-h','auto');
-          const h = Math.max(w.innerHeight < 640 ? 86 : 106,Math.min(textarea.scrollHeight+3,Math.min(w.innerHeight * .37,290)));
-          textarea.style.setProperty('--grid-body-h',h+'px');
-        }
-        textarea.addEventListener('input',grow,{signal:controls.signal});
-        controls.signal.addEventListener('abort',()=>textarea.style.removeProperty('--grid-body-h'));
-        size.observe(popup);
-        size.observe(scroller);
-        size.observe(manager);
-        measureAndSyncIslandHeight();
-        positionLive();
-        place(); grow(); place();
-        reveal(row);
-      }
-      const popupObserver = new w.MutationObserver(syncPopup);
-      if (popup) popupObserver.observe(popup,{attributes:true,attributeFilter:['class']});
-      manager.addEventListener('click', ev => {
-        const row = ev.target.closest(rowSelector);
-        if (inspecting || !row || !popup || ev.target.closest('.bai-bai-preset-global-library')) return;
-        const name = ev.target.closest('.completion_prompt_manager_prompt_name');
-        const edit = row.querySelector(editSelector);
-        if (ev.target.closest(editSelector)) { pending = row; w.queueMicrotask(syncPopup); return; }
-        if (!name || !edit || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || ev.target.closest('[data-preset-prompt-action]:not([data-preset-prompt-action="inspect"])')) return;
-        if (manager.querySelector('.bai-bai-preset-list-head-actions .fa-xmark')) return;
-        ev.preventDefault();
-        ev.stopImmediatePropagation();
-        if (editing?.row === row) {
-          const folded = row.toggleAttribute('data-grid-folded');
-          popup.toggleAttribute('data-grid-folded',folded);
-          if (!folded) { place(); reveal(row); }
-          return;
-        }
-        pending = row;
-        edit.click();
-        syncPopup();
-      }, {capture:true,signal});
-      const listObserver = new w.MutationObserver(()=>{
-        if (frame) return;
-        frame = w.requestAnimationFrame(()=>{
-          frame = 0;
-          if (editing && !editing.row.isConnected) {
-            const id = editing.row.dataset.pmIdentifier;
-            const replacement = [...manager.querySelectorAll(rowSelector)].find(r=>r.dataset.pmIdentifier===id);
-            if (replacement) {pending = replacement;syncPopup();}
-            else restore();
+      const collect = pm.getPromptCollection, disabled = pm.isPromptDisabledForActiveCharacter;
+      function filtered(...args) {
+        const ids = muted();
+        if (!ids.size) return collect.apply(this,args);
+        const restore = [];
+        try {
+          for (const ref of presetData(pm).order) {
+            if (ids.has(ref.identifier) && ref.enabled) {
+              restore.push([ref,ref.enabled]);
+              ref.enabled = false;
+            }
           }
-          filter();
+          return collect.apply(this,args);
+        } finally {
+          for (const [ref,enabled] of restore) ref.enabled = enabled;
+        }
+      }
+      function isOff(id) { return muted().has(id) || disabled.call(this,id); }
+      pm.getPromptCollection = filtered;
+      if (typeof disabled==='function') pm.isPromptDisabledForActiveCharacter = isOff;
+      unsub.push(()=>{
+        if (pm.getPromptCollection===filtered) pm.getPromptCollection = collect;
+        if (pm.isPromptDisabledForActiveCharacter===isOff) pm.isPromptDisabledForActiveCharacter = disabled;
+      });
+    }
+    const gpPaths = {
+      edit:'M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z', more:'M5 12h.1M12 12h.1M19 12h.1',
+      back:'M15 5l-7 7 7 7', plus:'M5 12h14M12 5v14', check:'M5 12l5 5 9-10',
+      folder:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z',
+      star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+      library:'M4 4v16M9 4v16M14 5l5 15', filter:'M3 6h18M6 12h12M9 18h6',
+      down:'M6 9l6 6 6-6',search:'M17 17l4 4M18 10.5a7.5 7.5 0 1 0-15 0 7.5 7.5 0 0 0 15 0',
+      power:'M12 3v9M6 6a9 9 0 1 0 12 0'
+    };
+    function gpIcon(key) {
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${key==='more'?4:1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${gpPaths[key]}"/></svg>`;
+    }
+    const gpBtn = (act,title,icon,id='',cls='')=>`<button type="button" class="${cls}" data-gp="${act}" data-id="${escHtml(id)}" title="${escHtml(title)}" aria-label="${escHtml(title)}">${icon ? gpIcon(icon) : escHtml(title)}</button>`;
+    const gpOption = (v,t,on)=>`<option value="${escHtml(v)}" ${on?'selected':''}>${escHtml(t)}</option>`;
+    const gpEmpty = t=>`<p class="gp-empty">${escHtml(t)}</p>`;
+    function gpLibrary() {
+      const c = current().c;
+      const ext = c.extensionSettings;
+      if (!ext) throw Error('无法读取酒馆扩展设置');
+      return (ext.gridMinimalLibrary ||= []);
+    }
+
+    function mergeLibrary(data) {
+      const items=Array.isArray(data)?data:data?.items;
+      if(!Array.isArray(items)) throw Error('没有可导入的全局库数据');
+      const lib=gpLibrary();
+      let count=0;
+      for(const item of items) {
+        if(typeof item?.content!=='string' || typeof item.name!=='string') continue;
+        if(lib.some(p=>(item.id && item.id===p.source) || (item.name===p.prompt.name && item.content===p.prompt.content))) continue;
+        const folder=data.groups?.find(g=>g.id===item.groupId)?.name;
+        const prompt={name:item.name,content:item.content,role:'system'};
+        const extra=item.prompt;
+        if(extra) {
+          if(['system','assistant','user'].includes(extra.role)) prompt.role=extra.role;
+          for(const k of ['injection_position','injection_depth','injection_order']) if(Number.isInteger(extra[k])) prompt[k]=extra[k];
+          if(Array.isArray(extra.injection_trigger)) prompt.injection_trigger=extra.injection_trigger.filter(t=>typeof t==='string');
+        }
+        lib.push({id:gridManager().getUuidv4(),source:item.id,folder,prompt});
+        count++;
+      }
+      if(count) current().c.saveSettingsDebounced();
+      pushIslandToast('mint','已导入 '+count+' 条',2000);
+    }
+    async function importLibrary() {
+      if(!w.BaiBaoKu?.database) {
+        await new Promise((resolve,reject)=>{
+          const script=d.createElement('script');
+          script.src='/api/plugins/baibaoku/v1/client.js';
+          script.onload=resolve;
+          script.onerror=()=>reject(Error('未连接 BaiBaoKu，可从 JSON 导入'));
+          d.head.append(script);
         });
-      });
-      listObserver.observe(manager,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
-      filter();
-      signal.addEventListener('abort',()=>{
-        w.cancelAnimationFrame(frame);
-        listObserver.disconnect();
-        toolbarSize.disconnect();
-        scroller.removeAttribute('data-grid-sticky');
-        scroller.style.removeProperty('--grid-toolbar');
-        scroller.style.removeProperty('--grid-inset');
-        popupObserver.disconnect();
-        if (editing) field('close')?.click();
-        restore();
-        tools.remove();bind.remove();
-      });
+      }
+      if(!w.BaiBaoKu?.database) throw Error('请检查 BaiBaoKu 服务');
+      const result=await w.BaiBaoKu.database('bai-bai-toolkit').get('preset-global-prompts','library');
+      if(!result?.exists) throw Error('未找到柏宝箱全局库');
+      mergeLibrary(result.value);
+    }
+    function gpBack(page='list') {
+      if (gp.dirty && !w.confirm('放弃未保存的修改？')) return false;
+      Object.assign(gp,{page,dirty:false,draft:null,id:'',libraryQuery:''});
+      return true;
+    }
+    function gpEditor(p,pm,libraryItem) {
+      const opt = (key,defs) => {
+        const sel = native('completion_prompt_manager_popup_entry_form_'+key);
+        const labels = new Map(defs.map(([k,v])=>[String(k),v]));
+        const available = Array.from(sel?.options||[]).filter(o=>!o.disabled).map(o=>[o.value,labels.get(o.value)||o.text.trim()]);
+        return available.length ? available : defs;
+      };
+      function select(key,defs) {
+        const opts = opt(key,defs), val = String(p[key]??opts[0][0]);
+        if (!opts.some(([k])=>String(k)===val)) opts.push([val,val]);
+        return `<select name="${key}">${opts.map(([k,t])=>gpOption(k,t,String(k)===val)).join('')}</select>`;
+      }
+      const triggers = opt('injection_trigger',[['normal','常规'],['continue','续写'],['impersonate','扮演'],['swipe','滑动'],['regenerate','重生成'],['quiet','静默']]);
+      return `<form class="gp-editor">
+        <div class="gp-form">
+          <label>条目名称<input required name="name" value="${escHtml(p.name)}" placeholder="输入名称"></label>
+          ${libraryItem?`<label>文件夹<input name="folder" placeholder="未分类" value="${escHtml(libraryItem.folder)}"></label>`:''}
+          <label>提示词正文<textarea name="content" placeholder="输入提示词…" ${p.marker?'readonly':''}>${escHtml(p.content)}</textarea></label>
+          <details ${gp.more?'open':''}><summary>注入设置 ${gpIcon('down')}</summary>
+            <div class="gp-controls"><label>角色${select('role',[['system','系统'],['user','用户'],['assistant','AI']])}</label>
+            <label>位置${select('injection_position',[[0,'相对位置'],[1,'聊天深度']])}</label></div>
+            <div class="gp-controls" data-depth ${Number(p.injection_position)===1?'':'hidden'}>${['injection_depth','injection_order'].map((k,i)=>`<label>${i?'顺序':'深度'}<input type="number" name="${k}" min="0" max="9999" required value="${escHtml(p[k]??(i?100:4))}"></label>`).join('')}</div>
+            <div class="gp-triggers">触发器${triggers.map(([k,t])=>`<label><input name="trigger" type="checkbox" value="${escHtml(k)}" ${p.injection_trigger?.includes(k)?'checked':''}>${escHtml(t)}</label>`).join('')}</div>
+            ${pm.overridablePrompts?.includes(p.identifier)?`<label><input name="forbid_overrides" type="checkbox" ${p.forbid_overrides?'checked':''}>禁止覆盖</label>`:''}
+          </details>
+        </div>
+        <footer>${gpBtn('back','取消')}<button class="primary" type="submit">保存条目</button></footer></form>`;
+    }
+
+    function gpDrag(box,drop) {
+      let press, target, below;
+      const point = e=>e.touches?.[0] || e;
+      function clear() {
+        clearTimeout(press?.timer);
+        press?.row.classList.remove('lifting');
+        target?.classList.remove('before','after');
+        press = target = null;
+        dragging = false;
+      }
+      function begin(e) {
+        if (e.pointerType==='touch') return;
+        clear();
+        const row = e.target.closest('[data-drop]');
+        if (!row || e.target.closest('button,input,select') || (e.touches ? e.touches.length!==1 : e.button!==0)) return;
+        const {clientX:x,clientY:y} = point(e);
+        press = {row,x,y,timer:setTimeout(()=>{
+          if (!row.isConnected) return clear();
+          row.classList.add('lifting');
+          dragging = true;
+        },400)};
+        if (!e.touches) row.setPointerCapture(e.pointerId);
+      }
+      function move(e) {
+        if (!press || e.pointerType==='touch') return;
+        const {clientX:x,clientY:y} = point(e);
+        if (!dragging) {
+          if (Math.hypot(x-press.x,y-press.y)>8) clear();
+          return;
+        }
+        if (e.cancelable) e.preventDefault();
+        const list = box.querySelector('.gp-list'), bounds = list.getBoundingClientRect();
+        if (y<bounds.top+26 || y>bounds.bottom-26) list.scrollTop += y<bounds.top+26 ? -10 : 10;
+        target?.classList.remove('before','after');
+        target = shadow.elementFromPoint(x,y)?.closest('[data-drop]');
+        if (!target || target===press.row) return;
+        const rect = target.getBoundingClientRect();
+        below = y>rect.top+rect.height/2;
+        target.classList.add(below?'after':'before');
+      }
+      function end(e) {
+        if (!press || e.pointerType==='touch') return;
+        const src=press.row, dest=target, active=dragging;
+        clear();
+        if (active) {
+          e.stopPropagation();
+          if (e.cancelable) e.preventDefault();
+          if (dest && dest!==src) drop(src.dataset,dest.dataset,below);
+        }
+      }
+      box.addEventListener('touchstart',begin,{passive:true});
+      box.addEventListener('touchmove',move,{passive:false});
+      box.addEventListener('touchend',end,{passive:false});
+      box.ontouchcancel = clear;
+      box.onpointerdown = begin;
+      box.onpointermove = move;
+      box.onpointerup = end;
+      box.onpointercancel = e=>{if(e.pointerType!=='touch') clear();};
+      box.oncontextmenu = e=>{if(e.target.closest('[data-drop]')) e.preventDefault();};
+      box.addEventListener('grid-cancel',clear);
+    }
+
+    function renderGridPresets(stage,x,deep) {
+      groupGate();
+      const s = presetData(), preset = readPresetState(x);
+      if (!s) { stage.innerHTML = gpEmpty('等待酒馆载入预设…'); return; }
+      const {pm,who,order,groups,stars,settings} = s;
+      const key = JSON.stringify([s.name || preset.active,who.id]);
+      if (gp.key!==key) gp={key,page:'list',query:'',only:false,stars:false,y:0};
+      const page = gp.page, E=escHtml, B=gpBtn;
+      const titles = {libraryEdit:'编辑库条目',edit:gp.id?'编辑条目':'新建条目',menu:'条目操作',group:gp.id?'编辑分组':'新建分组',tools:'管理预设',lib:'全局库'};
+      island.toggleAttribute('data-detail',page!=='list');
+      if (titles[page]) put('isl-title-txt',titles[page]);
+      const old = stage.querySelector('.gp');
+      if (old?.dataset.key===key && old.dataset.view===page &&
+          (dragging || ['edit','libraryEdit','group'].includes(page) || old.contains(shadow.activeElement) && shadow.activeElement?.matches('input,textarea'))) return;
+      old?.dispatchEvent(new Event('grid-cancel'));
+      const byId = id=>pm.getPromptById(id);
+      const groupOf = id=>groups.find(g=>g.id===s.links[id]?.groupId);
+      const attached = new Set(order.map(r=>r.identifier));
+      const members = g=>order.filter(r=>groupOf(r.identifier)===g);
+      const allow = (op,p)=>!!p && (pm['isPrompt'+op+'Allowed']?.(p) ?? !p.marker);
+      const assign = (id,gid)=>{
+        if (!Object.hasOwn(s.links,id)) Object.defineProperty(s.links,id,{value:{},enumerable:true,writable:true,configurable:true});
+        s.links[id]={...s.links[id],groupId:gid || null};
+      };
+      const groupOptions = id=>gpOption('','未分组',!id)+groups.map(g=>gpOption(g.id,g.name,g.id===id)).join('');
+      const valid = ()=>{
+        const now=presetData();
+        if (now?.order===order && now.name===s.name) return true;
+        showError('预设已切换，请重新打开条目');
+        refreshPanel();
+        return false;
+      };
+      const next = (view,id='',draft=null)=>{
+        Object.assign(gp,{page:view,id,draft,dirty:false,more:false,libraryQuery:''});
+        refreshPanel();
+      };
+      const back = ()=>{ if(gpBack(page==='libraryEdit'?'lib':'list')) refreshPanel(); };
+      $('#isl-detail-back').onclick=back;
+      const save = (metadata=false)=>{
+        if(metadata) storeMeta(s);
+        Promise.resolve(pm.saveServiceSettings()).catch(()=>showError('设置保存失败'));
+        Promise.resolve(pm.render(false)).catch(()=>showError('酒馆列表刷新失败'));
+        next('list');
+      };
+      const add = p=>{
+        const id = pm.getUuidv4(), copy = structuredClone(p);
+        delete copy.identifier;
+        pm.addPrompt({...copy,system_prompt:false,marker:false},id);
+        pm.appendPrompt(byId(id),who);
+        return id;
+      };
+      function row(r,off=false) {
+        const id=r.identifier,p=byId(id);
+        if (!p) return '';
+        const name=p.name || id;
+        const measured = pm.tokenHandler?.getCounts?.()?.[id];
+        const tokens = measured || estimateTokens(p.content||'');
+        return `<div class="gp-row ${off || !r.enabled?'muted':''}" data-drop="${E(id)}">
+          ${allow('Toggle',p)?B('toggle',r.enabled?'停用':'启用',r.enabled?'check':null,id,'tick '+(r.enabled?'on':'')):'<span class="gp-anchor">·</span>'}
+          <span class="gp-name" title="${E(name)}">${stars.has(id)?'★ ':''}${E(name)}</span>
+          ${tokens && !p.marker?`<small title="词元数">${measured?'':'~'}${Number(tokens)}</small>`:''}
+          ${allow('Edit',p)?B('edit','编辑','edit',id):'<span class="gp-anchor"></span>'}${B('menu','更多操作','more',id,'round')}
+        </div>`;
+      }
+      function list() {
+        const done = new Set(), query = gp.query.toLowerCase().trim();
+        const matches = r=>{
+          const p=byId(r.identifier);
+          return p && (!gp.only || r.enabled && groupOf(r.identifier)?.enabled!==false)
+            && (!gp.stars || stars.has(r.identifier))
+            && (!query || [p.name,p.content,groupOf(r.identifier)?.name].some(v=>v?.toLowerCase().includes(query)));
+        };
+        function group(g) {
+          if (done.has(g)) return '';
+          done.add(g);
+          const all=members(g), rows=all.filter(matches);
+          if (!rows.length && (query || gp.only || gp.stars)) return '';
+          const closed=g.collapsed && !query && !gp.stars && !gp.only, off=g.enabled===false;
+          return `<div class="gp-row gp-heading ${closed?'folded':''}" data-drop="${E(g.id)}" data-group>
+            ${B('collapse',closed?'展开':'折叠','down',g.id)}
+            <span class="gp-tag ${off?'off':''}">${gpIcon('folder')}<b>${E(g.name)}</b></span>
+            <span class="gp-count">${all.filter(r=>r.enabled).length}/${all.length}</span>
+            ${B('gate',off?'启用分组':'停用分组','power',g.id,off?'':'green')}${B('group','编辑分组','edit',g.id)}
+            </div>${closed?'':rows.map(r=>row(r,off)).join('')}`;
+        }
+        return order.map(r=>{const g=groupOf(r.identifier);return g?group(g):matches(r)?row(r):'';}).join('')+
+          groups.map(group).join('') || gpEmpty('没有匹配的条目');
+      }
+      function library() {
+        const q=gp.libraryQuery?.trim().toLowerCase();
+        const match = (p,folder)=>!q || [p.name,p.content,folder].some(v=>String(v||'').toLowerCase().includes(q));
+        const global=gpLibrary().filter(l=>match(l.prompt,l.folder));
+        const sections=new Map();
+        for (const l of global) {
+          const category=l.folder||'未分类';
+          if(!sections.has(category)) sections.set(category,[]);
+          sections.get(category).push(l);
+        }
+        const local=settings.prompts.filter(p=>p && !attached.has(p.identifier) && match(p));
+        return `<h4>跨预设 · ${global.length}</h4>`+
+          (Array.from(sections,([name,items])=>`<details class="gp-folder" open><summary>${E(name)} · ${items.length} ${gpIcon('down')}</summary>
+            ${items.map(l=>`<div class="gp-row"><span class="gp-name">${E(l.prompt.name)}</span>${B('insert','添加到预设','plus',l.id)}${B('libraryEdit','编辑库条目','edit',l.id)}${B('forget','移除','',l.id,'danger')}</div>`).join('')}</details>`).join('')||gpEmpty('暂无收藏到库的条目'))+
+          `<h4>本预设未挂载 · ${local.length}</h4>`+local.map(p=>`<div class="gp-row"><span class="gp-name">${E(p.name)}</span>${B('attach','挂载','plus',p.identifier)}${allow('Deletion',p)?B('delete','删除','',p.identifier,'danger'):''}</div>`).join('');
+      }
+      function content() {
+        if(page==='edit') return gpEditor(gp.draft,pm);
+        if(page==='libraryEdit') return gpEditor(gp.draft.prompt,pm,gp.draft);
+        if(page==='lib') return `<div class="gp-bar"><input type="search" placeholder="搜索全局库" value="${E(gp.libraryQuery)}">${B('import','导入柏宝箱库')}</div>
+          <div class="gp-bar">${B('file','导入 JSON')}${B('export','导出 JSON')}</div><div class="gp-list">${library()}</div>`;
+        if(page==='tools') return `<div class="gp-actions">${[['new_oai_preset','另存为'],['rename','重命名'],['import_oai_preset','导入'],['export_oai_preset','导出'],['delete_oai_preset','删除预设']].map(([id,t])=>B('native',t,'',id,id.startsWith('delete')?'danger':'')).join('')}
+          ${x.key?`<button data-act="bind-preset-char">${getBoundPresetForKey(x.key)===preset.active?'解除绑定':'绑定角色'}</button>`:''}</div>`;
+        if(page==='group') {
+          const g=groups.find(v=>v.id===gp.id);
+          return `<form class="gp-editor"><div class="gp-form">
+            <label>分组名称<input name="name" required value="${E(g?.name)}" placeholder="输入名称"></label>
+            <h4>分组成员</h4>${order.map(({identifier:id})=>`<label class="gp-member"><input type="checkbox" name="member" value="${E(id)}" ${g && groupOf(id)===g?'checked':''}><span class="gp-name">${E(byId(id)?.name||id)}</span><small>${E(groupOf(id)?.name)}</small></label>`).join('')}
+            </div><footer>${g?B('ungroup','解散分组','',g.id,'danger'):B('back','取消')}<button type="submit" class="primary">保存分组</button></footer></form>`;
+        }
+        if(page==='menu') {
+          const p=byId(gp.id);
+          return `<h4>${E(p?.name)}</h4><label>所属分组<select name="membership">${groupOptions(groupOf(gp.id)?.id)}</select></label>
+            <div class="gp-actions">${B('star',stars.has(gp.id)?'取消收藏':'收藏','',gp.id)}
+            ${!p?.marker?B('copy','复制条目','',gp.id)+B('archive','存入全局库','',gp.id):''}
+            ${allow('Deletion',p)?B('detach','移至未挂载','',gp.id)+B('delete','删除条目','',gp.id,'danger'):''}</div>`;
+        }
+        return `<div class="gp-bar"><select aria-label="预设" name="preset">${preset.entries.map(o=>gpOption(o.name,o.name,o.name===preset.active)).join('')}</select>
+          ${B('native','保存','','update_oai_preset','primary')}${B('tools','管理预设','more','','soft')}</div>
+          <div class="gp-bar gp-search"><input type="search" value="${E(gp.query)}" aria-label="搜索条目" placeholder="搜索 ${order.filter(r=>r.enabled).length}/${order.length}">
+          ${B('stars','只看收藏','star','',gp.stars?'active':'')}${B('only','仅启用','filter','',gp.only?'active':'')}${B('lib','全局库','library')}${B('group','新建分组','folder')}${B('new','新建条目','plus','','add')}</div>
+          <div class="gp-list">${list()}</div>`;
+      }
+      stage.innerHTML = `<div class="gp ${deep?'deep':''}" data-view="${page}">${content()}</div>`;
+      stage.scrollTop=0;
+      const box=stage.firstElementChild, scroller=box.querySelector('.gp-list');
+      box.dataset.key=key;
+      const detail=box.querySelector('.gp-editor details');
+      if(detail) detail.ontoggle=()=>{
+        if(detail.open) w.requestAnimationFrame(()=>{
+          const body=detail.parentNode;
+          body.scrollTop+=detail.getBoundingClientRect().top-body.getBoundingClientRect().top-6;
+        });
+      };
+      if(page==='list') {
+        scroller.scrollTop=gp.y;
+        scroller.onscroll=()=>{gp.y=scroller.scrollTop;};
+        gpDrag(box,(from,to,below)=>{
+          if (!valid()) return;
+          const src=from.group!==undefined?groups.find(g=>g.id===from.drop):null;
+          const dst=to.group!==undefined?groups.find(g=>g.id===to.drop):groupOf(to.drop);
+          if(src && src===dst) return;
+          const moving=src?members(src):order.filter(r=>r.identifier===from.drop);
+          const dest=dst && (src || to.group!==undefined)?members(dst):order.filter(r=>r.identifier===to.drop);
+          if (!moving.length || moving.includes(dest[0])) return;
+          const rest=order.filter(r=>!moving.includes(r));
+          const idx=dest.length?rest.indexOf(below?dest.at(-1):dest[0])+(below?1:0):rest.length;
+          rest.splice(idx,0,...moving);
+          order.splice(0,order.length,...rest);
+          if (!src) assign(from.drop,dst?.id);
+          else groups.sort((a,b)=>order.findIndex(r=>groupOf(r.identifier)===a)-order.findIndex(r=>groupOf(r.identifier)===b));
+          save(true);
+        });
+      }
+      box.oninput=e=>{
+        if (e.target.type==='search') {
+          if(page==='list') {gp.query=e.target.value; gp.y=0; scroller.innerHTML=list();}
+          else {gp.libraryQuery=e.target.value; scroller.innerHTML=library();}
+          scroller.scrollTop=0;
+        } else if(e.target.form) gp.dirty=true;
+      };
+      box.onchange=async e=>{
+        const {name,value}=e.target;
+        if(name==='preset') {
+          gp.y=0; gp.query='';
+          await selectPresetByName(value);
+        }
+        if(name==='membership' && valid()) {assign(gp.id,value);save(true);}
+        if(name==='injection_position') box.querySelector('[data-depth]').hidden=value!=='1';
+      };
+      box.onsubmit=e=>{
+        e.preventDefault();
+        if (!valid()) return;
+        const form=e.target, data=new FormData(form), name=data.get('name').trim();
+        if (!name) return showError('请填写名称');
+        if(page==='group') {
+          const g=groups.find(v=>v.id===gp.id) || {id:pm.getUuidv4(),enabled:true,order:groups.length,collapsed:false};
+          if (!groups.includes(g)) groups.push(g);
+          g.name=name;
+          const chosen=new Set(data.getAll('member'));
+          for(const id of attached) {
+            if(chosen.has(id)) assign(id,g.id);
+            else if(groupOf(id)===g) assign(id,null);
+          }
+          save(true);
+        } else {
+          const p=page==='libraryEdit'?gp.draft.prompt:gp.draft;
+          if(page!=='libraryEdit' && gp.id && byId(gp.id)!==p) return showError('条目已变化，请返回重试');
+          const patch={name,role:data.get('role'),injection_position:Number(data.get('injection_position'))};
+          if (!p.marker) patch.content=data.get('content');
+          if (patch.injection_position===1) {
+            patch.injection_depth=Number(data.get('injection_depth'));
+            patch.injection_order=Number(data.get('injection_order'));
+          }
+          const known=new Set(Array.from(form.querySelectorAll('[name=trigger]'),el=>el.value));
+          patch.injection_trigger=[...data.getAll('trigger'),...(p.injection_trigger||[]).filter(t=>!known.has(t))];
+          if (form.elements.forbid_overrides) patch.forbid_overrides=data.has('forbid_overrides');
+          if(page==='libraryEdit') {
+            gp.draft.folder=data.get('folder').trim();
+            Object.assign(gp.draft.prompt,patch);
+            x.c.saveSettingsDebounced();
+            return next('lib');
+          }
+          if (!gp.id) add({...patch,injection_depth:patch.injection_depth??4,injection_order:patch.injection_order??100});
+          else {
+            Object.assign(p,patch);
+            if (['main','nsfw','jailbreak'].includes(gp.id)) pm.updateQuickEdit?.(gp.id,p);
+          }
+          save();
+        }
+      };
+      box.onclick=async e=>{
+        const btn=e.target.closest('[data-gp]');
+        if (!btn || !valid()) return;
+        const {gp:op,id}=btn.dataset, p=byId(id), g=groups.find(v=>v.id===id);
+        try {
+          switch(op) {
+            case 'back': return back();
+            case 'tools': case 'menu': case 'lib': case 'group': return next(op,id);
+            case 'new': return next('edit','',{});
+            case 'edit': if (allow('Edit',p)) next('edit',id,p); return;
+            case 'only': case 'stars': gp[op]=!gp[op];gp.y=0;return refreshPanel();
+            case 'native': {
+              const el=id==='rename'?d.querySelector('[data-preset-manager-rename="openai"]'):native(id);
+              if(!el) return showError('酒馆未提供此操作');
+              await groupWrites;
+              if(!valid()) return;
+              next('list');
+              el.click();
+              return;
+            }
+            case 'collapse': g.collapsed=!g.collapsed;return save(true);
+            case 'gate': g.enabled=g.enabled===false;return save(true);
+            case 'ungroup':
+              if(!w.confirm('解散分组并保留所有条目？')) return;
+              for(const k of Object.keys(s.links)) if(s.links[k]?.groupId===id) assign(k,null);
+              groups.splice(groups.indexOf(g),1);return save(true);
+            case 'toggle': {
+              const ref=order.find(r=>r.identifier===id);
+              if(ref && allow('Toggle',p)) {ref.enabled=!ref.enabled;save();}
+              return;
+            }
+            case 'star': if(stars.has(id)) stars.delete(id);else stars.add(id);
+              storeMeta(s,starKey);return save();
+            case 'copy': assign(add({...p,name:p.name+' · 副本'}),groupOf(id)?.id);return save(true);
+            case 'archive':
+              gpLibrary().push({id:pm.getUuidv4(),prompt:structuredClone(p)});
+              x.c.saveSettingsDebounced();return next('lib');
+            case 'libraryEdit': return next(op,id,gpLibrary().find(l=>l.id===id));
+            case 'export': {
+              const lib=gpLibrary(),groups=Array.from(new Set(lib.map(l=>l.folder).filter(Boolean)),(name,i)=>({name,id:String(i+1)}));
+              const items=lib.map(l=>({id:l.id,groupId:groups.find(g=>g.name===l.folder)?.id||null,name:l.prompt.name,content:l.prompt.content,prompt:l.prompt}));
+              return downloadJsonFile('Grid-全局库.json',{version:2,groups,items});
+            }
+            case 'file': return promptFileUpload('.json,application/json',async file=>{
+              try {mergeLibrary(JSON.parse(await file.text()));if(box.isConnected) refreshPanel();}
+              catch(err){showError(err.message);}
+            });
+            case 'import': await importLibrary();if(box.isConnected) refreshPanel();return;
+            case 'insert': add(gpLibrary().find(v=>v.id===id).prompt);return save();
+            case 'forget': {
+              if(!w.confirm('从全局库移除？')) return;
+              const lib=gpLibrary(), i=lib.findIndex(v=>v.id===id);
+              if(i>=0) lib.splice(i,1);
+              x.c.saveSettingsDebounced();return refreshPanel();
+            }
+            case 'attach': pm.appendPrompt(p,who);return save();
+            case 'delete': case 'detach':
+              if(!allow('Deletion',p)) return;
+              if(op==='delete' && !w.confirm('删除条目「'+p.name+'」？')) return;
+              if(attached.has(id)) pm.detachPrompt(p,who);
+              if(op==='delete') {
+                const i=settings.prompts.indexOf(p);
+                if(i>=0) settings.prompts.splice(i,1);
+                delete s.links[id];
+                if(stars.delete(id)) storeMeta(s,starKey);
+              }
+              return save(true);
+          }
+        } catch(err) { showError(err.message || '操作失败'); }
+      };
     }
 
 
@@ -4360,7 +4926,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               live.extras = btn;
             }
           }
-          if (entries) installEntryView(panel,live.scope.signal);
+
           if (openMenu === 'preset' && sub && panel.hasAttribute('data-grid-completion')) installQuickSettings(panel,sub,live.scope.signal);
           watcher.observe(panel.parentElement, { childList: true });
           if (search) {
@@ -4389,9 +4955,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function initLive() {
+      const cardSize=new ResizeObserver(()=>{ if(openMenu) measureAndSyncIslandHeight(); });
+      cardSize.observe($('#isl-card'));
+      unsub.push(()=>cardSize.disconnect());
+      $('#isl-detail-back').innerHTML=gpIcon('back');
       const orb = $('#isl-head-orb');
       orb.onclick = () => {
         if (!extraViews[openMenu]) return;
+        if (openMenu==='world') {
+          if(!leaveWorld()) return;
+          islUI.loadedBookData=null;
+        }
         nativeView = !nativeView;
         islUI.floatMenu = '';
         refreshPanel();
@@ -4412,7 +4986,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const key = events?.[name];
         if (!key || !c?.eventSource?.on) continue;
         const fn = () => {
-          if (openMenu === 'preset' && name === 'MAIN_API_CHANGED') schedulePanel();
+          if (openMenu==='preset' && name!=='ONLINE_STATUS_CHANGED') schedulePanel();
           update();
         };
         c.eventSource.on(key, fn);
@@ -4464,6 +5038,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function setOpenMenu(next, forcedSub = null, dir = '') {
       if (!cfg.header || !decks.includes(next)) next = '';
+      if(openMenu==='world' && next!==openMenu && !leaveWorld()) return;
+      if(next==='world' && openMenu!=='world') {islUI.loadedBookData=null;islUI.failedBook='';}
+      if (openMenu==='preset' && (next!==openMenu || forcedSub!==null) && gp.page!=='list' && !gpBack()) return;
+      if(next!==openMenu) {
+        $('#isl-stage').querySelector('.gp')?.dispatchEvent(new Event('grid-cancel'));
+        island.removeAttribute('data-detail');
+      }
       if (next !== openMenu) {
         releaseLive();
         nativeView = false;
@@ -4514,6 +5095,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const track = $('#isl-dock-track');
       const pager = $('#isl-dock-pager');
       const pageItems = MODULES.filter((it) => it.page === islUI.dockPage);
+      if (pager.dataset.page===String(islUI.dockPage) && track.firstElementChild && !islUI.dockSlideDir) {
+        for(const btn of track.children) btn.classList.toggle('active',btn.dataset.islMod===openMenu);
+        return;
+      }
       track.className = islUI.dockSlideDir || '';
       islUI.dockSlideDir = '';
       track.innerHTML = pageItems.map((it) => {
@@ -4534,6 +5119,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     /* =========================================================
        2F. Render Unified Card + Detached Floating Dock
        ========================================================= */
+    let contentMotion;
     function refreshPanel() {
       if (!openMenu) return;
       const x = current();
@@ -4543,6 +5129,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const isDeep = Boolean(islUI.deep[openMenu]);
 
       const useNative = liveId(sub);
+      if (openMenu!=='preset'||useNative) island.removeAttribute('data-detail');
       if (!useNative) releaseLive();
       const orb = $('#isl-head-orb');
       orb.disabled = !extraViews[openMenu];
@@ -4587,16 +5174,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       // 2) Render Current Module Stage
       const stage = $('#isl-stage');
-      stage.className = islUI.slideDir;
+      const slide=islUI.slideDir;
+      stage.className='';
       islUI.slideDir = '';
 
       if (useNative) renderLive(stage, useNative, sub, isDeep);
+      else if(openMenu==='preset') renderGridPresets(stage,x,isDeep);
       else if (openMenu === 'api') renderApiPage(stage, x, sub);
       else if (openMenu === 'char') renderCharPage(stage, x, sub);
       else if (openMenu === 'persona') renderPersonaPage(stage, x, sub, isDeep);
       else if (openMenu === 'world') renderWorldPage(stage, x, sub);
       else if (openMenu === 'regex') renderRegexQrPage(stage, x, sub);
       else if (openMenu === 'records') renderRecordsOnlyPage(stage, x);
+      if(slide && !quiet() && !w.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const el=useNative ? live?.panel?.querySelector('.scrollableInner') || live?.panel : stage;
+        contentMotion?.cancel();
+        const start=(slide==='isl-slide-r'?-1:1)*Math.min(52,stage.clientWidth*.14);
+        contentMotion=el?.animate([{translate:start+'px 0'},{translate:'0px 0'}],{duration:280,easing:'cubic-bezier(.2,.78,.24,1)'});
+      }
       else if (openMenu === 'style') renderStyleOnlyPage(stage);
 
 
@@ -5122,9 +5717,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const prof = readCharProfile(x);
       const allBooks = listWorldBookNames(x);
       const globalActives = listActiveGlobalBooks();
-      const curBook = islUI.activeBookName || prof.world || globalActives[0] || allBooks[0] || '';
+      const sections=worldSections(x,allBooks,prof,globalActives);
+      const curBook=allBooks.includes(islUI.activeBookName)?islUI.activeBookName:sections[0]?.[1][0] || '';
 
-      if (curBook && islUI.loadedBookName !== curBook && !islUI.loadingBook) {
+      if (!sub && islUI.failedBook!==curBook && curBook && islUI.loadedBookName !== curBook && !islUI.loadingBook) {
         ensureWorldBookLoaded(curBook).then(() => openMenu === 'world' && schedulePanel());
       }
 
@@ -5136,13 +5732,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <button type="button" class="isl-pill-btn white" data-act="import-wbook">导入</button>
           </div>
           <div class="isl-scroll" style="max-height:320px">
-            ${allBooks.map((b) => {
+            ${sections.map(([heading,names])=>'<strong style="font-size:12px;color:var(--isl-sub);margin-top:10px">'+escHtml(heading)+'</strong>'+names.map((b)=>{
               const gOn = globalActives.includes(b);
               const isPrimary = prof.world === b;
               return `
                 <div class="dir-row">
                   <button type="button" class="dir-left" data-fm-act="pick-wbook" data-fm-val="${escHtml(b)}">
-                    <span class="chk-circle ${gOn || isPrimary ? 'on' : ''}" data-tog-gbook="${escHtml(b)}">${symbol('check')}</span>
+                    <span title="全局启用" class="chk-circle ${gOn ? 'on' : ''}" data-tog-gbook="${escHtml(b)}">${symbol('check')}</span>
                     <span class="dir-txt">
                       <span class="dir-name">
                         <span>${escHtml(b)}</span>
@@ -5153,92 +5749,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   ${prof.valid ? `<button type="button" class="isl-pill-btn ${isPrimary ? 'mint' : 'white'}" style="height:26px;font-size:11.5px" data-fm-act="bind-char-wb" data-fm-val="${isPrimary ? '' : escHtml(b)}">${isPrimary ? '已绑' : '绑角色'}</button>` : ''}
                 </div>
               `;
-            }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub)">暂无世界书</div>'}
+            }).join('')).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub)">暂无世界书</div>'}
           </div>
         `;
         return;
       }
 
-      const entriesObj = islUI.loadedBookData?.entries || {};
-      const q = islUI.worldQuery.trim().toLowerCase();
-      const entries = Object.entries(entriesObj).map(([k, v]) => {
-        const pos = Number(v?.position ?? 0);
-        const role = Number(v?.role ?? 0);
-        const posLabel = LORE_POSITIONS.find((lp) => lp.pos === pos && (pos !== 4 || lp.role === role))?.label || '↑ 角色定义前';
-        return {
-          rawKey: k,
-          comment: String(v?.comment || (Array.isArray(v?.key) ? v.key[0] : '') || '未命名条目'),
-          keys: Array.isArray(v?.key) ? v.key.join(', ') : '',
-          secKeys: Array.isArray(v?.keysecondary) ? v.keysecondary.join(', ') : '',
-          content: String(v?.content || ''),
-          constant: Boolean(v?.constant),
-          enabled: !v?.disable,
-          position: pos,
-          role,
-          posLabel,
-          depth: Number(v?.depth ?? 4),
-          order: Number(v?.order ?? 100),
-          prob: Number(v?.probability ?? 100),
-        };
-      }).filter((e) => !q || `${e.comment} ${e.keys} ${e.content}`.toLowerCase().includes(q));
-
-      const isCharBook = Boolean(prof.valid && curBook && prof.world === curBook);
-
-      stage.innerHTML = `
-        <div style="display:flex;align-items:center;gap:6px">
-          <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="worldbooks">
-            <span>${escHtml(curBook || '未选择世界书')}${isCharBook ? ' · 主书' : ''}</span>
-            ${symbol('chev')}
-          </button>
-          ${curBook ? `<button type="button" class="isl-pill-btn white" style="height:36px" data-act="export-wbook">导出</button>` : ''}
-        </div>
-
-        <div style="display:flex;gap:6px;align-items:center">
-          <input id="isl-wi-q" class="isl-input pill" style="height:30px;flex:1;font-size:12px" type="search" value="${escHtml(islUI.worldQuery)}" placeholder="搜索条目或关键词 (${entries.length})..." />
-          ${curBook ? `<button type="button" class="isl-pill-btn primary" style="height:30px" data-act="add-wi-entry">＋ 条目</button>` : ''}
-        </div>
-
-        <div class="isl-scroll" style="max-height:${islUI.editingLoreUid ? '364px' : '282px'};gap:1px">
-          ${entries.map((en) => {
-            const isEd = islUI.editingLoreUid === en.rawKey;
-            return `
-              <div class="entry-item">
-                <div class="entry-line">
-                  <button type="button" class="chk-circle ${en.enabled ? (en.constant ? 'on blue' : 'on') : ''}" data-wi-tog="${escHtml(en.rawKey)}">${symbol('check')}</button>
-                  <button type="button" class="entry-title-btn ${en.enabled ? '' : 'off'}" data-wi-edit="${escHtml(en.rawKey)}">${escHtml(en.comment)}</button>
-                  <button type="button" class="entry-badge ${en.constant ? 'blue' : 'mint'}" data-wi-mode="${escHtml(en.rawKey)}" title="点击切换蓝灯常驻/绿灯关键词">${en.constant ? '常驻' : (en.keys.slice(0, 10) || '关键词')}</button>
-                </div>
-                ${isEd ? `
-                  <div class="entry-editor">
-                    <input class="isl-input" style="height:31px" type="text" value="${escHtml(en.comment)}" placeholder="条目标题" data-wi-title="${escHtml(en.rawKey)}" />
-                    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px">
-                      <input class="isl-input" style="height:30px" type="text" value="${escHtml(en.keys)}" placeholder="主关键词 (逗号分隔)" data-wi-keys="${escHtml(en.rawKey)}" />
-                      <input class="isl-input" style="height:30px" type="text" value="${escHtml(en.secKeys)}" placeholder="次要关键词 (可选)" data-wi-seckeys="${escHtml(en.rawKey)}" />
-                    </div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap">
-                      <button type="button" class="isl-sel-btn" style="height:29px;font-size:11.8px;padding:0 9px 0 11px" data-open-fm="lore-pos:${escHtml(en.rawKey)}">
-                        <span>${escHtml(en.posLabel)}</span>${symbol('chev')}
-                      </button>
-                      <div style="display:flex;align-items:center;gap:4px">
-                        ${en.position === 4 ? `<span style="font-size:11px;color:var(--isl-sub)">深度</span><input class="isl-input" style="width:46px;height:26px;text-align:center;padding:0 3px" type="number" value="${en.depth}" data-wi-depth="${escHtml(en.rawKey)}" />` : ''}
-                        <span style="font-size:11px;color:var(--isl-sub)">顺序</span>
-                        <input class="isl-input" style="width:50px;height:26px;text-align:center;padding:0 3px" type="number" value="${en.order}" data-wi-order="${escHtml(en.rawKey)}" />
-                        <span style="font-size:11px;color:var(--isl-sub)">%</span>
-                        <input class="isl-input" style="width:46px;height:26px;text-align:center;padding:0 3px" type="number" min="0" max="100" value="${en.prob}" data-wi-prob="${escHtml(en.rawKey)}" />
-                      </div>
-                    </div>
-                    <textarea class="isl-textarea" data-wi-content="${escHtml(en.rawKey)}" placeholder="输入世界书设定内容 (${estimateTokens(en.content)} tok)...">${escHtml(en.content)}</textarea>
-                    <div style="display:flex;justify-content:space-between">
-                      <button type="button" class="isl-pill-btn danger" style="height:27px" data-wi-del="${escHtml(en.rawKey)}">删除</button>
-                      <button type="button" class="isl-pill-btn primary" style="height:27px" data-wi-save="${escHtml(en.rawKey)}">保存条目</button>
-                    </div>
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          }).join('') || `<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">${islUI.loadingBook ? '读取中...' : '暂无世界书条目'}</div>`}
-        </div>
-      `;
+      renderWorldEntries(stage,x,curBook,sections);
     }
 
     /* --- MODULE 6: 正则 · 快回 --- */
@@ -6091,7 +6608,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       w.setTimeout(() => {
         if (!dead) {
-          primeOpenAiMod();
+          primeOpenAiMod().then(groupGate);
           refreshSecretsMap();
         }
       }, 120);
@@ -6184,6 +6701,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       // 3) Card Body (#isl-stage): Horizontal swipe switches Sub-Tabs within the current module!
       function changeSub(dx) {
+        if (openMenu==='world' && !leaveWorld()) return;
+        if (dragging || island.hasAttribute('data-detail')) return;
         if (!openMenu || nativeView || $('#isl-subtabs').hidden) return;
         const modMeta = MODULES.find((m) => m.id === openMenu);
         if (!modMeta || modMeta.tabs.length <= 1) return;
@@ -6225,7 +6744,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         // Floating dropdown item selection
         const fmItem = t.closest('[data-fm-act]');
-        if (fmItem) {
+        if (fmItem && !t.closest('[data-tog-gbook]')) {
           const act = fmItem.dataset.fmAct, val = fmItem.dataset.fmVal;
           islUI.floatMenu = '';
           if (act === 'pick-cm') await applyNativeConnectionProfile(val);
@@ -6251,6 +6770,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           } else if (act === 'pick-persona') {
             selectPersonaById(val);
           } else if (act === 'pick-wbook') {
+            wiLimit=40;wiScroll=0;islUI.worldQuery='';
             islUI.activeBookName = val;
             islUI.sub.world = 0;
             islUI.editingLoreUid = '';
@@ -6285,6 +6805,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const subBtn = t.closest('[data-isl-sub]');
         if (subBtn && openMenu) {
           const next = Number(subBtn.dataset.islSub);
+          if (openMenu==='world' && !leaveWorld()) return;
           islUI.slideDir = next >= (islUI.sub[openMenu] || 0) ? 'isl-slide-l' : 'isl-slide-r';
           islUI.sub[openMenu] = next;
           islUI.floatMenu = '';
@@ -6405,71 +6926,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (togGb) {
           e.stopPropagation();
           const bName = togGb.dataset.togGbook;
-          const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
-          if (Array.isArray(mod?.selected_world_info)) {
-            const i = mod.selected_world_info.indexOf(bName);
-            if (i >= 0) mod.selected_world_info.splice(i, 1);
-            else mod.selected_world_info.push(bName);
-          }
-          const sel = native('world_info');
-          if (sel) {
-            const opt = Array.from(sel.options).find((o) => o.textContent.trim() === bName);
-            if (opt) { opt.selected = !opt.selected; triggerJqChange(sel); }
-          }
+          const sel=native('world_info');
+          const opt=Array.from(sel?.options||[]).find(o=>o.textContent.trim()===bName);
+          if(!opt) return showError('请刷新世界书列表');
+          opt.selected=!opt.selected;
+          sel.dispatchEvent(new Event('change',{bubbles:true}));
           refreshPanel();
           return;
         }
-        const wiTog = t.closest('[data-wi-tog]');
-        if (wiTog && islUI.loadedBookData?.entries) {
-          const en = islUI.loadedBookData.entries[wiTog.dataset.wiTog];
-          if (en) { en.disable = !en.disable; await persistLoadedWorldBook(); refreshPanel(); }
-          return;
-        }
-        const wiMode = t.closest('[data-wi-mode]');
-        if (wiMode && islUI.loadedBookData?.entries) {
-          const en = islUI.loadedBookData.entries[wiMode.dataset.wiMode];
-          if (en) { en.constant = !en.constant; await persistLoadedWorldBook(); refreshPanel(); }
-          return;
-        }
-        const wiEdit = t.closest('[data-wi-edit]');
-        if (wiEdit) {
-          islUI.editingLoreUid = islUI.editingLoreUid === wiEdit.dataset.wiEdit ? '' : wiEdit.dataset.wiEdit;
-          refreshPanel();
-          return;
-        }
-        const wiDel = t.closest('[data-wi-del]');
-        if (wiDel && islUI.loadedBookData?.entries) {
-          delete islUI.loadedBookData.entries[wiDel.dataset.wiDel];
-          islUI.editingLoreUid = '';
-          await persistLoadedWorldBook();
-          refreshPanel();
-          return;
-        }
-        const wiSave = t.closest('[data-wi-save]');
-        if (wiSave && islUI.loadedBookData?.entries) {
-          const k = wiSave.dataset.wiSave, en = islUI.loadedBookData.entries[k];
-          if (en) {
-            const tEl = shadow.querySelector(`[data-wi-title="${CSS.escape(k)}"]`);
-            const kEl = shadow.querySelector(`[data-wi-keys="${CSS.escape(k)}"]`);
-            const skEl = shadow.querySelector(`[data-wi-seckeys="${CSS.escape(k)}"]`);
-            const dEl = shadow.querySelector(`[data-wi-depth="${CSS.escape(k)}"]`);
-            const oEl = shadow.querySelector(`[data-wi-order="${CSS.escape(k)}"]`);
-            const pEl = shadow.querySelector(`[data-wi-prob="${CSS.escape(k)}"]`);
-            const cEl = shadow.querySelector(`[data-wi-content="${CSS.escape(k)}"]`);
-            if (tEl) en.comment = tEl.value.trim();
-            if (kEl) en.key = kEl.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
-            if (skEl) en.keysecondary = skEl.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
-            if (dEl) en.depth = Number(dEl.value) || 4;
-            if (oEl) en.order = Number(oEl.value) || 100;
-            if (pEl) en.probability = clamp(Number(pEl.value), 0, 100);
-            if (cEl) en.content = cEl.value;
-            await persistLoadedWorldBook();
-            pushIslandToast('mint', '已保存世界书条目', 1800);
-          }
-          islUI.editingLoreUid = '';
-          refreshPanel();
-          return;
-        }
+
 
         // Regex & QR actions
         const rxScope = t.closest('[data-rx-scope]');
@@ -6769,17 +7234,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             x.c?.saveSettingsDebounced?.();
             refreshPanel();
           }
-        } else if (act === 'add-wi-entry' && islUI.loadedBookData) {
-          const entries = (islUI.loadedBookData.entries ||= {});
-          const uid = String(Date.now() % 1000000);
-          entries[uid] = { uid: Number(uid), key: [], keysecondary: [], comment: '新世界书条目', content: '', constant: false, selective: true, order: 100, position: 0, disable: false, depth: 4, probability: 100 };
-          await persistLoadedWorldBook();
-          islUI.editingLoreUid = uid;
-          refreshPanel();
+
         } else if (act === 'create-wbook') {
           const nm = $('#isl-new-wb-name')?.value?.trim();
           if (nm) {
             const mod = await primeWorldInfoMod();
+            if(listWorldBookNames(current()).includes(nm)) return showError('存在同名世界书');
             const empty = { entries: {} };
             if (Array.isArray(mod?.world_names) && !mod.world_names.includes(nm)) mod.world_names.unshift(nm);
             if (typeof mod?.saveWorldInfo === 'function') await mod.saveWorldInfo(nm, empty, true);
@@ -6787,6 +7247,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
               await w.fetch('/api/worldinfo/edit', { method: 'POST', headers, body: JSON.stringify({ name: nm, data: empty }) });
             }
+            await mod?.updateWorldInfoList?.();
             islUI.activeBookName = nm; islUI.loadedBookName = nm; islUI.loadedBookData = empty; islUI.sub.world = 0;
             refreshPanel();
           }
@@ -6797,10 +7258,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             try {
               const data = JSON.parse(await file.text());
               const nm = cleanPresetName(file.name) || '导入世界书';
+              if(!data?.entries || typeof data.entries!=='object') return showError('世界书格式不支持');
+              if(listWorldBookNames(current()).includes(nm) && !w.confirm('覆盖同名世界书？')) return;
               const mod = await primeWorldInfoMod();
               if (Array.isArray(mod?.world_names) && !mod.world_names.includes(nm)) mod.world_names.unshift(nm);
               islUI.activeBookName = nm; islUI.loadedBookName = nm; islUI.loadedBookData = data;
               await persistLoadedWorldBook();
+              await mod?.updateWorldInfoList?.();
               islUI.sub.world = 0;
               pushIslandToast('mint', `已导入《${nm}》`, 2000);
               refreshPanel();
@@ -6857,7 +7321,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         else if (t.id === 'isl-char-q') keepFocusRender('charQuery', 'isl-char-q');
         else if (t.id === 'isl-p-query') keepFocusRender('personaQuery', 'isl-p-query');
-        else if (t.id === 'isl-wi-q') keepFocusRender('worldQuery', 'isl-wi-q');
+
         else if (t.id === 'isl-chat-q') keepFocusRender('chatQuery', 'isl-chat-q');
 
         else if (t.id === 'isl-api-url-inp') writeLiveApiFields({ url: t.value.trim() });
@@ -6989,6 +7453,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               refreshBar(false);
             },
             APP_READY: () => {
+              primeOpenAiMod().then(groupGate);
               syncNativeThemeBridge(resolveMode());
               refreshBar(false);
             },
