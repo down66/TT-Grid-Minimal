@@ -431,8 +431,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 #island{
   /* Soft Retro-Modern Graphite Palette (图5 + 图6: Gentle Gradients & Softer Ink Hierarchy) */
-  --isl-bg:#1e1e22;
-  --isl-head-bg:linear-gradient(180deg,#26262b 0%,#1f1f24 100%);
+  --isl-bg:#1f1f23;
+  --isl-shell-bg:linear-gradient(180deg,#17171a 0%,#141417 100%);
+  --isl-head-bg:transparent;
   --isl-well:#27272c;
   --isl-well-hv:#313138;
   --isl-in:#19191d;
@@ -442,17 +443,17 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   --isl-sub:#9c9ca6;
   --isl-muted:#72727c;
   --isl-line:rgba(255,255,255,.08);
-  --isl-edge:rgba(255,255,255,.12);
+  --isl-edge:rgba(255,255,255,.11);
   --isl-btn:linear-gradient(180deg,#52525c 0%,#3e3e46 100%);
   --isl-btn-fg:#f8f8fa;
   --isl-btn-soft:linear-gradient(180deg,#2d2d33 0%,#242429 100%);
   --isl-dock-bg:transparent;
-  --isl-dock-edge:rgba(255,255,255,.1);
-  --isl-dock-btn:rgba(42,42,48,.88);
-  --isl-dock-btn-hv:rgba(54,54,62,.94);
+  --isl-dock-edge:transparent;
+  --isl-dock-btn:#26262c;
+  --isl-dock-btn-hv:#303038;
   --isl-dock-act:#f2f2f5;
-  --isl-dock-ring:rgba(255,255,255,.18);
-  --isl-dock-act-fg:#1e1e22;
+  --isl-dock-ring:transparent;
+  --isl-dock-act-fg:#1d1d21;
   --isl-ok:#34c759;
   --isl-ok-bg:rgba(52,199,89,.16);
   --isl-ok-fg:#86efac;
@@ -498,7 +499,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   --isl-wave:#3a3a42;
   --isl-drag:#38a169;
   --isl-bg:#ffffff;
-  --isl-head-bg:linear-gradient(180deg,#f6f6f9 0%,#ededf2 100%);
+  --isl-shell-bg:linear-gradient(180deg,#f2f3f6 0%,#ebedf1 100%);
+  --isl-head-bg:transparent;
   --isl-well:#f4f4f7;
   --isl-well-hv:#eaeaf0;
   --isl-in:#ffffff;
@@ -508,17 +510,17 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   --isl-sub:#7c7c88;
   --isl-muted:#a6a6b0;
   --isl-line:rgba(32,32,40,.075);
-  --isl-edge:rgba(32,32,40,.1);
+  --isl-edge:rgba(32,32,40,.09);
   --isl-btn:linear-gradient(180deg,#52525c 0%,#3a3a42 100%);
   --isl-btn-fg:#ffffff;
   --isl-btn-soft:linear-gradient(180deg,#ffffff 0%,#f2f2f6 100%);
   --isl-dock-bg:transparent;
-  --isl-dock-edge:rgba(32,32,40,.08);
-  --isl-dock-btn:rgba(232,232,237,.9);
-  --isl-dock-btn-hv:rgba(222,222,229,.95);
+  --isl-dock-edge:transparent;
+  --isl-dock-btn:#e4e5ea;
+  --isl-dock-btn-hv:#dcdee5;
   --isl-dock-act:#ffffff;
-  --isl-dock-ring:rgba(32,32,40,.08);
-  --isl-dock-act-fg:#2c2c34;
+  --isl-dock-ring:transparent;
+  --isl-dock-act-fg:#222228;
   --isl-ok:#22b55b;
   --isl-ok-bg:#eaf8ef;
   --isl-ok-fg:#1a7f42;
@@ -731,14 +733,14 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transform:translateY(-14px) scale(.88);
 }
 
-/* Upper Main Card (Soft Retro-Modern 20px Frame + Browser Tab Bar) */
+/* Unified Gray-Shell Frame (图1 + 图2: Soft Gray Outer Shell -> Pure White Content Card -> Extended Gray Dock Tray) */
 #isl-card{
   pointer-events:auto;
   position:relative;
   width:100%;
-  background:var(--isl-bg);
+  background:var(--isl-shell-bg);
   border:1px solid var(--isl-edge);
-  border-radius:20px;
+  border-radius:22px;
   box-shadow:var(--isl-open-sh);
   display:flex;
   flex-direction:column;
@@ -750,46 +752,73 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
     transform .32s cubic-bezier(.22,1,.36,1);
 }
 
-/* Browser-Tab Header Bar (图4: 3 Fading Micro-Dots + Connected Active White Tab + Recessed Pill Sub-Tabs + Compact Tools) */
+/* Exact Browser-Tab Header Bar (图3: 3 Fading Micro-Dots + Concave-Fillet White Active Tab + Borderless Pill Inactive Tabs) */
 #isl-head{
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
   gap:6px;
-  min-height:38px;
-  padding:5px 8px 0 10px;
-  background:var(--isl-head-bg);
-  border-bottom:1px solid var(--isl-line);
+  min-height:40px;
+  padding:6px 10px 0 12px;
+  background:transparent;
+  border-bottom:none;
   user-select:none;
 }
-.isl-head-title{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  min-width:0;
-  height:32px;
-  margin-bottom:-1px;
-  padding:0 10px 0 8px;
-  background:var(--isl-bg);
-  border:1px solid var(--isl-line);
-  border-bottom-color:var(--isl-bg);
-  border-radius:10px 10px 0 0;
-  position:relative;
-}
-/* 3 subtle browser dots to the left of the active tab (图4) */
 #isl-head::before{
   content:"";
   width:24px;
   height:6px;
   flex:none;
   align-self:center;
-  margin-bottom:3px;
+  margin-bottom:2px;
   background:
     radial-gradient(circle at 3px 3px,var(--isl-muted) 2.2px,transparent 2.5px),
     radial-gradient(circle at 11.5px 3px,color-mix(in srgb,var(--isl-muted) 65%,transparent) 2.2px,transparent 2.5px),
-    radial-gradient(circle at 20px 3px,color-mix(in srgb,var(--isl-muted) 35%,transparent) 2.2px,transparent 2.5px);
+    radial-gradient(circle at 20px 3px,color-mix(in srgb,var(--isl-muted) 32%,transparent) 2.2px,transparent 2.5px);
 }
 #island[data-detail] #isl-head::before{display:none}
+.isl-head-title{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  height:26px;
+  margin-bottom:4px;
+  padding:0 4px 0 2px;
+  background:transparent;
+  border:none;
+  position:relative;
+}
+/* When no sub-tabs (or in detail view), module title itself rises as the connected concave-fillet white tab */
+#isl-head:has(#isl-subtabs[hidden]) .isl-head-title,
+#island[data-detail] .isl-head-title{
+  height:34px;
+  margin-bottom:0;
+  padding:0 12px 0 10px;
+  background:var(--isl-bg);
+  border-radius:11px 11px 0 0;
+}
+#isl-head:has(#isl-subtabs[hidden]) .isl-head-title::before,
+#isl-head:has(#isl-subtabs[hidden]) .isl-head-title::after,
+#island[data-detail] .isl-head-title::before,
+#island[data-detail] .isl-head-title::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:8px;
+  height:8px;
+  pointer-events:none;
+}
+#isl-head:has(#isl-subtabs[hidden]) .isl-head-title::before,
+#island[data-detail] .isl-head-title::before{
+  left:-8px;
+  background:radial-gradient(circle at 0 0,transparent 7.8px,var(--isl-bg) 8px);
+}
+#isl-head:has(#isl-subtabs[hidden]) .isl-head-title::after,
+#island[data-detail] .isl-head-title::after{
+  right:-8px;
+  background:radial-gradient(circle at 8px 0,transparent 7.8px,var(--isl-bg) 8px);
+}
 #isl-head-orb{
   display:grid!important;
   place-items:center;
@@ -810,65 +839,84 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   white-space:nowrap;
 }
 #isl-title-meta{
-  font-size:10.5px;
-  font-weight:500;
+  font-size:10px;
+  font-weight:560;
   color:var(--isl-sub);
-  padding:1px 5px;
-  border-radius:5px;
-  background:var(--isl-well);
-  max-width:74px;
+  padding:2px 6px;
+  border-radius:6px;
+  background:var(--isl-bg);
+  max-width:68px;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
 
-/* Browser Sub-Tabs (图4: Recessed Pill Tabs & Active Raised Tab) */
+/* Browser Sub-Tabs (图3: Active tab rises with concave bottom fillets; inactive tabs are borderless recessed pills) */
 #isl-subtabs{
   display:inline-flex;
   align-items:flex-end;
-  gap:4px;
+  gap:6px;
   margin-left:2px;
   margin-right:auto;
   min-width:0;
   overflow-x:auto;
+  overflow-y:visible;
+  padding:0 8px;
   scrollbar-width:none;
 }
 #isl-subtabs::-webkit-scrollbar{display:none}
 #isl-subtabs[hidden]{display:none!important}
 #isl-subtabs button{
+  position:relative;
   height:24px;
-  margin-bottom:4px;
-  padding:0 9px;
-  border-radius:7px;
-  background:rgba(128,128,144,.1);
-  border:1px solid transparent;
-  font-size:11.2px;
+  margin-bottom:5px;
+  padding:0 10px;
+  border-radius:8px;
+  background:var(--isl-dock-btn);
+  border:none;
+  font-size:11.5px;
   font-weight:500;
   color:var(--isl-sub);
   white-space:nowrap;
   transition:background-color .15s ease,color .15s ease;
 }
-#isl-subtabs button:hover{color:var(--isl-ink);background:rgba(128,128,144,.16)}
+#isl-subtabs button:hover{color:var(--isl-ink);background:var(--isl-dock-btn-hv)}
 #isl-subtabs button.active{
-  height:32px;
-  margin-bottom:-1px;
-  padding:0 10px;
-  border-radius:9px 9px 0 0;
+  height:34px;
+  margin-bottom:0;
+  padding:0 13px;
+  border-radius:11px 11px 0 0;
   background:var(--isl-bg);
-  border:1px solid var(--isl-line);
-  border-bottom-color:var(--isl-bg);
   color:var(--isl-ink);
-  font-weight:600;
+  font-weight:640;
+  z-index:2;
+}
+#isl-subtabs button.active::before,
+#isl-subtabs button.active::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:8px;
+  height:8px;
+  pointer-events:none;
+}
+#isl-subtabs button.active::before{
+  left:-8px;
+  background:radial-gradient(circle at 0 0,transparent 7.8px,var(--isl-bg) 8px);
+}
+#isl-subtabs button.active::after{
+  right:-8px;
+  background:radial-gradient(circle at 8px 0,transparent 7.8px,var(--isl-bg) 8px);
 }
 
 .isl-head-actions{
   display:flex;
   align-items:center;
-  gap:2px;
+  gap:3px;
   flex:none;
   align-self:center;
-  margin-bottom:3px;
+  margin-bottom:2px;
 }
 .isl-icon-btn{
   width:24px;
@@ -880,32 +928,35 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transition:background-color .15s,color .15s,transform .14s;
 }
 .isl-icon-btn svg{width:13.5px;height:13.5px;stroke-width:1.65}
-.isl-icon-btn:hover{background:rgba(128,128,144,.14);color:var(--isl-ink)}
+.isl-icon-btn:hover{background:var(--isl-dock-btn);color:var(--isl-ink)}
 .isl-icon-btn:active{transform:scale(.92)}
 .isl-icon-btn[aria-pressed="true"]{
   background:var(--isl-bg);
   color:var(--isl-ink);
-  border:1px solid var(--isl-line);
 }
 #isl-fold-btn{
   position:relative;
   width:24px;
   height:24px;
-  margin-left:2px;
-  border-radius:6px;
+  margin-left:1px;
+  border-radius:7px;
   background:var(--isl-bg);
-  border:1px solid var(--isl-line);
+  border:none;
   color:var(--isl-sub);
-  box-shadow:none;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
 }
 #isl-fold-btn::before{display:none}
-#isl-fold-btn:hover{color:var(--isl-ink);background:var(--isl-well)}
+#isl-fold-btn:hover{color:var(--isl-ink)}
 #isl-fold-btn svg{width:12.5px;height:12.5px;stroke-width:1.75}
 
-/* Card Content Stage */
+/* Pure White Content Stage Inside Soft Gray Shell (图1 + 图2) */
 #isl-stage{
   position:relative;
-  padding:11px 13px 12px;
+  margin:0 6px;
+  padding:11px 12px 12px;
+  background:var(--isl-bg);
+  border-radius:14px 14px 18px 18px;
+  box-shadow:0 1px 3px rgba(0,0,0,.035);
   display:flex;
   flex-direction:column;
   gap:9px;
@@ -915,19 +966,19 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 
 /* =========================================================
-   3. Detached Bottom Floating Capsule Strip (#isl-dock — 图3!)
+   3. Integrated Bottom Dock Tray (#isl-dock — 图1 Exact Match!)
    ========================================================= */
+/* Centered handle bar between white card and integrated dock (图1) */
+.isl-dock-handle{width:28px;height:3px;border-radius:99px;background:var(--isl-muted);opacity:.38;margin:7px auto 0;flex:none;pointer-events:none}
+#island[data-typing] .isl-dock-handle{display:none}
 #isl-dock{
   pointer-events:auto;
-  margin-top:8px;
-  padding:2px 2px 4px;
+  position:relative;
   width:100%;
-  border-radius:0;
+  padding:8px 10px 10px;
   background:transparent;
   border:none;
   box-shadow:none;
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
   display:flex;
   align-items:center;
   overflow-x:auto;
@@ -936,50 +987,42 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   -webkit-overflow-scrolling:touch;
   user-select:none;
   touch-action:pan-x;
-  opacity:1;
-  transform:none;
-  transition:
-    opacity .22s ease .02s,
-    transform .32s cubic-bezier(.22,1,.36,1) .02s;
+  flex:none;
 }
 #isl-dock::-webkit-scrollbar{display:none}
 
 #isl-dock-track{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  padding:0 2px;
-  margin:0 auto;
+  gap:7px;
+  padding:0 1px;
 }
 
 .dock-orb{
   position:relative;
-  height:30px;
-  padding:0 11px;
+  height:32px;
+  padding:0 12px;
   border-radius:999px;
   background:var(--isl-dock-btn);
-  border:1px solid var(--isl-dock-edge);
+  border:none;
   color:var(--isl-sub);
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:5px;
+  gap:5.5px;
   flex:none;
   white-space:nowrap;
-  font-size:11.5px;
+  font-size:12px;
   font-weight:500;
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
   transition:
     background-color .16s ease,
     color .16s ease,
-    border-color .16s ease,
     transform .15s cubic-bezier(.22,1,.36,1),
     box-shadow .16s ease;
 }
 .dock-orb svg{
-  width:13.5px;
-  height:13.5px;
+  width:14px;
+  height:14px;
   stroke-width:1.7;
   flex:none;
 }
@@ -990,10 +1033,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .dock-orb:active{transform:scale(.95)}
 .dock-orb.active{
   background:var(--isl-dock-act);
-  border-color:var(--isl-dock-ring);
   color:var(--isl-dock-act-fg);
   font-weight:600;
-  box-shadow:var(--isl-dock-sh);
+  box-shadow:0 2px 7px rgba(0,0,0,.07);
 }
 
 #isl-dock-pager{display:none!important}
@@ -1816,7 +1858,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-ear-dot{height:7px;width:7px;border-radius:50%;background:var(--isl-muted);flex:none}
 #isl-ear-dot[data-connected]{background:#14b56c}
 #isl-ear-time{flex:none}
-#isl-card{max-height:calc(min(90dvh,760px) - 101px)}
+#isl-card{max-height:calc(min(90dvh,760px) - 34px)}
 #isl-head{flex:none;gap:6px}
 #isl-head-orb{padding:0}
 #isl-head-orb:disabled{opacity:1;cursor:default}
@@ -2068,8 +2110,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .api-scroll{display:flex;flex-direction:column;gap:0;max-height:min(54dvh,420px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:0 1px 2px}
 .api-scroll::-webkit-scrollbar{width:3px}
 .api-scroll::-webkit-scrollbar-thumb{background:var(--isl-line);border-radius:99px}
-.api-kv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px;padding:3px 1px}
-.api-kv-row+.api-kv-row{border-top:1px solid var(--isl-line)}
+.api-kv-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:33px;padding:3px 1px}
 .api-kv-lbl{display:inline-flex;align-items:center;gap:6px;flex:0 0 86px;min-width:0;font-size:11.8px;font-weight:450;color:var(--isl-sub);white-space:nowrap}
 .api-kv-lbl svg{width:13.5px;height:13.5px;color:var(--isl-muted);stroke-width:1.6;flex:none}
 .api-kv-val{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0}
@@ -2180,77 +2221,95 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .profile-photo{padding:0;border:none;position:relative;background:none;flex:none}
 .portrait{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--isl-well);font-size:17px;font-weight:550;color:var(--isl-sub);overflow:hidden;flex:none}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
-/* 185455.png + DC.json: Circular Avatar with White Ring + Green Online Dot */
-#island .profile-photo.char{padding:3.5px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.09);border-radius:50%}
-.profile-photo.char .portrait{width:76px;height:76px}
-.profile-photo.char:after{content:'';width:18px;height:18px;background:#22c55e;border-radius:50%;border:3px solid #fff;position:absolute;right:1px;bottom:2px;box-sizing:border-box;z-index:2}
-/* 185455.png + DC.json: Thought-Dot Trail + White Pill Bubble with Dark (+) Badge */
-.profile-top{align-items:center;gap:6px;padding-top:2px}
-.profile-side{display:flex;flex-direction:column;flex:1;min-width:0;align-items:stretch;gap:8px}
-.note-bubble-wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.note-bubble{position:relative;display:inline-flex;align-items:center;gap:7px;margin-left:12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.055);background:var(--isl-bg);border:1px solid var(--isl-edge);max-width:calc(100% - 14px);min-height:36px;padding:7px 12px 7px 9px;font-size:12.4px;font-weight:620;color:var(--isl-ink);line-height:1.38}
-.note-bubble-plus{width:17px;height:17px;border-radius:50%;background:var(--isl-ink);color:var(--isl-bg);display:grid;place-items:center;flex:none}
-.note-bubble-plus svg{width:10.5px;height:10.5px;stroke-width:2.4}
+/* Character Settings & Details Redesign (图4 Banner + 图5 Mid-Height Bubble + 图6/图7 Preview Card + Note Modal) */
+#island .profile-photo.char{padding:3.5px;background:var(--isl-bg);box-shadow:0 2px 8px rgba(0,0,0,.1);border-radius:50%;z-index:2}
+.profile-photo.char .portrait{width:68px;height:68px}
+.profile-photo.char:after{content:'';width:16px;height:16px;background:#22c55e;border-radius:50%;border:2.5px solid var(--isl-bg);position:absolute;right:1px;bottom:2px;box-sizing:border-box;z-index:3}
+.char-banner{position:relative;height:56px;border-radius:11px;overflow:hidden;background:linear-gradient(135deg,#e8eaef 0%,#f5f5f8 55%,#e4e6ec 100%);border:1px solid var(--isl-line);flex:none}
+:host(:not([light])) .char-banner{background:linear-gradient(135deg,#2a2a30 0%,#222227 55%,#2e2e36 100%)}
+.char-banner img{width:100%;height:100%;object-fit:cover;filter:blur(7px) saturate(.75) brightness(1.04);transform:scale(1.18);opacity:.62}
+:host(:not([light])) .char-banner img{filter:blur(7px) saturate(.6) brightness(.72);opacity:.48}
+.char-hero{display:flex;align-items:flex-start;gap:6px;margin-top:-30px;padding:0 6px;position:relative;z-index:2}
+/* Shifted DOWN to align vertically with the middle of the circular avatar (图5) */
+.note-bubble-wrap{position:relative;display:flex;align-items:center;min-width:0;flex:1;margin-top:24px}
+#island .note-bubble{position:relative;display:inline-flex;align-items:center;gap:6px;margin-left:10px;border-radius:14px;box-shadow:0 2px 7px rgba(0,0,0,.055);background:var(--isl-bg);border:1px solid var(--isl-edge);max-width:calc(100% - 12px);min-height:32px;padding:5px 10px 5px 8px;font-size:11.8px;font-weight:560;color:var(--isl-ink);line-height:1.35;text-align:left;cursor:pointer}
+#island .note-bubble:hover{background:var(--isl-well)}
+.note-bubble-plus{width:15px;height:15px;border-radius:50%;background:var(--isl-ink);color:var(--isl-bg);display:grid;place-items:center;flex:none}
+.note-bubble-plus svg{width:9.5px;height:9.5px;stroke-width:2.4}
 .note-bubble span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-/* Two stepped thought-dots matching 185455.png & DC.json (.mesAvatarWrapper::before + .avatar::before) */
-.note-bubble:before{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);left:-14px;top:-4px;box-sizing:border-box;z-index:1}
-.note-bubble:after{content:'';position:absolute;width:13px;height:13px;border-radius:50%;background:var(--isl-bg);border-top:1px solid var(--isl-edge);border-left:1px solid var(--isl-edge);left:6px;top:-6px;transform:rotate(32deg);box-sizing:border-box;z-index:1}
-/* 185734.png: Top-right Circular Linear Icon Actions */
-.character-actions{gap:6px;justify-content:flex-end}
-#island .character-actions button{width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);flex:none}
-#island .character-actions button:hover{background:var(--isl-well)}
-#island .character-actions button svg{width:15px;height:15px;stroke-width:1.65}
-#island .character-actions button[data-char-op="delete_button"]:hover{color:var(--isl-danger);border-color:var(--isl-danger-bg);background:var(--isl-danger-bg)}
-/* 185455.png + 185734.png: Name + @Creator + Minimal Neutral Tags */
-.char-identity{display:flex;flex-direction:column;gap:4px}
-.char-name{align-items:center;gap:5px;flex-wrap:wrap}
-.char-name strong{font-size:18px;font-weight:780;letter-spacing:-.015em;line-height:1.25;overflow-wrap:anywhere}
-.char-name svg{width:14px;height:14px;color:var(--isl-sub);stroke-width:2}
-.char-handle-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.char-handle{font-size:12px;color:var(--isl-sub);font-weight:450}
+.note-bubble:before{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);left:-12px;top:4px;box-sizing:border-box;z-index:1}
+.note-bubble:after{content:'';position:absolute;width:11px;height:11px;border-radius:50%;background:var(--isl-bg);border-top:1px solid var(--isl-edge);border-left:1px solid var(--isl-edge);left:6px;top:-5px;transform:rotate(32deg);box-sizing:border-box;z-index:1}
+.char-info-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.char-identity{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.char-name{align-items:center;gap:4px;flex-wrap:wrap}
+.char-name strong{font-size:15.5px;font-weight:720;letter-spacing:-.015em;line-height:1.25;overflow-wrap:anywhere;color:var(--isl-ink)}
+.char-name svg{width:13px;height:13px;color:var(--isl-muted);stroke-width:2}
+.char-handle{font-size:11px;color:var(--isl-sub);font-weight:430}
+.character-actions{gap:5px;justify-content:flex-end}
+#island .character-actions button{width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-sub);flex:none}
+#island .character-actions button:hover{background:var(--isl-well);color:var(--isl-ink)}
+#island .character-actions button svg{width:13.5px;height:13.5px;stroke-width:1.65}
+#island .character-actions button[data-char-op="delete_button"]:hover{color:var(--isl-danger);background:var(--isl-danger-bg)}
+/* 图6: Clean rectangular muted gray tags */
 .profile-tags{gap:5px;flex-wrap:wrap}
-.profile-tags span{border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub);overflow-wrap:anywhere}
-/* 185734.png: Two Side-by-Side Worldbook Pill Cards */
-.char-wb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#island .char-wb-pill{display:flex;align-items:center;justify-content:space-between;gap:6px;height:36px;min-height:36px;padding:0 10px;border-radius:11px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:12px;font-weight:540}
+.profile-tags span{border-radius:6px;padding:2px 8px;font-size:10.8px;font-weight:480;background:var(--isl-well);color:var(--isl-sub);overflow-wrap:anywhere}
+/* Compact 2-Column Worldbook Pills */
+.char-wb-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#island .char-wb-pill{display:flex;align-items:center;justify-content:space-between;gap:5px;height:31px;min-height:31px;padding:0 9px;border-radius:9px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.5px;font-weight:500}
 #island .char-wb-pill:hover{background:var(--isl-well)}
-.char-wb-pill .wb-l{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.char-wb-pill .wb-l{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden}
 .char-wb-pill .wb-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.char-wb-pill .wb-l svg{width:14.5px;height:14.5px;color:var(--isl-sub);stroke-width:1.65;flex:none}
-.char-wb-pill .wb-r{display:inline-flex;align-items:center;gap:2px;font-size:11px;color:var(--isl-sub);flex:none}
-.char-wb-pill .wb-r svg{width:13px;height:13px}
-/* Clean Bio Textarea without '设定描述' Heading */
-.char-bio-input{margin-top:0!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;border-radius:13px!important;padding:10px 12px!important;height:clamp(165px,29dvh,290px)!important}
-/* 191059.png: Horizontal Swipeable Greeting Cards + Floating Arrows */
-.char-name-card{display:flex;flex-direction:column;gap:4px}
-.char-name-card input{margin-top:0;height:36px;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:10px;font-weight:580;padding:0 11px}
-.greet-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 1px 0}
-.greet-head-l{display:flex;flex-direction:column;gap:1px}
-.greet-head-l strong{font-size:13.5px;font-weight:650;color:var(--isl-ink)}
-.greet-head-l small{font-size:11px;color:var(--isl-sub)}
-#island .greet-add-link{min-height:auto;padding:3px 4px;border:none;background:transparent;color:var(--isl-ink);font-size:12px;font-weight:600;border-radius:6px}
-#island .greet-add-link:hover{background:var(--isl-well)}
+.char-wb-pill .wb-l svg{width:13.5px;height:13.5px;color:var(--isl-sub);stroke-width:1.6;flex:none}
+.char-wb-pill .wb-r{display:inline-flex;align-items:center;gap:2px;font-size:10.5px;color:var(--isl-sub);flex:none}
+.char-wb-pill .wb-r svg{width:12px;height:12px}
+/* 图6 + 图7: Description Preview Card + Edit Button */
+.char-desc-card{border:1px solid var(--isl-edge);border-radius:11px;overflow:hidden;background:var(--isl-bg);display:flex;flex-direction:column}
+.char-desc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--isl-well);border-bottom:1px solid var(--isl-line)}
+.char-desc-head span{font-size:11.2px;font-weight:560;color:var(--isl-sub)}
+#island .char-desc-edit-btn{min-height:22px;height:22px;padding:0 8px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge);font-size:11px;font-weight:540;color:var(--isl-ink);gap:3.5px;box-shadow:none}
+#island .char-desc-edit-btn svg{width:11.5px;height:11.5px;stroke-width:1.7}
+.char-desc-body{padding:9px 11px;font-size:12px;line-height:1.58;color:var(--isl-ink);text-align:left;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.char-desc-body.empty{color:var(--isl-muted)}
+/* Dedicated Description Edit View */
+.char-bio-input{margin-top:0!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;border-radius:11px!important;padding:10px 11px!important;height:clamp(210px,38dvh,360px)!important;font-size:13px!important;line-height:1.62!important}
+/* Creator Notes Edit Popup (Item 5) */
+.char-note-modal{position:absolute;inset:0;z-index:35;background:rgba(15,15,20,.32);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px}
+.char-note-box{width:100%;max-width:340px;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:15px;box-shadow:var(--isl-pop-sh);padding:12px;display:flex;flex-direction:column;gap:9px}
+.char-note-box header{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:620;color:var(--isl-ink)}
+.char-note-box textarea{width:100%;height:96px!important;margin:0!important;padding:8px 10px!important;border-radius:10px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;font-size:12.5px!important;line-height:1.55!important;resize:none}
+.char-note-box .note-acts{display:flex;justify-content:flex-end;gap:6px}
+/* Details Page Redesign (图6 Header Strip + Swipeable Greeting Cards) */
+.char-name-card{border:1px solid var(--isl-edge);border-radius:11px;overflow:hidden;background:var(--isl-bg);display:flex;flex-direction:column}
+.char-name-card-head{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;background:var(--isl-well);border-bottom:1px solid var(--isl-line);font-size:11px;font-weight:560;color:var(--isl-sub)}
+#island .char-name-card-head button{min-height:20px;height:20px;padding:0 7px;font-size:10.8px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-sub);box-shadow:none}
+.char-name-card input{margin:0!important;height:34px;background:var(--isl-bg)!important;border:none!important;border-radius:0!important;font-size:13px!important;font-weight:580!important;padding:0 11px!important}
+.greet-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 2px 0}
+.greet-head-l{display:flex;align-items:baseline;gap:6px}
+.greet-head-l strong{font-size:12.5px;font-weight:620;color:var(--isl-ink)}
+.greet-head-l small{font-size:10.8px;color:var(--isl-sub)}
+#island .greet-add-link{min-height:auto;padding:2px 5px;border:none;background:transparent;color:var(--isl-sub);font-size:11.5px;font-weight:560;border-radius:6px;box-shadow:none}
+#island .greet-add-link:hover{color:var(--isl-ink);background:var(--isl-well)}
 .greet-carousel-wrap{position:relative;width:100%}
-.greet-carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 4px}
+.greet-carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 2px}
 .greet-carousel::-webkit-scrollbar{display:none}
-.greet-card{flex:0 0 100%;scroll-snap-align:center;background:var(--isl-well);border:1px solid var(--isl-line);border-radius:18px;padding:12px 13px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.greet-card-top{display:flex;align-items:center;gap:7px}
-.greet-card-top svg{width:15.5px;height:15.5px;color:var(--isl-ink);stroke-width:1.65;flex:none}
-.greet-card-top strong{font-size:13.2px;font-weight:640;color:var(--isl-ink)}
-.greet-card-top small{margin-left:auto;font-size:11px;color:var(--isl-sub);font-variant-numeric:tabular-nums}
-.greet-card textarea{margin:0;height:clamp(165px,28dvh,280px);background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:12px;padding:10px 11px;font-size:13.2px;line-height:1.62}
-.greet-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.greet-card{flex:0 0 100%;scroll-snap-align:center;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.greet-card-top{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--isl-well);border-bottom:1px solid var(--isl-line)}
+.greet-card-top svg{width:13.5px;height:13.5px;color:var(--isl-sub);stroke-width:1.65;flex:none}
+.greet-card-top strong{font-size:12px;font-weight:600;color:var(--isl-ink)}
+.greet-card-top small{margin-left:auto;font-size:10.8px;color:var(--isl-sub);font-variant-numeric:tabular-nums}
+.greet-card textarea{margin:0!important;height:clamp(160px,27dvh,270px);background:var(--isl-bg)!important;border:none!important;border-radius:0!important;padding:9px 11px!important;font-size:12.8px!important;line-height:1.6!important}
+.greet-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px 6px;border-top:1px solid var(--isl-line);min-height:28px}
 .greet-dots{display:inline-flex;align-items:center;gap:4px}
 .greet-dots i{width:5px;height:5px;border-radius:99px;background:var(--isl-muted);opacity:.38;transition:width .18s,opacity .18s,background-color .18s}
-.greet-dots i.on{width:14px;background:var(--isl-ink);opacity:.9}
-#island .greet-del-btn{min-height:24px;padding:2px 7px;border:none;background:transparent;color:var(--isl-danger);font-size:11.5px;font-weight:560;border-radius:7px}
+.greet-dots i.on{width:13px;background:var(--isl-ink);opacity:.85}
+#island .greet-del-btn{min-height:22px;padding:2px 7px;border:none;background:transparent;color:var(--isl-danger);font-size:11px;font-weight:540;border-radius:6px;box-shadow:none}
 #island .greet-del-btn:hover{background:var(--isl-danger-bg)}
-#island .greet-del-btn svg{width:13px;height:13px}
-#island .greet-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:27px;height:27px;min-height:27px;padding:0;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:.92;transition:opacity .15s,transform .15s}
+#island .greet-del-btn svg{width:12px;height:12px}
+#island .greet-nav{position:absolute;top:52%;transform:translateY(-50%);z-index:4;width:25px;height:25px;min-height:25px;padding:0;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);box-shadow:0 2px 6px rgba(0,0,0,.1);opacity:.9;transition:opacity .15s}
 #island .greet-nav.prev{left:6px}
 #island .greet-nav.next{right:6px}
 #island .greet-nav:disabled{opacity:0;pointer-events:none}
-#island .greet-nav svg{width:14px;height:14px;stroke-width:1.9}
+#island .greet-nav svg{width:13px;height:13px;stroke-width:1.9}
 .profile-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .profile-pair label,.profile-pair select{min-width:0;width:100%}
 .profile-pair select{margin-top:5px}
@@ -2335,13 +2394,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       </div>
       <div id="isl-stage"></div>
       <div id="isl-float-menu" hidden></div>
-    </div>
-
-    <div id="isl-dock" role="toolbar" aria-label="灵动岛底部功能栏">
-      <div id="isl-dock-track"></div>
-      <button id="isl-dock-pager" type="button" data-page="0" aria-label="切换图标分组" title="点击或左右滑动翻页">
-        <span class="pager-grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      </button>
+      <div class="isl-dock-handle" aria-hidden="true"></div>
+      <div id="isl-dock" role="toolbar" aria-label="灵动岛底部功能栏">
+        <div id="isl-dock-track"></div>
+        <button id="isl-dock-pager" type="button" data-page="0" aria-label="切换图标分组" title="点击或左右滑动翻页">
+          <span class="pager-grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
     </div>
   </div>
   <input id="isl-file-inp" type="file" hidden />
@@ -3817,6 +3876,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       greetIdx: 0,
       greetCharKey: '',
       charEditField: 'description',
+      charEditingDesc: false,
       charQuery: '',
       charFilter: 'all',
       // Persona
@@ -5678,8 +5738,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const fmBottom = fm.offsetTop + fm.offsetHeight + 14;
         if (fmBottom > cardH) cardH = fmBottom;
       }
-      const dockH = island.hasAttribute('data-typing')?0:(dock.offsetHeight || 54) + 12;
-      const totalH = cardH + dockH + $('#isl-ear').offsetHeight;
+      const totalH = cardH + $('#isl-ear').offsetHeight;
       const maxH = island.hasAttribute('data-typing')?w.innerHeight:Math.min(w.innerHeight * 0.9, 760);
       island.style.setProperty('--isl-open-h', Math.max(250, Math.min(Math.ceil(totalH), Math.floor(maxH))) + 'px');
     }
@@ -5800,7 +5859,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const isDeep = Boolean(islUI.deep[openMenu]);
 
       const useNative = liveId(sub);
-      if (openMenu!=='preset'||useNative||sub) island.removeAttribute('data-detail');
+      if (openMenu!=='char'||sub) islUI.charEditingDesc=false;
+      if ((openMenu!=='preset'||useNative||sub) && !(openMenu==='char'&&!sub&&islUI.charEditingDesc)) island.removeAttribute('data-detail');
       if (!useNative) releaseLive();
       const orb = $('#isl-head-orb');
       orb.disabled=true;
@@ -6084,29 +6144,80 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const old=stage.querySelector('.character-page');
       if(old?.dataset.character===prof.avatar && old.hasAttribute('data-dirty')) return;
       const E=escHtml;
+
+      // Dedicated Description Edit View (similar to Prompt Entry Editor)
+      if(!sub && islUI.charEditingDesc) {
+        island.setAttribute('data-detail','');
+        put('isl-title-txt','编辑角色设定');
+        const leaveDesc=()=>{
+          if(page.hasAttribute('data-dirty') && !w.confirm('放弃未保存的角色设定修改？')) return;
+          islUI.charEditingDesc=false;
+          refreshPanel();
+        };
+        $('#isl-detail-back').onclick=leaveDesc;
+        stage.innerHTML=`<form class="identity-page character-page" data-character="${E(prof.avatar)}" data-desc-editor="1">
+          <div class="profile-scroll">
+            <textarea name="description" class="char-bio-input" aria-label="角色设定" placeholder="填写角色设定…">${E(prof.description)}</textarea>
+          </div>
+          <footer>
+            <small class="bio-count">${prof.description.length} 字</small>
+            <button type="button" data-char-desc-cancel>取消</button>
+            <button type="submit" class="solid">保存设定</button>
+          </footer>
+        </form>`;
+        const page=stage.firstElementChild;
+        stage.scrollTop=0;
+        page.oninput=e=>{
+          page.setAttribute('data-dirty','');
+          const cnt=page.querySelector('.bio-count');
+          if(cnt) cnt.textContent=e.target.value.length+' 字';
+        };
+        page.onclick=e=>{
+          if(e.target.closest('[data-char-desc-cancel]')) leaveDesc();
+        };
+        page.onsubmit=async e=>{
+          e.preventDefault();
+          if(readCharProfile(current()).avatar!==prof.avatar) return showError('角色已切换，请重新打开');
+          const desc=new FormData(page).get('description');
+          page.inert=true;
+          try {
+            if(await saveCharacterEdits({description:desc})) {
+              page.removeAttribute('data-dirty');
+              islUI.charEditingDesc=false;
+              refreshPanel();
+            }
+          } finally { page.inert=false; }
+        };
+        return;
+      }
+
       const tags=new Set([...(prof.charObj.data?.tags||[]),...(prof.charObj.tags||[]),
         ...(x.c.tagMap?.[prof.avatar]||[]).map(id=>x.c.tags?.find(t=>t.id===id)?.name)].filter(t=>typeof t==='string' && t.trim()));
       const iconAct=(id,label,icon)=>`<button type="button" data-char-op="${id}" title="${label}" aria-label="${label}">${gpIcon(icon)}</button>`;
       const note=prof.creatorNotes.trim();
       const handle=prof.charObj.data?.creator||prof.avatar.replace(/\.[^.]+$/,'');
-      const details=`<div class="profile-top">
+      const descPreview=prof.description.trim();
+      const details=`
+        <div class="char-banner">${prof.thumb?`<img src="${E(prof.thumb)}" alt="" onerror="this.remove()" />`:''}</div>
+        <div class="char-hero">
           ${portrait(prof,'char')}
-          <div class="profile-side">
-            <div class="note-bubble-wrap">
-              <div class="note-bubble" title="${E(note)}"><i class="note-bubble-plus">${gpIcon('plus')}</i><span>${E(note||'添加创作者注释')}</span></div>
-            </div>
-            <div class="character-actions">
-              ${iconAct('dupe_button','复制角色','copy')}${iconAct('delete_button','删除角色','bin')}
-            </div>
+          <div class="note-bubble-wrap">
+            <button type="button" class="note-bubble" data-edit-note title="${E(note||'点击编辑创作者注释')}">
+              <i class="note-bubble-plus">${gpIcon('plus')}</i>
+              <span>${E(note||'添加创作者注释')}</span>
+            </button>
           </div>
         </div>
-        <div class="char-identity">
-          <div class="char-name"><strong>${E(prof.name)}</strong>${gpIcon('down')}</div>
-          <div class="char-handle-row">
+        <div class="char-info-bar">
+          <div class="char-identity">
+            <div class="char-name"><strong>${E(prof.name)}</strong>${gpIcon('down')}</div>
             <span class="char-handle">@${E(handle)}</span>
-            ${tags.size?`<div class="profile-tags">${[...tags].map(t=>`<span>${E(t)}</span>`).join('')}</div>`:''}
+          </div>
+          <div class="character-actions">
+            ${iconAct('dupe_button','复制角色','copy')}${iconAct('delete_button','删除角色','bin')}
           </div>
         </div>
+        ${tags.size?`<div class="profile-tags">${[...tags].map(t=>`<span>${E(t)}</span>`).join('')}</div>`:''}
         <div class="char-wb-row">
           <button type="button" class="char-wb-pill" data-char-op="world_button" title="角色世界书">
             <span class="wb-l">${gpIcon('book')}<span>角色世界书</span></span>
@@ -6117,10 +6228,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <span class="wb-r">${gpIcon('chevR')}</span>
           </button>
         </div>
-        <textarea name="description" class="char-bio-input" aria-label="角色设定" placeholder="填写角色设定…">${E(prof.description)}</textarea>`;
-      const sub1Html=`<label class="char-name-card">角色名称<input name="name" required value="${E(prof.name)}" placeholder="输入角色名称"></label>
+        <div class="char-desc-card">
+          <div class="char-desc-head">
+            <span>角色设定 · ${prof.description.length} 字</span>
+            <button type="button" class="char-desc-edit-btn" data-char-edit-desc>${gpIcon('edit')} 编辑</button>
+          </div>
+          <div class="char-desc-body ${descPreview?'':'empty'}" data-char-edit-desc role="button" tabindex="0">${E(descPreview||'暂无角色设定，点击编辑填写…')}</div>
+        </div>`;
+      const sub1Html=`
+        <div class="char-name-card">
+          <div class="char-name-card-head">
+            <span>角色名称</span>
+            <button type="button" data-act="export-char-json">导出 JSON</button>
+          </div>
+          <input name="name" required value="${E(prof.name)}" placeholder="输入角色名称" aria-label="角色名称">
+        </div>
         <div class="greet-head">
-          <div class="greet-head-l"><strong>开场白</strong><small data-greet-summary>共 ${prof.greetings.length} 条 · 左右滑动切换</small></div>
+          <div class="greet-head-l"><strong>开场白</strong><small data-greet-summary>共 ${prof.greetings.length} 条 · 左右滑动</small></div>
           <button type="button" class="greet-add-link" data-add-greeting>＋ 新建开场白</button>
         </div>
         <div class="greet-carousel-wrap">
@@ -6130,8 +6254,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         </div>`;
       stage.innerHTML=`<form class="identity-page character-page" data-character="${E(prof.avatar)}">
         <div class="profile-scroll">${sub?sub1Html:details}</div>
-        <footer>${sub?'<button type="button" data-act="export-char-json">导出 JSON</button>':'<small class="bio-count">'+prof.description.length+' 字</small>'}
-          <button type="submit" class="solid">保存修改</button></footer>
+        ${sub?'<footer><button type="submit" class="solid">保存修改</button></footer>':''}
       </form>`;
       const page=stage.firstElementChild;
       stage.scrollTop=0;
@@ -6146,7 +6269,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const wCard=carousel.clientWidth||1;
         curIdx=clamp(Math.round(carousel.scrollLeft/wCard),0,Math.max(0,total-1));
         const sum=page.querySelector('[data-greet-summary]');
-        if(sum) sum.textContent=`共 ${total} 条 · 左右滑动切换`;
+        if(sum) sum.textContent=`共 ${total} 条 · 左右滑动`;
         cards.forEach((el,i)=>{
           el.querySelector('.greet-card-top strong').textContent=i?'备用开场白 '+i:'开场白';
           const cnt=el.querySelector('textarea').value.length;
@@ -6166,20 +6289,51 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <div class="greet-card-foot"><span class="greet-dots"></span><button type="button" class="greet-del-btn" data-remove-greeting>${gpIcon('bin')} 删除</button></div>`;
         carousel.append(card);
       }
+      function openNoteModal() {
+        $('#isl-card').querySelector('.char-note-modal')?.remove();
+        const modal=d.createElement('div');
+        modal.className='char-note-modal';
+        modal.innerHTML=`<div class="char-note-box">
+          <header><span>编辑创作者注释</span><button type="button" class="isl-icon-btn" data-note-close aria-label="关闭">${symbol('close')}</button></header>
+          <textarea placeholder="输入创作者注释 / 状态气泡文案…">${E(prof.creatorNotes)}</textarea>
+          <div class="note-acts">
+            <button type="button" class="api-mini-btn" data-note-close>取消</button>
+            <button type="button" class="api-mini-btn pri" data-note-save>保存注释</button>
+          </div>
+        </div>`;
+        const close=()=>modal.remove();
+        modal.onclick=async ev=>{
+          if(ev.target===modal || ev.target.closest('[data-note-close]')) return close();
+          if(ev.target.closest('[data-note-save]')) {
+            const val=modal.querySelector('textarea').value;
+            modal.inert=true;
+            try {
+              if(await saveCharacterEdits({creator_notes:val})) close();
+            } finally { modal.inert=false; }
+          }
+        };
+        $('#isl-card').append(modal);
+        modal.querySelector('textarea').focus();
+      }
       if(sub && carousel) {
         prof.greetings.forEach(v=>addGreeting(v));
         syncCarouselUI();
         carousel.addEventListener('scroll',()=>{w.requestAnimationFrame(syncCarouselUI);},{passive:true});
       }
-      page.oninput=e=>{
+      page.oninput=()=>{
         page.setAttribute('data-dirty','');
         if(sub) syncCarouselUI();
-        else {
-          const counter=page.querySelector('.bio-count');
-          if(counter) counter.textContent=e.target.value.length+' 字';
-        }
       };
       page.onclick=e=>{
+        if(e.target.closest('[data-char-edit-desc]')) {
+          islUI.charEditingDesc=true;
+          refreshPanel();
+          return;
+        }
+        if(e.target.closest('[data-edit-note]')) {
+          openNoteModal();
+          return;
+        }
         const button=e.target.closest('button');
         if(!button || readCharProfile(current()).avatar!==prof.avatar) return;
         if(button.hasAttribute('data-photo')) return chooseAvatar(button);
@@ -6214,9 +6368,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
       page.onsubmit=async e=>{
         e.preventDefault();
+        if(!sub) return;
         if(readCharProfile(current()).avatar!==prof.avatar) return showError('角色已切换，请重新打开');
         const values=new FormData(page), lines=values.getAll('greeting');
-        const patch=sub?{name:values.get('name'),first_mes:lines[0],alternate_greetings:lines.slice(1)}:{description:values.get('description')};
+        const patch={name:values.get('name'),first_mes:lines[0],alternate_greetings:lines.slice(1)};
         page.inert=true;
         try {
           if(await saveCharacterEdits(patch)) page.removeAttribute('data-dirty');
