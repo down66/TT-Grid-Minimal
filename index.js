@@ -479,7 +479,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   pointer-events:auto;
   width:var(--isl-idle-w,min(88vw,356px));
   height:54px;
-  font:500 13.4px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  font:450 13px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
   color:var(--isl-ink);
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
@@ -547,7 +547,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   width:16px;
   height:16px;
   stroke:currentColor;
-  stroke-width:1.85;
+  stroke-width:1.7;
   fill:none;
   stroke-linecap:round;
   stroke-linejoin:round;
@@ -631,8 +631,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   cursor:pointer;
 }
 #now-title{
-  font-size:14.2px;
-  font-weight:640;
+  font-size:13.2px;
+  font-weight:620;
   color:var(--isl-ink);
   letter-spacing:-.01em;
   max-width:100%;
@@ -641,8 +641,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   white-space:nowrap;
 }
 #now-detail{
-  font-size:11.8px;
-  font-weight:470;
+  font-size:11px;
+  font-weight:460;
   color:var(--isl-sub);
   margin-top:1px;
   max-width:100%;
@@ -747,74 +747,66 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
     transform .32s cubic-bezier(.22,1,.36,1);
 }
 
-/* Crisp Hairline Header Bar (bc394549.jpg Left Circle Emblem + Title + Sub-Tabs + Solid Right Close Circle) */
+/* Crisp Minimal Header Bar (185212.png + 185227.png: Clean Title Stack + Compact Sub-Tabs + Linear Actions | Hairline | Linear X) */
 #isl-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  min-height:52px;
-  padding:8px 12px;
-  background:var(--isl-head-bg);
+  min-height:44px;
+  padding:5px 12px 5px 14px;
+  background:var(--isl-bg);
   border-bottom:1px solid var(--isl-line);
   user-select:none;
 }
 .isl-head-title{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:6px;
   min-width:0;
 }
 #isl-head-orb{
-  width:31px;
-  height:31px;
-  border-radius:50%;
-  background:var(--isl-well);
-  border:1px solid var(--isl-line);
-  color:var(--isl-ink);
-  display:grid;
-  place-items:center;
-  flex:none;
+  display:none!important;
 }
-#isl-head-orb svg{width:15px;height:15px}
 #isl-title-txt{
-  font-size:15.8px;
-  font-weight:700;
+  font-size:14.5px;
+  font-weight:660;
   color:var(--isl-ink);
-  letter-spacing:-.02em;
+  letter-spacing:-.015em;
+  line-height:1.25;
   white-space:nowrap;
 }
 #isl-title-meta{
-  font-size:11.2px;
-  font-weight:560;
+  font-size:11px;
+  font-weight:480;
   color:var(--isl-sub);
-  padding:2px 7.5px;
-  border-radius:99px;
+  padding:1px 6px;
+  border-radius:6px;
   background:var(--isl-well);
-  max-width:118px;
+  max-width:98px;
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
   font-variant-numeric:tabular-nums;
 }
 
-/* Clean Sub-Tab Pills Inside Header */
+/* Compact Segmented Sub-Tabs Inside Header */
 #isl-subtabs{
   display:inline-flex;
   align-items:center;
   gap:2px;
   margin-left:auto;
   background:var(--isl-well);
-  padding:2.5px;
-  border-radius:99px;
+  padding:2px;
+  border-radius:9px;
 }
 #isl-subtabs[hidden]{display:none!important}
 #isl-subtabs button{
-  height:26px;
-  padding:0 10px;
-  border-radius:99px;
-  font-size:12px;
-  font-weight:580;
+  height:24px;
+  padding:0 9px;
+  border-radius:7px;
+  font-size:11.5px;
+  font-weight:540;
   color:var(--isl-sub);
   white-space:nowrap;
   transition:background-color .16s ease,color .16s ease;
@@ -823,41 +815,56 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 #isl-subtabs button.active{
   background:var(--isl-bg);
   color:var(--isl-ink);
-  font-weight:660;
-  box-shadow:0 1px 3px rgba(0,0,0,.12);
+  font-weight:620;
+  box-shadow:0 1px 2px rgba(0,0,0,.09);
 }
 
 .isl-head-actions{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:2px;
   flex:none;
 }
 .isl-icon-btn{
-  width:31px;
-  height:31px;
-  border-radius:50%;
-  color:var(--isl-ink);
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  color:var(--isl-sub);
   display:grid;
   place-items:center;
-  transition:background-color .15s,transform .14s cubic-bezier(.22,1,.36,1);
+  transition:background-color .15s,color .15s,transform .14s cubic-bezier(.22,1,.36,1);
 }
-.isl-icon-btn:hover{background:var(--isl-well)}
-.isl-icon-btn:active{transform:scale(.9)}
+.isl-icon-btn svg{width:15.5px;height:15.5px;stroke-width:1.65}
+.isl-icon-btn:hover{background:var(--isl-well);color:var(--isl-ink)}
+.isl-icon-btn:active{transform:scale(.92)}
 .isl-icon-btn[aria-pressed="true"]{
-  background:var(--isl-btn);
-  color:var(--isl-btn-fg);
+  background:var(--isl-well);
+  color:var(--isl-ink);
 }
-/* bc394549.jpg High-Contrast Right Circular Button */
+/* 185227.png: Vertical Hairline Divider + Minimal Linear Close */
 #isl-fold-btn{
-  width:31px;
-  height:31px;
-  border-radius:50%;
-  background:var(--isl-btn);
-  color:var(--isl-btn-fg);
-  box-shadow:0 2px 6px rgba(0,0,0,.16);
+  position:relative;
+  width:28px;
+  height:28px;
+  margin-left:5px;
+  border-radius:8px;
+  background:transparent;
+  color:var(--isl-sub);
+  box-shadow:none;
 }
-#isl-fold-btn svg{width:14.5px;height:14.5px;stroke-width:2.2}
+#isl-fold-btn::before{
+  content:"";
+  position:absolute;
+  left:-4px;
+  top:50%;
+  transform:translateY(-50%);
+  width:1px;
+  height:14px;
+  background:var(--isl-line);
+  pointer-events:none;
+}
+#isl-fold-btn:hover{background:var(--isl-well);color:var(--isl-ink)}
+#isl-fold-btn svg{width:15.5px;height:15.5px;stroke-width:1.7}
 
 /* Card Content Stage */
 #isl-stage{
@@ -1089,20 +1096,20 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 /* bc394549.jpg Capsule Selector Trigger ("Sonnet 4.6 ⌄" style) */
 .isl-sel-btn{
-  height:36px;
-  padding:0 12px 0 14px;
-  border-radius:999px;
-  background:var(--isl-pill);
-  border:1px solid var(--isl-pill-edge);
+  height:35px;
+  padding:0 11px 0 12px;
+  border-radius:10px;
+  background:var(--isl-in);
+  border:1px solid var(--isl-edge);
   display:inline-flex;
   align-items:center;
   justify-content:space-between;
   gap:7px;
-  font-size:13.2px;
-  font-weight:630;
+  font-size:12.8px;
+  font-weight:560;
   color:var(--isl-ink);
   min-width:0;
-  transition:background-color .14s,transform .12s;
+  transition:background-color .14s,border-color .14s,transform .12s;
 }
 .isl-sel-btn:hover{background:var(--isl-well-hv)}
 .isl-sel-btn:active{transform:scale(.98)}
@@ -1769,12 +1776,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   animation:none!important;
 }
 #isl-ear{
-  width:calc(100% - 32px);height:29px;padding:0 13px;flex:none;
+  width:calc(100% - 32px);height:26px;padding:0 12px;flex:none;
   display:flex;align-items:center;gap:6px;pointer-events:auto;
-  color:var(--isl-sub);background:var(--isl-well);border-radius:17px 17px 0 0;
-  font-size:12px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;
+  color:var(--isl-sub);background:var(--isl-well);border-radius:15px 15px 0 0;
+  font-size:11.2px;line-height:1.3;font-weight:560;font-variant-numeric:tabular-nums;
 }
-#isl-ear svg{width:14px;height:14px;flex:none}
+#isl-ear svg{width:13px;height:13px;flex:none}
 #isl-ear-chat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #isl-ear-chat{flex:1}
 
@@ -1820,8 +1827,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 /* Shared page grid. Only the list or the form scrolls. */
 #isl-detail-back{display:none}
-#island[data-detail] #isl-detail-back{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--isl-edge);border-radius:50%;background:var(--isl-bg);color:var(--isl-ink)}
-#isl-detail-back svg{width:17px;height:17px}
+#island[data-detail] #isl-detail-back{display:grid;place-items:center;width:28px;height:28px;border:none;border-radius:8px;background:transparent;color:var(--isl-ink);margin-left:-4px}
+#island[data-detail] #isl-detail-back:hover{background:var(--isl-well)}
+#isl-detail-back svg{width:16px;height:16px;stroke-width:1.75}
 #island[data-detail] :is(#isl-head-orb,#isl-title-meta,#isl-subtabs,#isl-edit-btn){display:none!important}
 #island:has(.gp) #isl-stage{padding:12px 14px;overflow:hidden}
 .gp{display:flex;flex-direction:column;min-height:0;min-width:0;gap:10px;color:var(--isl-ink);font-size:13px;line-height:1.5}
@@ -1837,10 +1845,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp button.add{padding:0;border-radius:11px;min-height:31px;width:31px}
 .gp button.add svg{width:19px;height:19px}
 .gp-bar,.gp-row,.gp footer,.gw-meta,.gp-member{display:flex;align-items:center;gap:7px;flex:none;min-width:0}
-.gp-bar>:is(select,input){flex:1;width:0;height:37px;font-size:14px;border-radius:20px}
-.gp-bar select{background:var(--isl-well);font-weight:650;text-overflow:ellipsis}
-.gp-bar.gp-search{gap:2px;border-bottom:1px solid var(--isl-edge);padding-bottom:10px}
-.gp-bar.gp-search input{font-size:12px;border-radius:11px;background:var(--isl-well);height:32px;border-color:transparent;margin-right:3px}
+.gp-bar>:is(select,input){flex:1;width:0;height:34px;font-size:13px;border-radius:10px}
+.gp-bar select{background:var(--isl-well);font-weight:600;text-overflow:ellipsis}
+.gp-bar.gp-search{gap:2px;border-bottom:1px solid var(--isl-edge);padding-bottom:9px}
+.gp-bar.gp-search input{font-size:12px;border-radius:9px;background:var(--isl-well);height:30px;border-color:transparent;margin-right:3px}
 .gp-list,.gp-form{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:var(--isl-edge) transparent;overflow-anchor:none}
 .gp-list{max-height:min(48dvh,394px);padding:0 1px 5px}
 .gp.deep .gp-list,.gw .gp-list{max-height:min(65dvh,570px)}
@@ -1851,7 +1859,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp-row.after{box-shadow:inset 0 -2px #21b87a}
 .gp-row.muted .gp-name{color:var(--isl-sub);font-weight:400}
 .gp-name,.gp-tag b,.gp-member small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
-.gp-name{flex:1;font-size:13.5px;font-weight:550;text-align:left}
+.gp-name{flex:1;font-size:13px;font-weight:540;text-align:left}
 .gp-row small,.gp-tag{font-size:11px;color:#10734b;background:#def7eb;border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
 .gp-row.muted small,.gp-tag.off{background:var(--isl-well);color:var(--isl-sub)}
 .gp-anchor,.gp-row button.tick,.gp-row button[data-gp=collapse]{width:28px;min-height:36px;display:grid;place-items:center;color:var(--isl-sub);padding:0;background:none;border:0;font-size:0}
@@ -1881,14 +1889,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp .gp-member{min-height:37px}
 .gp label input[type=checkbox]{accent-color:var(--isl-ink);width:16px;height:16px;flex:none}
 .gp label :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;font-size:14px;font-weight:400;line-height:1.65;background:var(--isl-well);padding:9px 12px;margin:6px 0 14px;border-color:transparent}
-.gp label textarea{resize:vertical;height:clamp(135px,30dvh,300px);white-space:pre-wrap}
-.gp summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;min-height:34px;list-style:none}
+.gp label textarea{resize:vertical;height:clamp(190px,36dvh,360px);white-space:pre-wrap}
+.gp summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:600;font-size:12.5px;min-height:30px;list-style:none}
 .gp summary::-webkit-details-marker{display:none}
 .gp details[open] summary svg{transform:rotate(180deg)}
-.gp-triggers{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
-.gp footer{justify-content:space-between;border-top:1px solid var(--isl-edge);padding-top:11px}
-.gp footer button{min-width:66px}
-.gp footer button.primary{min-width:99px}
+.gp-triggers{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.gp footer{justify-content:space-between;border-top:1px solid var(--isl-line);padding-top:7px;gap:6px}
+.gp footer button{min-width:58px;min-height:30px;padding:0 12px;font-size:12px;border-radius:999px}
+.gp footer button.primary{min-width:86px;min-height:30px;padding:0 14px;font-size:12px;border-radius:999px}
 .gw article{border-bottom:1px solid var(--isl-edge);padding-bottom:10px}
 .gw article button.gp-name{display:block;text-align:left;border:0;background:none;padding:4px 0;flex:1}
 .gw article summary{display:none}
@@ -1916,9 +1924,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .gp-row button.tick svg{width:14px;height:14px}
 #island .gp-row button.tick:not(.on){color:transparent}
 #island .gp .gp-member small:empty{display:none}
-#island .gp label textarea,#island .gp input[type=search],#island .gp label input:not([type=checkbox]){font-size:16px}
+#island .gp label textarea,#island .gp input[type=search],#island .gp label input:not([type=checkbox]){font-size:13.5px}
 #island .gp input[type=search]::placeholder{font-size:12px}
-#island .gp .gp-form label{font-size:14px}
+#island .gp .gp-form label{font-size:12.5px}
 #island .gp-editor details[open]{padding-bottom:10px}
 #island .gp .gp-form details input[type=checkbox]{margin:0}
 #island .gp .gp-form details label:has(input[type=checkbox]){font-size:12px}
@@ -1948,82 +1956,237 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island[data-typing] #isl-dock{display:none}
 #island[data-typing] #isl-card{height:var(--writing-height);max-height:var(--writing-height);transition:none}
 #island[data-typing] :is(#isl-stage,.gp,.gp-editor,.gp-form,.identity-page,.profile-form,.profile-scroll){flex:1 1 auto}
-#island[data-typing] .gp-editor textarea{height:max(164px,calc(var(--writing-height) - 314px))}
+#island[data-typing] .gp-editor textarea{height:max(180px,calc(var(--writing-height) - 180px))}
+/* Maximize textarea when mobile keyboard is open: hide top red chrome & collapse bottom secondary rows */
+#island[data-typing-area] #isl-ear,
+#island[data-typing-area] #isl-head,
+#island[data-typing-area] .person-head,
+#island[data-typing-area] .profile-top,
+#island[data-typing-area] .char-identity,
+#island[data-typing-area] .char-wb-row,
+#island[data-typing-area] .char-name-card,
+#island[data-typing-area] .greet-head,
+#island[data-typing-area] .profile-pair,
+#island[data-typing-area] .person-page .profile-line,
+#island[data-typing-area] .gp-form>label:not(:has(textarea)),
+#island[data-typing-area] .gp-editor details{display:none!important}
+#island[data-typing-area] #isl-stage{padding:9px 11px 8px!important;gap:6px}
+#island[data-typing-area] .gp-editor,
+#island[data-typing-area] .identity-page,
+#island[data-typing-area] .profile-form{gap:6px}
+#island[data-typing-area] .gp-form,
+#island[data-typing-area] .profile-scroll{padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column}
+#island[data-typing-area] .gp-form>label:has(textarea),
+#island[data-typing-area] .profile-scroll>label:has(textarea){flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin:0;font-size:11.5px;color:var(--isl-sub)}
+#island[data-typing-area] .gp-editor textarea,
+#island[data-typing-area] .identity-page textarea,
+#island[data-typing-area] .char-bio-input,
+#island[data-typing-area] .greet-card textarea{flex:1 1 auto;height:max(176px,calc(var(--writing-height) - 78px))!important;min-height:150px;margin:4px 0 0!important}
+#island[data-typing-area] .greet-carousel-wrap,
+#island[data-typing-area] .greet-carousel,
+#island[data-typing-area] .greet-card{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#island[data-typing-area] .greet-carousel{flex-direction:row}
+#island[data-typing-area] .greet-card{padding:8px 10px 6px;gap:5px}
+#island[data-typing-area] :is(.gp footer,.identity-page footer){padding-top:6px;gap:5px}
+#island[data-typing-area] :is(.gp footer,.identity-page footer) button{min-height:29px;padding:0 11px;font-size:12px}
 #island .gp-editor .gp-form{scroll-padding-block:8px}
 #island .gp-editor :focus{outline-offset:-2px}
-#island .preset-controls{overflow:hidden}
-.setting-scroll,.profile-scroll{display:flex;flex-flow:column nowrap;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;gap:12px}
-.setting-scroll section{background:var(--isl-well);border-radius:17px;padding:2px 12px;flex:none}
-#island .preset-controls .setting-line,.profile-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-size:13px;font-weight:500;color:var(--isl-sub)}
-.setting-line+.setting-line,.setting-steps+.setting-line,.profile-line+.profile-line{border-top:1px solid var(--isl-edge)}
-#island .preset-controls .setting-line :is(input:not([type=checkbox]),select){margin:0;background:var(--isl-bg);border:1px solid var(--isl-edge);width:42%;font-weight:550;line-height:1.25;text-align:right;font-variant-numeric:tabular-nums;padding:6px 9px;color:var(--isl-ink);border-radius:10px}
-#island .preset-controls .setting-line select{width:auto;max-width:56%;font-size:13px}
-#island :is(.setting-line,.profile-line) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:36px;height:21px;border-radius:20px;margin:0;padding:2px;background:#9898a861;border:0;cursor:pointer}
-#island :is(.setting-line,.profile-line) input[type=checkbox]:after{content:'';display:block;background:white;border-radius:100%;width:17px;height:17px;box-shadow:0 1px 3px #0002}
-#island :is(.setting-line,.profile-line) input[type=checkbox]:checked{background:#16b066}
-#island :is(.setting-line,.profile-line) input[type=checkbox]:checked:after{transform:translateX(15px)}
+#island .preset-controls{overflow:hidden;gap:9px}
+.setting-scroll,.profile-scroll{display:flex;flex-flow:column nowrap;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;gap:10px}
+/* 185015.png: Horizontal Metrics Summary Strip */
+.pc-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--isl-well);border-radius:13px;padding:9px 11px;flex:none}
+.pc-metric{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pc-metric small{font-size:10.5px;font-weight:450;color:var(--isl-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-metric b{font-size:13px;font-weight:650;color:var(--isl-ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 185015.png: Quick Actions Row */
+.pc-quick{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;flex:none}
+.pc-quick span{font-size:11.5px;color:var(--isl-sub);white-space:nowrap}
+.pc-quick-btns{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+#island .pc-quick-btns button{min-height:26px;padding:0 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge);font-size:11.5px;font-weight:550;color:var(--isl-ink)}
+#island .pc-quick-btns button:hover,#island .pc-quick-btns button.active{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink)}
+/* 184727.png + 185035.png: Clean White Bordered Collapsible Cards */
+.pc-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:14px;padding:2px 12px 4px;flex:none}
+.pc-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;font-size:13px;font-weight:620;color:var(--isl-ink);cursor:pointer;list-style:none}
+.pc-card-head::-webkit-details-marker{display:none}
+.pc-card-head .pc-head-r{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.pc-card-head svg{width:14px;height:14px;color:var(--isl-sub);transition:transform .16s ease}
+.pc-card[open]>.pc-card-head svg{transform:rotate(180deg)}
+.pc-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.8px;font-weight:560;padding:2px 7px;border-radius:6px;background:var(--isl-well);color:var(--isl-sub)}
+.pc-badge.mint{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
+.pc-badge.mint::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.pc-card-body{border-top:1px solid var(--isl-line)}
+#island .preset-controls .setting-line,.profile-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;font-size:12.8px;font-weight:480;color:var(--isl-sub)}
+.setting-line+.setting-line,.setting-steps+.setting-line,.profile-line+.profile-line{border-top:1px solid var(--isl-line)}
+#island .preset-controls .setting-line>span{color:var(--isl-ink);font-weight:480}
+#island .preset-controls .setting-line input:not([type=checkbox]){margin:0;background:var(--isl-well);border:1px solid transparent;width:96px;font-size:12.8px;font-weight:600;line-height:1.25;text-align:right;font-variant-numeric:tabular-nums;padding:5px 9px;color:var(--isl-ink);border-radius:8px}
+#island .preset-controls .setting-line input:not([type=checkbox]):focus{background:var(--isl-bg);border-color:var(--isl-edge)}
+/* 184727.png: Borderless right-aligned inline dropdown */
+#island .preset-controls .setting-line select{margin:0;width:auto;max-width:56%;font-size:12.8px;font-weight:600;color:var(--isl-ink);background:transparent;border:none;padding:4px 4px 4px 8px;text-align:right;cursor:pointer;border-radius:7px}
+#island .preset-controls .setting-line select:hover{background:var(--isl-well)}
+#island :is(.setting-line,.profile-line) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:20px;margin:0;padding:2px;background:rgba(128,128,138,.28);border:0;cursor:pointer;transition:background-color .16s}
+#island :is(.setting-line,.profile-line) input[type=checkbox]:after{content:'';display:block;background:white;border-radius:100%;width:16px;height:16px;box-shadow:0 1px 3px #0002;transition:transform .16s cubic-bezier(.22,1,.36,1)}
+#island :is(.setting-line,.profile-line) input[type=checkbox]:checked{background:var(--isl-ink)}
+#island :is(.setting-line,.profile-line) input[type=checkbox]:checked:after{transform:translateX(16px)}
 #island .preset-controls input::-webkit-inner-spin-button{appearance:none}
 .setting-steps{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:4px;padding:0 0 9px}
-#island .setting-steps button{font-size:11px;min-height:28px;padding:2px 0;background:none;min-width:0}
+#island .setting-steps button{font-size:11px;font-weight:550;min-height:25px;padding:0 2px;background:var(--isl-well);border:1px solid transparent;border-radius:7px;color:var(--isl-sub);min-width:0}
+#island .setting-steps button.active{background:var(--isl-ink);color:var(--isl-bg);font-weight:620}
 #island .preset-controls :disabled{opacity:.4}
-#island .preset-controls footer{justify-content:flex-end;padding-top:0;border:0}
+#island .preset-controls footer{justify-content:space-between;padding-top:8px;border-top:1px solid var(--isl-line)}
+#island .preset-controls footer .pc-foot-hint{font-size:11px;color:var(--isl-sub)}
+#island .preset-controls footer button.primary{min-height:33px;padding:0 16px;border-radius:999px;font-size:12.5px}
 
-/* Character and persona */
-#island[data-open=char] #isl-head{padding:0 12px;gap:9px}
+/* API Page Redesign (185319.png Form Modal + 185300.png Card Library) */
+.api-page{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.api-scroll{display:flex;flex-direction:column;gap:10px;max-height:min(54dvh,430px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 1px 4px}
+.api-scroll::-webkit-scrollbar{width:3px}
+.api-scroll::-webkit-scrollbar-thumb{background:var(--isl-line);border-radius:99px}
+.api-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.api-lbl-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.api-lbl{font-size:12px;font-weight:600;color:var(--isl-ink);line-height:1.3}
+.api-help{font-size:11px;color:var(--isl-sub);line-height:1.4;word-break:break-all}
+.api-row-pair{display:flex;align-items:center;gap:6px;min-width:0}
+.api-row-pair>.isl-sel-btn,.api-row-pair>.isl-input{flex:1;min-width:0}
+.api-out-btn{height:35px;padding:0 12px;border-radius:10px;background:var(--isl-in);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:12.5px;font-weight:560;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background-color .14s,transform .12s}
+.api-out-btn:hover{background:var(--isl-well)}
+.api-out-btn:active{transform:scale(.98)}
+.api-out-btn.full{width:100%}
+.api-out-btn.icon{width:35px;padding:0}
+.api-toggle-row{display:flex;align-items:center;gap:9px;padding:4px 1px;cursor:pointer}
+.api-toggle-row span{font-size:12.5px;font-weight:500;color:var(--isl-ink)}
+.api-toggle-row .isl-sw[aria-checked="true"]{background:var(--isl-ink)}
+.api-subbox{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border-radius:11px;background:var(--isl-well);border:1px solid var(--isl-line)}
+.api-status{font-size:11.5px;font-weight:520;color:var(--isl-mint-fg);background:var(--isl-mint-bg);padding:6px 10px;border-radius:9px}
+.api-footer{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;padding-top:9px;border-top:1px solid var(--isl-line)}
+.api-footer button{height:37px;border-radius:10px;font-size:12.8px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:opacity .14s,transform .12s}
+.api-footer button:active{transform:scale(.98)}
+.api-footer .api-btn-sec{background:var(--isl-in);border:1px solid var(--isl-edge);color:var(--isl-ink)}
+.api-footer .api-btn-sec:hover{background:var(--isl-well)}
+.api-footer .api-btn-pri{background:var(--isl-btn);color:var(--isl-btn-fg);border:none}
+/* 185300.png: Profile Library Cards */
+.api-lib-bar{display:flex;align-items:center;gap:6px}
+.api-lib-bar .isl-input{height:35px;border-radius:10px;font-size:12.5px}
+.api-lib-bar .api-btn-pri{height:35px;padding:0 13px;border-radius:10px;background:var(--isl-btn);color:var(--isl-btn-fg);font-size:12.5px;font-weight:600;white-space:nowrap}
+.api-lib-list{display:flex;flex-direction:column;gap:9px;max-height:min(54dvh,420px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px 1px 4px}
+.api-prof-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.api-prof-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.api-prof-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.api-prof-name{font-size:13.5px;font-weight:640;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-prof-sub{font-size:11.5px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-prof-acts{display:flex;align-items:center;gap:4px;flex:none}
+.api-prof-del{width:26px;height:26px;border-radius:7px;color:var(--isl-sub);display:grid;place-items:center}
+.api-prof-del:hover{background:var(--isl-danger-bg);color:var(--isl-danger)}
+.api-prof-del svg{width:14px;height:14px}
+.api-prof-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 6px 10px;border-radius:9px;background:var(--isl-well)}
+.api-prof-strip span{font-size:11.8px;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.api-prof-over{width:26px;height:26px;border-radius:7px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);display:grid;place-items:center;flex:none}
+.api-prof-over:hover{background:var(--isl-well-hv)}
+.api-prof-over svg{width:13.5px;height:13.5px}
+.api-prof-cta{width:100%;height:34px;border-radius:9px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;background:var(--isl-btn);color:var(--isl-btn-fg);transition:opacity .14s,transform .12s}
+.api-prof-cta:active{transform:scale(.98)}
+.api-prof-cta.cur{background:var(--isl-well);color:var(--isl-sub);border:1px solid var(--isl-line)}
+
+/* Character and persona (185455.png + DC.json + 185734.png + 191059.png + 190313.png) */
+#island[data-open=char] #isl-head{padding:0 12px;gap:6px;min-height:44px}
 #island[data-open=char] .isl-head-title{display:none}
 #island[data-open=char] #isl-subtabs{display:flex;flex:1;justify-content:space-between;align-items:stretch;background:transparent;padding:0;gap:0;overflow:visible}
-#island[data-open=char] #isl-subtabs button{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;padding:0 6px;flex:1;height:49px;font-size:13px;font-weight:550;background:none;box-shadow:none;border-radius:0}
-#island[data-open=char] #isl-subtabs button.active:after{content:"";position:absolute;bottom:0;width:56%;height:3px;border-radius:8px;background:var(--isl-ink)}
-#island[data-open=char] #isl-subtabs svg{width:17px;height:17px;stroke-width:1.7}
-#island:has(.identity-page) #isl-stage{overflow:hidden;padding:12px 14px 14px}
-.identity-page,.profile-form{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;color:var(--isl-ink);font-size:13px;line-height:1.45}
-.identity-page :is(button,input,textarea,select){font:inherit;min-width:0;color:inherit;background:var(--isl-well);border:1px solid var(--isl-edge);border-radius:12px;padding:8px 10px;box-sizing:border-box}
-.identity-page button{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;background:var(--isl-bg);font-size:12px;font-weight:600;border-radius:24px;min-height:34px;padding:6px 12px}
-.identity-page button.solid{background:var(--isl-ink);color:var(--isl-bg);margin-left:auto;padding-inline:16px}
-.identity-page button.danger{color:#dc484f;border:0}
+#island[data-open=char] #isl-subtabs button{display:flex;align-items:center;justify-content:center;gap:5px;position:relative;padding:0 6px;flex:1;height:44px;font-size:12.8px;font-weight:520;color:var(--isl-sub);background:none;box-shadow:none;border-radius:0}
+#island[data-open=char] #isl-subtabs button.active{color:var(--isl-ink);font-weight:640}
+#island[data-open=char] #isl-subtabs button.active:after{content:"";position:absolute;bottom:0;width:48%;height:2.5px;border-radius:99px;background:var(--isl-ink)}
+#island[data-open=char] #isl-subtabs svg{width:15.5px;height:15.5px;stroke-width:1.65}
+#island:has(.identity-page) #isl-stage{overflow:hidden;padding:12px 14px 13px}
+.identity-page,.profile-form{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;color:var(--isl-ink);font-size:13px;line-height:1.48}
+.identity-page :is(button,input,textarea,select){font:inherit;min-width:0;color:inherit;background:var(--isl-well);border:1px solid var(--isl-edge);border-radius:11px;padding:8px 10px;box-sizing:border-box}
+.identity-page button{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;background:var(--isl-bg);font-size:12px;font-weight:580;border-radius:999px;min-height:32px;padding:5px 12px}
+.identity-page button.solid{background:var(--isl-ink);color:var(--isl-bg);margin-left:auto;padding-inline:15px;border-color:var(--isl-ink)}
+.identity-page button.danger{color:#dc484f;border:0;background:transparent}
 .identity-page footer,.person-head,.profile-top,.character-actions,.char-name,.profile-tags,.greet-tools{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
-.identity-page footer{gap:6px;border-top:1px solid var(--isl-edge);padding-top:11px}
-.identity-page small{font-size:12px;color:var(--isl-sub);font-weight:400}
-.identity-page :is(input:not([type=checkbox]),textarea){font-size:16px;line-height:1.6;width:100%;padding:9px 11px;margin-top:6px;border-color:transparent}
-.identity-page textarea{display:block;height:clamp(132px,23dvh,230px);resize:vertical}
-.identity-page label{font-weight:600}
-.identity-page label :is(input,textarea){font-weight:400}
+.identity-page footer{gap:6px;border-top:1px solid var(--isl-line);padding-top:9px}
+.identity-page small{font-size:11.5px;color:var(--isl-sub);font-weight:420}
+.identity-page :is(input:not([type=checkbox]),textarea){font-size:13.5px;line-height:1.62;width:100%;padding:9px 11px;margin-top:5px;border-color:transparent}
+.identity-page textarea{display:block;height:clamp(170px,30dvh,310px);resize:vertical}
+.identity-page label{font-weight:600;font-size:12px;color:var(--isl-ink)}
+.identity-page label :is(input,textarea){font-weight:420}
 .identity-page .profile-scroll>*{flex:none}
 #island .profile-photo{padding:0;border:none;position:relative;background:none;flex:none}
-.portrait{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--isl-well);font-size:18px;font-weight:500;color:var(--isl-sub);overflow:hidden;flex:none}
+.portrait{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--isl-well);font-size:17px;font-weight:550;color:var(--isl-sub);overflow:hidden;flex:none}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
-#island .profile-photo.char{padding:4px;background:#fff;box-shadow:0 2px 8px #0002;border-radius:50%}
-.profile-photo.char .portrait{width:73px;height:73px}
-.profile-photo.char:after{content:'';width:17px;height:17px;background:#1ac079;border-radius:50%;border:3px solid #fff;position:absolute;right:1px;bottom:2px;box-sizing:border-box}
-.profile-side{display:flex;flex-direction:column;flex:1;min-width:0;align-items:stretch;gap:12px}
-.note-bubble{position:relative;align-self:flex-start;margin-left:14px;border-radius:14px;box-shadow:0 1px 6px #0000000a;background:var(--isl-bg);border:1px solid var(--isl-edge);max-width:calc(100% - 15px);padding:7px 11px;font-size:12px;font-weight:500}
+/* 185455.png + DC.json: Circular Avatar with White Ring + Green Online Dot */
+#island .profile-photo.char{padding:3.5px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.09);border-radius:50%}
+.profile-photo.char .portrait{width:76px;height:76px}
+.profile-photo.char:after{content:'';width:18px;height:18px;background:#22c55e;border-radius:50%;border:3px solid #fff;position:absolute;right:1px;bottom:2px;box-sizing:border-box;z-index:2}
+/* 185455.png + DC.json: Thought-Dot Trail + White Pill Bubble with Dark (+) Badge */
+.profile-top{align-items:center;gap:6px;padding-top:2px}
+.profile-side{display:flex;flex-direction:column;flex:1;min-width:0;align-items:stretch;gap:8px}
+.note-bubble-wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.note-bubble{position:relative;display:inline-flex;align-items:center;gap:7px;margin-left:12px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.055);background:var(--isl-bg);border:1px solid var(--isl-edge);max-width:calc(100% - 14px);min-height:36px;padding:7px 12px 7px 9px;font-size:12.4px;font-weight:620;color:var(--isl-ink);line-height:1.38}
+.note-bubble-plus{width:17px;height:17px;border-radius:50%;background:var(--isl-ink);color:var(--isl-bg);display:grid;place-items:center;flex:none}
+.note-bubble-plus svg{width:10.5px;height:10.5px;stroke-width:2.4}
 .note-bubble span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.note-bubble:before,.note-bubble:after{content:'';position:absolute;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);width:9px;height:9px;top:45%;left:-6px}
-.note-bubble:before{width:6px;height:6px;top:29%;left:-16px}
-.character-actions{gap:5px;justify-content:flex-end}
-#island .character-actions button{padding:0 8px;min-height:31px;white-space:nowrap;font-size:11.5px;flex:none}
-#island .character-actions button:has(svg){width:31px;padding:0}
-#island .character-actions button:last-child{background:var(--isl-ink);color:var(--isl-bg)}
-.char-name{align-items:baseline;flex-wrap:wrap}
-.char-name strong{font-size:18px;overflow-wrap:anywhere}
-.char-name small{font-size:11.5px;overflow-wrap:anywhere}
-.profile-tags{gap:6px;flex-wrap:wrap}
-.profile-tags span{border-radius:24px;padding:3px 10px;font-size:11.5px;background:#e0f3fb;color:#156682;overflow-wrap:anywhere}
-.profile-tags span:nth-child(4n+2){color:#5b43a0;background:#ece7ff}
-.profile-tags span:nth-child(4n+3){color:#17784d;background:#dbf7ea}
-.profile-tags span:nth-child(4n){color:#975b10;background:#fff1cd}
-.profile-pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+/* Two stepped thought-dots matching 185455.png & DC.json (.mesAvatarWrapper::before + .avatar::before) */
+.note-bubble:before{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);left:-14px;top:-4px;box-sizing:border-box;z-index:1}
+.note-bubble:after{content:'';position:absolute;width:13px;height:13px;border-radius:50%;background:var(--isl-bg);border-top:1px solid var(--isl-edge);border-left:1px solid var(--isl-edge);left:6px;top:-6px;transform:rotate(32deg);box-sizing:border-box;z-index:1}
+/* 185734.png: Top-right Circular Linear Icon Actions */
+.character-actions{gap:6px;justify-content:flex-end}
+#island .character-actions button{width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);flex:none}
+#island .character-actions button:hover{background:var(--isl-well)}
+#island .character-actions button svg{width:15px;height:15px;stroke-width:1.65}
+#island .character-actions button[data-char-op="delete_button"]:hover{color:var(--isl-danger);border-color:var(--isl-danger-bg);background:var(--isl-danger-bg)}
+/* 185455.png + 185734.png: Name + @Creator + Minimal Neutral Tags */
+.char-identity{display:flex;flex-direction:column;gap:4px}
+.char-name{align-items:center;gap:5px;flex-wrap:wrap}
+.char-name strong{font-size:18px;font-weight:780;letter-spacing:-.015em;line-height:1.25;overflow-wrap:anywhere}
+.char-name svg{width:14px;height:14px;color:var(--isl-sub);stroke-width:2}
+.char-handle-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.char-handle{font-size:12px;color:var(--isl-sub);font-weight:450}
+.profile-tags{gap:5px;flex-wrap:wrap}
+.profile-tags span{border-radius:999px;padding:2px 8px;font-size:11px;font-weight:500;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub);overflow-wrap:anywhere}
+/* 185734.png: Two Side-by-Side Worldbook Pill Cards */
+.char-wb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#island .char-wb-pill{display:flex;align-items:center;justify-content:space-between;gap:6px;height:36px;min-height:36px;padding:0 10px;border-radius:11px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:12px;font-weight:540}
+#island .char-wb-pill:hover{background:var(--isl-well)}
+.char-wb-pill .wb-l{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden}
+.char-wb-pill .wb-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.char-wb-pill .wb-l svg{width:14.5px;height:14.5px;color:var(--isl-sub);stroke-width:1.65;flex:none}
+.char-wb-pill .wb-r{display:inline-flex;align-items:center;gap:2px;font-size:11px;color:var(--isl-sub);flex:none}
+.char-wb-pill .wb-r svg{width:13px;height:13px}
+/* Clean Bio Textarea without '设定描述' Heading */
+.char-bio-input{margin-top:0!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;border-radius:13px!important;padding:10px 12px!important;height:clamp(165px,29dvh,290px)!important}
+/* 191059.png: Horizontal Swipeable Greeting Cards + Floating Arrows */
+.char-name-card{display:flex;flex-direction:column;gap:4px}
+.char-name-card input{margin-top:0;height:36px;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:10px;font-weight:580;padding:0 11px}
+.greet-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 1px 0}
+.greet-head-l{display:flex;flex-direction:column;gap:1px}
+.greet-head-l strong{font-size:13.5px;font-weight:650;color:var(--isl-ink)}
+.greet-head-l small{font-size:11px;color:var(--isl-sub)}
+#island .greet-add-link{min-height:auto;padding:3px 4px;border:none;background:transparent;color:var(--isl-ink);font-size:12px;font-weight:600;border-radius:6px}
+#island .greet-add-link:hover{background:var(--isl-well)}
+.greet-carousel-wrap{position:relative;width:100%}
+.greet-carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0 4px}
+.greet-carousel::-webkit-scrollbar{display:none}
+.greet-card{flex:0 0 100%;scroll-snap-align:center;background:var(--isl-well);border:1px solid var(--isl-line);border-radius:18px;padding:12px 13px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.greet-card-top{display:flex;align-items:center;gap:7px}
+.greet-card-top svg{width:15.5px;height:15.5px;color:var(--isl-ink);stroke-width:1.65;flex:none}
+.greet-card-top strong{font-size:13.2px;font-weight:640;color:var(--isl-ink)}
+.greet-card-top small{margin-left:auto;font-size:11px;color:var(--isl-sub);font-variant-numeric:tabular-nums}
+.greet-card textarea{margin:0;height:clamp(165px,28dvh,280px);background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:12px;padding:10px 11px;font-size:13.2px;line-height:1.62}
+.greet-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.greet-dots{display:inline-flex;align-items:center;gap:4px}
+.greet-dots i{width:5px;height:5px;border-radius:99px;background:var(--isl-muted);opacity:.38;transition:width .18s,opacity .18s,background-color .18s}
+.greet-dots i.on{width:14px;background:var(--isl-ink);opacity:.9}
+#island .greet-del-btn{min-height:24px;padding:2px 7px;border:none;background:transparent;color:var(--isl-danger);font-size:11.5px;font-weight:560;border-radius:7px}
+#island .greet-del-btn:hover{background:var(--isl-danger-bg)}
+#island .greet-del-btn svg{width:13px;height:13px}
+#island .greet-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:27px;height:27px;min-height:27px;padding:0;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);box-shadow:0 2px 8px rgba(0,0,0,.12);opacity:.92;transition:opacity .15s,transform .15s}
+#island .greet-nav.prev{left:6px}
+#island .greet-nav.next{right:6px}
+#island .greet-nav:disabled{opacity:0;pointer-events:none}
+#island .greet-nav svg{width:14px;height:14px;stroke-width:1.9}
+.profile-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .profile-pair label,.profile-pair select{min-width:0;width:100%}
-.profile-pair select{margin-top:6px}
-.profile-line select{max-width:60%;border:none;padding:6px 10px;color:var(--isl-ink)}
+.profile-pair select{margin-top:5px}
+.profile-line select{max-width:60%;border:none;padding:5px 8px;color:var(--isl-ink);font-size:12.5px}
 .identity-page .profile-line input:not([type=checkbox]){width:62%;text-align:right;color:var(--isl-ink);margin:0}
-.greetings details{border-block-start:1px solid var(--isl-edge)}
-.greetings summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;padding:13px 1px;cursor:pointer}
-.greetings summary::-webkit-details-marker{display:none}
-.greetings details[open] svg{transform:rotate(180deg)}
-.greetings summary small{margin-left:auto}
-.greetings textarea{height:clamp(146px,26dvh,240px);margin:0}
-.greet-tools{justify-content:flex-end}
 .profile-name{display:flex;flex-direction:column;min-width:0;flex:1;gap:2px;text-align:left}
 .profile-name :is(strong,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .profile-name strong{font-size:15px}
@@ -4527,6 +4690,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       pin:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM14 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
       heart:'M12 21 3.5 12.5C-2 6 6 0 12 6c6-6 14 0 8.5 6.5Z',
       sparkle:'M10 3q0 9 8 10-8 1-8 9-1-8-8-9 7-1 8-10M19 2v6M16 5h6',
+      userCircle:'M12 12a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM5.8 18.6a6.8 6.8 0 0 1 12.4 0M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z',
+      chat:'M20 11.5a8 8 0 0 1-11.9 7L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z',
+      grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+      book:'M5 4.5A2.5 2.5 0 0 1 7.5 2H19v18H7.5A2.5 2.5 0 0 0 5 22V4.5ZM5 19.5A2.5 2.5 0 0 1 7.5 17H19',
+      chevL:'M15 6l-6 6 6 6',
+      chevR:'M9 6l6 6-6 6',
       bin:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
       copy:'M9 9h12v12H9zM5 15H3V3h12v2',
       upload:'M12 16V3M7 8l5-5 5 5M4 15v5h16v-5',
@@ -4541,7 +4710,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       power:'M12 3v9M6 6a9 9 0 1 0 12 0'
     };
     function gpIcon(key) {
-      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${key==='more'?4:1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${gpPaths[key]}"/></svg>`;
+      return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${key==='more'?4:1.65}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${gpPaths[key]}"/></svg>`;
     }
     const gpBtn = (act,title,icon,id='',cls='')=>`<button type="button" class="${cls}" data-gp="${act}" data-id="${escHtml(id)}" title="${escHtml(title)}" aria-label="${escHtml(title)}">${icon ? gpIcon(icon) : escHtml(title)}</button>`;
     const gpOption = (v,t,on)=>`<option value="${escHtml(v)}" ${on?'selected':''}>${escHtml(t)}</option>`;
@@ -5037,14 +5206,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
       const adjust=()=>{
         if(dead) return;
-        const editing=!!shadow.activeElement?.matches('.gp-editor :is(textarea,input:not([type=checkbox])),.identity-page :is(textarea,input:not([type=checkbox]))');
+        const activeEl=shadow.activeElement;
+        const isTextarea=!!activeEl?.matches('.gp-editor textarea,.identity-page textarea,.api-page textarea');
+        const editing=isTextarea||!!activeEl?.matches('.gp-editor input:not([type=checkbox]),.identity-page input:not([type=checkbox])');
         const vp=w.visualViewport;
-        const bottom=(vp?.height||w.innerHeight)+(vp?.offsetTop||0);
+        const topOff=vp?.offsetTop||0;
+        const bottom=(vp?.height||w.innerHeight)+topOff;
         island.toggleAttribute('data-typing',editing);
+        island.toggleAttribute('data-typing-area',isTextarea);
         root.toggleAttribute('data-grid-writing',editing);
         if(editing) {
-          island.style.setProperty('--writing-top',(8+(vp?.offsetTop||0))+'px');
-          const h=Math.max(170,Math.floor(bottom-$('#isl-card').getBoundingClientRect().top-9));
+          const topPx=8+topOff;
+          island.style.setProperty('--writing-top',topPx+'px');
+          const cardTop=isTextarea?topPx:$('#isl-card').getBoundingClientRect().top;
+          const h=Math.max(180,Math.floor(bottom-cardTop-8));
           island.style.setProperty('--writing-height',h+'px');
         } else island.style.removeProperty('--writing-height');
         if(openMenu) measureAndSyncIslandHeight();
@@ -5069,6 +5244,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     // Mirror the live control ranges and choices without opening the settings drawer.
     function renderPresetControls(stage,sub) {
+      const fmtK=v=>{const n=Number(v);if(!Number.isFinite(n))return '—';if(n>=1000000)return (n/1000000).toFixed(n%1000000?1:0)+'M';if(n>=1024)return Math.round(n/1024)+'K';return String(n);};
       const row=(title,field)=>field?`<label class="setting-line"><span>${title}</span>${field}</label>`:'';
       const toggle=(id,title)=>{
         const el=native(id);
@@ -5077,8 +5253,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const numeric=(id,title,tiers=[])=>{
         const el=native(id);
         if(!el) return '';
+        const curVal=Number(el.value);
         const input=`<input type="number" data-native="${id}" inputmode="${el.step==='1'?'numeric':'decimal'}" value="${escHtml(el.value)}" min="${el.min}" max="${el.max}" step="${el.step||'any'}" ${el.disabled?'disabled':''}>`;
-        return row(title,input)+(tiers.length?`<div class="setting-steps">${tiers.map(([name,value])=>`<button type="button" data-for-control="${id}" data-step="${value}" ${el.disabled || el.max && value>+el.max || el.min && value<+el.min?'disabled':''}>${name}</button>`).join('')}</div>`:'');
+        return row(title,input)+(tiers.length?`<div class="setting-steps">${tiers.map(([name,value])=>`<button type="button" class="${curVal===value?'active':''}" data-for-control="${id}" data-step="${value}" ${el.disabled || el.max && value>+el.max || el.min && value<+el.min?'disabled':''}>${name}</button>`).join('')}</div>`:'');
       };
       const radios=(name,title,labels)=>{
         const opts=Array.from(d.querySelectorAll('input[type=radio][name="'+name+'"]'));
@@ -5087,20 +5264,71 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const effort=native('openai_reasoning_effort');
       const labels={auto:'自动',min:'最低',minimal:'最低',low:'低',medium:'中',high:'高',max:'最高'};
       const reasoning=effort?row('推理强度',`<select data-native="${effort.id}" ${effort.disabled?'disabled':''}>${Array.from(effort.options,o=>`<option value="${escHtml(o.value)}" ${o.selected?'selected':''} ${o.disabled?'disabled':''}>${escHtml(labels[o.value]||o.text)}</option>`).join('')}</select>`):'';
+      const streamOn=Boolean(native('stream_toggle')?.checked);
+      const capIds=['openai_enable_web_search','openai_function_calling','openai_show_thoughts'];
+      const capCount=capIds.filter(id=>native(id)?.checked).length;
+      const ctxVal=native('openai_max_context')?.value;
+      const tokVal=native('openai_max_tokens')?.value;
+      const tempVal=native('temp_openai')?.value;
+      const topPVal=native('top_p_openai')?.value;
       const body=sub===1?`
-        <section>${toggle('oai_max_context_unlocked','解锁上下文上限')}
-          ${numeric('openai_max_context','上下文长度',[['16K',16384],['32K',32768],['64K',65536],['128K',131072],['200K',200000],['1M',1000000]])}
-          ${numeric('openai_max_tokens','最大回复长度',[['2K',2048],['4K',4096],['8K',8192],['16K',16384],['32K',32768]])}
-          ${toggle('stream_toggle','流式输出')}</section>
-        <section>${numeric('temp_openai','温度')}${numeric('freq_pen_openai','频率惩罚')}${numeric('pres_pen_openai','存在惩罚')}${numeric('top_p_openai','Top P')}</section>`
-        :`<section>${radios('character_names','角色名称行为',{'-1':'无',0:'默认',1:'补全对象',2:'消息内容'})}
-          ${radios('continue_postfix','续写后缀',['无','空格','换行','双换行'])}
-          ${toggle('continue_prefill','续写预填充')}${toggle('squash_system_messages','压缩系统消息')}${toggle('use_sysprompt','使用系统提示词')}</section>
-        <section>${toggle('openai_enable_web_search','启用联网搜索')}${toggle('openai_function_calling','启用函数调用')}
-          ${toggle('openai_show_thoughts','请求思维链')}${reasoning}</section>`;
-      stage.innerHTML=`<div class="gp preset-controls"><div class="setting-scroll">${body}</div><footer><button class="primary">保存预设</button></footer></div>`;
+        <div class="pc-metrics">
+          <div class="pc-metric"><small>上下文</small><b data-m="openai_max_context">${fmtK(ctxVal)}</b></div>
+          <div class="pc-metric"><small>最大回复</small><b data-m="openai_max_tokens">${fmtK(tokVal)}</b></div>
+          <div class="pc-metric"><small>温度</small><b data-m="temp_openai">${escHtml(tempVal??'—')}</b></div>
+          <div class="pc-metric"><small>Top P</small><b data-m="top_p_openai">${escHtml(topPVal??'—')}</b></div>
+        </div>
+        <div class="pc-quick">
+          <span>快捷采样</span>
+          <div class="pc-quick-btns">
+            <button type="button" data-mood="0.6,0.9">严谨</button>
+            <button type="button" data-mood="1.0,0.95">均衡</button>
+            <button type="button" data-mood="1.25,1">创意</button>
+          </div>
+        </div>
+        <details class="pc-card" open>
+          <summary class="pc-card-head"><span>上下文与输出</span><span class="pc-head-r"><span class="pc-badge ${streamOn?'mint':''}">${streamOn?'流式已开':'非流式'}</span>${gpIcon('down')}</span></summary>
+          <div class="pc-card-body">
+            ${toggle('oai_max_context_unlocked','解锁上下文上限')}
+            ${numeric('openai_max_context','上下文长度',[['16K',16384],['32K',32768],['64K',65536],['128K',131072],['200K',200000],['1M',1000000]])}
+            ${numeric('openai_max_tokens','最大回复长度',[['2K',2048],['4K',4096],['8K',8192],['16K',16384],['32K',32768]])}
+            ${toggle('stream_toggle','流式输出')}
+          </div>
+        </details>
+        <details class="pc-card" open>
+          <summary class="pc-card-head"><span>采样调节</span><span class="pc-head-r">${gpIcon('down')}</span></summary>
+          <div class="pc-card-body">
+            ${numeric('temp_openai','温度')}${numeric('top_p_openai','Top P')}${numeric('freq_pen_openai','频率惩罚')}${numeric('pres_pen_openai','存在惩罚')}
+          </div>
+        </details>`
+        :`<details class="pc-card" open>
+          <summary class="pc-card-head"><span>消息格式与续写</span><span class="pc-head-r">${gpIcon('down')}</span></summary>
+          <div class="pc-card-body">
+            ${radios('character_names','角色名称行为',{'-1':'无',0:'默认',1:'补全对象',2:'消息内容'})}
+            ${radios('continue_postfix','续写后缀',['无','空格','换行','双换行'])}
+            ${toggle('continue_prefill','续写预填充')}${toggle('squash_system_messages','压缩系统消息')}${toggle('use_sysprompt','使用系统提示词')}
+          </div>
+        </details>
+        <details class="pc-card" open>
+          <summary class="pc-card-head"><span>推理与工具能力</span><span class="pc-head-r"><span class="pc-badge ${capCount?'mint':''}">${capCount?'已启 '+capCount+' 项':'默认'}</span>${gpIcon('down')}</span></summary>
+          <div class="pc-card-body">
+            ${toggle('openai_enable_web_search','启用联网搜索')}${toggle('openai_function_calling','启用函数调用')}
+            ${toggle('openai_show_thoughts','请求思维链')}${reasoning}
+          </div>
+        </details>`;
+      stage.innerHTML=`<div class="gp preset-controls"><div class="setting-scroll">${body}</div><footer><span class="pc-foot-hint">修改即时生效</span><button type="button" class="primary" data-save-preset>保存预设</button></footer></div>`;
       stage.scrollTop=0;
       const box=stage.firstElementChild;
+      const syncMetrics=()=>{
+        for(const id of ['openai_max_context','openai_max_tokens','temp_openai','top_p_openai']) {
+          const m=box.querySelector(`[data-m="${id}"]`), el=native(id);
+          if(m && el) m.textContent=id.includes('max')?fmtK(el.value):el.value;
+        }
+        box.querySelectorAll('[data-step]').forEach(b=>{
+          const el=native(b.dataset.forControl);
+          b.classList.toggle('active',Boolean(el && Number(el.value)===Number(b.dataset.step)));
+        });
+      };
       const apply=input=>{
         const target=native(input.dataset.radio?input.value:input.dataset.native);
         if(!target || target.disabled) return;
@@ -5117,7 +5345,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           notifyControl(target);
           input.value=target.value;
         }
-        if(target.id==='oai_max_context_unlocked') w.requestAnimationFrame(()=>{if(box.isConnected) renderPresetControls(stage,sub);});
+        syncMetrics();
+        if(['oai_max_context_unlocked','stream_toggle',...capIds].includes(target.id)) w.requestAnimationFrame(()=>{if(box.isConnected) renderPresetControls(stage,sub);});
       };
       box.onchange=e=>apply(e.target);
       box.onclick=e=>{
@@ -5127,7 +5356,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const control=box.querySelector(`[data-native="${btn.dataset.forControl}"]`);
           control.value=btn.dataset.step;
           apply(control);
-        } else native('update_oai_preset')?.click();
+        } else if(btn.dataset.mood) {
+          const [t,p]=btn.dataset.mood.split(',');
+          const tEl=box.querySelector('[data-native="temp_openai"]'), pEl=box.querySelector('[data-native="top_p_openai"]');
+          if(tEl){tEl.value=t;apply(tEl);}
+          if(pEl){pEl.value=p;apply(pEl);}
+          box.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('active',b===btn));
+        } else if(btn.hasAttribute('data-save-preset')) {
+          native('update_oai_preset')?.click();
+        }
       };
     }
 
@@ -5458,7 +5695,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (modMeta.tabs.length > 1 && !(openMenu === 'preset' && native('main_api') && native('main_api').value !== 'openai')) {
         subBox.hidden = false;
         subBox.innerHTML = modMeta.tabs
-          .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}">${openMenu==='char'?gpIcon(['pin','sparkle','heart'][idx]):''}${lbl}</button>`)
+          .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}">${openMenu==='char'?gpIcon(['userCircle','chat','grid'][idx]):''}${lbl}</button>`)
           .join('');
       } else {
         subBox.hidden = true;
@@ -5509,42 +5746,42 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
 
-    /* --- MODULE 2: API (100% Source-Aware: Full Vertex AI SA/Express + Custom URL Preview + All Providers!) --- */
+    /* --- MODULE 2: API (185319.png Form Architecture + 185300.png Profile Library Cards) --- */
     function renderApiPage(stage, x, sub) {
       const st = readLiveApiState(x);
 
       if (sub === 1) {
         stage.innerHTML = `
-          <div class="isl-combo-bar">
-            <input id="isl-new-cm-name" class="isl-input pill" type="text" placeholder="输入配置名保存当前连接..." />
-            <button type="button" class="isl-pill-btn primary" data-act="create-cm-profile">新建配置</button>
-          </div>
-          <div class="isl-scroll" style="max-height:320px">
-            ${st.profiles.map((p) => {
-              const isCur = st.activeProfile?.id === p.id;
-              const menuOpen = islUI.profileMenuId === p.id;
-              return `
-                <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--isl-line)">
-                  <div class="dir-row" style="border-top:none">
-                    <button type="button" class="dir-left" data-fm-act="pick-cm" data-fm-val="${escHtml(p.id)}">
-                      <span class="dir-av" style="width:32px;height:32px;font-size:12px">${escHtml(Array.from(p.name)[0] || 'A')}</span>
-                      <span class="dir-txt">
-                        <span class="dir-name">${escHtml(p.name)}</span>
-                        <span class="dir-sub">${escHtml([p.model, p.url].filter(Boolean).join(' · ') || p.api)}</span>
-                      </span>
-                    </button>
-                    ${isCur ? '<span class="entry-badge mint">当前</span>' : ''}
-                    <button type="button" class="more-circle" data-cm-more="${escHtml(p.id)}">${symbol('more')}</button>
-                  </div>
-                  ${menuOpen ? `
-                    <div style="display:flex;gap:6px;padding:0 4px 8px;justify-content:flex-end">
-                      <button type="button" class="isl-pill-btn" style="height:26px;font-size:11.5px" data-cm-over="${escHtml(p.id)}">覆盖保存</button>
-                      <button type="button" class="isl-pill-btn danger" style="height:26px;font-size:11.5px" data-cm-del="${escHtml(p.id)}">删除</button>
+          <div class="api-page">
+            <div class="api-lib-bar">
+              <input id="isl-new-cm-name" class="isl-input" type="text" placeholder="输入配置名保存当前连接..." />
+              <button type="button" class="api-btn-pri" data-act="create-cm-profile">新建</button>
+            </div>
+            <div class="api-lib-list">
+              ${st.profiles.map((p) => {
+                const isCur = st.activeProfile?.id === p.id;
+                const endpoint = [p.model, p.url].filter(Boolean).join(' · ') || '未指定模型/端点';
+                return `
+                  <div class="api-prof-card">
+                    <div class="api-prof-top">
+                      <div class="api-prof-meta">
+                        <span class="api-prof-name">${escHtml(p.name)}</span>
+                        <span class="api-prof-sub">${escHtml(p.api || 'OpenAI Compatible')}</span>
+                      </div>
+                      <div class="api-prof-acts">
+                        ${isCur ? '<span class="entry-badge mint">当前</span>' : ''}
+                        <button type="button" class="api-prof-del" data-cm-del="${escHtml(p.id)}" title="删除此配置">${gpIcon('bin')}</button>
+                      </div>
                     </div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无已保存连接配置文件</div>'}
+                    <div class="api-prof-strip">
+                      <span title="${escHtml(endpoint)}">${escHtml(endpoint)}</span>
+                      <button type="button" class="api-prof-over" data-cm-over="${escHtml(p.id)}" title="用当前连接覆盖保存">${gpIcon('edit')}</button>
+                    </div>
+                    <button type="button" class="api-prof-cta ${isCur ? 'cur' : ''}" data-fm-act="pick-cm" data-fm-val="${escHtml(p.id)}">${isCur ? '当前已启用' : '切换到此配置'}</button>
+                  </div>
+                `;
+              }).join('') || '<div class="gp-empty">暂无已保存连接配置文件</div>'}
+            </div>
           </div>
         `;
         return;
@@ -5556,196 +5793,205 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       let sourceSpecificRows = '';
 
       if (st.source === 'vertexai') {
-        // FULL Google Vertex AI UI (Screenshots 1 & 4 — Service Account JSON + Region + Express Mode + Optional Proxy!)
         const isSA = st.vertexAuthMode === 'full';
         const hasSA = Boolean(st.activeSec);
         sourceSpecificRows = `
-          <div class="isl-row">
-            <span class="isl-row-lbl">验证模式</span>
-            <div class="isl-seg">
-              <button type="button" class="${isSA ? 'active' : ''}" data-vtx-mode="full">服务账号 JSON</button>
-              <button type="button" class="${!isSA ? 'active' : ''}" data-vtx-mode="express">Express 密钥</button>
+          <div class="api-field">
+            <div class="api-lbl-row">
+              <span class="api-lbl">验证模式</span>
+              <div class="isl-seg">
+                <button type="button" class="${isSA ? 'active' : ''}" data-vtx-mode="full">服务账号 JSON</button>
+                <button type="button" class="${!isSA ? 'active' : ''}" data-vtx-mode="express">Express 密钥</button>
+              </div>
             </div>
           </div>
 
           ${isSA ? `
-            <div class="isl-row">
-              <span class="isl-row-lbl">服务账号</span>
-              <div style="display:flex;gap:5px;align-items:center;min-width:0">
-                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `
-                  <span class="entry-badge ${hasSA ? 'mint' : ''}" style="max-width:146px;overflow:hidden;text-overflow:ellipsis">${escHtml(hasSA ? secText.replace(/^密钥已保存\s*/, '✓ ') : '未配置 JSON')}</span>
-                `}
-                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '配置 JSON'}</button>
-              </div>
-            </div>
-            ${islUI.editingKeyOpen ? `
-              <div style="display:flex;flex-direction:column;gap:6px;padding:4px 0 8px">
-                <textarea id="isl-vtx-sa-inp" class="isl-textarea" style="min-height:84px;font-family:monospace;font-size:11.5px" placeholder='粘贴 Google Cloud Service Account JSON ({"type":"service_account",...})'></textarea>
-                <div style="display:flex;justify-content:space-between;gap:6px">
-                  <button type="button" class="isl-pill-btn white" style="height:29px" data-act="upload-vtx-json">上传 .json 文件</button>
-                  <button type="button" class="isl-pill-btn primary" style="height:29px" data-act="validate-vtx-json">验证并保存 JSON</button>
+            <div class="api-field">
+              <div class="api-lbl-row">
+                <span class="api-lbl">服务账号 JSON</span>
+                <div style="display:flex;gap:5px;align-items:center">
+                  ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="entry-badge ${hasSA ? 'mint' : ''}" style="max-width:136px;overflow:hidden;text-overflow:ellipsis">${escHtml(hasSA ? secText.replace(/^密钥已保存\s*/, '✓ ') : '未配置')}</span>`}
+                  <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '配置'}</button>
                 </div>
               </div>
-            ` : ''}
-          ` : `
-            <div class="isl-row">
-              <span class="isl-row-lbl">Express 密钥</span>
-              <div style="display:flex;gap:5px;align-items:center">
-                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `<span style="font-size:11.5px;color:var(--isl-sub)">${escHtml(secText)}</span>`}
-                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
-              </div>
+              ${islUI.editingKeyOpen ? `
+                <div class="api-subbox">
+                  <textarea id="isl-vtx-sa-inp" class="isl-textarea" style="min-height:80px;font-family:monospace;font-size:11.5px" placeholder='粘贴 Google Cloud Service Account JSON ({"type":"service_account",...})'></textarea>
+                  <div style="display:flex;justify-content:space-between;gap:6px">
+                    <button type="button" class="api-out-btn" style="height:30px;font-size:12px" data-act="upload-vtx-json">上传 .json</button>
+                    <button type="button" class="isl-pill-btn primary" style="height:30px;border-radius:9px" data-act="validate-vtx-json">验证并保存</button>
+                  </div>
+                </div>
+              ` : ''}
             </div>
-            ${islUI.editingKeyOpen ? `
-              <div class="isl-combo-bar" style="padding:2px 0 8px">
-                <input id="isl-api-key-inp" class="isl-input" style="height:31px" type="password" placeholder="粘贴 Vertex Express API Key..." />
-                <button type="button" class="isl-pill-btn primary" style="height:31px" data-act="write-api-key">保存</button>
+          ` : `
+            <div class="api-field">
+              <div class="api-lbl-row">
+                <span class="api-lbl">Express 密钥</span>
+                <div style="display:flex;gap:5px;align-items:center">
+                  ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="api-help">${escHtml(secText)}</span>`}
+                  <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
+                </div>
               </div>
-            ` : ''}
-            <div class="isl-row">
-              <span class="isl-row-lbl">项目 ID (可选)</span>
-              <input id="isl-vtx-proj-inp" class="isl-input" style="height:28px;max-width:190px;font-size:12px" type="text" value="${escHtml(st.vertexProjectId)}" placeholder="GCP Project ID" />
+              ${islUI.editingKeyOpen ? `
+                <div class="api-row-pair">
+                  <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 Vertex Express API Key..." />
+                  <button type="button" class="isl-pill-btn primary" style="height:34px;border-radius:10px" data-act="write-api-key">保存</button>
+                </div>
+              ` : ''}
+            </div>
+            <div class="api-field">
+              <span class="api-lbl">项目 ID (可选)</span>
+              <input id="isl-vtx-proj-inp" class="isl-input" type="text" value="${escHtml(st.vertexProjectId)}" placeholder="GCP Project ID" />
             </div>
           `}
 
-          <div class="isl-row">
-            <span class="isl-row-lbl">地区 (Region)</span>
-            <button type="button" class="isl-row-val" data-open-fm="vertex-regions">
+          <div class="api-field">
+            <span class="api-lbl">地区 (Region)</span>
+            <button type="button" class="isl-sel-btn" data-open-fm="vertex-regions">
               <span>${escHtml(st.vertexRegion)}</span>${symbol('chev')}
             </button>
           </div>
 
-          <div class="isl-row">
-            <span class="isl-row-lbl">反向代理 (可选)</span>
-            <button type="button" class="entry-badge ${st.url ? 'blue' : ''}" data-act="tog-proxy-box">${st.url ? '已启用反代 ⌄' : (islUI.proxyOpen ? '收起' : '直连模式 ⌄')}</button>
+          <div class="api-field">
+            <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${st.url ? '反向代理已启用 · 点击展开' : (islUI.proxyOpen ? '收起反向代理设置' : '＋ 配置反向代理 (可选)')}</button>
+            ${islUI.proxyOpen || st.url ? `
+              <div class="api-subbox">
+                <div class="api-row-pair">
+                  <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="可选反代 URL (留空直连)" />
+                  <input id="isl-api-proxypass-inp" class="isl-input" style="width:88px;flex:none" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
+                </div>
+              </div>
+            ` : ''}
           </div>
-          ${islUI.proxyOpen || st.url ? `
-            <div style="display:flex;gap:6px;padding:2px 0 8px">
-              <input id="isl-api-url-inp" class="isl-input" style="flex:1;height:30px;font-size:12px" type="url" value="${escHtml(st.url)}" placeholder="可选反代 URL (留空则官方直连)" />
-              <input id="isl-api-proxypass-inp" class="isl-input" style="width:86px;height:30px;font-size:12px" type="password" value="${escHtml(st.proxyPass)}" placeholder="反代密码" />
-            </div>
-          ` : ''}
         `;
       } else if (st.source === 'custom') {
-        // FULL Custom OpenAI / Gemini / Claude Compatible UI (Screenshot 6 — Endpoint Preview + /v1 helper + Extra Params!)
         const cleanBase = st.url.replace(/\/+$/, '');
         const needV1 = st.fmt === 'openai_compat' && cleanBase && !/\/v\d+$/i.test(cleanBase);
         const suffix = st.fmt === 'claude_messages' ? '/messages' : st.fmt === 'gemini_generate_content' ? '/models/{model}:generateContent' : '/chat/completions';
         const previewUrl = cleanBase ? `${cleanBase}${suffix}` : '';
 
         sourceSpecificRows = `
-          <div style="display:flex;flex-direction:column;gap:5px;padding:7px 0;border-top:1px solid var(--isl-line)">
-            <div style="display:flex;align-items:center;justify-content:space-between">
-              <span class="isl-row-lbl">自定义端点 (基础 URL)</span>
+          <div class="api-field">
+            <div class="api-lbl-row">
+              <span class="api-lbl">自定义端点 (Base URL)</span>
               ${needV1 ? `<button type="button" class="entry-badge blue" data-act="append-v1">＋ 补全 /v1</button>` : ''}
             </div>
-            <input id="isl-api-url-inp" class="isl-input" style="height:32px;font-size:12.4px" type="url" value="${escHtml(st.url)}" placeholder="https://api.example.com/v1" />
-            ${previewUrl ? `<div class="url-preview">端点预览: ${escHtml(previewUrl)}</div>` : ''}
+            <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="https://api.example.com/v1" />
+            ${previewUrl ? `<div class="api-help">端点预览：${escHtml(previewUrl)}</div>` : ''}
           </div>
 
-          <div class="isl-row">
-            <span class="isl-row-lbl">API 密钥</span>
-            <div style="display:flex;gap:5px;align-items:center;min-width:0">
-              ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `<span style="font-size:11.4px;color:var(--isl-sub);max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
-              <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
+          <div class="api-field">
+            <div class="api-lbl-row">
+              <span class="api-lbl">API 密钥</span>
+              <div style="display:flex;gap:5px;align-items:center">
+                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="api-help" style="max-width:142px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
+                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
+              </div>
             </div>
-          </div>
-          ${islUI.editingKeyOpen ? `
-            <div class="isl-combo-bar" style="padding:2px 0 8px">
-              <input id="isl-api-key-inp" class="isl-input" style="height:31px" type="password" placeholder="粘贴 API Key (加密写入酒馆保险箱)" />
-              <button type="button" class="isl-pill-btn primary" style="height:31px" data-act="write-api-key">写入</button>
-            </div>
-          ` : ''}
-
-          <div class="isl-row">
-            <span class="isl-row-lbl">附加请求参数</span>
-            <button type="button" class="entry-badge ${(st.includeBody || st.excludeBody || st.includeHeaders) ? 'blue' : ''}" data-act="tog-extra-params">${islUI.extraParamsOpen ? '收起' : ((st.includeBody || st.includeHeaders) ? '已配置 ⌄' : '展开配置 ⌄')}</button>
-          </div>
-          ${islUI.extraParamsOpen ? `
-            <div style="display:flex;flex-direction:column;gap:5px;padding:2px 0 8px">
-              <textarea id="isl-inc-body" class="isl-textarea" style="min-height:54px;font-family:monospace;font-size:11.5px" placeholder="附加 Body 参数 (YAML / JSON，如 enable_thinking: true)">${escHtml(st.includeBody)}</textarea>
-              <input id="isl-exc-body" class="isl-input" style="height:29px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.excludeBody)}" placeholder="排除参数 (逗号分隔，如 frequency_penalty)" />
-              <input id="isl-inc-hdr" class="isl-input" style="height:29px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.includeHeaders)}" placeholder='附加请求头 JSON (如 {"X-Custom":"1"})' />
-            </div>
-          ` : ''}
-        `;
-      } else {
-        // Official / Cloud Providers (Google AI Studio, OpenRouter, Claude, OpenAI, DeepSeek, etc.)
-        sourceSpecificRows = `
-          <div class="isl-row">
-            <span class="isl-row-lbl">API 密钥</span>
-            <div style="display:flex;gap:5px;align-items:center;min-width:0">
-              ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `<span style="font-size:11.4px;color:var(--isl-sub);max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
-              <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
-            </div>
-          </div>
-          ${islUI.editingKeyOpen ? `
-            <div class="isl-combo-bar" style="padding:2px 0 8px">
-              <input id="isl-api-key-inp" class="isl-input" style="height:31px" type="password" placeholder="粘贴 ${escHtml(st.spec.short)} API Key..." />
-              <button type="button" class="isl-pill-btn primary" style="height:31px" data-act="write-api-key">写入</button>
-            </div>
-          ` : ''}
-          ${st.spec.urlMode === 'reverse_proxy' ? `
-            <div class="isl-row">
-              <span class="isl-row-lbl">反向代理 (可选)</span>
-              <button type="button" class="entry-badge ${st.url ? 'blue' : ''}" data-act="tog-proxy-box">${st.url ? '已启用反代 ⌄' : (islUI.proxyOpen ? '收起' : '直连模式 ⌄')}</button>
-            </div>
-            ${islUI.proxyOpen || st.url ? `
-              <div style="display:flex;gap:6px;padding:2px 0 8px">
-                <input id="isl-api-url-inp" class="isl-input" style="flex:1;height:30px;font-size:12px" type="url" value="${escHtml(st.url)}" placeholder="反代 URL (留空则官方直连)" />
-                <input id="isl-api-proxypass-inp" class="isl-input" style="width:86px;height:30px;font-size:12px" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
+            ${islUI.editingKeyOpen ? `
+              <div class="api-row-pair">
+                <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 API Key (写入酒馆保险箱)" />
+                <button type="button" class="isl-pill-btn primary" style="height:34px;border-radius:10px" data-act="write-api-key">写入</button>
               </div>
             ` : ''}
+          </div>
+
+          <div class="api-field">
+            <button type="button" class="api-out-btn full" data-act="tog-extra-params">${islUI.extraParamsOpen ? '收起附加请求参数' : ((st.includeBody || st.excludeBody || st.includeHeaders) ? '附加请求参数 (已配置) · 点击展开' : '＋ 配置附加请求参数')}</button>
+            ${islUI.extraParamsOpen ? `
+              <div class="api-subbox">
+                <textarea id="isl-inc-body" class="isl-textarea" style="min-height:54px;font-family:monospace;font-size:11.5px" placeholder="附加 Body 参数 (YAML / JSON，如 enable_thinking: true)">${escHtml(st.includeBody)}</textarea>
+                <input id="isl-exc-body" class="isl-input" style="height:30px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.excludeBody)}" placeholder="排除参数 (逗号分隔，如 frequency_penalty)" />
+                <input id="isl-inc-hdr" class="isl-input" style="height:30px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.includeHeaders)}" placeholder='附加请求头 JSON (如 {"X-Custom":"1"})' />
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        sourceSpecificRows = `
+          <div class="api-field">
+            <div class="api-lbl-row">
+              <span class="api-lbl">API 密钥</span>
+              <div style="display:flex;gap:5px;align-items:center">
+                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})</button>` : `<span class="api-help" style="max-width:142px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
+                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
+              </div>
+            </div>
+            ${islUI.editingKeyOpen ? `
+              <div class="api-row-pair">
+                <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="粘贴 ${escHtml(st.spec.short)} API Key..." />
+                <button type="button" class="isl-pill-btn primary" style="height:34px;border-radius:10px" data-act="write-api-key">写入</button>
+              </div>
+            ` : ''}
+          </div>
+          ${st.spec.urlMode === 'reverse_proxy' ? `
+            <div class="api-field">
+              <button type="button" class="api-out-btn full" data-act="tog-proxy-box">${st.url ? '反向代理已启用 · 点击展开' : (islUI.proxyOpen ? '收起反向代理设置' : '＋ 配置反向代理 (可选)')}</button>
+              ${islUI.proxyOpen || st.url ? `
+                <div class="api-subbox">
+                  <div class="api-row-pair">
+                    <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="反代 URL (留空官方直连)" />
+                    <input id="isl-api-proxypass-inp" class="isl-input" style="width:86px;flex:none" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
+                  </div>
+                </div>
+              ` : ''}
+            </div>
           ` : ''}
         `;
       }
 
       stage.innerHTML = `
-        <div style="display:flex;align-items:center;gap:6px">
-          <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="api-profiles">
-            <span>${escHtml(st.activeProfile ? st.activeProfile.name : '<None> 手动当前连接')}</span>
-            ${symbol('chev')}
-          </button>
-          <button type="button" class="isl-pill-btn white" style="height:36px" data-act="update-cm-profile">保存</button>
-          <button type="button" class="isl-pill-btn white" style="height:36px;padding:0 11px" data-isl-sub="1" title="新建或管理连接配置">＋</button>
-        </div>
+        <div class="api-page">
+          <div class="api-scroll">
+            <div class="api-field">
+              <span class="api-lbl">连接配置</span>
+              <div class="api-row-pair">
+                <button type="button" class="isl-sel-btn" data-open-fm="api-profiles">
+                  <span>${escHtml(st.activeProfile ? st.activeProfile.name : '<None> 手动当前连接')}</span>
+                  ${symbol('chev')}
+                </button>
+                <button type="button" class="api-out-btn" data-act="update-cm-profile">保存</button>
+                <button type="button" class="api-out-btn icon" data-isl-sub="1" title="新建或管理连接配置">${gpIcon('plus')}</button>
+              </div>
+            </div>
 
-        <div class="isl-well tight">
-          <div class="isl-row">
-            <span class="isl-row-lbl">补全来源</span>
-            <button type="button" class="isl-row-val" data-open-fm="api-sources">
-              <span>${escHtml(st.spec.label)}</span>${symbol('chev')}
-            </button>
+            <div class="api-field">
+              <span class="api-lbl">补全来源</span>
+              <button type="button" class="isl-sel-btn" data-open-fm="api-sources">
+                <span>${escHtml(st.spec.label)}</span>${symbol('chev')}
+              </button>
+            </div>
+
+            <div class="api-field">
+              <span class="api-lbl">当前模型</span>
+              <button type="button" class="isl-sel-btn" data-open-fm="api-models" title="点击切换或输入模型">
+                <span>${escHtml(st.model || '选择模型')}</span>${symbol('chev')}
+              </button>
+            </div>
+
+            ${sourceSpecificRows}
+
+            <div class="api-field">
+              <span class="api-lbl">提示词后处理</span>
+              <button type="button" class="isl-sel-btn" data-open-fm="api-postproc">
+                <span>${escHtml(ppLabel)}</span>${symbol('chev')}
+              </button>
+            </div>
+
+            <div class="api-toggle-row" data-act="tog-auto-connect">
+              <button type="button" class="isl-sw" role="switch" aria-checked="${st.autoConnect}"></button>
+              <span>自动连接上次服务</span>
+            </div>
+
+            ${islUI.apiStatus ? `<div class="api-status">${escHtml(islUI.apiStatus)}</div>` : ''}
           </div>
 
-          ${sourceSpecificRows}
-
-          <div class="isl-row">
-            <span class="isl-row-lbl">提示词后处理</span>
-            <button type="button" class="isl-row-val" data-open-fm="api-postproc">
-              <span>${escHtml(ppLabel)}</span>${symbol('chev')}
-            </button>
+          <div class="api-footer">
+            <button type="button" class="api-btn-sec" data-act="send-test-msg" title="发送测试消息验证密钥与区域">测试消息</button>
+            <button type="button" class="api-btn-pri" data-act="connect-test">${islUI.apiConnecting ? '连接中...' : '连接'}</button>
           </div>
-
-          <div class="isl-row">
-            <span class="isl-row-lbl">自动连接上次服务</span>
-            <button type="button" class="isl-sw" role="switch" aria-checked="${st.autoConnect}" data-act="tog-auto-connect"></button>
-          </div>
-        </div>
-
-        ${islUI.apiStatus ? `<div style="font-size:11.5px;color:var(--isl-ok);padding:0 4px">${escHtml(islUI.apiStatus)}</div>` : ''}
-
-        <div class="isl-footer-bar">
-          <div style="display:flex;align-items:center;gap:6px">
-            <button type="button" class="isl-go-btn" data-act="connect-test">
-              <span>${islUI.apiConnecting ? '连接中...' : '连接'}</span>
-              <span class="isl-go-arrow">${symbol('arrowR')}</span>
-            </button>
-            <button type="button" class="isl-pill-btn white" style="height:36px;padding:0 10px" data-act="send-test-msg" title="发送测试消息验证密钥与区域">测试消息</button>
-          </div>
-          <button type="button" class="isl-sel-btn" style="max-width:186px" data-open-fm="api-models" title="点击切换或输入模型">
-            <span>${escHtml(st.model || '选择模型')}</span>
-            ${symbol('chev')}
-          </button>
         </div>
       `;
     }
@@ -5759,60 +6005,124 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const E=escHtml;
       const tags=new Set([...(prof.charObj.data?.tags||[]),...(prof.charObj.tags||[]),
         ...(x.c.tagMap?.[prof.avatar]||[]).map(id=>x.c.tags?.find(t=>t.id===id)?.name)].filter(t=>typeof t==='string' && t.trim()));
-      const action=(id,label,icon)=>`<button type="button" data-char-op="${id}" title="${label}" aria-label="${label}">${icon?gpIcon(icon):label}</button>`;
+      const iconAct=(id,label,icon)=>`<button type="button" data-char-op="${id}" title="${label}" aria-label="${label}">${gpIcon(icon)}</button>`;
       const note=prof.creatorNotes.trim();
+      const handle=prof.charObj.data?.creator||prof.avatar.replace(/\.[^.]+$/,'');
       const details=`<div class="profile-top">
           ${portrait(prof,'char')}
           <div class="profile-side">
-            <div class="note-bubble" title="${E(note)}"><span>${E(note||'创作者注释')}</span></div>
+            <div class="note-bubble-wrap">
+              <div class="note-bubble" title="${E(note)}"><i class="note-bubble-plus">${gpIcon('plus')}</i><span>${E(note||'添加创作者注释')}</span></div>
+            </div>
             <div class="character-actions">
-              ${action('dupe_button','复制角色','copy')}${action('delete_button','删除角色','bin')}
-              ${action('world_button','角色世界书')}${action('chat','聊天世界书')}
+              ${iconAct('dupe_button','复制角色','copy')}${iconAct('delete_button','删除角色','bin')}
             </div>
           </div>
         </div>
-        <div class="char-name"><strong>${E(prof.name)}</strong><small>${E(prof.charObj.data?.creator||prof.avatar.replace(/\.[^.]+$/,''))}</small></div>
-        ${tags.size?`<div class="profile-tags">${[...tags].map(t=>`<span>${E(t)}</span>`).join('')}</div>`:''}
-        <label class="character-description">设定描述<textarea name="description" placeholder="填写角色设定…">${E(prof.description)}</textarea></label>`;
+        <div class="char-identity">
+          <div class="char-name"><strong>${E(prof.name)}</strong>${gpIcon('down')}</div>
+          <div class="char-handle-row">
+            <span class="char-handle">@${E(handle)}</span>
+            ${tags.size?`<div class="profile-tags">${[...tags].map(t=>`<span>${E(t)}</span>`).join('')}</div>`:''}
+          </div>
+        </div>
+        <div class="char-wb-row">
+          <button type="button" class="char-wb-pill" data-char-op="world_button" title="角色世界书">
+            <span class="wb-l">${gpIcon('book')}<span>角色世界书</span></span>
+            <span class="wb-r">${prof.world?'已绑':'未设'}${gpIcon('chevR')}</span>
+          </button>
+          <button type="button" class="char-wb-pill" data-char-op="chat" title="聊天世界书">
+            <span class="wb-l">${gpIcon('chat')}<span>聊天世界书</span></span>
+            <span class="wb-r">${gpIcon('chevR')}</span>
+          </button>
+        </div>
+        <textarea name="description" class="char-bio-input" aria-label="角色设定" placeholder="填写角色设定…">${E(prof.description)}</textarea>`;
+      const sub1Html=`<label class="char-name-card">角色名称<input name="name" required value="${E(prof.name)}" placeholder="输入角色名称"></label>
+        <div class="greet-head">
+          <div class="greet-head-l"><strong>开场白</strong><small data-greet-summary>共 ${prof.greetings.length} 条 · 左右滑动切换</small></div>
+          <button type="button" class="greet-add-link" data-add-greeting>＋ 新建开场白</button>
+        </div>
+        <div class="greet-carousel-wrap">
+          <button type="button" class="greet-nav prev" data-greet-nav="-1" aria-label="上一条开场白">${gpIcon('chevL')}</button>
+          <div class="greet-carousel"></div>
+          <button type="button" class="greet-nav next" data-greet-nav="1" aria-label="下一条开场白">${gpIcon('chevR')}</button>
+        </div>`;
       stage.innerHTML=`<form class="identity-page character-page" data-character="${E(prof.avatar)}">
-        <div class="profile-scroll">${sub?`<label class="profile-line">角色名称<input name="name" required value="${E(prof.name)}"></label>
-          <div class="greetings"></div><button type="button" data-add-greeting>＋ 添加开场白</button>`:details}</div>
+        <div class="profile-scroll">${sub?sub1Html:details}</div>
         <footer>${sub?'<button type="button" data-act="export-char-json">导出 JSON</button>':'<small class="bio-count">'+prof.description.length+' 字</small>'}
           <button type="submit" class="solid">保存修改</button></footer>
       </form>`;
       const page=stage.firstElementChild;
       stage.scrollTop=0;
-      const greetings=page.querySelector('.greetings');
-      const renumber=()=>Array.from(greetings.children).forEach((el,i)=>{
-        el.querySelector('strong').textContent=i?'备用开场白 '+i:'开场白';
-        el.querySelector('[data-remove-greeting]').hidden=!i;
-      });
-      function addGreeting(value,open) {
-        const item=d.createElement('details');
-        item.open=open;
-        item.innerHTML=`<summary><strong></strong><small>${value.length} 字</small>${gpIcon('down')}</summary>
-          <textarea name="greeting" placeholder="输入开场白…" aria-label="开场白">${E(value)}</textarea>
-          <div class="greet-tools"><button type="button" data-remove-greeting class="danger">删除此条</button></div>`;
-        greetings.append(item);
+      const carousel=page.querySelector('.greet-carousel');
+      const prevBtn=page.querySelector('.greet-nav.prev');
+      const nextBtn=page.querySelector('.greet-nav.next');
+      let curIdx=0;
+      const syncCarouselUI=()=>{
+        if(!carousel) return;
+        const cards=Array.from(carousel.children);
+        const total=cards.length;
+        const wCard=carousel.clientWidth||1;
+        curIdx=clamp(Math.round(carousel.scrollLeft/wCard),0,Math.max(0,total-1));
+        const sum=page.querySelector('[data-greet-summary]');
+        if(sum) sum.textContent=`共 ${total} 条 · 左右滑动切换`;
+        cards.forEach((el,i)=>{
+          el.querySelector('.greet-card-top strong').textContent=i?'备用开场白 '+i:'开场白';
+          const cnt=el.querySelector('textarea').value.length;
+          el.querySelector('.greet-card-top small').textContent=`${i+1}/${total} · ${cnt} 字`;
+          el.querySelector('[data-remove-greeting]').hidden=!i;
+          const dots=el.querySelector('.greet-dots');
+          if(dots) dots.innerHTML=cards.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');
+        });
+        if(prevBtn) prevBtn.disabled=total<=1 || curIdx<=0;
+        if(nextBtn) nextBtn.disabled=total<=1 || curIdx>=total-1;
+      };
+      function addGreeting(value) {
+        const card=d.createElement('div');
+        card.className='greet-card';
+        card.innerHTML=`<div class="greet-card-top">${gpIcon('chat')}<strong></strong><small></small></div>
+          <textarea name="greeting" placeholder="输入开场白内容…" aria-label="开场白">${E(value)}</textarea>
+          <div class="greet-card-foot"><span class="greet-dots"></span><button type="button" class="greet-del-btn" data-remove-greeting>${gpIcon('bin')} 删除</button></div>`;
+        carousel.append(card);
       }
-      if(sub) {prof.greetings.forEach((v,i)=>addGreeting(v,i===0));renumber();}
+      if(sub && carousel) {
+        prof.greetings.forEach(v=>addGreeting(v));
+        syncCarouselUI();
+        carousel.addEventListener('scroll',()=>{w.requestAnimationFrame(syncCarouselUI);},{passive:true});
+      }
       page.oninput=e=>{
         page.setAttribute('data-dirty','');
-        const counter=e.target.closest('details')?.querySelector('small')||page.querySelector('.bio-count');
-        if(counter) counter.textContent=e.target.value.length+' 字';
+        if(sub) syncCarouselUI();
+        else {
+          const counter=page.querySelector('.bio-count');
+          if(counter) counter.textContent=e.target.value.length+' 字';
+        }
       };
       page.onclick=e=>{
         const button=e.target.closest('button');
         if(!button || readCharProfile(current()).avatar!==prof.avatar) return;
         if(button.hasAttribute('data-photo')) return chooseAvatar(button);
-        if(button.hasAttribute('data-add-greeting')) {
-          addGreeting('',true);renumber();
+        if(button.dataset.greetNav && carousel) {
+          const dir=Number(button.dataset.greetNav);
+          const cards=Array.from(carousel.children);
+          const next=clamp(curIdx+dir,0,Math.max(0,cards.length-1));
+          cards[next]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+          return;
+        }
+        if(button.hasAttribute('data-add-greeting') && carousel) {
+          addGreeting('');
+          syncCarouselUI();
           page.setAttribute('data-dirty','');
-          greetings.lastElementChild.querySelector('textarea').focus();
+          const last=carousel.lastElementChild;
+          last.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+          last.querySelector('textarea').focus();
+          return;
         }
         if(button.hasAttribute('data-remove-greeting') && w.confirm('移除这条备用开场白？保存修改后生效。')) {
-          button.closest('details').remove();renumber();
+          button.closest('.greet-card').remove();
+          syncCarouselUI();
           page.setAttribute('data-dirty','');
+          return;
         }
         const op=button.dataset.charOp;
         if(!op) return;
