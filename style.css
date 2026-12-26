@@ -4437,65 +4437,14 @@ html[data-grid-library] body #sheld::before {
 }
 
 
-/* Keep TT's live drawer, including its delegated events, directly over
-   the island's reserved content area. No full-screen backdrop. */
-html[data-island-dock] body #top-settings-holder {
-  z-index:3011!important;
-  visibility:visible!important;
-  pointer-events:none!important;
-  transform:none!important;
-  overflow:visible!important;
+/* @grid-minimal-v38-native-drawer-shield */
+html[data-grid-header] body #top-settings-holder {
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
 }
-html[data-island-dock] body #top-settings-holder::after,
-html[data-island-dock] body #top-settings-holder::before,
-html[data-island-dock] body #top-settings-holder>.grid-veil,
-html[data-island-dock] body #top-settings-holder .drawer-content[data-island-panel] > :is(.drag-grabber,.grid-switch,#lm_button_panel_pin_div,#rm_button_panel_pin_div),
-html[data-island-dock] body #top-settings-holder>.drawer>.drawer-content:not([data-island-panel]) {
-  display:none!important;
-}
-html[data-island-dock] body #completion_prompt_manager_popup[data-island-panel],
-html[data-island-dock][data-grid-header] body #top-settings-holder>.drawer>.drawer-content[data-island-panel]:is(#left-nav-panel,#rm_api_block,#right-nav-panel,[id]){
-  position:fixed!important;z-index:3012!important;
-  inset:var(--island-top) auto auto var(--island-left)!important;
-  width:var(--island-width)!important;
-  height:var(--island-height)!important;
-  min-height:0!important;min-width:0!important;
-  max-width:var(--island-width)!important;max-height:var(--island-height)!important;
-  overflow:auto!important;overscroll-behavior:contain;
-  box-sizing:border-box!important;
-  margin:0!important;padding:6px 8px 14px!important;
-  border:0!important;border-radius:15px!important;
-  background:var(--gray-900)!important;
-  box-shadow:none!important;backdrop-filter:none!important;
-  transform:none!important;transition:none!important;animation:none!important;
-  pointer-events:auto!important;
-}
-html[data-island-dock] body #top-settings-holder .drawer-content[data-island-panel] .scrollableInner{min-width:0!important;max-width:100%!important}
-
-html[data-island-dock="chats"] body #shadow_select_chat_popup[data-island-panel]{
-  position:fixed!important;inset:var(--island-top) auto auto var(--island-left)!important;
-  width:var(--island-width)!important;height:var(--island-height)!important;
-  max-width:var(--island-width)!important;max-height:var(--island-height)!important;
-  margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important;
-  border-radius:14px!important;z-index:3012!important;
-  background:transparent!important;backdrop-filter:none!important;pointer-events:auto!important;
-}
-html[data-island-dock="chats"] #shadow_select_chat_popup[data-island-panel] #select_chat_popup{
-  position:relative!important;inset:auto!important;box-sizing:border-box!important;
-  margin:0!important;padding:6px!important;max-width:100%!important;max-height:100%!important;
-  width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
-  transform:none!important;border:0!important;box-shadow:none!important;overflow:auto!important;
-}
-html[data-island-dock="chats"] #select_chat_popup [name=selectChatPopupHeader]{flex-wrap:wrap}
-html[data-island-dock="chats"] #select_chat_popup #selectChatPopupHeaderText{display:none}
-html[data-island-dock="chats"] #select_chat_div{flex:1;min-height:0;overflow-y:auto}
-html[data-island-dock] #top-settings-holder .drawer-content[data-island-panel] #grid-minimal-extension-panel .grid-actions{display:flex!important;flex-wrap:wrap}
-html[data-island-dock="preset"] body #completion_prompt_manager_popup.openDrawer,
-html[data-island-dock="char"] body #character_popup{
- position:fixed!important;inset:var(--island-top) auto auto var(--island-left)!important;
- width:var(--island-width)!important;height:var(--island-height)!important;
- min-width:0!important;min-height:0!important;max-width:var(--island-width)!important;max-height:var(--island-height)!important;
- margin:0!important;box-sizing:border-box!important;overflow:auto!important;z-index:3013!important;
- transform:none!important;border-radius:14px!important;box-shadow:none!important;
-}
-

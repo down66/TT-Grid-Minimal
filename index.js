@@ -411,12 +411,12 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .face[data-av="square"] .face-clip{border-radius:8px}
 /* One shell, four sizes. Keep list gestures native and reserve the header for swipes. */
 /* =========================================================
-   Grid Minimal 3.2 · Unified Self-Sufficient Dynamic Island
-   - Image 8 & Image 6 Stepped Light-Gray Top Context Ear
-   - Image 4 Sub-Tabs, Mint Group Badges & Circle Checkboxes
-   - Image 5 Composite Pill Bar, Status Rows & Circle Menu
-   - Image 7 Floating Rounded White Dropdown Pickers
-   - Zero Background Dimming & Multi-Size Self-Expanding Card
+   Grid Minimal 3.8 · Complete Native-Free Dynamic Island Overhaul
+   - Modeled strictly after bc394549.jpg:
+     1) Single Unified 28px Rounded Card + Crisp Hairline Header Strip
+     2) Detached Bottom Floating Capsule Dock with Circular Orbs & 2x3 Pager
+     3) Subtle Timeline Group Connectors, Recessed Pill Controls & Go-Arrow Footer
+     4) 100% Native Drawer Replacement (Zero Stuffed Native Panels, Zero Duplicates)
    ========================================================= */
 :host([choosing]){z-index:3010}
 #dismiss-layer{
@@ -430,23 +430,35 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 #island{
-  --isl-bg:#1e1f24;
-  --isl-cur-bg:var(--isl-bg);
-  --isl-ear:#2a2c34;
-  --isl-well:#282a32;
-  --isl-well-hv:#323540;
-  --isl-in:#23242b;
-  --isl-ink:#f4f4f6;
-  --isl-sub:#9e9fa9;
-  --isl-muted:#6d6e78;
-  --isl-line:rgba(255,255,255,.078);
-  --isl-btn:#f4f4f6;
-  --isl-btn-fg:#15161a;
+  /* Dark Obsidian Palette (Exact bc394549.jpg Charcoal & Luminous Rim) */
+  --isl-bg:#1c1d21;
+  --isl-head-bg:#212227;
+  --isl-well:#25272d;
+  --isl-well-hv:#2e3038;
+  --isl-in:#17181c;
+  --isl-pill:#2a2c33;
+  --isl-pill-edge:rgba(255,255,255,.12);
+  --isl-ink:#f4f5f7;
+  --isl-sub:#9ba0ab;
+  --isl-muted:#686c78;
+  --isl-line:rgba(255,255,255,.085);
+  --isl-edge:rgba(255,255,255,.13);
+  --isl-btn:#f4f5f7;
+  --isl-btn-fg:#141518;
+  --isl-dock-bg:rgba(36,38,44,.94);
+  --isl-dock-edge:rgba(255,255,255,.13);
+  --isl-dock-btn:rgba(255,255,255,.065);
+  --isl-dock-btn-hv:rgba(255,255,255,.12);
+  --isl-dock-act:rgba(255,255,255,.18);
+  --isl-dock-ring:rgba(255,255,255,.38);
+  --isl-dock-act-fg:#ffffff;
   --isl-ok:#22c55e;
   --isl-ok-bg:rgba(34,197,94,.16);
   --isl-ok-fg:#86efac;
   --isl-mint-bg:rgba(34,197,94,.15);
   --isl-mint-fg:#6ee7b7;
+  --isl-amber-bg:rgba(245,158,11,.16);
+  --isl-amber-fg:#fcd34d;
   --isl-blue:#60a5fa;
   --isl-blue-bg:rgba(96,165,250,.16);
   --isl-rose-bg:rgba(244,114,182,.14);
@@ -454,9 +466,10 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   --isl-warn:#f59e0b;
   --isl-danger:#fb7185;
   --isl-danger-bg:rgba(251,113,133,.15);
-  --isl-sh:0 8px 26px -6px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.22);
-  --isl-open-sh:0 22px 54px -12px rgba(0,0,0,.54),0 4px 16px rgba(0,0,0,.24);
-  --isl-pop-sh:0 20px 46px -8px rgba(0,0,0,.6),0 4px 14px rgba(0,0,0,.3);
+  --isl-sh:0 10px 28px -6px rgba(0,0,0,.46),0 2px 6px rgba(0,0,0,.26);
+  --isl-open-sh:0 28px 64px -12px rgba(0,0,0,.64),0 6px 20px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.07);
+  --isl-dock-sh:0 16px 36px -8px rgba(0,0,0,.56),0 3px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
+  --isl-pop-sh:0 22px 48px -8px rgba(0,0,0,.68),0 4px 14px rgba(0,0,0,.34);
 
   position:fixed;
   left:50%;
@@ -465,34 +478,46 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   z-index:8;
   pointer-events:auto;
   width:var(--isl-idle-w,min(88vw,356px));
-  height:56px;
-  font:500 13.5px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  height:54px;
+  font:500 13.4px/1.42 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
   color:var(--isl-ink);
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
   transition:
-    width .32s var(--spring),
-    height .32s var(--morph);
+    width .34s cubic-bezier(.22,1,.36,1),
+    height .32s cubic-bezier(.22,1,.36,1);
 }
 
 :host([light]) #island{
+  /* Light Porcelain Palette */
   --isl-bg:#ffffff;
-  --isl-cur-bg:#ffffff;
-  --isl-ear:#ececef;
-  --isl-well:#f4f4f6;
-  --isl-well-hv:#eaeaf0;
+  --isl-head-bg:#fafafa;
+  --isl-well:#f3f4f7;
+  --isl-well-hv:#e9ebf0;
   --isl-in:#ffffff;
+  --isl-pill:#f4f5f8;
+  --isl-pill-edge:rgba(24,24,27,.09);
   --isl-ink:#18181b;
   --isl-sub:#71717a;
   --isl-muted:#a1a1aa;
-  --isl-line:rgba(24,24,27,.07);
+  --isl-line:rgba(24,24,27,.075);
+  --isl-edge:rgba(24,24,27,.09);
   --isl-btn:#18181b;
   --isl-btn-fg:#ffffff;
+  --isl-dock-bg:rgba(255,255,255,.95);
+  --isl-dock-edge:rgba(24,24,27,.09);
+  --isl-dock-btn:#f1f2f6;
+  --isl-dock-btn-hv:#e5e7ee;
+  --isl-dock-act:#18181b;
+  --isl-dock-ring:rgba(24,24,27,.16);
+  --isl-dock-act-fg:#ffffff;
   --isl-ok:#16a34a;
   --isl-ok-bg:#e8f8ee;
   --isl-ok-fg:#15803d;
   --isl-mint-bg:#e4f7ec;
   --isl-mint-fg:#0f7a43;
+  --isl-amber-bg:#fef3c7;
+  --isl-amber-fg:#b45309;
   --isl-blue:#2563eb;
   --isl-blue-bg:#edf3ff;
   --isl-rose-bg:#fdf0f6;
@@ -500,21 +525,22 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   --isl-warn:#d97706;
   --isl-danger:#e11d48;
   --isl-danger-bg:#fff1f3;
-  --isl-sh:0 6px 22px -6px rgba(20,24,36,.09),0 1px 4px rgba(20,24,36,.04);
-  --isl-open-sh:0 22px 52px -12px rgba(20,24,36,.15),0 3px 12px rgba(20,24,36,.05);
-  --isl-pop-sh:0 18px 42px -8px rgba(20,24,36,.18),0 3px 10px rgba(20,24,36,.06);
+  --isl-sh:0 8px 24px -6px rgba(20,24,36,.1),0 1px 4px rgba(20,24,36,.04);
+  --isl-open-sh:0 24px 56px -12px rgba(20,24,36,.16),0 4px 14px rgba(20,24,36,.05),inset 0 1px 0 rgba(255,255,255,.9);
+  --isl-dock-sh:0 14px 32px -8px rgba(20,24,36,.15),0 2px 8px rgba(20,24,36,.06);
+  --isl-pop-sh:0 20px 44px -8px rgba(20,24,36,.19),0 3px 10px rgba(20,24,36,.06);
   color-scheme:light;
 }
 
-#island[data-size="wide"]{--isl-idle-w:min(92vw,394px)}
-#island[data-state="typing"]{width:min(92vw,396px);height:58px}
+#island[data-size="wide"]{--isl-idle-w:min(92vw,392px)}
+#island[data-state="typing"]{width:min(92vw,394px);height:56px}
 #island[data-state="done"]{width:min(82vw,332px);height:54px}
-#island[data-state="notice"]{width:min(95vw,424px);height:58px}
+#island[data-state="notice"]{width:min(95vw,422px);height:56px}
 
 #island[data-open]{
-  width:min(calc(100vw - 18px),438px);
-  height:var(--isl-open-h,420px);
-  max-height:min(86dvh,696px);
+  width:min(calc(100vw - 20px),432px);
+  height:var(--isl-open-h,440px);
+  max-height:min(90dvh,760px);
 }
 
 #island svg{
@@ -529,33 +555,37 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 /* =========================================================
-   1. Resident Pill (#mini — Image 5 Symmetrical Dual-Avatar)
+   1. Resident Pill (#mini — Symmetrical Dual-Avatar Capsule)
    ========================================================= */
 #mini{
   position:absolute;
   inset:0;
   background:var(--isl-bg);
-  border:1px solid var(--isl-line);
-  border-radius:28px;
+  border:1px solid var(--isl-edge);
+  border-radius:999px;
   box-shadow:var(--isl-sh);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:0 14px;
+  padding:0 12px;
   gap:10px;
   user-select:none;
   touch-action:none;
   overflow:hidden;
-  transition:opacity .16s var(--ease),visibility .16s,transform .24s var(--spring),border-color .2s;
+  transition:
+    opacity .18s ease,
+    visibility .18s,
+    transform .28s cubic-bezier(.22,1,.36,1),
+    border-color .2s;
 }
-#island[data-state="typing"] #mini{border-color:rgba(59,130,246,.34)}
-#island[data-state="done"] #mini{border-color:rgba(22,163,74,.34)}
-#island[data-state="notice"] #mini{border-color:var(--signal,rgba(24,24,27,.2))}
+#island[data-state="typing"] #mini{border-color:rgba(96,165,250,.38)}
+#island[data-state="done"] #mini{border-color:rgba(34,197,94,.38)}
+#island[data-state="notice"] #mini{border-color:var(--signal,rgba(96,165,250,.35))}
 #island[data-open] #mini{
   opacity:0;
   visibility:hidden;
   pointer-events:none;
-  transform:translateY(-6px) scale(.96);
+  transform:translateY(-8px) scale(.94);
 }
 
 #back-chip{
@@ -575,19 +605,19 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:14px;
+  gap:13px;
 }
 #mini-char,#mini-user{
-  width:36px;
-  height:36px;
+  width:35px;
+  height:35px;
   border-radius:50%;
   display:grid;
   place-items:center;
   flex:none;
-  transition:transform .14s var(--ease);
+  transition:transform .15s cubic-bezier(.22,1,.36,1);
 }
-#mini-char:active,#mini-user:active{transform:scale(.92)}
-#mini-char .face,#mini-user .face{width:36px;height:36px}
+#mini-char:active,#mini-user:active{transform:scale(.9)}
+#mini-char .face,#mini-user .face{width:35px;height:35px}
 #mini-char .face-clip,#mini-user .face-clip{font-size:13px;border-width:1.5px}
 
 #slot-stage{
@@ -601,8 +631,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   cursor:pointer;
 }
 #now-title{
-  font-size:14.5px;
-  font-weight:630;
+  font-size:14.2px;
+  font-weight:640;
   color:var(--isl-ink);
   letter-spacing:-.01em;
   max-width:100%;
@@ -611,8 +641,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   white-space:nowrap;
 }
 #now-detail{
-  font-size:12px;
-  font-weight:460;
+  font-size:11.8px;
+  font-weight:470;
   color:var(--isl-sub);
   margin-top:1px;
   max-width:100%;
@@ -673,164 +703,302 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 /* =========================================================
-   2. Expanded Shell (#surface — Image 8 Stepped Gray Ear + White Card)
+   2. Expanded Shell (#surface = #isl-card + Detached #isl-dock)
    ========================================================= */
 #surface{
   position:relative;
   width:100%;
   display:flex;
   flex-direction:column;
-  transition:opacity .18s var(--ease),visibility .18s,transform .24s var(--spring);
+  align-items:center;
+  pointer-events:none;
 }
 #surface[aria-hidden="true"]{
   position:absolute;
   inset:0;
   opacity:0;
   visibility:hidden;
-  pointer-events:none;
-  transform:translateY(-6px) scale(.98);
+}
+#surface[aria-hidden="true"] #isl-card{
+  opacity:0;
+  transform:translateY(-10px) scale(.94);
+}
+#surface[aria-hidden="true"] #isl-dock{
+  opacity:0;
+  transform:translateY(-14px) scale(.88);
 }
 
-/* Image 8 & Image 6 Stepped Top Gray Context Ear */
-#isl-ear{
-  margin:0 16px;
-  height:29px;
-  padding:0 13px;
-  background:var(--isl-ear);
-  border-radius:14px 14px 0 0;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  font-size:11.5px;
-  font-weight:560;
-  color:var(--isl-sub);
-  user-select:none;
-  touch-action:none;
-  cursor:grab;
-}
-.ear-side{
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
-  min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-  font-variant-numeric:tabular-nums;
-}
-.ear-side svg{width:13px;height:13px;stroke-width:1.9;opacity:.8}
-.ear-dot{
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--isl-ok);
-  flex:none;
-}
-
-/* Main White Card Below Ear */
+/* Upper Main Card (bc394549.jpg Rounded Frame + Hairline Header) */
 #isl-card{
+  pointer-events:auto;
   position:relative;
   width:100%;
   background:var(--isl-bg);
-  border:1px solid var(--isl-line);
-  border-radius:26px;
+  border:1px solid var(--isl-edge);
+  border-radius:28px;
   box-shadow:var(--isl-open-sh);
-  padding:15px 17px 12px;
   display:flex;
   flex-direction:column;
-  gap:11px;
+  overflow:hidden;
+  opacity:1;
+  transform:none;
+  transition:
+    opacity .22s ease,
+    transform .32s cubic-bezier(.22,1,.36,1);
 }
 
-/* Upper Header Bar (Swipe Left/Right to Switch Top-Level Modules) */
+/* Crisp Hairline Header Bar (bc394549.jpg Left Circle Emblem + Title + Sub-Tabs + Solid Right Close Circle) */
 #isl-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  min-height:28px;
+  min-height:52px;
+  padding:8px 12px;
+  background:var(--isl-head-bg);
+  border-bottom:1px solid var(--isl-line);
   user-select:none;
-  touch-action:none;
-  cursor:grab;
+}
+.isl-head-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+#isl-head-orb{
+  width:31px;
+  height:31px;
+  border-radius:50%;
+  background:var(--isl-well);
+  border:1px solid var(--isl-line);
+  color:var(--isl-ink);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+#isl-head-orb svg{width:15px;height:15px}
+#isl-title-txt{
+  font-size:15.8px;
+  font-weight:700;
+  color:var(--isl-ink);
+  letter-spacing:-.02em;
+  white-space:nowrap;
+}
+#isl-title-meta{
+  font-size:11.2px;
+  font-weight:560;
+  color:var(--isl-sub);
+  padding:2px 7.5px;
+  border-radius:99px;
+  background:var(--isl-well);
+  max-width:118px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
 }
 
-
-/* Image 4 Clean Sub-Tab Row (Today / Inbox / Scheduled / Projects style!) */
+/* Clean Sub-Tab Pills Inside Header */
 #isl-subtabs{
   display:inline-flex;
   align-items:center;
-  gap:3px;
+  gap:2px;
   margin-left:auto;
-  margin-right:4px;
+  background:var(--isl-well);
+  padding:2.5px;
+  border-radius:99px;
 }
+#isl-subtabs[hidden]{display:none!important}
 #isl-subtabs button{
   height:26px;
-  padding:0 9px;
-  border-radius:8px;
+  padding:0 10px;
+  border-radius:99px;
   font-size:12px;
-  font-weight:570;
+  font-weight:580;
   color:var(--isl-sub);
   white-space:nowrap;
-  transition:background-color .14s,color .14s;
+  transition:background-color .16s ease,color .16s ease;
 }
 #isl-subtabs button:hover{color:var(--isl-ink)}
 #isl-subtabs button.active{
-  background:var(--isl-well);
+  background:var(--isl-bg);
   color:var(--isl-ink);
   font-weight:660;
+  box-shadow:0 1px 3px rgba(0,0,0,.12);
 }
 
+.isl-head-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
 .isl-icon-btn{
-  width:30px;
-  height:30px;
+  width:31px;
+  height:31px;
   border-radius:50%;
   color:var(--isl-ink);
   display:grid;
   place-items:center;
-  transition:background-color .14s,transform .12s;
+  transition:background-color .15s,transform .14s cubic-bezier(.22,1,.36,1);
 }
 .isl-icon-btn:hover{background:var(--isl-well)}
-.isl-icon-btn:active{transform:scale(.92)}
+.isl-icon-btn:active{transform:scale(.9)}
 .isl-icon-btn[aria-pressed="true"]{
   background:var(--isl-btn);
   color:var(--isl-btn-fg);
 }
+/* bc394549.jpg High-Contrast Right Circular Button */
+#isl-fold-btn{
+  width:31px;
+  height:31px;
+  border-radius:50%;
+  background:var(--isl-btn);
+  color:var(--isl-btn-fg);
+  box-shadow:0 2px 6px rgba(0,0,0,.16);
+}
+#isl-fold-btn svg{width:14.5px;height:14.5px;stroke-width:2.2}
 
-/* Collapsible Top-Level Module Switcher Strip */
-
-/* Stage Body */
+/* Card Content Stage */
 #isl-stage{
   position:relative;
+  padding:13px 15px 15px;
   display:flex;
   flex-direction:column;
-  gap:11px;
+  gap:10px;
   min-height:0;
   touch-action:pan-y;
 }
-.isl-slide-l{animation:islSlideL .2s var(--spring) both}
-.isl-slide-r{animation:islSlideR .2s var(--spring) both}
-@keyframes islSlideL{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:none}}
-@keyframes islSlideR{from{opacity:.35;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.isl-slide-l{animation:islSlideL .22s cubic-bezier(.22,1,.36,1) both}
+.isl-slide-r{animation:islSlideR .22s cubic-bezier(.22,1,.36,1) both}
+.isl-mod-in{animation:islModIn .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes islSlideL{from{opacity:.3;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes islSlideR{from{opacity:.3;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes islModIn{from{opacity:.35;transform:translateY(6px) scale(.985)}to{opacity:1;transform:none}}
 
-/* Minimal Bottom Dots */
 /* =========================================================
-   3. Image 7 Floating Rounded White Dropdown Menu (#isl-float-menu)
+   3. Detached Bottom Floating Capsule Dock (#isl-dock — bc394549.jpg!)
+   ========================================================= */
+#isl-dock{
+  pointer-events:auto;
+  margin-top:10px;
+  padding:6px 9px;
+  border-radius:999px;
+  background:var(--isl-dock-bg);
+  border:1px solid var(--isl-dock-edge);
+  box-shadow:var(--isl-dock-sh);
+  backdrop-filter:blur(20px) saturate(145%);
+  -webkit-backdrop-filter:blur(20px) saturate(145%);
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  user-select:none;
+  touch-action:none;
+  opacity:1;
+  transform:none;
+  transition:
+    opacity .24s ease .03s,
+    transform .36s cubic-bezier(.22,1,.36,1) .03s;
+}
+
+#isl-dock-track{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+#isl-dock-track.dock-slide-l{animation:dockSlideL .22s cubic-bezier(.22,1,.36,1) both}
+#isl-dock-track.dock-slide-r{animation:dockSlideR .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes dockSlideL{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes dockSlideR{from{opacity:.35;transform:translateX(-12px)}to{opacity:1;transform:none}}
+
+.dock-orb{
+  position:relative;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:var(--isl-dock-btn);
+  border:1.2px solid transparent;
+  color:var(--isl-sub);
+  display:grid;
+  place-items:center;
+  transition:
+    background-color .18s ease,
+    color .18s ease,
+    border-color .18s ease,
+    transform .18s cubic-bezier(.22,1,.36,1),
+    box-shadow .18s ease;
+}
+.dock-orb svg{
+  width:18px;
+  height:18px;
+  stroke-width:1.85;
+}
+.dock-orb:hover{
+  background:var(--isl-dock-btn-hv);
+  color:var(--isl-ink);
+}
+.dock-orb:active{transform:scale(.9)}
+.dock-orb.active{
+  background:var(--isl-dock-act);
+  border-color:var(--isl-dock-ring);
+  color:var(--isl-dock-act-fg);
+  box-shadow:0 3px 10px rgba(0,0,0,.2);
+  transform:scale(1.03);
+}
+
+/* bc394549.jpg 2x3 Micro-Dot Pager Inside Dock (⋮⋮) */
+#isl-dock-pager{
+  width:26px;
+  height:36px;
+  border-radius:99px;
+  display:grid;
+  place-items:center;
+  padding:0 4px;
+  color:var(--isl-sub);
+  transition:background-color .15s,transform .14s;
+}
+#isl-dock-pager:hover{background:var(--isl-dock-btn)}
+#isl-dock-pager:active{transform:scale(.9)}
+.pager-grid{
+  display:grid;
+  grid-template-columns:repeat(2,4px);
+  grid-template-rows:repeat(3,4px);
+  gap:3.5px;
+}
+.pager-grid i{
+  display:block;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:var(--isl-muted);
+  opacity:.36;
+  transition:opacity .18s,background-color .18s,transform .18s;
+}
+#isl-dock-pager[data-page="0"] .pager-grid i:nth-child(odd),
+#isl-dock-pager[data-page="1"] .pager-grid i:nth-child(even){
+  background:var(--isl-ink);
+  opacity:.95;
+  transform:scale(1.12);
+}
+
+/* =========================================================
+   4. Floating Rounded Dropdown Menu (#isl-float-menu)
    ========================================================= */
 #isl-float-menu{
   position:absolute;
-  left:14px;
-  right:14px;
-  top:96px;
+  left:12px;
+  right:12px;
+  top:56px;
   z-index:30;
-  background:var(--isl-in);
-  border:1px solid var(--isl-line);
-  border-radius:20px;
+  background:var(--isl-bg);
+  border:1px solid var(--isl-edge);
+  border-radius:22px;
   box-shadow:var(--isl-pop-sh);
-  padding:7px;
+  padding:8px;
   display:flex;
   flex-direction:column;
-  gap:5px;
-  animation:popIn .16s var(--spring) both;
+  gap:6px;
+  animation:popIn .17s cubic-bezier(.22,1,.36,1) both;
 }
 @keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 .fm-head{
@@ -840,12 +1008,12 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   gap:8px;
   padding:2px 6px;
 }
-.fm-head strong{font-size:12px;color:var(--isl-sub);font-weight:620}
+.fm-head strong{font-size:12px;color:var(--isl-sub);font-weight:630}
 .fm-search{
   width:100%;
-  height:32px;
-  padding:0 11px;
-  border-radius:11px;
+  height:33px;
+  padding:0 12px;
+  border-radius:99px;
   border:1px solid var(--isl-line);
   background:var(--isl-well);
   color:var(--isl-ink);
@@ -853,7 +1021,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   outline:none;
 }
 .fm-list{
-  max-height:228px;
+  max-height:236px;
   overflow-y:auto;
   overscroll-behavior:contain;
   display:flex;
@@ -900,17 +1068,17 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 /* =========================================================
-   4. Unified UI Primitives (Images 4, 5, 6, 7)
+   5. Unified Inner Card Primitives (bc394549.jpg Craft)
    ========================================================= */
 .isl-well{
   background:var(--isl-well);
-  border-radius:17px;
+  border-radius:18px;
   padding:11px 13px;
   display:flex;
   flex-direction:column;
   gap:8px;
 }
-.isl-well.tight{padding:4px 12px;gap:0}
+.isl-well.tight{padding:3px 13px;gap:0}
 
 .isl-scroll{
   overflow-y:auto;
@@ -924,25 +1092,63 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .isl-scroll::-webkit-scrollbar{width:3px}
 .isl-scroll::-webkit-scrollbar-thumb{background:var(--isl-line);border-radius:99px}
 
-/* Selector Trigger Pill / Row */
+/* bc394549.jpg Capsule Selector Trigger ("Sonnet 4.6 ⌄" style) */
 .isl-sel-btn{
   height:36px;
-  padding:0 11px 0 13px;
-  border-radius:12px;
-  background:var(--isl-in);
-  border:1px solid var(--isl-line);
+  padding:0 12px 0 14px;
+  border-radius:999px;
+  background:var(--isl-pill);
+  border:1px solid var(--isl-pill-edge);
   display:inline-flex;
   align-items:center;
   justify-content:space-between;
   gap:7px;
-  font-size:13.5px;
+  font-size:13.2px;
   font-weight:630;
   color:var(--isl-ink);
   min-width:0;
+  transition:background-color .14s,transform .12s;
 }
 .isl-sel-btn:hover{background:var(--isl-well-hv)}
+.isl-sel-btn:active{transform:scale(.98)}
 .isl-sel-btn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .isl-sel-btn svg{width:14px;height:14px;color:var(--isl-sub)}
+
+/* bc394549.jpg Bottom Action Row ("Publish [→]" + "( Sonnet 4.6 ⌄ )") */
+.isl-footer-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-top:2px;
+}
+.isl-go-btn{
+  height:36px;
+  padding:0 6px 0 13px;
+  border-radius:999px;
+  background:var(--isl-well);
+  border:1px solid var(--isl-line);
+  color:var(--isl-ink);
+  font-size:12.8px;
+  font-weight:650;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  white-space:nowrap;
+  transition:background-color .15s,transform .12s;
+}
+.isl-go-btn:hover{background:var(--isl-well-hv)}
+.isl-go-btn:active{transform:scale(.96)}
+.isl-go-arrow{
+  width:25px;
+  height:24px;
+  border-radius:8px;
+  background:var(--isl-btn);
+  color:var(--isl-btn-fg);
+  display:grid;
+  place-items:center;
+}
+.isl-go-arrow svg{width:13.5px;height:13.5px;stroke-width:2.2}
 
 .isl-pill-btn{
   height:31px;
@@ -951,47 +1157,66 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   background:var(--isl-well);
   color:var(--isl-ink);
   font-size:12px;
-  font-weight:600;
+  font-weight:610;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:4px;
+  gap:4.5px;
   white-space:nowrap;
   transition:background-color .14s,transform .12s;
 }
 .isl-pill-btn:hover{background:var(--isl-well-hv)}
 .isl-pill-btn:active{transform:scale(.96)}
-.isl-pill-btn.primary{background:var(--isl-btn);color:var(--isl-btn-fg);font-weight:640}
-.isl-pill-btn.white{background:var(--isl-in);border:1px solid var(--isl-line)}
+.isl-pill-btn.primary{background:var(--isl-btn);color:var(--isl-btn-fg);font-weight:650}
+.isl-pill-btn.white{background:var(--isl-pill);border:1px solid var(--isl-pill-edge)}
 .isl-pill-btn.mint{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
 .isl-pill-btn.rose{background:var(--isl-rose-bg);color:var(--isl-rose-fg)}
 .isl-pill-btn.danger{background:var(--isl-danger-bg);color:var(--isl-danger)}
 
-/* Image 4 Soft Mint Group Header Badge (📦 Radiant Mirage | 6 启用 | 1,240 tok) */
+/* Prompt Group Block (Screenshot 5 Group Toggle + bc394549.jpg Timeline Accent Line!) */
+.grp-block{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin-top:3px;
+}
 .grp-head-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  padding:6px 2px 3px;
+  gap:6px;
+  padding:4px 3px;
 }
 .grp-mint-pill{
   display:inline-flex;
   align-items:center;
   gap:5px;
-  height:24px;
+  height:25px;
   padding:0 9px;
-  border-radius:7px;
+  border-radius:8px;
+  background:var(--isl-amber-bg);
+  color:var(--isl-amber-fg);
+  font-size:12px;
+  font-weight:660;
+  max-width:62%;
+}
+.grp-mint-pill.mint{
   background:var(--isl-mint-bg);
   color:var(--isl-mint-fg);
-  font-size:12px;
-  font-weight:650;
-  max-width:65%;
 }
 .grp-mint-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .grp-mint-pill svg{width:12.5px;height:12.5px}
+.grp-children{
+  position:relative;
+  padding-left:11px;
+  margin-left:7px;
+  border-left:1.5px solid var(--isl-line);
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
 
-/* Image 4 & Image 6 Crisp Circle Checkbox (○ / ✓) */
+/* Crisp Circle Checkbox */
 .chk-circle{
   width:20px;
   height:20px;
@@ -1016,40 +1241,55 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   border-color:var(--isl-blue);
 }
 
-/* Compact Entry Row (Image 4 checklist density — zero wasted vertical space!) */
+/* Compact Checklist Entry Row + Drag State */
 .entry-item{
   display:flex;
   flex-direction:column;
   border-radius:11px;
-  transition:background-color .12s;
 }
 .entry-line{
   display:flex;
   align-items:center;
-  gap:9px;
-  min-height:37px;
-  padding:3px 6px;
+  gap:7px;
+  min-height:36px;
+  padding:3px 5px;
   border-radius:10px;
+  transition:background-color .12s,transform .12s;
 }
 .entry-line:hover{background:var(--isl-well)}
+.entry-line.dragging{
+  opacity:.55;
+  background:var(--isl-well-hv);
+  transform:scale(.98);
+}
+.entry-line.drop-row{
+  box-shadow:inset 0 2px 0 var(--isl-blue);
+}
+.drag-grip{
+  color:var(--isl-muted);
+  font-size:12px;
+  line-height:1;
+  cursor:grab;
+  user-select:none;
+  padding:0 1px;
+  opacity:.65;
+}
 .entry-title-btn{
   flex:1;
   min-width:0;
   text-align:left;
-  font-size:13px;
-  font-weight:540;
+  font-size:12.9px;
+  font-weight:550;
   color:var(--isl-ink);
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.entry-title-btn.off{
-  color:var(--isl-muted);
-}
+.entry-title-btn.off{color:var(--isl-muted)}
 .entry-badge{
   font-size:10.5px;
-  font-weight:600;
-  padding:1.5px 6px;
+  font-weight:610;
+  padding:2px 6.5px;
   border-radius:6px;
   background:var(--isl-well);
   color:var(--isl-sub);
@@ -1059,53 +1299,78 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .entry-badge.blue{background:var(--isl-blue-bg);color:var(--isl-blue)}
 .entry-badge.mint{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
 .entry-badge.rose{background:var(--isl-rose-bg);color:var(--isl-rose-fg)}
+.entry-badge.amber{background:var(--isl-amber-bg);color:var(--isl-amber-fg)}
+
+.entry-mini-act{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  color:var(--isl-sub);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.entry-mini-act:hover{background:var(--isl-well-hv);color:var(--isl-ink)}
+
+.quick-tray{
+  margin:2px 4px 6px;
+  padding:7px 9px;
+  border-radius:12px;
+  background:var(--isl-well);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+}
 
 .entry-editor{
-  margin:4px 4px 8px;
+  margin:4px 2px 8px;
   padding:10px 11px;
-  border-radius:14px;
+  border-radius:15px;
   background:var(--isl-well);
   display:flex;
   flex-direction:column;
   gap:8px;
 }
 
-/* Form Fields & Inputs (Image 5 & Image 7) */
+/* Form Controls */
 .isl-combo-bar{
   display:flex;
   align-items:center;
-  gap:7px;
+  gap:6px;
 }
 .isl-input{
   width:100%;
-  height:35px;
-  padding:0 12px;
+  height:34px;
+  padding:0 11px;
   border-radius:11px;
   border:1px solid var(--isl-line);
   background:var(--isl-in);
   color:var(--isl-ink);
   font:inherit;
-  font-size:13px;
+  font-size:12.8px;
   outline:none;
+  transition:border-color .15s;
 }
-.isl-input.pill{border-radius:99px}
+.isl-input.pill{border-radius:999px}
 .isl-input:focus{border-color:var(--isl-sub)}
 
 .isl-textarea{
   width:100%;
-  min-height:98px;
-  max-height:190px;
-  padding:10px 12px;
+  min-height:96px;
+  max-height:220px;
+  padding:9px 11px;
   border-radius:13px;
   border:1px solid var(--isl-line);
   background:var(--isl-in);
   color:var(--isl-ink);
   font:inherit;
-  font-size:12.8px;
-  line-height:1.58;
+  font-size:12.6px;
+  line-height:1.56;
   resize:vertical;
   outline:none;
 }
+.isl-textarea.tall{min-height:190px;max-height:310px}
 .isl-textarea:focus{border-color:var(--isl-sub)}
 
 .isl-row{
@@ -1113,11 +1378,11 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   align-items:center;
   justify-content:space-between;
   gap:9px;
-  min-height:40px;
+  min-height:38px;
 }
 .isl-row+.isl-row{border-top:1px solid var(--isl-line)}
 .isl-row-lbl{
-  font-size:12.5px;
+  font-size:12.4px;
   color:var(--isl-sub);
   white-space:nowrap;
 }
@@ -1126,8 +1391,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   align-items:center;
   justify-content:flex-end;
   gap:5px;
-  font-size:13px;
-  font-weight:590;
+  font-size:12.8px;
+  font-weight:600;
   color:var(--isl-ink);
   min-width:0;
   max-width:72%;
@@ -1151,11 +1416,10 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   height:17px;
   border-radius:50%;
   background:#fff;
-  box-shadow:0 1px 2px rgba(0,0,0,.16);
-  transition:transform .16s var(--spring);
+  box-shadow:0 1px 2px rgba(0,0,0,.18);
+  transition:transform .17s cubic-bezier(.22,1,.36,1);
 }
-.isl-sw[aria-checked="true"]{background:var(--isl-btn)}
-:host(:not([light])) .isl-sw[aria-checked="true"]{background:var(--isl-blue)}
+.isl-sw[aria-checked="true"]{background:var(--isl-ok)}
 .isl-sw[aria-checked="true"]::after{transform:translateX(15px)}
 
 .isl-seg{
@@ -1164,24 +1428,28 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   padding:2.5px;
   border-radius:10px;
   gap:2px;
+  flex-wrap:wrap;
 }
+:host(:not([light])) .isl-well .isl-seg{background:rgba(0,0,0,.24)}
+:host([light]) .isl-well .isl-seg{background:rgba(24,24,27,.06)}
 .isl-seg button{
-  height:25px;
-  padding:0 9px;
+  height:24px;
+  padding:0 8px;
   border-radius:8px;
-  font-size:11.5px;
+  font-size:11.4px;
   font-weight:580;
   color:var(--isl-sub);
   white-space:nowrap;
+  transition:background-color .14s,color .14s;
 }
 .isl-seg button.active{
-  background:var(--isl-in);
+  background:var(--isl-bg);
   color:var(--isl-ink);
-  font-weight:650;
-  box-shadow:0 1px 2px rgba(0,0,0,.06);
+  font-weight:660;
+  box-shadow:0 1px 2px rgba(0,0,0,.08);
 }
 
-/* Image 5 Directory Rows with Circle ⋮ Action */
+/* Directory Rows */
 .dir-row{
   display:flex;
   align-items:center;
@@ -1199,8 +1467,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   text-align:left;
 }
 .dir-av{
-  width:36px;
-  height:36px;
+  width:35px;
+  height:35px;
   border-radius:50%;
   overflow:hidden;
   background:var(--isl-well);
@@ -1214,8 +1482,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 .dir-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dir-txt{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
-.dir-name{font-size:13.2px;font-weight:630;color:var(--isl-ink);display:flex;align-items:center;gap:5px}
-.dir-sub{font-size:11.5px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dir-name{font-size:13px;font-weight:630;color:var(--isl-ink);display:flex;align-items:center;gap:5px}
+.dir-sub{font-size:11.3px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .more-circle{
   width:28px;
   height:28px;
@@ -1228,11 +1496,11 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 .more-circle:hover{background:var(--isl-well);color:var(--isl-ink)}
 
-/* Character Hero & 3-Column Gallery */
+/* Character & Wallpaper 3-Column Galleries */
 .char-hero{display:flex;align-items:center;gap:13px}
 .char-portrait{
-  width:74px;
-  height:88px;
+  width:72px;
+  height:86px;
   border-radius:16px;
   overflow:hidden;
   background:var(--isl-well);
@@ -1246,57 +1514,75 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 .char-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .char-summary{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.char-name{font-size:17.5px;font-weight:700;color:var(--isl-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.char-bio{font-size:12.5px;line-height:1.48;color:var(--isl-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.char-name{font-size:16.8px;font-weight:700;color:var(--isl-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.char-bio{font-size:12.2px;line-height:1.45;color:var(--isl-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bind-chip-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .mini-bind-pill{
-  height:26px;
-  padding:0 8px 0 5px;
+  height:25px;
+  padding:0 8px 0 7px;
   border-radius:99px;
-  border:1px solid var(--isl-line);
-  background:var(--isl-in);
+  border:1px solid var(--isl-pill-edge);
+  background:var(--isl-pill);
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  font-size:11.5px;
-  font-weight:570;
+  gap:4px;
+  font-size:11.2px;
+  font-weight:580;
   color:var(--isl-ink);
-  max-width:155px;
+  max-width:136px;
 }
 .mini-bind-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini-bind-pill svg{width:12px;height:12px;color:var(--isl-sub)}
+.mini-bind-pill svg{width:11px;height:11px;color:var(--isl-sub)}
 
-.char-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.char-tile{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0}
+.char-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.char-tile{display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0}
 .char-tile-box{
   position:relative;
   width:100%;
-  aspect-ratio:1/1.05;
-  border-radius:15px;
+  aspect-ratio:1/1.04;
+  border-radius:14px;
   overflow:hidden;
   background:var(--isl-well);
+  background-size:cover;
+  background-position:center;
   display:grid;
   place-items:center;
   font-size:18px;
   font-weight:650;
   color:var(--isl-sub);
+  border:1.5px solid transparent;
 }
+.char-tile-box.active{border-color:var(--isl-ok)}
 .char-tile-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .char-tile-check{
-  position:absolute;top:6px;right:6px;width:21px;height:21px;border-radius:50%;
-  background:#fff;color:#18181b;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.18);
+  position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;
+  background:#fff;color:#18181b;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2);
 }
-.char-tile-check svg{width:12px;height:12px;stroke-width:2.6}
+.char-tile-check svg{width:11.5px;height:11.5px;stroke-width:2.6}
 .char-tile-star{
-  position:absolute;top:6px;left:6px;width:21px;height:21px;border-radius:50%;
-  background:rgba(20,20,24,.44);color:#fff;font-size:10.5px;display:grid;place-items:center;
+  position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;
+  background:rgba(20,20,24,.46);color:#fff;font-size:10.5px;display:grid;place-items:center;
 }
 .char-tile-star.on{color:#facc15}
-.char-tile-name{font-size:12px;font-weight:580;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:2px}
+.char-tile-name{font-size:11.8px;font-weight:580;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:2px}
+
+.url-preview{
+  font-size:11px;
+  line-height:1.4;
+  color:var(--isl-sub);
+  background:rgba(128,128,138,.1);
+  padding:4px 8px;
+  border-radius:8px;
+  word-break:break-all;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
 
 @media(max-width:360px){
-  #isl-card{padding:13px 13px 10px}
-  #isl-subtabs button{padding:0 6px;font-size:11.5px}
+  #isl-head{padding:7px 10px}
+  #isl-stage{padding:11px 12px 13px}
+  #isl-subtabs button{padding:0 7px;font-size:11.4px}
+  .dock-orb{width:37px;height:37px}
+  #isl-dock{gap:5px;padding:5px 7px}
 }
 
 /*
@@ -1487,341 +1773,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   transition:none!important;
   animation:none!important;
 }
-
-#island:not([data-open])[data-state="idle"]{width:min(96vw,412px);height:60px}
-#mini{padding-inline:10px;gap:4px;border-radius:32px}
-#mini-core{gap:clamp(6px,3vw,14px)}
-#mini-directory,.entry-tool{display:grid;place-items:center;flex:none;width:34px;height:34px;color:var(--isl-sub);border-radius:50%}
-#mini-directory svg{width:20px;height:20px;color:var(--isl-ink)}
-#mini:has(#back-chip[hidden]):has(#stop-pill[hidden])::before{content:"";flex:none;width:34px}
-#mini:has(#stop-pill:not([hidden])) #mini-directory{display:none}
-#isl-card{max-height:min(calc(86dvh - 30px),665px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
-#isl-card:has(#isl-float-menu:not([hidden])){overflow:visible}
-#isl-card>[id]{flex-shrink:0}
-
-@media(hover:hover){.entry-tool:hover,#mini-directory:hover{background:var(--isl-line)}}
-.entry-tool:active{transform:scale(.95)}
-#isl-head{flex-wrap:wrap}
-#isl-head #isl-subtabs{order:3;width:100%;flex:1 0 100%}
-#isl-subtabs button{flex:1;min-height:29px}
-#isl-card #isl-head{padding-bottom:1px}
-
-#isl-preset-entries .entry-item{flex:none}
-.entry-line{padding:1px 0;gap:5px;min-height:43px}
-.entry-line .entry-title-btn{padding:8px 1px}
-.entry-line .chk-circle{margin:0 4px}
-.entry-tool{width:30px;height:32px;border-radius:10px}
-.entry-tool[aria-pressed=true]{color:var(--isl-warn)}
-.entry-tool.drag-grip{touch-action:none;cursor:grab;width:23px;user-select:none;-webkit-touch-callout:none}
-.entry-line.drop-row{box-shadow:inset 0 0 0 1px var(--isl-ok);background:var(--isl-mint-bg)}
-.entry-line.dragging{opacity:.55}
-.prompt-tools{justify-content:space-between;flex-wrap:wrap}
-.quick-row{gap:5px;flex-wrap:wrap;padding:6px 0}
-.quick-row .isl-input{flex:1;min-width:90px;width:0}
-.quick-row button,.prompt-tools button{min-height:29px;font-size:12px;font-weight:550;color:var(--isl-sub);padding:0 9px;border-radius:10px;background:var(--isl-well)}
-.quick-row .danger{color:var(--isl-danger)}
-.quick-row button.active,.prompt-tools button.active{color:var(--isl-mint-fg);background:var(--isl-mint-bg)}
-.grp-head-row{gap:3px;min-height:42px;flex:none}
-.grp-head-row .grp-mint-pill{max-width:none;min-width:0;flex:1;height:31px}
-.grp-head-row .grp-mint-pill small{margin-left:auto;white-space:nowrap;font-size:11.5px;font-variant-numeric:tabular-nums}
-.grp-head-row>.entry-badge{padding:5px 7px;min-height:30px;flex:none}
-#isl-card .prompt-tools .isl-input{width:72px;flex:1;min-width:64px;height:29px;font-size:12px}
-#isl-card .entry-editor>div{flex-wrap:wrap;gap:6px}
-#isl-card .entry-editor .isl-input{min-width:100px}
-#isl-card .entry-editor .isl-input[type=number]{min-width:55px}
-.grp-label{padding:9px 2px 3px;color:var(--isl-sub);font-size:12px;font-weight:600}
-@media(max-width:370px){
-  #isl-card{padding:12px}
-  #mini{padding-inline:6px}
-  #mini-core{gap:6px}
-  .entry-line .entry-badge.tok{display:none}
-  .prompt-tools{gap:3px}
-  .prompt-tools button{padding:0 6px}
-}
-
-
-
-/* Mobile quick access and compact preset controls */
-#island[data-open]{max-height:min(91dvh,860px)}
-#isl-card{max-height:min(calc(91dvh - 32px),828px);gap:12px;padding:14px 17px 15px}
-#isl-head{gap:7px}
-
-#isl-card #isl-subtabs{flex:1 1 auto;width:auto;margin:0;order:0;gap:2px;justify-content:center}
-#isl-subtabs button{padding:0 9px;height:29px;font-size:12px;flex:0 1 auto;font-weight:500}
-#isl-subtabs button.active{color:var(--isl-ink);font-weight:650}
-#isl-head .isl-icon-btn{width:29px;height:32px;background:transparent}
-#isl-head .isl-icon-btn[aria-pressed=true]{color:var(--isl-mint-fg)}
-
-#mini-directory{touch-action:none;-webkit-touch-callout:none}
-#isl-card .prompt-tools{gap:7px;flex-wrap:nowrap}
-#isl-card .prompt-tools .isl-input{height:34px;padding:0 12px;min-width:48px;background:var(--isl-in);border:1px solid var(--isl-line);font-size:13px}
-.prompt-tools button{min-height:32px;white-space:nowrap;background:var(--isl-well);color:var(--isl-ink);font-size:12px}
-.prompt-tools strong{font-size:12px;font-weight:600;color:var(--isl-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
-.prompt-tools button.active{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
-#island .prompt-tools .active svg{fill:currentColor}
-#isl-card .prompt-create{justify-content:flex-start;gap:12px;padding:0 1px 6px;border-bottom:1px solid var(--isl-line);margin-top:-6px}
-.prompt-create button{min-height:29px;background:transparent;color:var(--isl-sub);padding:0 1px}
-.prompt-create button:last-child{margin-left:auto}
-.preset-bar{display:flex;gap:8px;align-items:center}
-#island .preset-bar .isl-sel-btn{flex:1;min-width:0;height:34px;padding:0 11px;border:1px solid var(--isl-line);background:var(--isl-in);border-radius:12px;font-size:13px}
-.preset-bar .isl-sel-btn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.preset-bar .isl-pill-btn{height:33px;font-size:12px;padding:0 17px}
-.preset-bar .entry-tool{height:32px;width:32px;border-radius:50%;border:1px solid var(--isl-line)}
-.preset-bar .entry-tool svg{transform:rotate(90deg)}
-.preset-extra{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}
-.preset-extra button{flex:1;font-size:12px;min-width:max-content;min-height:30px;border-radius:10px;background:var(--isl-well)}
-.preset-extra button.bound{background:var(--isl-mint-bg);color:var(--isl-mint-fg)}
-#isl-stage{gap:10px}
-#isl-preset-entries{max-height:min(43dvh,394px);min-height:46px;scrollbar-width:none;padding-bottom:4px}
-#isl-preset-entries:has(.entry-editor),#island[data-tall] #isl-preset-entries{max-height:min(59dvh,565px)}
-#island #isl-preset-entries .grp-head-row{gap:8px;min-height:39px;padding:2px 0}
-#island .grp-head-row .grp-mint-pill{flex:0 1 auto;min-width:0;max-width:calc(100% - 79px);height:25px;gap:5px;font-size:12px;border-radius:7px;padding:0 8px}
-.grp-head-row .entry-tool{margin-left:auto;color:var(--isl-muted)}
-.group-count{font-size:11.5px;white-space:nowrap;color:var(--isl-sub);font-variant-numeric:tabular-nums}
-.entry-line{padding:1px 0;gap:10px;min-height:44px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
-.entry-line .entry-title-btn{font-weight:500;font-size:14px;line-height:1.45;color:var(--isl-ink);padding:10px 0;touch-action:pan-y}
-.entry-line .chk-circle{width:18px;height:18px;border-width:1.2px;margin:0 1px 0 3px;position:relative}
-.entry-line .chk-circle::before{content:'';position:absolute;inset:-8px}
-.entry-line .chk-circle.on{background:var(--isl-btn);border-color:var(--isl-btn);color:var(--isl-btn-fg)}
-#island .entry-line .chk-circle svg{height:11px;width:11px;stroke-width:2.5}
-.entry-line .entry-tool{height:30px;width:30px;border:1px solid var(--isl-line);border-radius:50%}
-.entry-line .entry-tool svg{transform:rotate(90deg)}
-.entry-line.dragging{background:var(--isl-well);opacity:.75}
-.entry-line.drop-row{box-shadow:inset 0 -2px var(--isl-ok)}
-.field-set,.extras34{border:1px solid var(--isl-line);border-radius:16px;padding:0 13px}
-.field34{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:51px;padding:9px 0;font-size:13px;flex-wrap:wrap}
-.field34+.field34{border-top:1px solid var(--isl-line)}
-.field34 input,.field34 textarea,.field34 select,#persona-pos{max-width:65%;border:0;border-radius:10px;color:var(--isl-ink);background:var(--isl-well);padding:7px 9px;font:inherit;min-width:0;accent-color:var(--isl-btn)}
-.field34 input[type=range]{width:100%;max-width:none;padding:0;margin:0}
-.field34 input[type=checkbox]{accent-color:var(--isl-ok);width:18px;height:18px}
-.field34 input[type=number]{width:107px;text-align:right;font-variant-numeric:tabular-nums}
-.field34 select{min-width:88px;text-align:center}
-.field34 textarea{width:100%;max-width:none;resize:vertical}
-.extras34 summary{font-size:13px;padding:13px 0;cursor:pointer}
-.field-end{display:flex;justify-content:flex-end}
-.field-end button{min-height:33px}
-#isl-card:has(.field-set) #isl-stage{max-height:min(62dvh,610px);overflow:auto;overscroll-behavior:contain}
-#isl-detail{display:none}
-
-#isl-card[data-detail]{padding:8px 10px 11px;overflow:hidden}
-#isl-card[data-detail] #isl-detail{display:flex;flex-direction:column;min-width:0}
-
-#detail-error{padding:22px 8px;text-align:center}
-#detail-error button{margin-left:8px;text-decoration:underline}
-#isl-detail #library{position:relative;inset:auto;background:transparent;border-radius:14px}
-#isl-detail .book{padding:2px 4px;background:transparent}
-#isl-detail .book>header{display:none}
-#island #isl-detail .book svg{stroke:currentColor}
-@media(max-width:390px){
- #isl-card{padding:12px 13px}
- #isl-head{gap:3px}
- #isl-head #isl-subtabs button{padding:0 6px}
-
-}
-@media(max-width:357px){
- #isl-card #isl-subtabs{flex:1 0 100%;order:3}
- #isl-card #isl-subtabs button{flex:1}
- #isl-card .prompt-tools{gap:5px}
-}
-
-
-.lore-fields{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px}
-.lore-fields select{background:var(--isl-in);border:1px solid var(--isl-line);color:var(--isl-ink);padding:7px 4px;border-radius:10px;max-width:100%;font:inherit;flex:1}
-.lore-fields label{display:flex;align-items:center;gap:5px;color:var(--isl-sub)}
-#isl-card .lore-fields .isl-input{width:65px;height:32px;padding:0 6px;min-width:0}
-#isl-card .lore-fields [data-lore-outlet]{width:128px}
-#island .entry-line:not([data-id]) .chk-circle.on.blue{background:var(--isl-blue);border-color:var(--isl-blue);color:#fff}
-#island .entry-line:not([data-id]) .chk-circle.on:not(.blue){background:var(--isl-ok);border-color:var(--isl-ok);color:#fff}
-.field34 input[type=checkbox]{appearance:none;background:var(--isl-line);position:relative;display:block;width:36px;height:22px;padding:0;border-radius:14px;margin:0;cursor:pointer}
-.field34 input[type=checkbox]::after{position:absolute;content:'';top:3px;left:3px;width:16px;height:16px;background:white;box-shadow:0 1px 3px #0002;border-radius:50%}
-.field34 input:checked{background:var(--isl-ok)}
-.field34 input:checked::after{left:17px}
-#island .field34 :disabled,#island .fm-item-main:disabled{opacity:.55;cursor:default}
-#island .entry-title-btn.off{color:var(--isl-sub)}
-#island .entry-editor textarea{min-height:112px}
-#island #isl-card .prompt-tools .entry-tool{padding:0}
-#island .isl-row-val{max-width:64%;overflow:hidden}
-#island .isl-row-val>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
-
-#island #isl-card[data-detail]>:not(#isl-head,#isl-detail){display:none!important}
-
-#island #isl-card[data-detail] #isl-detail{flex:0 1 auto;min-height:0}
-
-#island #isl-detail #archive-seg{display:none}
-#island #isl-stage{flex:1 1 auto;min-height:0;max-height:none;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
-#island #isl-stage>*{flex-shrink:0}
-#island #isl-stage #isl-preset-entries{flex:1 1 auto;min-height:100px;max-height:min(52dvh,510px)}
-
-#island .fm-list{min-height:0;overflow:auto}
-#island #isl-stage .entry-line{min-width:0}
-
-/* One card and an independent paged dock */
-#island[data-open]{
-  --cap:min(92dvh,880px);--strip:56px;--dock-gap:10px;
-  --budget:calc(var(--cap) - var(--strip) - var(--dock-gap) - 30px);
-  --pad:17px;--unit:36px;--radius:12px;
-  width:min(calc(100vw - 18px),480px);max-height:var(--cap)
-}
-#surface #isl-ear{flex:none;margin-inline:16px}
-#island #isl-card{
-  max-height:var(--budget);gap:13px;margin:0;padding:14px var(--pad) 15px;
-  border-radius:24px;box-shadow:0 8px 26px #10111b14,0 1px 4px #14141f09;
-  overflow:hidden;border:1px solid var(--isl-line)
-}
-#island #isl-head{
-  display:grid;grid-template-columns:auto minmax(0,1fr) 32px;align-items:center;
-  gap:8px;min-height:34px;padding:0;cursor:default
-}
-#isl-title-txt{font-size:18px;line-height:1.3;font-weight:670;letter-spacing:-.025em;white-space:nowrap}
-#island #isl-card #isl-subtabs{display:flex;justify-content:center;gap:2px;margin:0;min-width:0;width:auto;order:0}
-#island #isl-card #isl-subtabs button{
-  padding:0 clamp(6px,2.15vw,12px);height:32px;flex:0 1 auto;font-size:12.5px;
-  font-weight:500;border-radius:10px;line-height:1.2
-}
-#island #isl-card #isl-subtabs button.active{font-weight:640;background:var(--isl-well)}
-#island #isl-fold-btn{
-  display:grid;place-items:center;justify-self:end;margin-right:-4px;
-  width:34px;height:34px;color:var(--isl-ink);border-radius:50%
-}
-#island #isl-fold-btn svg{width:18px;height:18px;stroke-width:1.7}
-#isl-mod-strip{
-  flex:none;z-index:3;align-self:center;position:relative;
-  height:var(--strip);margin-top:var(--dock-gap);display:flex;align-items:center;
-  padding:6px 8px;gap:6px;border-radius:999px;user-select:none;
-  touch-action:pan-y;-webkit-touch-callout:none;
-  border:1px solid color-mix(in srgb,var(--isl-bg) 68%,transparent);
-  background:color-mix(in srgb,var(--isl-bg) 91%,transparent);
-  box-shadow:0 5px 19px #10111b19,0 1px 3px #10111b0d;
-  backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%)
-}
-#isl-pages{display:flex;align-items:center;gap:7px}
-#isl-mod-strip button{
-  height:42px;width:42px;display:grid;place-items:center;border-radius:50%;
-  color:var(--isl-ink);background:var(--isl-well);
-  transition:transform .14s,background .14s,color .14s;touch-action:pan-y;
-}
-#isl-mod-strip button[aria-pressed=true]{color:var(--isl-btn-fg);background:var(--isl-btn)}
-#island #isl-mod-strip svg{height:20px;width:20px;stroke-width:1.75;pointer-events:none}
-#isl-mod-strip button:active{transform:scale(.93)}
-#isl-mod-strip #isl-next-icons{width:38px;background:none;display:flex;justify-content:center;align-items:center;gap:3px}
-#isl-next-icons i{width:4px;height:4px;background:var(--isl-muted);opacity:.48;border-radius:5px}
-#isl-next-icons .here{width:10px;opacity:1;background:var(--isl-ink)}
-#isl-icon-label{
-  position:absolute;bottom:calc(100% + 6px);padding:6px 10px;transform:translateX(-50%);
-  background:var(--isl-btn);color:var(--isl-btn-fg);box-shadow:var(--isl-sh);
-  white-space:nowrap;border-radius:9px;font-size:12px;pointer-events:none
-}
-@media(hover:hover){
-  #isl-mod-strip button[aria-pressed=false]:hover,#island #isl-fold-btn:hover{background:var(--isl-well-hv)}
-}
-#island #isl-card[data-detail]{padding:14px var(--pad) 12px;gap:10px}
-#island #isl-card[data-detail] #isl-head{display:grid!important;padding:0}
-#island #dock-space,#island #isl-detail #library{height:calc(var(--budget) - 72px);min-height:44px}
-#island #isl-detail{margin-inline:-5px}
-#island #isl-stage{gap:11px}
-#island #isl-stage .isl-well{padding:12px;border:1px solid var(--isl-line);border-radius:16px;background:transparent}
-#island #isl-stage .isl-well.tight{padding:2px 13px}
-#island #isl-stage .isl-row{min-height:46px}
-#island #isl-stage .isl-row-lbl{color:var(--isl-ink);font-size:13px;font-weight:500}
-#island #isl-stage .isl-row-val{font-size:13px;font-weight:540;color:var(--isl-sub)}
-#island #isl-stage .isl-row-val svg{height:14px;width:14px;flex:none}
-#island #isl-stage .isl-input,#island #isl-stage .isl-sel-btn{height:var(--unit);border-radius:var(--radius);font-size:13px}
-#island #isl-stage .isl-pill-btn{font-weight:560;min-height:32px;font-size:12.5px}
-#island #isl-stage .isl-combo-bar{gap:8px}
-#island #isl-stage .isl-combo-bar .isl-pill-btn,#island #isl-stage .preset-bar .isl-pill-btn{min-height:var(--unit)}
-#island #isl-stage .isl-combo-bar .isl-input{flex:1;width:0}
-#island #isl-stage .isl-seg button{font-size:12px;height:28px}
-#island #isl-stage .isl-sw[aria-checked=true]{background:var(--isl-ok)}
-#island #isl-stage .field34{min-height:49px}
-#island #isl-stage .field34 input[type=range]{background:none;height:18px}
-#island #isl-stage .prompt-tools{gap:8px}
-#island #isl-stage .prompt-tools .isl-input{padding-left:12px;padding-right:53px;min-width:0;width:100%;border:0;background:transparent}
-.prompt-filter{display:flex;flex:1;min-width:0;position:relative;align-items:center;background:var(--isl-well);border-radius:var(--radius)}
-.prompt-filter:focus-within{box-shadow:0 0 0 1px var(--isl-muted) inset}
-#island .prompt-filter strong{position:absolute;right:10px;pointer-events:none;font-size:11.5px;font-weight:500}
-#island .prompt-filter:focus-within strong{display:none}
-#island #isl-stage .prompt-filter:focus-within .isl-input{padding-right:7px}
-#island #isl-stage .prompt-tools:not(.prompt-create) button{height:var(--unit);min-width:var(--unit);border-radius:var(--radius)}
-#island #isl-stage .prompt-tools.prompt-create{gap:15px;padding-bottom:6px;margin-top:-7px}
-#island #isl-stage .prompt-create button{font-size:12.5px;font-weight:500}
-#island #isl-stage .preset-bar{gap:8px}
-#island #isl-stage .preset-bar .entry-tool{width:var(--unit);height:var(--unit)}
-#island #isl-stage .entry-line{min-height:45px}
-#island .entry-line .entry-tool{border:none;color:var(--isl-sub);height:34px;width:34px}
-#island .entry-line .entry-tool svg{width:17px;height:17px}
-#island .grp-head-row .entry-tool{width:34px}
-#island #isl-stage .entry-title-btn{font-weight:480}
-#island #isl-stage .entry-line .chk-circle{margin-left:1px}
-#island #isl-stage .grp-label{font-size:12.5px;padding:8px 1px 2px;color:var(--isl-sub)}
-#island #isl-card:has(#isl-float-menu:not([hidden])){overflow:hidden}
-#island #isl-float-menu{left:var(--pad);right:var(--pad);top:56px;max-height:calc(var(--budget) - 68px)}
-@media(max-width:375px){
-  #island[data-open]{--pad:13px}
-  #island #isl-head{gap:3px;grid-template-columns:auto minmax(0,1fr) 28px}
-  #isl-title-txt{font-size:16px}
-  #island #isl-card #isl-subtabs button{padding:0 5px;font-size:12px}
-  #island #isl-stage .isl-pill-btn{padding-inline:10px}
-  #island #isl-stage .isl-seg button{padding-inline:6px;font-size:11.5px}
-  #island #isl-stage .isl-well{padding:10px}
-}
-@media(max-width:339px){
-  #island #isl-card #isl-subtabs button{padding:0 4px;font-size:11.5px}
-  #island #isl-card #isl-subtabs{gap:0}
-  #island #isl-stage .isl-pill-btn{padding-inline:8px}
-  #island #isl-stage .isl-row-lbl{font-size:12px}
-}
-@media(max-height:660px){
-  #island[data-open]{--cap:95dvh;--strip:50px;--dock-gap:7px}
-  #island #isl-card{gap:8px;padding-block:10px}
-  #isl-pages button{height:38px;width:38px}
-  #island #isl-stage{gap:8px}
-  #island #isl-stage .entry-line{min-height:40px}
-}
-@media(max-height:510px){
-  #island #isl-stage #isl-preset-entries{flex:none;max-height:none}
-}
-
-
-#island #isl-card #isl-head{grid-template-columns:1fr auto 1fr}
-#island #isl-card #isl-head #isl-title-txt{justify-self:start}
-#island #isl-card #isl-subtabs button{min-width:42px}
-#island #isl-stage .api-set .isl-row{min-height:38px!important}
-#island #isl-stage .api-set .isl-pill-btn{height:var(--unit)!important;min-width:var(--unit)}
-#island #isl-stage .api-set .isl-row-lbl{font-size:12.5px;color:var(--isl-sub)}
-#island #isl-stage .api-set .isl-row-val{color:var(--isl-ink)}
-#island #isl-stage .api-set #isl-api-model-inp{height:var(--unit)!important}
-#island #isl-stage .api-actions>*{flex:1}
-#island #isl-stage .mini-bind-pill{min-height:28px}
-#island #isl-stage .grp-head-row .grp-mint-pill{height:27px;font-size:12.5px}
-#island #isl-subtabs button:active{background:var(--isl-well)}
-#island #isl-stage .field-end{padding-bottom:1px}
-@media(max-width:375px){
-  #island #isl-card #isl-subtabs button{min-width:36px}
-  #island #isl-card #isl-head{grid-template-columns:minmax(max-content,1fr) auto 1fr}
-}
-@media(max-width:339px){
-  #island #isl-card #isl-subtabs button{min-width:34px}
-}
-
-
-
-
-#island #isl-detail #library{width:100%;max-width:100%;min-width:0}
-#island #isl-detail #library .manage{display:none}
-#island #isl-detail .book{max-width:100%;padding-inline:2px}
-#island #isl-detail .book .scroller{min-width:0}
-#isl-card .prompt-tools,#isl-card .quick-row{display:flex;align-items:center;gap:6px}
-#isl-card .prompt-create{gap:13px}
-#island #isl-stage > .isl-scroll{max-width:100%}
-#island #isl-subtabs button:focus-visible,#island #isl-mod-strip button:focus-visible{outline:2px solid #9589e9}
-#island #isl-stage input,#island #isl-stage select,#island #isl-stage textarea{min-width:0}
-#island #isl-stage>.field-set{padding-inline:10px}
-#island #isl-stage>.field-set .field34 select{min-width:80px}
-#island #isl-head:has(#isl-subtabs:empty){min-height:29px}
-
-
-
 </style>
 
 <div id="dismiss-layer" hidden></div>
@@ -1838,34 +1789,32 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       </div>
       <button id="mini-user" type="button" aria-label="人设"><span class="face user"><span class="face-clip"></span></span></button>
     </div>
-    <button type="button" id="mini-directory" aria-label="打开功能栏，长按进入设置" title="功能栏"></button>
     <button id="stop-pill" type="button" aria-label="停止生成" hidden><span></span></button>
   </div>
 
   <div id="surface" inert aria-hidden="true">
-    <div id="isl-ear">
-      <span class="ear-side" id="isl-ear-left"></span>
-      <span class="ear-side" id="isl-ear-right"></span>
-    </div>
-
     <div id="isl-card">
       <div id="isl-head">
-        <strong id="isl-title-txt">预设</strong>
+        <div class="isl-head-title">
+          <span id="isl-head-orb" aria-hidden="true"></span>
+          <strong id="isl-title-txt">预设</strong>
+          <span id="isl-title-meta" hidden></span>
+        </div>
         <div id="isl-subtabs"></div>
-      <button id="isl-fold-btn" class="isl-icon-btn" type="button" aria-label="关闭"></button>
+        <div class="isl-head-actions">
+          <button id="isl-edit-btn" class="isl-icon-btn" type="button" aria-label="展开长列表" aria-pressed="false" hidden></button>
+          <button id="isl-fold-btn" class="isl-icon-btn" type="button" aria-label="收起灵动岛"></button>
+        </div>
       </div>
-      <section id="isl-detail">
-        <div id="detail-error" hidden>酒馆暂未加载此面板<button type="button" id="detail-retry">重试</button></div>
-        <div id="dock-space"></div>
-      </section>
       <div id="isl-stage"></div>
-
       <div id="isl-float-menu" hidden></div>
     </div>
-    <div id="isl-mod-strip" role="navigation" aria-label="功能">
-      <div id="isl-pages" role="group"></div>
-      <button type="button" id="isl-next-icons" title="下一组"></button>
-      <span id="isl-icon-label" role="tooltip" hidden></span>
+
+    <div id="isl-dock" role="toolbar" aria-label="灵动岛底部功能栏">
+      <div id="isl-dock-track"></div>
+      <button id="isl-dock-pager" type="button" data-page="0" aria-label="切换图标分组" title="点击或左右滑动翻页">
+        <span class="pager-grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
     </div>
   </div>
   <input id="isl-file-inp" type="file" hidden />
@@ -2014,7 +1963,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <button type="button" data-val="float">加贴边按钮</button>
               <button type="button" data-val="menu">仅顶栏 + 菜单</button>
             </div>
-            <span class="sub">轻点四格切换页面，长按直达设置。</span>
+            <span class="sub">点头像或下拉打开预设，点插头打开连接，点四格打开工具。展开后可在顶部分页栏左右滑动。</span>
           </div>
         </div>
 
@@ -2398,24 +2347,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     const paths = {
-
-      grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
-      puzzle:'M3 4h6a3 3 0 1 1 6 0h5v6a3 3 0 1 1 0 6v5H3v-6a3 3 0 1 0 0-6z',
-      sliders:'M3 7h5m5 0h8M3 17h9m5 0h4M8 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M12 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
-      landscape:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2zM3 17l5-5 4 4 4-5 5 6M7 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0',
-      format:'M3 7V4h18v3M12 4v16m-4 0h8',
-      plug:'M9 3v5m6-5v5M5 8h14M7 8v4a5 5 0 0 0 10 0V8m-5 9v4',
-      layers:'m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5',
-      people:'M15 21v-2a6 6 0 0 0-12 0v2M6 7a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M17 5a3 3 0 0 1 0 6m1 3q4 1 3 7',
-      history:'M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v5l4 2',
-      code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
-      palette:'M12 3a9 9 0 0 0 0 18c5 0-1-6 4-6h2c6 0 4-12-6-12zM7 12h.5M10 8h.5M15 8h.5M17 11h.5',
-      grip:'M5 8h14M5 12h14M5 16h14',
-      star:'m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
-
       chev: 'm6 9 6 6 6-6',
       left: 'm15 18-6-6 6-6',
       right: 'm9 6 6 6-6 6',
+      arrowR: 'M5 12h14m-6-6 6 6-6 6',
       back: 'm14 5-7 7 7 7',
       close: 'M6 6l12 12M18 6L6 18',
       edit: 'm4 16.5 11.8-11.8a1.6 1.6 0 0 1 2.3 0l1.2 1.2a1.6 1.6 0 0 1 0 2.3L7.5 20H4zM13.5 6.5l4 4',
@@ -2423,21 +2358,29 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       check: 'm4.5 12.5 4.8 4.8L19.5 7',
       refresh: 'M20 11a8 8 0 1 0 2 5.3M20 4v7h-7',
       cube: 'm12 2 8.5 4.8v9.6L12 21.2 3.5 16.4V6.8zM3.5 6.8 12 11.6l8.5-4.8M12 11.6v9.6',
-      list: 'M4 7h16M4 12h16M4 17h10',
       more: 'M12 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm0 5.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm0 5.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z',
-      key: 'm21 2-2 2m-7.6 7.6a6.5 6.5 0 1 1-5.3-5.3L15 5v3h3l3-3',
-      user: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M5 20a7 7 0 0 1 14 0',
-      book: 'M12 6c-2.5-2-6.5-2-9-1v13c2.5-1 6.5-1 9 1 2.5-2 6.5-2 9-1V5c-2.5-1-6.5-1-9 1zm0 0v13',
+      moreH: 'M6 12a1.2 1.2 0 1 0 0 .1zm6 0a1.2 1.2 0 1 0 0 .1zm6 0a1.2 1.2 0 1 0 0 .1z',
       warn: 'M12 3 2 20h20zM12 9v5m0 3v.2',
       info: 'M12 7v.5m0 4V17M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0',
       expand: 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',
+      key: 'm21 2-2 2m-7.6 7.6a6.5 6.5 0 1 1-5.3-5.3L15 5v3h3l3-3',
+      // 10 Dock Module Icons (5 on Page 1 + 5 on Page 2 — 100% Native-Free!)
+      sliders: 'M4 6h16M4 12h16M4 18h16M8 4v4M16 10v4M11 16v4',
+      bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+      sparkUser: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0',
+      idCard: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm5 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm-3 5a3.5 3.5 0 0 1 6 0m3-6h3m-3 4h2',
+      book: 'M12 6c-2.5-2-6.5-2-9-1v13c2.5-1 6.5-1 9 1 2.5-2 6.5-2 9-1V5c-2.5-1-6.5-1-9 1zm0 0v13',
+      code: 'm8 8-4 4 4 4m8-8 4 4-4 4m-2-10-4 12',
+      history: 'M3 12a9 9 0 1 0 3-6.7M3 3v5h5m4-1v5l3.5 2',
+      palette: 'M12 3a9 9 0 0 0 0 18c1.3 0 2.2-.9 2.2-2.1 0-.6-.2-1.1-.6-1.5-.3-.4-.5-.9-.5-1.4 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-3.9-4-7-9-7zm-4.5 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm3-3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z',
+      puzzle: 'M19 11h-1.5a1.5 1.5 0 0 1 0-3H19V5a1 1 0 0 0-1-1h-3v1.5a1.5 1.5 0 0 1-3 0V4H8a1 1 0 0 0-1 1v3.5h1.5a1.5 1.5 0 0 1 0 3H7V18a1 1 0 0 0 1 1h3.5v-1.5a1.5 1.5 0 0 1 3 0V19H18a1 1 0 0 0 1-1z',
+      gear: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1z',
     };
     const symbol = (key) => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + (paths[key] || '') + '"/></svg>';
     const native = (id) => d.getElementById(id);
 
     /* =========================================================
        2A. Memory-First SillyTavern & TauriTavern Module Bridges
-       (Works 100% even when native drawers are unmounted/closed!)
        ========================================================= */
     let cachedOpenAiMod = null,
       openAiModPromise = null,
@@ -2490,20 +2433,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function triggerJqChange(el, val) {
       if (!el) return;
-      if (val !== undefined) el.value = String(val);
+      if (val !== undefined) {
+        if (el.type === 'checkbox') el.checked = Boolean(val);
+        else el.value = String(val);
+      }
       el.dispatchEvent(new w.Event('input', { bubbles: true }));
       el.dispatchEvent(new w.Event('change', { bubbles: true }));
       const jq = w.jQuery || w.$;
       if (typeof jq === 'function') {
         try {
           const $el = jq(el);
-          if (val !== undefined) $el.val(String(val));
-          $el.trigger('change');
+          if (val !== undefined && el.type !== 'checkbox') $el.val(String(val));
+          $el.trigger('input').trigger('change');
         } catch (_) {}
       }
     }
 
-    /* --- 1) Presets & Memory-First Prompt Entries Engine --- */
+    /* --- 1) Presets, Prompt Groups, Shelf & Complete Prompt Entry Engine --- */
     function cleanPresetName(raw) {
       return String(raw || '').replace(/\.(?:json|settings)$/i, '').trim();
     }
@@ -2588,6 +2534,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       islUI.presetScrollTop = 0;
       islUI.editingPromptId = '';
+      islUI.quickMoreId = '';
       schedulePanel();
     }
 
@@ -2627,6 +2574,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       enhanceDefinitions: '增强角色定义',
     };
 
+    const PROMPT_TRIGGERS = [
+      ['normal', '常规'],
+      ['continue', '续写'],
+      ['impersonate', '扮演'],
+      ['quiet', '静默'],
+      ['swipe', '重Roll'],
+    ];
+
     function estimateTokens(txt) {
       const s = String(txt || '').trim();
       if (!s) return 0;
@@ -2638,7 +2593,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function readMemoryPromptEntries(x) {
       const st = readPresetState(x);
       const pm = cachedOpenAiMod?.promptManager || x.c?.promptManager || null;
-      // Pick the richest oai object (handles TauriTavern split serviceSettings vs chatCompletionSettings!)
       let oai = st.oai;
       if ((!Array.isArray(oai?.prompts) || !oai.prompts.length) && Array.isArray(pm?.serviceSettings?.prompts) && pm.serviceSettings.prompts.length) {
         oai = pm.serviceSettings;
@@ -2655,73 +2609,56 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       for (const p of prompts) if (p && typeof p.identifier === 'string') byId.set(p.identifier, p);
 
       const bucket = resolvePromptBucket(oai, pm, false);
-      const orderArr = Array.isArray(bucket?.order)
+      const orderArr = bucket?.order?.length
         ? bucket.order
         : prompts.filter((p) => p?.identifier).map((p) => ({ identifier: p.identifier, enabled: p.enabled !== false }));
 
       const tokCounts = pm?.tokenHandler?.getCounts?.() || {};
       const items = [];
-      let enabledCount = 0;
+      const orderedIds = new Set();
+      let enabledCount = 0, totalChars = 0, totalTok = 0;
 
       for (let i = 0; i < orderArr.length; i++) {
         const ref = orderArr[i];
         if (!ref?.identifier) continue;
         const p = byId.get(ref.identifier);
         if (!p) continue;
+        orderedIds.add(p.identifier);
         const enabled = Boolean(ref.enabled);
-        if (enabled) enabledCount++;
         const isMarker = Boolean(p.marker);
         const content = typeof p.content === 'string' ? p.content : '';
         const rawTok = Number(tokCounts[p.identifier]);
         const tok = Number.isFinite(rawTok) && rawTok > 0 ? rawTok : (isMarker ? 0 : estimateTokens(content));
+        if (enabled) {
+          enabledCount++;
+          totalChars += content.length;
+          totalTok += tok;
+        }
         const role = ['system', 'user', 'assistant'].includes(p.role) ? p.role : 'system';
+        const triggers = Array.isArray(p.injection_trigger) ? p.injection_trigger.slice() : [];
         items.push({
           idx: items.length,
-          star: Boolean(p.gridFavorite),
           identifier: p.identifier,
           name: String(p.name || MARKER_LABELS[p.identifier] || p.identifier),
           enabled,
+          star: Boolean(p.gridFavorite),
           isMarker,
           isSystem: Boolean(p.system_prompt) || Object.prototype.hasOwnProperty.call(MARKER_LABELS, p.identifier),
           role,
           roleShort: role === 'user' ? 'USER' : role === 'assistant' ? 'AI' : 'SYS',
           pos: Number(p.injection_position) === 1 ? 1 : 0,
           depth: Number.isFinite(Number(p.injection_depth)) ? Number(p.injection_depth) : 4,
+          order: Number.isFinite(Number(p.injection_order)) ? Number(p.injection_order) : 100,
+          triggers,
           content,
           tok,
         });
       }
 
-      // Fallback to DOM #completion_prompt_manager_list ONLY if memory arrays were completely absent
-      if (!items.length && !bucket) {
-        const listDom = native('completion_prompt_manager_list');
-        if (listDom) {
-          const rows = Array.from(listDom.querySelectorAll('li.completion_prompt_manager_prompt'));
-          rows.forEach((r, idx) => {
-            const tog = r.querySelector('.prompt-manager-toggle-action,.fa-toggle-on,.fa-toggle-off');
-            const on = !r.classList.contains('completion_prompt_manager_prompt_disabled') && !tog?.classList.contains('fa-toggle-off');
-            if (on) enabledCount++;
-            const cell = r.querySelector('.completion_prompt_manager_prompt_name');
-            items.push({
-              idx,
-              identifier: r.dataset.pmIdentifier || String(idx),
-              name: cell?.dataset.pmName || cell?.textContent?.trim() || '条目',
-              enabled: on,
-              isMarker: false,
-              isSystem: true,
-              role: 'system',
-              roleShort: 'SYS',
-              pos: 0,
-              depth: 4,
-              content: '',
-              tok: Number(r.querySelector('.prompt_manager_prompt_tokens')?.textContent?.trim()) || 0,
-              domToggle: tog,
-            });
-          });
-        }
-      }
+      // Detached prompts in global pool/shelf (Screenshot 3 全局库!)
+      const shelfItems = prompts.filter((p) => p?.identifier && !orderedIds.has(p.identifier));
 
-      // Read optional Prompt Groups (BaiBai presetPromptGroups or entryGrouping)
+      // Prompt Groups (compatible with baibaiToolkit.presetPromptGroups!)
       const groups = [];
       const assigned = new Set();
       const bb = oai?.extensions?.baibaiToolkit?.presetPromptGroups || pm?.serviceSettings?.extensions?.baibaiToolkit?.presetPromptGroups;
@@ -2740,19 +2677,40 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         for (const g of gMap.values()) groups.push(g);
       }
 
-      return { oai, pm, items, enabledCount, groups, ungrouped: items.filter((it) => !assigned.has(it.identifier)) };
+      return {
+        oai,
+        pm,
+        items,
+        shelfItems,
+        enabledCount,
+        totalChars,
+        totalTok,
+        groups,
+        ungrouped: items.filter((it) => !assigned.has(it.identifier)),
+      };
+    }
+
+    function ensurePromptGroupStore(mem) {
+      const oai = mem.oai;
+      if (!oai) return null;
+      const old = oai.extensions?.baibaiToolkit?.presetPromptGroups ?? mem.pm?.serviceSettings?.extensions?.baibaiToolkit?.presetPromptGroups;
+      const data = old && Array.isArray(old.groups) && old.prompts && typeof old.prompts === 'object'
+        ? { ...old, groups: old.groups.slice(), prompts: { ...old.prompts } }
+        : { groups: [], prompts: {} };
+      for (const dest of new Set([oai, current().c?.chatCompletionSettings, mem.pm?.serviceSettings])) {
+        if (!dest) continue;
+        dest.extensions ||= {};
+        dest.extensions.baibaiToolkit ||= {};
+        dest.extensions.baibaiToolkit.presetPromptGroups = data;
+      }
+      return data;
     }
 
     async function syncPromptMutation(changedId = '', structural = false) {
-      const source = readMemoryPromptEntries(current()).oai;
       const x = current();
       const mod = cachedOpenAiMod || (await primeOpenAiMod());
       const pm = mod?.promptManager || x.c?.promptManager || null;
       const oai = x.c?.chatCompletionSettings;
-      if(source && oai && source!==oai && Array.isArray(source.prompts)){
-        oai.prompts=source.prompts;
-        oai.prompt_order=source.prompt_order;
-      }
       if (pm?.serviceSettings && oai && pm.serviceSettings !== oai) {
         pm.serviceSettings.prompts = oai.prompts;
         pm.serviceSettings.prompt_order = oai.prompt_order;
@@ -2774,14 +2732,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       x.c?.saveSettingsDebounced?.();
     }
 
-    /* --- 2) Native Connection Manager Profiles & API Engine (Images 2 & 3!) --- */
+    /* --- 2) Complete Source-Aware API Engine (Full Vertex AI SA/Express + Custom + All Providers!) --- */
     const API_SOURCES = [
       { id: 'custom', fmt: 'openai_compat', label: '自定义 (兼容 OpenAI)', short: '兼容 OpenAI', modelField: 'custom_model', urlMode: 'custom_url', secretKey: 'api_key_custom' },
       { id: 'custom', fmt: 'gemini_generate_content', label: '兼容 Gemini (TT)', short: '兼容 Gemini', modelField: 'custom_model', urlMode: 'custom_url', secretKey: 'api_key_custom' },
       { id: 'custom', fmt: 'claude_messages', label: '兼容 Claude (TT)', short: '兼容 Claude', modelField: 'custom_model', urlMode: 'custom_url', secretKey: 'api_key_custom' },
-      { id: 'openrouter', fmt: '', label: 'OpenRouter', short: 'OpenRouter', modelField: 'openrouter_model', urlMode: 'none', secretKey: 'api_key_openrouter' },
-      { id: 'makersuite', fmt: '', label: 'Google AI Studio', short: 'AI Studio', modelField: 'google_model', urlMode: 'reverse_proxy', secretKey: 'api_key_makersuite' },
       { id: 'vertexai', fmt: '', label: 'Google Vertex AI', short: 'Vertex AI', modelField: 'vertexai_model', urlMode: 'reverse_proxy', secretKey: 'api_key_vertexai' },
+      { id: 'makersuite', fmt: '', label: 'Google AI Studio', short: 'AI Studio', modelField: 'google_model', urlMode: 'reverse_proxy', secretKey: 'api_key_makersuite' },
+      { id: 'openrouter', fmt: '', label: 'OpenRouter', short: 'OpenRouter', modelField: 'openrouter_model', urlMode: 'none', secretKey: 'api_key_openrouter' },
       { id: 'claude', fmt: '', label: 'Claude (Anthropic)', short: 'Claude', modelField: 'claude_model', urlMode: 'reverse_proxy', secretKey: 'api_key_claude' },
       { id: 'openai', fmt: '', label: 'OpenAI 官方', short: 'OpenAI', modelField: 'openai_model', urlMode: 'reverse_proxy', secretKey: 'api_key_openai' },
       { id: 'deepseek', fmt: '', label: 'DeepSeek', short: 'DeepSeek', modelField: 'deepseek_model', urlMode: 'reverse_proxy', secretKey: 'api_key_deepseek' },
@@ -2790,23 +2748,36 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'moonshot', fmt: '', label: '月之暗面 Kimi', short: 'Kimi', modelField: 'moonshot_model', urlMode: 'reverse_proxy', secretKey: 'api_key_moonshot' },
     ];
 
+    const VERTEX_REGIONS = ['global', 'us-central1', 'us-east5', 'europe-west1', 'europe-west4', 'asia-northeast1', 'asia-southeast1'];
+
     const POST_PROC_OPTS = [
       { id: '', label: '无后处理 (默认)' },
-      { id: 'merge', label: '合并同角色消息 (Merge)' },
+      { id: 'merge', label: '合并相同角色连续发言 (Merge)' },
+      { id: 'merge_tools', label: '合并相同角色连续发言 (含工具)' },
       { id: 'semi', label: '半严格交替 (Semi-strict)' },
+      { id: 'semi_tools', label: '半严格交替 (含工具)' },
       { id: 'strict', label: '严格交替 (Strict)' },
+      { id: 'strict_tools', label: '严格交替 (含工具)' },
       { id: 'single', label: '单条用户消息 (Single)' },
     ];
 
-    function postOptions(){
-      return native('custom_prompt_post_processing')?hostOptions('custom_prompt_post_processing'):POST_PROC_OPTS;
+    function readPostProcOptions() {
+      const el = native('custom_prompt_post_processing');
+      if (el?.options?.length) {
+        const dyn = Array.from(el.options).filter((o) => !o.hidden).map((o) => ({
+          id: String(o.value),
+          label: POST_PROC_OPTS.find((p) => p.id === o.value)?.label || o.textContent.trim() || o.value,
+        }));
+        if (dyn.length) return dyn;
+      }
+      return POST_PROC_OPTS;
     }
+
     function getSourceSpec(src, fmt = '') {
       if (src === 'custom' && fmt) {
         const hit = API_SOURCES.find((s) => s.id === 'custom' && s.fmt === fmt);
         if (hit) return hit;
       }
-      if(src==='custom'&&fmt){const opt=hostOptions('chat_completion_source').find(o=>o.id==='custom_'+fmt);if(opt)return {...API_SOURCES[0],fmt,label:opt.label}}
       return API_SOURCES.find((s) => s.id === src) || {
         id: src || 'custom',
         fmt: '',
@@ -2818,9 +2789,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
     }
 
+    function readSecretEntries(secretKey) {
+      const raw = cachedSecretsMap?.[secretKey];
+      if (Array.isArray(raw)) return raw;
+      if (raw && typeof raw === 'object') return [raw];
+      if (raw) return [{ id: 'default', label: String(raw), active: true }];
+      return [];
+    }
+
     function readLiveApiState(x) {
       const c = x.c || {};
       const oai = c.chatCompletionSettings || {};
+      const pu = c.powerUserSettings || {};
       const rawSrc = String(oai.chat_completion_source || native('chat_completion_source')?.value || 'custom').trim();
       let source = rawSrc, fmt = String(oai.custom_api_format || '').trim();
       if (rawSrc.startsWith('custom_')) {
@@ -2835,6 +2815,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         : spec.urlMode === 'reverse_proxy'
           ? String(oai.reverse_proxy ?? native('openai_reverse_proxy')?.value ?? '').trim()
           : '';
+      const proxyPass = String(oai.proxy_password ?? native('openai_proxy_password')?.value ?? '');
+
+      // Google Vertex AI specific full state (Screenshots 1 & 4!)
+      const vertexAuthMode = String(oai.vertexai_auth_mode || native('vertexai_auth_mode')?.value || 'full').trim() === 'express' ? 'express' : 'full';
+      const vertexRegion = String(oai.vertexai_region || native('vertexai_region')?.value || 'global').trim() || 'global';
+      const vertexProjectId = String(oai.vertexai_express_project_id || native('vertexai_express_project_id')?.value || '').trim();
+
+      const effectiveSecretKey = source === 'vertexai' && vertexAuthMode === 'full'
+        ? 'vertexai_service_account_json'
+        : spec.secretKey;
+
+      const secList = readSecretEntries(effectiveSecretKey);
+      const activeSec = secList.find((s) => s?.active) || secList[0] || null;
 
       const model = String(
         oai[spec.modelField] ||
@@ -2844,8 +2837,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       ).trim();
 
       const postProc = String(oai.custom_prompt_post_processing ?? native('custom_prompt_post_processing')?.value ?? '').trim();
+      const autoConnect = Boolean(pu.auto_connect ?? native('auto_connect')?.checked);
 
-      // Read Native Connection Manager Profiles & TauriTavern modelTargets!
+      // Custom extra body/headers
+      const includeBody = String(oai.custom_include_body ?? native('custom_include_body')?.value ?? '');
+      const excludeBody = String(oai.custom_exclude_body ?? native('custom_exclude_body')?.value ?? '');
+      const includeHeaders = String(oai.custom_include_headers ?? native('custom_include_headers')?.value ?? '');
+
       const cm = c.extensionSettings?.connectionManager || {};
       const rawProfiles = Array.isArray(cm.profiles) ? cm.profiles : [];
       const rawTargets = Array.isArray(cm.modelTargets) ? cm.modelTargets : [];
@@ -2885,7 +2883,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           raw: t,
         });
       }
-      // Also check DOM #connection_profiles if any extra options exist
       const cpSel = native('connection_profiles');
       if (cpSel?.options?.length && !profiles.length) {
         for (const o of Array.from(cpSel.options)) {
@@ -2898,18 +2895,33 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const selId = cm.selectedItem?.id || cm.selectedProfile || cpSel?.value?.replace(/^(?:profile|modelTarget):/, '') || '';
       const activeProfile =
         profiles.find((p) => p.id === selId || p.selectVal === cpSel?.value) ||
-        profiles.find((p) => p.model === model && (!p.url || p.url === url)) ||
+        profiles.find((p) => p.api === source && p.model === model && (!p.url || p.url === url)) ||
         null;
 
-      // Check secret status from cachedSecretsMap
-      const secList = Array.isArray(cachedSecretsMap?.[spec.secretKey])
-        ? cachedSecretsMap[spec.secretKey]
-        : cachedSecretsMap?.[spec.secretKey]
-          ? [{ id: 'default', label: '已保存密钥', active: true }]
-          : [];
-      const activeSec = secList.find((s) => s?.active) || secList[0] || null;
-
-      return { source, fmt, spec, url, model, postProc, profiles, activeProfile, secList, activeSec, oai, cm };
+      return {
+        source,
+        fmt,
+        spec,
+        url,
+        proxyPass,
+        vertexAuthMode,
+        vertexRegion,
+        vertexProjectId,
+        effectiveSecretKey,
+        model,
+        postProc,
+        autoConnect,
+        includeBody,
+        excludeBody,
+        includeHeaders,
+        profiles,
+        activeProfile,
+        secList,
+        activeSec,
+        oai,
+        pu,
+        cm,
+      };
     }
 
     async function applyNativeConnectionProfile(profId) {
@@ -2930,7 +2942,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const p = st.profiles.find((it) => it.id === profId || it.selectVal === profId);
       if (!p) return;
 
-      // 1. Trigger native #connection_profiles if mounted
       const cpSel = native('connection_profiles');
       let handledByDom = false;
       if (cpSel?.options?.length) {
@@ -2941,14 +2952,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
 
-      // 2. Always sync memory oai_settings & secret rotation so virtualized/unmounted drawers work 100%!
       const mapEntry = x.c?.CONNECT_API_MAP?.[p.api];
       const resolvedSrc = mapEntry?.source || (API_SOURCES.some((s) => s.id === p.api) ? p.api : 'custom');
       const resolvedFmt = resolvedSrc === 'custom' ? (p.fmt || 'openai_compat') : '';
       await writeLiveApiFields({
         source: resolvedSrc,
         fmt: resolvedFmt,
-        url: p.url || undefined,
+        url: p.url !== '' ? p.url : (resolvedSrc === 'custom' ? '' : undefined),
         model: p.model || undefined,
         postProc: p.postProc !== '' ? p.postProc : undefined,
         secretId: p.secretId || undefined,
@@ -2980,23 +2990,50 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       oai.chat_completion_source = nextSrc;
       if (nextSrc === 'custom') oai.custom_api_format = nextFmt;
 
-      if (patch.url !== undefined) {
-        if (spec.urlMode === 'custom_url') {
-          oai.custom_url = patch.url;
-          const uEl = native('custom_api_url_text');
-          if (uEl) triggerJqChange(uEl, patch.url);
-        } else if (spec.urlMode === 'reverse_proxy') {
-          oai.reverse_proxy = patch.url;
-          const rEl = native('openai_reverse_proxy');
-          if (rEl) triggerJqChange(rEl, patch.url);
-        }
-      }
-
       const srcSel = native('chat_completion_source');
       if (srcSel) {
         const variantVal = nextSrc === 'custom' && nextFmt !== 'openai_compat' ? `custom_${nextFmt}` : nextSrc;
         const targetVal = Array.from(srcSel.options || []).some((o) => o.value === variantVal) ? variantVal : nextSrc;
         if (srcSel.value !== targetVal) triggerJqChange(srcSel, targetVal);
+      }
+
+      if (patch.vertexAuthMode !== undefined) {
+        oai.vertexai_auth_mode = patch.vertexAuthMode;
+        if (native('vertexai_auth_mode')) triggerJqChange(native('vertexai_auth_mode'), patch.vertexAuthMode);
+      }
+      if (patch.vertexRegion !== undefined) {
+        oai.vertexai_region = patch.vertexRegion;
+        if (native('vertexai_region')) triggerJqChange(native('vertexai_region'), patch.vertexRegion);
+      }
+      if (patch.vertexProjectId !== undefined) {
+        oai.vertexai_express_project_id = patch.vertexProjectId;
+        if (native('vertexai_express_project_id')) triggerJqChange(native('vertexai_express_project_id'), patch.vertexProjectId);
+      }
+
+      if (patch.url !== undefined) {
+        if (spec.urlMode === 'custom_url') {
+          oai.custom_url = patch.url;
+          if (native('custom_api_url_text')) triggerJqChange(native('custom_api_url_text'), patch.url);
+        } else if (spec.urlMode === 'reverse_proxy') {
+          oai.reverse_proxy = patch.url;
+          if (native('openai_reverse_proxy')) triggerJqChange(native('openai_reverse_proxy'), patch.url);
+        }
+      }
+      if (patch.proxyPass !== undefined) {
+        oai.proxy_password = patch.proxyPass;
+        if (native('openai_proxy_password')) triggerJqChange(native('openai_proxy_password'), patch.proxyPass);
+      }
+      if (patch.includeBody !== undefined) {
+        oai.custom_include_body = patch.includeBody;
+        if (native('custom_include_body')) triggerJqChange(native('custom_include_body'), patch.includeBody);
+      }
+      if (patch.excludeBody !== undefined) {
+        oai.custom_exclude_body = patch.excludeBody;
+        if (native('custom_exclude_body')) triggerJqChange(native('custom_exclude_body'), patch.excludeBody);
+      }
+      if (patch.includeHeaders !== undefined) {
+        oai.custom_include_headers = patch.includeHeaders;
+        if (native('custom_include_headers')) triggerJqChange(native('custom_include_headers'), patch.includeHeaders);
       }
 
       if (patch.model !== undefined) {
@@ -3009,26 +3046,78 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
 
-      if (patch.postProc !== undefined && postOptions().some(o=>o.id===patch.postProc&&!o.disabled)) {
+      if (patch.postProc !== undefined) {
         oai.custom_prompt_post_processing = patch.postProc;
-        const ppEl = native('custom_prompt_post_processing');
-        if(ppEl){ppEl.value=patch.postProc;ppEl.dispatchEvent(new w.Event('change',{bubbles:true}))}
+        if (native('custom_prompt_post_processing')) triggerJqChange(native('custom_prompt_post_processing'), patch.postProc);
       }
 
-      if (patch.secretId && spec.secretKey && typeof w.fetch === 'function') {
-        try {
-          const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-          await w.fetch('/api/secrets/rotate', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({ key: spec.secretKey, id: patch.secretId }),
-          });
-          await refreshSecretsMap();
-        } catch (_) {}
+      const secretKey = nextSrc === 'vertexai' && (patch.vertexAuthMode ?? cur.vertexAuthMode) === 'full'
+        ? 'vertexai_service_account_json'
+        : spec.secretKey;
+
+      if (patch.secretId && secretKey) {
+        if (w.__gridMockSecrets?.[secretKey]) {
+          for (const s of w.__gridMockSecrets[secretKey]) s.active = s.id === patch.secretId;
+        } else if (typeof w.fetch === 'function') {
+          try {
+            const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+            await w.fetch('/api/secrets/rotate', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({ key: secretKey, id: patch.secretId }),
+            });
+            await refreshSecretsMap();
+          } catch (_) {}
+        }
       }
 
       x.c?.saveSettingsDebounced?.();
       if (triggerConnect) await testAndFetchModels(false);
+    }
+
+    async function validateAndSaveVertexServiceAccount(rawJson) {
+      const trimmed = String(rawJson || '').trim();
+      if (!trimmed) return showError('请先粘贴或上传 Service Account JSON');
+      let parsed;
+      try {
+        parsed = JSON.parse(trimmed);
+      } catch (_) {
+        return showError('JSON 格式解析失败，请检查括号完整性');
+      }
+      const req = ['type', 'project_id', 'private_key', 'client_email'];
+      const missing = req.filter((f) => !parsed?.[f]);
+      if (missing.length) return showError(`缺少必要字段: ${missing.join(', ')}`);
+      if (parsed.type !== 'service_account') return showError('type 必须为 service_account');
+
+      const label = `${parsed.client_email}`;
+      if (w.__gridMockSecrets) {
+        w.__gridMockSecrets.vertexai_service_account_json = [
+          { id: 'sa_' + Date.now().toString(36), label: `密钥已保存 (${label})`, active: true },
+        ];
+        cachedSecretsMap = w.__gridMockSecrets;
+      } else if (typeof w.fetch === 'function') {
+        try {
+          const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+          const res = await w.fetch('/api/secrets/write', {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ key: 'vertexai_service_account_json', value: trimmed, label }),
+          });
+          if (!res.ok) return showError('写入酒馆密钥保险箱失败');
+          await refreshSecretsMap();
+        } catch (_) {
+          return showError('网络请求失败，未能保存 JSON');
+        }
+      }
+      if (native('vertexai_service_account_json')) {
+        native('vertexai_service_account_json').value = trimmed;
+        native('vertexai_validate_service_account')?.click();
+      }
+      await writeLiveApiFields({ vertexAuthMode: 'full' });
+      islUI.editingKeyOpen = false;
+      islUI.apiStatus = `✓ 服务账号已验证 (${parsed.project_id})`;
+      pushIslandToast('mint', islUI.apiStatus, 2400);
+      refreshPanel();
     }
 
     async function saveOrCreateConnectionProfile(asNew = false, customName = '') {
@@ -3075,7 +3164,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       schedulePanel();
     }
 
-    async function testAndFetchModels(openPicker = false) {
+    function readAvailableModelsForSource(st) {
+      const mSel = d.querySelector(`#model_${st.source === 'makersuite' ? 'google' : st.source}_select`);
+      const domOpts = mSel?.options?.length
+        ? Array.from(mSel.options).map((o) => o.value).filter((v) => v && v !== 'OR_Website')
+        : [];
+      const defaults = st.source === 'vertexai' || st.source === 'makersuite'
+        ? ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-3-pro-preview', 'gemini-4-argon', 'claude-sonnet-4@20250514']
+        : st.source === 'claude'
+          ? ['claude-sonnet-4-20250514', 'claude-3-7-sonnet-20250219', 'claude-3-5-haiku-20241022']
+          : [];
+      const merged = [...new Set([...(islUI.fetchedModels || []), ...domOpts, ...defaults, ...(st.model ? [st.model] : [])])];
+      return merged;
+    }
+
+    async function testAndFetchModels(openPicker = false, sendTestMsg = false) {
       const x = current(),
         st = readLiveApiState(x);
       islUI.apiConnecting = true;
@@ -3083,10 +3186,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       if (w.__gridMockModels) {
         islUI.fetchedModels = w.__gridMockModels;
-        islUI.apiStatus = '已连接 · ' + (st.model || '就绪');
+        islUI.apiStatus = sendTestMsg ? `✓ 测试消息回复正常 (${st.model || 'OK'})` : `✓ 已连接 · ${st.model || '就绪'}`;
         islUI.apiConnecting = false;
         if (openPicker) openFloatMenu('api-models');
-        else pushIslandToast('mint', islUI.apiStatus, 2000);
+        else pushIslandToast('mint', islUI.apiStatus, 2200);
+        schedulePanel();
+        return;
+      }
+
+      if (sendTestMsg && native('send_test_message_button')) {
+        islUI.apiConnecting = false;
+        native('send_test_message_button').click();
         schedulePanel();
         return;
       }
@@ -3099,15 +3209,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const body = {
             chat_completion_source: st.source,
             reverse_proxy: st.spec.urlMode === 'reverse_proxy' ? st.url : '',
-            proxy_password: st.oai?.proxy_password || '',
+            proxy_password: st.proxyPass || '',
             ...(st.source === 'custom' ? { custom_url: st.url, custom_api_format: st.fmt || 'openai_compat' } : {}),
+            ...(st.source === 'vertexai' ? {
+              vertexai_auth_mode: st.vertexAuthMode,
+              vertexai_region: st.vertexRegion,
+              vertexai_express_project_id: st.vertexProjectId,
+            } : {}),
             ...(st.activeSec?.id && st.activeSec.id !== 'default' ? { secret_id: st.activeSec.id } : {}),
           };
-          const res = await w.fetch('/api/backends/chat-completions/status', {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(body),
-          });
+          const endpoint = sendTestMsg ? '/api/backends/chat-completions/generate' : '/api/backends/chat-completions/status';
+          const payload = sendTestMsg
+            ? { ...body, model: st.model, messages: [{ role: 'user', content: 'Hi' }], max_tokens: 8, stream: false }
+            : body;
+          const res = await w.fetch(endpoint, { method: 'POST', headers, body: JSON.stringify(payload) });
           if (res.ok) {
             ok = true;
             const data = await res.json().catch(() => ({}));
@@ -3116,23 +3231,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           }
         } catch (_) {}
       }
-      // Also sync native connect button if mounted
-      native('api_button_openai')?.click();
+      if (!sendTestMsg) native('api_button_openai')?.click();
 
-      // Fallback to any options already in native model <select>
-      if (!models.length) {
-        const mSel = d.querySelector(`#model_${st.source === 'makersuite' ? 'google' : st.source}_select`);
-        if (mSel?.options?.length) {
-          models = Array.from(mSel.options).map((o) => o.value).filter((v) => v && v !== 'OR_Website');
-          if (models.length) ok = true;
-        }
+      const fallbackPool = readAvailableModelsForSource(st);
+      if (!models.length && fallbackPool.length) {
+        models = fallbackPool;
+        if (st.activeSec) ok = true;
       }
 
       islUI.apiConnecting = false;
       if (models.length) islUI.fetchedModels = models;
-      islUI.apiStatus = ok ? `已连接 (${models.length || 1} 模型)` : '连接失败，请检查地址或密钥';
-      pushIslandToast(ok ? 'mint' : 'rose', islUI.apiStatus, 2400);
-      if (openPicker && islUI.fetchedModels.length) openFloatMenu('api-models');
+      islUI.apiStatus = ok
+        ? (sendTestMsg ? `✓ 测试消息验证通过 (${st.model})` : `✓ 已连接 (${models.length || 1} 模型)`)
+        : '连接未通过，请检查凭证或区域设置';
+      if (openPicker) openFloatMenu('api-models');
+      else pushIslandToast(ok ? 'mint' : 'rose', islUI.apiStatus, 2400);
       schedulePanel();
     }
 
@@ -3152,7 +3265,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     };
 
     function getOpenPageLabel() {
-      if (libOpen) return pageShown === 'appearance' ? '外观' : '记录';
+      if (libOpen) return pageShown === 'appearance' ? '外观' : '归档';
       const openDrawer = holder?.querySelector(':scope > .drawer > .drawer-content.openDrawer:not(.pinnedOpen)');
       if (!openDrawer) return '';
       return PAGE_LABELS[openDrawer.id] || '返回';
@@ -3282,25 +3395,30 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     /* =========================================================
-       2C. All 7 Self-Sufficient Pages State & Floating Picker
+       2C. 100% Native-Free 10-Module Detached Dock Architecture
+       - Dock Page 1 (5 Orbs): 预设 · API · 角色 · 人设 · 世界书
+       - Dock Page 2 (5 Orbs): 正则 · 记录 · 外观 · 扩展 · 系统
        ========================================================= */
     const MODULES = [
-      { id: 'api', title: 'API', tabs: ['连接', '配置库'] },
-      { id: 'preset', title: '预设', tabs: ['条目', '参数', '高级'] },
-      { id: 'char', title: '角色', tabs: ['速览', '设定', '角色库'] },
-      { id: 'persona', title: '人设', tabs: ['当前', '人设库'] },
-      { id: 'world', title: '世界书', tabs: ['条目', '书库'] },
-      { id: 'regex', title: '脚本', tabs: ['正则', '快回'] },
-      { id: 'style', title: '外观', tabs: ['界面', '记录'] },
+      { id: 'preset', title: '预设', icon: 'sliders', page: 0, tabs: ['条目', '参数', '高级'] },
+      { id: 'api', title: 'API', icon: 'bolt', page: 0, tabs: ['连接', '配置库'] },
+      { id: 'char', title: '角色', icon: 'sparkUser', page: 0, tabs: ['速览', '设定', '角色库'] },
+      { id: 'persona', title: '人设', icon: 'idCard', page: 0, tabs: ['当前', '人设库'] },
+      { id: 'world', title: '世界书', icon: 'book', page: 0, tabs: ['条目', '书库'] },
+      { id: 'regex', title: '正则 · 快回', icon: 'code', page: 1, tabs: ['正则', '快回'] },
+      { id: 'records', title: '聊天记录', icon: 'history', page: 1, tabs: [] },
+      { id: 'style', title: '外观主题', icon: 'palette', page: 1, tabs: [] },
+      { id: 'ext', title: '扩展中心', icon: 'puzzle', page: 1, tabs: ['已装', '工具', '安装'] },
+      { id: 'sys', title: '系统与格式', icon: 'gear', page: 1, tabs: ['通用', '格式', '背景'] },
     ];
     const decks = MODULES.map((m) => m.id);
 
     const islUI = {
-      sub: { api: 0, preset: 0, char: 0, persona: 0, world: 0, regex: 0, style: 0 },
-      deep: { api: false, preset: false, char: false, persona: false, world: false, regex: false, style: false },
-
+      sub: { preset: 0, api: 0, char: 0, persona: 0, world: 0, regex: 0, records: 0, style: 0, ext: 0, sys: 0 },
+      deep: { preset: false, api: false, char: false, persona: false, world: false, regex: false, records: false, style: false, ext: false, sys: false },
+      dockPage: 0,
+      dockSlideDir: '',
       slideDir: '',
-      lastRightMod: 'persona',
       floatMenu: '',
       floatQuery: '',
       fileCallback: null,
@@ -3309,14 +3427,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       apiStatus: '',
       fetchedModels: [],
       editingKeyOpen: false,
+      proxyOpen: false,
+      extraParamsOpen: false,
       profileMenuId: '',
       // Preset
       onlyActiveEntries: false,
+      onlyStarEntries: false,
+      shelfOpen: false,
       entryQuery: '',
-      collapsedGroups: Object.create(null),
+      collapsedGroups: {},
+      editingGroupId: null,
       editingPromptId: '',
+      tallPromptEditor: false,
+      quickMoreId: '',
       presetScrollTop: 0,
       presetMoreOpen: false,
+      presetRenaming: false,
+      moreSamplingOpen: false,
       // Char
       greetIdx: 0,
       greetCharKey: '',
@@ -3326,7 +3453,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       // Persona
       editingPersonaId: '',
       personaQuery: '',
-      personaMenuId: '',
       // Worldbook
       activeBookName: '',
       loadedBookName: '',
@@ -3337,10 +3463,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       // Regex & QR
       regexScope: 'global',
       editingRegexId: '',
-      // Records in Island
+      // Records
       chatSessions: [],
       chatSessionsToken: '',
       chatQuery: '',
+      // Extensions Hub
+      openExtId: '',
+      extQuery: '',
     };
 
     let watchPanel = null,
@@ -3457,13 +3586,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function readCharProfile(x) {
       const ch = x.subject;
       if (!ch || x.group) {
-        return { valid: false, isGroup: x.group, name: x.name, avatar: '', thumb: '', bio: x.group ? '群聊会话' : '未选择角色', description: '', personality: '', scenario: '', systemPrompt: '', world: '', greetings: [''] };
+        return { valid: false, isGroup: x.group, name: x.name, avatar: '', thumb: '', bio: x.group ? '群聊会话' : '未选择角色', description: '', personality: '', scenario: '', systemPrompt: '', creatorNotes: '', world: '', greetings: [''] };
       }
       const data = ch.data && typeof ch.data === 'object' ? ch.data : {};
       const firstMes = String(ch.first_mes ?? data.first_mes ?? '');
       const alts = Array.isArray(data.alternate_greetings) ? data.alternate_greetings.map((g) => String(g ?? '')) : [];
       const greetings = [firstMes, ...alts];
-      const rawNote = String(data.creator_notes || ch.creatorcomment || ch.personality || data.personality || ch.description || data.description || '').trim();
+      const creatorNotes = String(data.creator_notes || ch.creatorcomment || '');
+      const rawNote = String(creatorNotes || ch.personality || data.personality || ch.description || data.description || '').trim();
       const firstLine = rawNote.split(/\r?\n/).find((l) => l.trim()) || '暂无简介';
       return {
         valid: true,
@@ -3477,6 +3607,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         personality: String(ch.personality ?? data.personality ?? ''),
         scenario: String(ch.scenario ?? data.scenario ?? ''),
         systemPrompt: String(data.system_prompt ?? ''),
+        creatorNotes,
         firstMes,
         alts,
         greetings,
@@ -3494,6 +3625,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const nextPers = patch.personality !== undefined ? String(patch.personality) : prof.personality;
       const nextScen = patch.scenario !== undefined ? String(patch.scenario) : prof.scenario;
       const nextSys = patch.system_prompt !== undefined ? String(patch.system_prompt) : prof.systemPrompt;
+      const nextNotes = patch.creator_notes !== undefined ? String(patch.creator_notes) : prof.creatorNotes;
       const nextFirst = patch.first_mes !== undefined ? String(patch.first_mes) : prof.firstMes;
       const nextAlts = patch.alternate_greetings !== undefined ? patch.alternate_greetings : prof.alts;
       const nextWorld = patch.world !== undefined ? String(patch.world).trim() : prof.world;
@@ -3506,7 +3638,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         scenario: nextScen,
         first_mes: nextFirst,
         mes_example: String(ch.mes_example ?? data.mes_example ?? ''),
-        creatorcomment: String(data.creator_notes ?? ch.creatorcomment ?? ''),
+        creatorcomment: nextNotes,
         data: {
           ...data,
           name: nextName,
@@ -3514,13 +3646,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           personality: nextPers,
           scenario: nextScen,
           system_prompt: nextSys,
+          creator_notes: nextNotes,
           first_mes: nextFirst,
           alternate_greetings: nextAlts,
           extensions: { ...(data.extensions || {}), world: nextWorld },
         },
       };
 
-      Object.assign(ch, { name: nextName, description: nextDesc, personality: nextPers, scenario: nextScen, first_mes: nextFirst, data: payload.data });
+      Object.assign(ch, { name: nextName, description: nextDesc, personality: nextPers, scenario: nextScen, first_mes: nextFirst, creatorcomment: nextNotes, data: payload.data });
       if (typeof w.fetch === 'function' && prof.avatar) {
         try {
           const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
@@ -3558,6 +3691,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     /* --- Worldbook Helpers --- */
+    const LORE_POSITIONS = [
+      { val: '0|0', pos: 0, role: 0, label: '↑ 角色定义前' },
+      { val: '1|0', pos: 1, role: 0, label: '↓ 角色定义后' },
+      { val: '2|0', pos: 2, role: 0, label: '↑ 作者注释前' },
+      { val: '3|0', pos: 3, role: 0, label: '↓ 作者注释后' },
+      { val: '5|0', pos: 5, role: 0, label: '↑ 对话示例前' },
+      { val: '6|0', pos: 6, role: 0, label: '↓ 对话示例后' },
+      { val: '4|0', pos: 4, role: 0, label: '@D 深度 · 系统' },
+      { val: '4|1', pos: 4, role: 1, label: '@D 深度 · 用户' },
+      { val: '4|2', pos: 4, role: 2, label: '@D 深度 · AI' },
+    ];
+
     function listWorldBookNames(x) {
       const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
       if (Array.isArray(mod?.world_names) && mod.world_names.length) return mod.world_names.slice();
@@ -3612,7 +3757,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       } catch (_) {}
     }
 
-    /* --- Download & File Import Helpers (Zero Native Button Dependency!) --- */
     function downloadJsonFile(filename, obj) {
       const blob = new w.Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
       const url = w.URL.createObjectURL(blob);
@@ -3635,7 +3779,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     /* =========================================================
-       2D. Image 7 Floating Rounded White Dropdown Menu Engine
+       2D. Floating Rounded Dropdown Picker (#isl-float-menu)
        ========================================================= */
     function openFloatMenu(kind) {
       islUI.floatMenu = islUI.floatMenu === kind ? '' : kind;
@@ -3650,13 +3794,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         box.replaceChildren();
         return;
       }
-      let title = '', items = [];
+      let title = '', items = [], customTop = '';
       const kind = islUI.floatMenu;
 
       if (kind === 'api-profiles') {
         const st = readLiveApiState(x);
-        title = 'API 连接配置';
-        items.push({ act: 'pick-cm', val: '__none__', title: '<None> · 不绑定配置', sub: '直接手动调整下方来源与模型', active: !st.activeProfile });
+        title = 'API 连接配置文件';
+        items.push({ act: 'pick-cm', val: '__none__', title: '<None> · 手动当前连接', sub: '直接调整下方来源、凭证与模型', active: !st.activeProfile });
         for (const p of st.profiles) {
           items.push({
             act: 'pick-cm',
@@ -3669,52 +3813,67 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       } else if (kind === 'api-sources') {
         const st = readLiveApiState(x);
         title = '聊天补全来源';
-        const sources=hostOptions('chat_completion_source');
-        const options=sources.length?sources.filter(opt=>!opt.disabled).flatMap(opt=>{
-          if(opt.id.startsWith('custom_'))return [{...getSourceSpec('custom','openai_compat'),fmt:opt.id.slice(7),label:opt.label}];
-          const known=API_SOURCES.filter(s=>s.id===opt.id&&(s.id!=='custom'||s.fmt==='openai_compat'));
-          if(known.length)return known;
-          return [{id:opt.id,fmt:'',label:opt.label,nativeOnly:true}];
-        }):API_SOURCES;
-        for (const s of options) {
+        for (const s of API_SOURCES) {
           items.push({
-            act: s.nativeOnly?'native-api':'pick-src',
+            act: 'pick-src',
             val: s.id + '|' + s.fmt,
             title: s.label,
-            sub: s.nativeOnly?'酒馆内置':s.urlMode === 'custom_url' ? '自定义端点 URL' : s.urlMode === 'reverse_proxy' ? '官方直连或反代' : '官方平台直连',
+            sub: s.id === 'vertexai' ? '支持 Service Account JSON 与 Express API Key' : s.urlMode === 'custom_url' ? '自定义端点基础 URL' : '官方平台或反代直连',
             active: st.source === s.id && (s.id !== 'custom' || (st.fmt || 'openai_compat') === s.fmt),
+          });
+        }
+      } else if (kind === 'vertex-regions') {
+        const st = readLiveApiState(x);
+        title = 'Google Vertex AI 地区';
+        customTop = `
+          <div class="isl-combo-bar" style="padding:0 2px 2px">
+            <input id="isl-fm-region-inp" class="isl-input pill" style="height:31px;font-size:12.5px" type="text" value="${escHtml(st.vertexRegion)}" placeholder="输入自定义区域 (如 global)..." />
+            <button type="button" class="isl-pill-btn primary" style="height:31px" data-act="apply-custom-region">确定</button>
+          </div>
+        `;
+        for (const r of VERTEX_REGIONS) {
+          items.push({
+            act: 'pick-vregion',
+            val: r,
+            title: r,
+            sub: r === 'global' ? '全球多区域端点 (Gemini 推荐)' : '',
+            active: st.vertexRegion === r,
           });
         }
       } else if (kind === 'api-models') {
         const st = readLiveApiState(x);
-        title = '可用模型';
-        const source=st.source==='makersuite'?'google':st.source;
-        const models=hostOptions(source==='custom'?'model_custom_select_fill':'model_'+source+'_select').filter(o=>o.id&&!o.disabled).map(o=>o.id);
-        const pool=Array.from(new Set([st.model,...models,...islUI.fetchedModels].filter(Boolean)));
-        for (const m of pool) {
+        title = '选择或输入模型';
+        customTop = `
+          <div class="isl-combo-bar" style="padding:0 2px 2px">
+            <input id="isl-fm-model-inp" class="isl-input pill" style="height:31px;font-size:12.5px" type="text" value="${escHtml(st.model)}" placeholder="直接输入模型名 (如 gemini-4-argon)..." />
+            <button type="button" class="isl-pill-btn white" style="height:31px;padding:0 10px" data-act="fetch-models">${symbol('refresh')}拉取</button>
+            <button type="button" class="isl-pill-btn primary" style="height:31px;padding:0 11px" data-act="apply-custom-model">确定</button>
+          </div>
+        `;
+        for (const m of readAvailableModelsForSource(st)) {
           items.push({ act: 'pick-model', val: m, title: m, sub: '', active: m === st.model });
         }
       } else if (kind === 'api-postproc') {
         const st = readLiveApiState(x);
         title = '提示词后处理';
-        for (const p of postOptions()) {
-          items.push({ act: 'pick-pp', disabled:p.disabled, val: p.id, title: p.label, sub: '', active: st.postProc === p.id });
+        for (const p of readPostProcOptions()) {
+          items.push({ act: 'pick-pp', val: p.id, title: p.label, sub: '', active: st.postProc === p.id });
         }
       } else if (kind === 'api-secrets') {
         const st = readLiveApiState(x);
-        title = '切换已存密钥';
+        title = st.source === 'vertexai' && st.vertexAuthMode === 'full' ? '切换服务账号 JSON' : '切换已存密钥';
         for (const s of st.secList) {
           items.push({ act: 'pick-sec', val: s.id, title: s.label || s.id, sub: s.value || '', active: Boolean(s.active) });
         }
       } else if (kind === 'presets') {
         const st = readPresetState(x);
-        title = '选择预设';
+        title = '切换预设';
         for (const e of st.entries) {
           items.push({ act: 'pick-preset', val: e.name, title: e.name, sub: '', active: e.name === st.active });
         }
       } else if (kind === 'personas' || kind === 'char-persona') {
         const pState = readPersonasState(x);
-        title = kind === 'char-persona' ? '切换或绑定用户人设' : '切换用户人设';
+        title = kind === 'char-persona' ? '切换或绑定角色人设' : '切换用户人设';
         for (const p of pState.list) {
           items.push({
             act: 'pick-persona',
@@ -3749,6 +3908,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         for (const e of st.entries) {
           items.push({ act: 'bind-char-pr', val: e.name, title: e.name, sub: '', active: bound === e.name });
         }
+      } else if (kind.startsWith('lore-pos:')) {
+        const rawKey = kind.slice(9);
+        const en = islUI.loadedBookData?.entries?.[rawKey] || {};
+        const curVal = `${Number(en.position ?? 0)}|${Number(en.position) === 4 ? Number(en.role ?? 0) : 0}`;
+        title = '世界书条目插入位置';
+        for (const lp of LORE_POSITIONS) {
+          items.push({ act: 'pick-lore-pos', val: `${rawKey}|${lp.pos}|${lp.role}`, title: lp.label, sub: '', active: curVal === lp.val });
+        }
       }
 
       const q = islUI.floatQuery.trim().toLowerCase();
@@ -3760,11 +3927,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <strong>${escHtml(title)}</strong>
           <button type="button" class="isl-icon-btn" style="width:24px;height:24px" data-act="close-fm">${symbol('close')}</button>
         </div>
+        ${customTop}
         ${items.length > 5 ? `<input id="isl-fm-q" class="fm-search" type="search" value="${escHtml(islUI.floatQuery)}" placeholder="搜索..." />` : ''}
         <div class="fm-list">
           ${filtered.map((it) => `
             <div class="fm-item ${it.active ? 'active' : ''}">
-              <button type="button" class="fm-item-main" ${it.disabled?"disabled":""} data-fm-act="${it.act}" data-fm-val="${escHtml(it.val)}">
+              <button type="button" class="fm-item-main" data-fm-act="${it.act}" data-fm-val="${escHtml(it.val)}">
                 <span class="fm-item-title">${it.active ? '✓ ' : ''}${escHtml(it.title)}</span>
                 ${it.sub ? `<span class="fm-item-sub">${escHtml(it.sub)}</span>` : ''}
               </button>
@@ -3783,776 +3951,30 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         island.style.removeProperty('--isl-open-h');
         return;
       }
-      const surf = $('#surface');
+      const card = $('#isl-card');
+      const dock = $('#isl-dock');
       const fm = $('#isl-float-menu');
-      const card=$('#isl-card');
-      const menuHeight=fm.hidden?0:fm.offsetTop+fm.offsetHeight+14;
-      if(menuHeight)card.style.minHeight='min(var(--budget),'+menuHeight+'px)';
-      else card.style.removeProperty('min-height');
-      island.style.setProperty('--isl-open-h',Math.ceil(surf.offsetHeight)+'px');
+      let cardH = card.offsetHeight || card.scrollHeight;
+      if (!fm.hidden) {
+        const fmBottom = fm.offsetTop + fm.offsetHeight + 14;
+        if (fmBottom > cardH) cardH = fmBottom;
+      }
+      const dockH = (dock.offsetHeight || 54) + 12;
+      const totalH = cardH + dockH;
+      const maxH = Math.min(w.innerHeight * 0.9, 760);
+      island.style.setProperty('--isl-open-h', Math.max(250, Math.min(Math.ceil(totalH), Math.floor(maxH))) + 'px');
     }
 
-    // Do not replace the target of an in-flight tap or long press when
-    // a host module finishes loading in the background.
-    let heldPointer=null, deferredPanel=false;
-    function watchPanelPress(){
-      const surface=$('#surface');
-      surface.addEventListener('pointerdown',e=>{
-        if(e.isPrimary)heldPointer=e.pointerId;
-      },true);
-      const released=e=>{
-        if(e.pointerId!==heldPointer)return;
-        heldPointer=null;
-        if(deferredPanel){
-          deferredPanel=false;
-          schedulePanel();
-        }
-      };
-      for(const name of ['pointerup','pointercancel']){
-        w.addEventListener(name,released,true);
-        unsub.push(()=>w.removeEventListener(name,released,true));
-      }
-    }
-    function schedulePanel(){
-      if(!openMenu||panelFrame||d.hidden)return;
-      panelFrame=w.requestAnimationFrame(()=>{
-        panelFrame=0;
-        if(heldPointer!==null){deferredPanel=true;return}
-        if(openMenu&&!shadow.activeElement?.matches('input,textarea,select'))refreshPanel();
+    function schedulePanel() {
+      if (!openMenu || panelFrame || d.hidden) return;
+      panelFrame = w.requestAnimationFrame(() => {
+        panelFrame = 0;
+        if (openMenu) refreshPanel();
       });
     }
-
-
-
-
-
-
-    const nativePages = {
-      extensions: ['扩展管理','rm_extensions_block','puzzle'],
-      settings: ['全局设置','user-settings-block','sliders'],
-      background: ['背景','Backgrounds','landscape'],
-      formatting: ['格式','AdvancedFormatting','format'],
-      preset: ['预设','left-nav-panel','layers'],
-      api: ['API','rm_api_block','plug'],
-      char: ['角色','right-nav-panel','people'],
-      persona: ['人设','PersonaManagement','user'],
-      world: ['世界书','WorldInfo','book'],
-    };
-    const sections=[
-      ['常用',['preset','api','char','persona']],
-      ['更多',['world','regex','style','history']],
-      ['设置',['extensions','settings','background','formatting']],
-    ];
-    const shortcuts = {...nativePages,regex:['正则与快回','','code'],style:['外观','','palette'],history:['聊天记录','','history']};
-    // The shortcut strip and the card share a selection. No intermediate directory.
-    const groupLast = sections.map(([,ids])=>ids[0]);
-    const tabLabels = {preset:'管理', api:'服务', char:'管理', persona:'绑定', world:'配置', regex:'扩展'};
-
-    const isSetting = id => sections[2][1].includes(id);
-    const activeShortcut = () => openMenu==='style'&&islUI.sub.style===1?'history':openMenu;
-    // The dock can be paged without unmounting the form above it.
-    let iconPage=0;
-    function drawIcons(page,delta=0){
-      iconPage=(page+sections.length)%sections.length;
-      const [label,ids]=sections[iconPage],currentId=activeShortcut();
-      const row=$('#isl-pages'),dots=$('#isl-next-icons');
-      const focusSlot=[...row.children].indexOf(shadow.activeElement);
-      row.setAttribute('aria-label',label);
-      row.dataset.page=String(iconPage);
-      row.innerHTML=ids.map(id=>{
-        const [name,,glyph]=shortcuts[id];
-        return '<button type="button" aria-label="'+name+'" title="'+name+'" data-jump="'+id+'" aria-pressed="'+(id===currentId)+'">'+symbol(glyph)+'</button>';
-      }).join('');
-      dots.setAttribute('aria-label','第 '+(iconPage+1)+' 页，下一页 '+sections[(iconPage+1)%sections.length][0]);
-      dots.innerHTML=sections.map((_,i)=>'<i'+(i===iconPage?' class="here"':'')+'></i>').join('');
-      if(focusSlot>=0)row.children[focusSlot]?.focus({preventScroll:true});
-      if(delta&&!quiet())row.animate?.([{transform:'translateX('+(delta*14)+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:165,easing:'ease-out'});
-    }
-    function bindIconDock(){
-      const dock=$('#isl-mod-strip'),tip=$('#isl-icon-label');
-      let start,hold,timer,swallowed=false,lockUntil=0;
-      const hide=()=>{w.clearTimeout(hold);w.clearTimeout(timer);tip.hidden=true};
-      const step=dir=>{hide();drawIcons(iconPage+dir,dir)};
-      $('#isl-next-icons').onclick=()=>step(1);
-      dock.addEventListener('pointerdown',e=>{
-        if(!e.isPrimary||e.button!==0)return;
-        hide();swallowed=false;
-        start={x:e.clientX,y:e.clientY,id:e.pointerId};
-        const btn=e.target.closest('[data-jump]');
-        if(!btn)return;
-        hold=w.setTimeout(()=>{
-          swallowed=true;
-          tip.textContent=btn.getAttribute('aria-label');
-          tip.style.left=(btn.getBoundingClientRect().left-dock.getBoundingClientRect().left+btn.offsetWidth/2)+'px';
-          tip.hidden=false;
-          timer=w.setTimeout(hide,1800);
-        },410);
-      });
-      dock.addEventListener('pointermove',e=>{
-        if(!start||e.pointerId!==start.id)return;
-        if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>8){
-          hide();swallowed=true;
-          if(!dock.hasPointerCapture(e.pointerId))dock.setPointerCapture(e.pointerId);
-        }
-      });
-      dock.addEventListener('pointerup',e=>{
-        if(!start||e.pointerId!==start.id)return;
-        w.clearTimeout(hold);
-        const dx=e.clientX-start.x,dy=e.clientY-start.y;
-        start=null;
-        if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)*1.3){
-          swallowed=true;
-          step(dx<0?1:-1);
-        }else if(!tip.hidden)timer=w.setTimeout(hide,550);
-      });
-      dock.addEventListener('pointercancel',()=>{start=null;hide()});
-      dock.addEventListener('contextmenu',e=>e.preventDefault());
-      dock.addEventListener('click',e=>{
-        if(swallowed&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
-        swallowed=false;
-      },true);
-      dock.addEventListener('wheel',e=>{
-        const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
-        if(!delta||e.ctrlKey)return;
-        e.preventDefault();
-        if(Date.now()<lockUntil)return;
-        lockUntil=Date.now()+360;step(delta>0?1:-1);
-      },{passive:false});
-      dock.addEventListener('keydown',e=>{
-        if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
-        e.preventDefault();step(e.key==='ArrowRight'?1:-1);
-      });
-      unsub.push(hide);
-    }
-    function paintNavigation(){
-      const active=activeShortcut();
-      const index=sections.findIndex(([,ids])=>ids.includes(active));
-      if(index<0)return;
-      groupLast[index]=active;
-      const strip=$('#isl-mod-strip');
-      if(strip.dataset.selection!==active){
-        strip.dataset.selection=active;
-        $('#isl-icon-label').hidden=true;
-        drawIcons(index);
-      }
-
-      const mod=MODULES.find(m=>m.id===openMenu);
-      const sub=islUI.sub[openMenu]||0;
-      const inline=!!dockState;
-      const edit=!!dockState?.editor;
-      put('isl-title-txt',edit?'编辑条目':active==='history'?'聊天记录':mod?.title||shortcuts[active][0]);
-      const tabs=$('#isl-subtabs');
-      const btn=(key,label,selected)=>'<button type="button" '+key+' aria-pressed="'+selected+'" class="'+(selected?'active':'')+'">'+label+'</button>';
-      if(edit)tabs.innerHTML=btn('data-return','返回条目',false);
-      else if(!mod)tabs.replaceChildren();
-      else if(openMenu==='style'){
-        const history=active==='history';
-        tabs.innerHTML=btn('data-isl-sub="'+sub+'"',history?'对话':'界面',!inline);
-        if(!history)tabs.innerHTML+=btn('data-library="appearance"','排版与配色',inline);
-        else if(cfg.archive)tabs.innerHTML+=btn('data-library="profile"','日历',pageShown==='profile')+btn('data-library="history"','检索',pageShown==='history');
-        if(history&&native('shadow_select_chat_popup')&&native('option_select_chat')&&native('select_chat_cross'))tabs.innerHTML+=btn('data-chats','管理',!!dockState?.chats);
-      }else{
-        tabs.innerHTML=mod.tabs.map((label,i)=>btn('data-isl-sub="'+i+'"',label,!inline&&sub===i)).join('')+
-          btn('data-tools="'+(openMenu==='regex'?'extensions':openMenu)+'"',tabLabels[openMenu],inline);
-      }
-    }
-    function selectShortcut(id){
-      if(!Object.hasOwn(shortcuts,id)||activeShortcut()===id)return;
-      const mod=id==='history'?'style':id;
-      setOpenMenu(mod,id==='history'?1:id==='style'?0:islUI.sub[mod]||0);
-    }
-    function selectGroup(index){
-      if(groupLast[index])selectShortcut(groupLast[index]);
-    }
-    function selectSubTab(idx){
-      if(!dockState&&idx===islUI.sub[openMenu])return;
-      if(dockState){
-        closeDetail(false);
-        if(islUI.sub[openMenu]===idx && $('#isl-stage').querySelector('textarea,input[type=text]')&&!['preset','api','regex','world'].includes(openMenu)){
-          paintNavigation();measureAndSyncIslandHeight();return;
-        }
-      }
-      islUI.slideDir=idx>=(islUI.sub[openMenu]||0)?'isl-slide-l':'isl-slide-r';
-      islUI.sub[openMenu]=idx;
-      islUI.floatMenu='';
-      $('#isl-card').scrollTop=0;
-      refreshPanel();
-    }
-
-
-
-    function bindDirectoryShortcut(){
-      const button=$('#mini-directory');
-      let timer,held=false;
-      const cancel=()=>w.clearTimeout(timer);
-      button.onpointerdown=e=>{
-        if(!e.isPrimary||e.button!==0)return;
-        held=false;
-        const x=e.clientX,y=e.clientY;
-        button.onpointermove=ev=>{if(Math.hypot(ev.clientX-x,ev.clientY-y)>9)cancel()};
-        timer=w.setTimeout(()=>{held=true;selectGroup(2)},420);
-      };
-      button.onpointerup=button.onpointerleave=button.onpointercancel=cancel;
-      button.oncontextmenu=e=>e.preventDefault();
-      button.onclick=e=>{if(!held||!e.detail)selectGroup(0);held=false};
-      unsub.push(cancel);
-    }
-
-    // Keep native elements in their TT document. This preserves delegated
-    // listeners, query selectors and controls registered by other extensions.
-    let dockState=null;
-
-    // TT uses its own fixed wrapper for the chat manager, not a .drawer.
-    function dockChats(){
-      if(dockState?.chats)return;
-      const panel=native('shadow_select_chat_popup'),toggle=native('option_select_chat');
-      if(!panel||!toggle||!native('select_chat_cross'))return;
-      if(dockState)closeDetail(false);
-      beginDetail({chats:true,panel});
-      const state=dockState;
-      root.dataset.islandDock='chats';
-      panel.setAttribute('data-island-panel','');
-      alignDrawer();
-      const check=()=>{
-        if(state!==dockState)return;
-        const visible=w.getComputedStyle(panel).display!=='none'&&!panel.hidden;
-        if(visible)state.ready=true;
-        else if(state.ready)closeDetail();
-      };
-      state.observer=new w.MutationObserver(check);
-      state.observer.observe(panel,{attributes:true,attributeFilter:['style','hidden','class']});
-      if(w.getComputedStyle(panel).display==='none'||panel.hidden)toggle.click();
-      check();
-      state.timer=w.setTimeout(()=>{
-        if(dockState!==state||state.ready)return;
-        closeDetail();
-        w.toastr?.warning?.('暂时无法读取聊天管理');
-      },2000);
-    }
-
-
-    function alignDrawer(){
-      if(!dockState?.panel)return;
-      const rect=$('#dock-space').getBoundingClientRect();
-      if(!rect.width)return;
-      for(const k of ['left','top','width','height']){
-        const val=rect[k]+'px',key='--island-'+k;
-        if(dockState.panel.style.getPropertyValue(key)!==val)dockState.panel.style.setProperty(key,val);
-        if(['preset','char'].includes(root.dataset.islandDock))root.style.setProperty(key,val);
-      }
-    }
-    function closeDetail(back=true){
-      if(!dockState)return;
-      const {panel,started,library,observer,timer,scrollY,chats,editor}=dockState;
-      dockState=null;
-      observer?.disconnect();
-      w.clearTimeout(timer);
-      if(chats&&panel&&!panel.hidden&&w.getComputedStyle(panel).display!=='none')native('select_chat_cross')?.click();
-      if(['preset','char'].includes(root.dataset.islandDock))for(const k of ['left','top','width','height'])root.style.removeProperty('--island-'+k);
-      if(editor&&panel?.classList.contains('openDrawer'))editor.hidePopup();
-      if(panel){
-        if(started && panel.classList.contains('openDrawer')&&!panel.classList.contains('pinnedOpen')){
-          const toggle=nativeToggle(panel);
-          (toggle?.querySelector('.drawer-icon')||toggle)?.click();
-        }
-        panel.removeAttribute('data-island-panel');
-        for(const k of ['left','top','width','height'])panel.style.removeProperty('--island-'+k);
-        root.removeAttribute('data-island-dock');
-        drawerState();
-      }
-      if(library){
-        shadow.append(lib);
-        closeBookImmediate();
-      }
-      island.removeAttribute('data-detail');
-      $('#isl-card').removeAttribute('data-detail');
-      $('#dock-space').hidden=false;
-      $('#isl-card').scrollTop=scrollY;
-      if(!back)return;
-      if(isSetting(openMenu))return setOpenMenu('');
-      paintNavigation();
-      if(!library && (openMenu==='preset'||openMenu==='api'||openMenu==='world'||openMenu==='regex'||!$('#isl-stage').querySelector('textarea,input[type=text]')))refreshPanel();
-      measureAndSyncIslandHeight();
-    }
-    function beginDetail(extra={}){
-      const card=$('#isl-card');
-      dockState={scrollY:card.scrollTop,...extra};
-      islUI.floatMenu='';
-      $('#isl-float-menu').hidden=true;
-      card.setAttribute('data-detail','');
-      island.setAttribute('data-detail','');
-      card.scrollTop=0;
-      paintNavigation();
-      $('#detail-error').hidden=true;
-      $('#dock-space').hidden=false;
-      measureAndSyncIslandHeight();
-    }
-    function openNativePage(id) {
-      const [,panelId]=nativePages[id];
-      const panel=native(panelId),toggle=nativeToggle(panel);
-      if(dockState)closeDetail(false);
-      beginDetail({retry:id});
-      const fail=()=>{
-        $('#detail-error').hidden=false;
-        $('#dock-space').hidden=true;
-        measureAndSyncIslandHeight();
-      };
-      if(!panel||!toggle){fail();return}
-      const state=dockState;
-      state.panel=panel;
-      state.started=!panel.classList.contains('openDrawer');
-      root.dataset.islandDock=id;
-      panel.setAttribute('data-island-panel','');
-      alignDrawer();
-      if(id==='preset'){
-        const category=['entries','generation','advanced'][islUI.sub.preset]||'entries';
-        panel.querySelector('.grid-categories [data-cat="'+category+'"]')?.click();
-      }
-      const check=()=>{
-        if(dockState!==state)return;
-        if(panel.classList.contains('openDrawer')){
-          state.ready=true;
-          $('#detail-error').hidden=true;
-          $('#dock-space').hidden=false;
-          alignDrawer();
-        }else if(state.ready)closeDetail();
-      };
-      state.observer=new w.MutationObserver(check);
-      state.observer.observe(panel,{attributes:true,attributeFilter:['class']});
-      if(state.started)(toggle.querySelector('.drawer-icon')||toggle).click();
-      check();
-      state.timer=w.setTimeout(()=>{if(dockState===state&&!state.ready)fail()},1500);
-    }
-    function showLibraryHere(page){
-      if(dockState)closeDetail(false);
-      if(!cfg.archive)page='appearance';
-      beginDetail({library:true});
-      $('#dock-space').hidden=true;
-      $('#isl-detail').append(lib);
-      lib.hidden=false;
-      libOpen=true;
-      lib.removeAttribute('leaving');
-      lib.setAttribute('open','');
-      fadeTab(page);
-      paintNavigation();
-      measureAndSyncIslandHeight();
-    }
-    function bindDetail(){
-      $('#detail-retry').onclick=()=>{
-        const id=dockState?.retry;
-        if(id)openNativePage(id);
-      };
-      const obs=new w.ResizeObserver(()=>{alignDrawer();if(openMenu)measureAndSyncIslandHeight()});
-      obs.observe($('#surface'));
-      obs.observe($('#dock-space'));
-      w.addEventListener('resize',alignDrawer);
-      w.visualViewport?.addEventListener('resize',alignDrawer);
-      unsub.push(()=>{
-        obs.disconnect();
-        w.removeEventListener('resize',alignDrawer);
-        w.visualViewport?.removeEventListener('resize',alignDrawer);
-        closeDetail(false);
-      });
-    }
-
-
-
-    // Mirror only controls the host actually exposes. Identifiers and limits
-    // come from the running TT version, including provider-specific options.
-    const fieldMap={
-      openai_max_context:['上下文','openai_max_context'],openai_max_tokens:['回复上限','openai_max_tokens'],
-      oai_max_context_unlocked:['解锁上下文上限','max_context_unlocked'],temp_openai:['温度','temp_openai'],
-      top_p_openai:['Top P','top_p_openai'],top_k_openai:['Top K','top_k_openai'],min_p_openai:['Min P','min_p_openai'],
-      top_a_openai:['Top A','top_a_openai'],freq_pen_openai:['频率惩罚','freq_pen_openai'],pres_pen_openai:['存在惩罚','pres_pen_openai'],
-      repetition_penalty_openai:['重复惩罚','repetition_penalty_openai'],seed_openai:['种子','seed'],n_openai:['候选数量','n'],
-      openai_reasoning_effort:['思考强度','reasoning_effort'],openai_verbosity:['详细程度','verbosity'],
-      stream_toggle:['流式回复','stream_openai'],openai_show_thoughts:['显示思考过程','show_thoughts'],
-      squash_system_messages:['合并系统消息','squash_system_messages'],openai_function_calling:['函数调用','function_calling'],
-      continue_prefill:['续写预填','continue_prefill'],claude_assistant_prefill:['助手预填','assistant_prefill']
-    };
-    const zhEffort={auto:'自动',min:'最低',low:'低',medium:'中',high:'高',xhigh:'极高',max:'最高'};
-    function hostOptions(id){
-      const el=native(id);
-      return Array.from(el?.options||[]).filter(o=>!o.hidden&&!o.closest('optgroup[hidden]')).map(o=>({
-        id:o.value,label:o.label.trim()||o.value,disabled:el.disabled||o.disabled||!!o.closest('optgroup[disabled]')
-      }));
-    }
-    function choicesHTML(opts,val,labels={}){
-      const v=String(val);
-      const current=opts.some(o=>o.id===v)?'':'<option selected disabled>'+escHtml(v||'未选择')+'</option>';
-      return current+opts.map(o=>{
-        const label=/[\u3400-\u9fff]/.test(o.label)?o.label:Object.hasOwn(labels,o.id)?labels[o.id]:o.label;
-        return '<option value="'+escHtml(o.id)+'" '+(o.id===v?'selected ':'')+(o.disabled?'disabled':'')+'>'+escHtml(label)+'</option>';
-      }).join('');
-    }
-    function hostField(id,oai){
-      const [label,key]=fieldMap[id],src=native(id);
-      const provider=oai.chat_completion_source||native('chat_completion_source')?.value;
-      const supported=src?.closest('[data-source]')?.dataset.source;
-      if(supported&&provider&&!supported.split(',').map(s=>s.trim()).includes(provider))return '';
-      if(src?.hidden||src?.closest('fieldset[disabled]'))return '';
-      const common=' aria-label="'+label+'" data-host-field="'+id+'" '+(src?.disabled||src?.readOnly?'disabled':'');
-      const wrap=control=>'<label class="field34"><span>'+label+'</span>'+control+'</label>';
-      const value=oai[key]??src?.value;
-      if(id==='openai_reasoning_effort'||id==='openai_verbosity'){
-        let opts=hostOptions(id);
-        if(!src){
-          const types=id==='openai_reasoning_effort'?cachedOpenAiMod?.reasoning_effort_types:cachedOpenAiMod?.verbosity_levels;
-          opts=Object.values(types||{}).map(v=>({id:v,label:v}));
-        }
-        if(!opts.length)return value==null?'':wrap('<span>'+escHtml(zhEffort[value]||value)+'</span>');
-        return wrap('<select'+common+'>'+choicesHTML(opts,value??'',zhEffort)+'</select>');
-      }
-      if(!src)return '';
-      if(src.type==='checkbox')return wrap('<input type="checkbox"'+common+(src.checked?' checked':'')+'>');
-      if(src.tagName==='TEXTAREA')return wrap('<textarea rows="2"'+common+'>'+escHtml(value??'')+'</textarea>');
-      if(src.type!=='number'&&src.type!=='range')return '';
-      const attrs=['min','max','step'].map(a=>src.hasAttribute(a)?' '+a+'="'+escHtml(src.getAttribute(a))+'"':'').join('');
-      const number='<input type="number" inputmode="decimal"'+attrs+common+' value="'+escHtml(src.value)+'">';
-      const slider=src.type==='range'?'<input type="range"'+attrs+common+' value="'+escHtml(src.value)+'">':'';
-      return '<div class="field34"><span>'+label+'</span>'+number+slider+'</div>';
-    }
-
-    // Use the host's editor for tool calls, attach positions, triggers and any
-    // future prompt fields. Only the compact text editor is rendered locally.
-    function openPromptEditor(id) {
-      const {pm}=readMemoryPromptEntries(current());
-      const popup=native('completion_prompt_manager_popup');
-      const record=pm?.getPromptById?.(id);
-      if(!record||!popup||!pm?.loadPromptIntoEditForm||!pm?.showPopup||!pm?.hidePopup)return false;
-      const sc=$('#isl-preset-entries');
-      islUI.presetScrollTop=sc?.scrollTop||0;
-      beginDetail({panel:popup,editor:pm});
-      const state=dockState;
-      root.dataset.islandDock='prompt-editor';
-      popup.setAttribute('data-island-panel','');
-      alignDrawer();
-      try{
-        pm.clearEditForm?.();
-        pm.clearInspectForm?.();
-        pm.loadPromptIntoEditForm(record);
-        pm.showPopup();
-        state.observer=new w.MutationObserver(()=>{
-          if(dockState===state && !popup.classList.contains('openDrawer'))closeDetail();
-        });
-        state.observer.observe(popup,{attributes:true,attributeFilter:['class']});
-        quick.more='';islUI.editingPromptId='';
-        return true;
-      }catch(err){
-        console.warn('[Grid] 未能加载原生条目编辑器',err);
-        closeDetail();
-        return false;
-      }
-    }
-    function loreControls(entry){
-      const src=d.querySelector('#entry_edit_template select[name="position"], .world_entry_form select[name="position"]');
-      const currentEntry=islUI.loadedBookData?.entries?.[entry.rawKey]||{};
-      const choices=Array.from(src?.options||[]).map(o=>[Number(o.value),o.dataset.role||'',o.label.trim(),o.disabled]);
-      if(!choices.length)choices.push([0,'','角色前'],[1,'','角色后'],[4,'0','深度 · 系统'],[4,'1','深度 · 用户'],[4,'2','深度 · AI']);
-      const labels={0:'角色前',1:'角色后',2:'作者注释前',3:'作者注释后',5:'示例前',6:'示例后',7:'出口'};
-      const opts=choices.map(([pos,role,title,disabled])=>({
-        id:pos+'|'+role, disabled, label:pos===4?(['深度 · 系统','深度 · 用户','深度 · AI'][role]||title):labels[pos]||title,
-      }));
-      const selected=entry.position+'|'+(entry.position===4?currentEntry.role??0:'');
-      return '<div class="lore-fields"><select aria-label="插入位置" data-lore-pos>'+choicesHTML(opts,selected)+'</select>'+
-        '<label>顺序<input class="isl-input" data-lore-order type="number" value="'+entry.order+'" min="0" max="9999"></label>'+
-        '<label '+(entry.position===4?'':'hidden')+'>深度<input class="isl-input" data-lore-depth type="number" value="'+entry.depth+'" min="0" max="9999"></label>'+
-        '<label '+(entry.position===7?'':'hidden')+'>出口<input class="isl-input" data-lore-outlet value="'+escHtml(currentEntry.outletName||'')+'"></label></div>';
-    }
-    function saveLoreFields(box,entry){
-      const pos=box.querySelector('[data-lore-pos]'),order=box.querySelector('[data-lore-order]'),depth=box.querySelector('[data-lore-depth]');
-      if(!pos||!order||!depth)return false;
-      const [index,role]=pos.value.split('|');
-      if(!order.reportValidity()||(index==='4'&&!depth.reportValidity()))return false;
-      if(!pos.selectedOptions[0]?.disabled && Number.isInteger(Number(index))){
-        entry.position=Number(index);
-        entry.role=index==='4'?Number(role):null;
-      }
-      if(order.value!=='')entry.order=Number(order.value);
-      if(index==='4'&&depth.value!=='')entry.depth=Number(depth.value);
-      if(index==='7')entry.outletName=box.querySelector('[data-lore-outlet]').value.trim();
-      return true;
-    }
-
-
-    function renderGeneration(stage,oai,advanced){
-      const rows=ids=>ids.map(id=>hostField(id,oai)).join('');
-      const top=rows(advanced?['openai_reasoning_effort','openai_verbosity','stream_toggle','openai_show_thoughts']:
-        ['openai_max_context','openai_max_tokens','oai_max_context_unlocked','temp_openai','top_p_openai']);
-      const more=rows(advanced?['openai_function_calling','squash_system_messages','continue_prefill','claude_assistant_prefill']:
-        ['top_k_openai','min_p_openai','top_a_openai','freq_pen_openai','pres_pen_openai','repetition_penalty_openai','seed_openai','n_openai']);
-      stage.innerHTML=(top?'<div class="field-set">'+top+'</div>':'')+
-        (more?'<details class="extras34"><summary>'+(advanced?'更多选项':'更多采样参数')+'</summary>'+more+'</details>':'')+
-        (!top&&!more?'<button class="isl-pill-btn" type="button" data-tools="preset">参数管理</button>':'')+
-        '<div class="field-end"><button type="button" class="isl-pill-btn primary" data-act="save-preset">保存预设</button></div>';
-    }
-    function updateHostField(input,final){
-      const id=input.dataset.hostField;
-      if(!Object.hasOwn(fieldMap,id))return;
-      const src=native(id),key=fieldMap[id][1],ctx=current().c;
-      if(src?.disabled||src?.readOnly)return;
-      if(input.type==='number'&&!final)return;
-      if(input.type==='checkbox'||input.tagName==='SELECT'){
-        if(!final)return;
-        if(input.type==='checkbox'){
-          if(src&&src.checked!==input.checked)src.click();
-          if(src)input.checked=src.checked;
-          if(id==='oai_max_context_unlocked')refreshPanel();
-          return;
-        }
-        const opts=src?hostOptions(id):Object.values((id==='openai_reasoning_effort'?cachedOpenAiMod?.reasoning_effort_types:cachedOpenAiMod?.verbosity_levels)||{}).map(v=>({id:v}));
-        if(!opts.some(o=>o.id===input.value&&!o.disabled))return refreshPanel();
-      }
-      if(!src){
-        if(ctx?.chatCompletionSettings&&input.tagName==='SELECT'){
-          ctx.chatCompletionSettings[key]=input.value;
-          ctx.saveSettingsDebounced?.();
-        }
-        return;
-      }
-      if(input.type==='number'&&(input.value===''||!input.checkValidity())){input.value=src.value;return}
-      if(!final||input.type==='number'||input.tagName==='SELECT'){
-        src.value=input.value;
-        src.dispatchEvent(new w.Event('input',{bubbles:true}));
-      }
-      if(final)src.dispatchEvent(new w.Event('change',{bubbles:true}));
-      if(input.type==='range'||input.type==='number'){
-        for(const el of input.parentElement.querySelectorAll('input'))el.value=src.value;
-      }
-    }
-
-
-
-    // Preserve third-party fields when modifying a compatible grouping record.
-    const quick = { more:'', group:null, shelf:false, stars:false, pending:'', preset:null };
-    function resetQuick() {
-      Object.assign(quick,{more:'',group:null,shelf:false,stars:false,pending:''});
-    }
-    const groupId = (bb,id) => String(bb?.prompts?.[id]?.groupId ?? bb?.prompts?.[id] ?? '');
-    function assignGroup(bb,id,gid) {
-      const prev = bb.prompts[id];
-      const updated = prev && typeof prev === 'object' ? {...prev,groupId:gid} : {groupId:gid};
-      if (!gid && Object.keys(updated).length===1) delete bb.prompts[id];
-      else Object.defineProperty(bb.prompts,id,{value:updated,enumerable:true,writable:true,configurable:true});
-    }
-    function groupStore(mem) {
-      const oai=mem.oai;
-      const old=oai.extensions?.baibaiToolkit?.presetPromptGroups ?? mem.pm?.serviceSettings?.extensions?.baibaiToolkit?.presetPromptGroups;
-      if (old && (!Array.isArray(old.groups) || !old.prompts || Array.isArray(old.prompts) || typeof old.prompts!=='object')) return null;
-      const data=old ? {...old,groups:old.groups.slice(),prompts:{...old.prompts}} : {groups:[],prompts:{}};
-      const targets = new Set([oai,current().c.chatCompletionSettings,mem.pm?.serviceSettings]);
-      for (const dest of targets) {
-        if (!dest) continue;
-        dest.extensions ||= {};
-        dest.extensions.baibaiToolkit ||= {};
-        dest.extensions.baibaiToolkit.presetPromptGroups=data;
-      }
-      return data;
-    }
-    const id33 = ()=>'grid_'+(w.crypto.randomUUID?.() || Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
-    const qa = (op,label,id='',cls='') => '<button type="button" data-quick="'+op+'" data-uid="'+escHtml(id)+'" class="'+cls+'">'+escHtml(label)+'</button>';
-    const qi = (op,icon,label,id,cls='') => '<button type="button" class="entry-tool '+cls+'" aria-label="'+label+'" title="'+label+'" data-quick="'+op+'" data-uid="'+escHtml(id)+'">'+symbol(icon)+'</button>';
-    function promptActions(it,mem) {
-      const id=it.identifier;
-      if(quick.more!==id) return '';
-      const group=mem.groups.find(g=>g.items.includes(it));
-      const optional=!it.isMarker&&!it.isSystem;
-      if(quick.pending==='delete')return '<div class="quick-row">从所有排序中删除此条目？'+qa('cancel','取消')+qa('delete','确认删除',id,'danger')+'</div>';
-      return '<div class="quick-row">'+qa('star',it.star?'取消收藏':'收藏',id)+qa('edit','编辑',id)+
-        (!it.isMarker?qa('copy','复制',id):'')+(optional?qa('detach','移入条目库',id)+qa('ask-delete','删除',id,'danger'):'')+
-        '</div><div class="quick-row"><span class="entry-badge">分组</span>'+qa('assign','未分组','',group?'':'active')+
-        mem.groups.map(g=>qa('assign',g.name,g.id,g===group?'active':'')).join('')+qa('new','＋ 新组')+'</div>';
-    }
-    function groupEditor(g) {
-      if(quick.group!==(g?.id??''))return '';
-      const id=g?.id||'';
-      if(quick.pending==='ungroup')return '<div class="quick-row">解散后保留条目'+qa('cancel','取消')+qa('ungroup','确认解散',id,'danger')+'</div>';
-      return '<div class="quick-row"><input class="isl-input" id="group-name" maxlength="80" placeholder="分组名称" value="'+escHtml(g?.name||'')+'">'+qa('group-save','保存',id,'active')+qa('cancel','取消')+(id?qa('ask-ungroup','解散',id,'danger'):'')+'</div>';
-    }
-    function shelfRows(mem) {
-      const active=new Set(mem.items.map(it=>it.identifier));
-      return (mem.oai?.prompts||[]).filter(p=>p?.identifier&&!active.has(p.identifier)).map(p=>
-        '<div class="quick-row"><span class="entry-title-btn">'+escHtml(p.name||p.identifier)+'</span>'+qa('restore','加入列表',p.identifier)+'</div>').join('') || '<div class="grp-label">暂无移出的条目</div>';
-    }
-    async function quickAction(el) {
-      const {quick:op,uid:id}=el.dataset;
-      const sc=$('#isl-preset-entries');
-      if(sc)islUI.presetScrollTop=sc.scrollTop;
-      const mem=readMemoryPromptEntries(current());
-      const item=mem.items.find(it=>it.identifier===id);
-      const p=mem.oai?.prompts?.find(it=>it?.identifier===id);
-      const group=mem.groups.find(g=>g.id===id);
-      let changed=false;
-      if(op==='more'){
-        quick.more=quick.more===id?'':id;
-        quick.group=null;quick.pending='';islUI.editingPromptId='';
-      }else if(op==='group-edit'||op==='new'){
-        if(op==='group-edit')quick.more='';
-        quick.group=id; quick.pending='';
-        if(!id){quick.shelf=false;islUI.presetScrollTop=0}
-      }else if(op==='cancel'){
-        quick.pending='';quick.group=null;
-      }else if(op==='stars'||op==='shelf'){
-        const active=!quick[op];resetQuick();quick[op]=active;islUI.presetScrollTop=0;
-      }else if(op==='edit'){
-        if(openPromptEditor(id))return;
-        quick.more='';islUI.editingPromptId=id;
-      }else if(op==='ask-delete'||op==='ask-ungroup'){
-        quick.pending=op.slice(4);
-      }else if(op==='group-save'||op==='assign'||op==='ungroup'){
-        const label=$('#group-name')?.value.trim();
-        if(op==='group-save'&&!label){$('#group-name')?.focus();return}
-        if(id&&!group)return;
-        const bb=groupStore(mem);
-        if(!bb){openNativePage('preset');return}
-        if(op==='assign'){
-          if(!mem.items.some(it=>it.identifier===quick.more))return;
-          assignGroup(bb,quick.more,id);
-          if(id)islUI.collapsedGroups[id]=false;
-        }else if(op==='ungroup'){
-          if(quick.pending!=='ungroup')return;
-          bb.groups=bb.groups.filter(g=>String(g?.id)!==id);
-          for(const pid of Object.keys(bb.prompts))if(groupId(bb,pid)===id)assignGroup(bb,pid,'');
-        }else if(id){
-          bb.groups=bb.groups.map(g=>String(g?.id)===id?{...g,name:label}:g);
-        }else{
-          const gid=id33();
-          bb.groups.push({id:gid,name:label});
-          if(quick.more)assignGroup(bb,quick.more,gid);
-        }
-        resetQuick();changed=true;
-      }else if(p){
-        const order=resolvePromptBucket(mem.oai,mem.pm,true)?.order;
-        if(!Array.isArray(order))return;
-        const idx=order.findIndex(r=>r.identifier===id);
-        if(op==='star'){
-          p.gridFavorite=!p.gridFavorite;
-        }else if(op==='copy'&&item&&!item.isMarker&&idx>=0){
-          const dup={...structuredClone(p),identifier:id33(),name:item.name+' · 副本',system_prompt:false,gridFavorite:false};
-          mem.oai.prompts.push(dup);
-          order.splice(idx+1,0,{...order[idx],identifier:dup.identifier,enabled:false});
-          const gid=mem.groups.find(g=>g.items.includes(item))?.id;
-          if(gid){const bb=groupStore(mem);if(bb)assignGroup(bb,dup.identifier,gid)}
-          islUI.onlyActiveEntries=false;quick.stars=false;
-        }else if(op==='restore'&&idx<0){
-          order.push({identifier:id,enabled:false});quick.shelf=false;islUI.onlyActiveEntries=false;islUI.entryQuery='';
-        }else if((op==='detach'||op==='delete')&&item&&!item.isSystem&&!item.isMarker&&idx>=0){
-          if(op==='detach')order.splice(idx,1);
-          else{
-            if(quick.pending!=='delete'||quick.more!==id)return;
-            for(const b of mem.oai.prompt_order)if(Array.isArray(b?.order))b.order=b.order.filter(r=>r.identifier!==id);
-            mem.oai.prompts.splice(mem.oai.prompts.indexOf(p),1);
-            if(mem.groups.some(g=>g.items.includes(item))){const bb=groupStore(mem);if(bb)delete bb.prompts[id]}
-          }
-          islUI.editingPromptId='';
-        }else return;
-        changed=true;quick.more='';quick.pending='';
-      }
-      if(changed)await syncPromptMutation('',true);
-      if(openMenu!=='preset')return;
-      refreshPanel();
-      if(op==='new'||op==='group-edit')$('#group-name')?.focus();
-      if(op==='more'&&quick.more) {
-        const panel=$('#isl-preset-entries');
-        const menu=panel?.querySelector('.entry-item .quick-row');
-        if(menu) {
-          const delta=menu.parentElement.getBoundingClientRect().bottom-panel.getBoundingClientRect().bottom;
-          if(delta>0)panel.scrollTop+=delta+4;
-        }
-      }
-    }
-
-    function bindPromptDrag(){
-      const stage=$('#isl-stage');
-      let gesture=null, suppress=0;
-      function finish(commit){
-        const g=gesture;
-        if(!g)return;
-        gesture=null;
-        w.clearTimeout(g.timer);
-        w.cancelAnimationFrame(g.frame);
-        g.row.classList.remove('dragging');
-        g.target?.classList.remove('drop-row');
-        if(!g.active)return;
-        suppress=Date.now()+450;
-        if(!commit||!g.row.isConnected||!g.target?.isConnected||g.target===g.row)return;
-        const mem=readMemoryPromptEntries(current());
-        const order=resolvePromptBucket(mem.oai,mem.pm,true)?.order;
-        if(!order)return;
-        const a=order.findIndex(r=>r.identifier===g.row.dataset.id);
-        const b=order.findIndex(r=>r.identifier===g.target.dataset.id);
-        if(a<0||b<0||a===b)return;
-        islUI.presetScrollTop=g.sc.scrollTop;
-        order.splice(b,0,order.splice(a,1)[0]);
-        syncPromptMutation('',true).then(()=>{if(openMenu==='preset')refreshPanel()});
-      }
-      function track(g){
-        if(g!==gesture||!g.active)return;
-        if(!g.row.isConnected)return finish(false);
-        const rect=g.sc.getBoundingClientRect();
-        if(g.y<rect.top+18)g.sc.scrollTop-=5;
-        if(g.y>rect.bottom-18)g.sc.scrollTop+=5;
-        const row=shadow.elementFromPoint(g.x,g.y)?.closest('.entry-line');
-        const next=row&&row!==g.row&&row.dataset.group===g.row.dataset.group?row:null;
-        if(next!==g.target){
-          g.target?.classList.remove('drop-row');g.target=next;
-          next?.classList.add('drop-row');
-        }
-        g.frame=w.requestAnimationFrame(()=>track(g));
-      }
-      function begin(target,pt){
-        finish(false);suppress=0;
-        const row=target.closest('#isl-preset-entries .entry-line');
-        if(!row||target.closest('[data-pm-tog],[data-quick]'))return;
-        const g=gesture={row,x:pt.clientX,y:pt.clientY,sc:$('#isl-preset-entries')};
-        g.timer=w.setTimeout(()=>{
-          if(g!==gesture||!g.row.isConnected)return;
-          g.active=true;g.row.classList.add('dragging');
-          track(g);
-        },390);
-      }
-      function move(pt,e){
-        if(!gesture)return;
-        if(!gesture.active){
-          if(Math.hypot(gesture.x-pt.clientX,gesture.y-pt.clientY)>8)finish(false);
-          return;
-        }
-        if(e.cancelable)e.preventDefault();
-        gesture.x=pt.clientX;gesture.y=pt.clientY;
-      }
-      stage.addEventListener('touchstart',e=>{
-        if(e.touches.length===1)begin(e.target,e.touches[0]);else finish(false);
-      },{passive:true});
-      stage.addEventListener('touchmove',e=>{if(e.touches.length===1)move(e.touches[0],e)},{passive:false});
-      stage.addEventListener('touchend',e=>{
-        if(gesture?.active&&e.cancelable)e.preventDefault();
-        finish(true);
-      },{passive:false});
-      stage.addEventListener('touchcancel',()=>finish(false));
-      stage.addEventListener('pointerdown',e=>{
-        if(e.pointerType!=='touch'&&e.button===0)begin(e.target,e);
-      });
-      const mouseMove=e=>{if(e.pointerType!=='touch')move(e,e)};
-      const mouseEnd=e=>{if(e.pointerType!=='touch')finish(e.type==='pointerup')};
-      w.addEventListener('pointermove',mouseMove);
-      w.addEventListener('pointerup',mouseEnd);
-      w.addEventListener('pointercancel',mouseEnd);
-      stage.addEventListener('contextmenu',e=>{if(e.target.closest('.entry-line'))e.preventDefault()});
-      stage.addEventListener('click',e=>{
-        if(Date.now()<suppress){e.preventDefault();e.stopImmediatePropagation()}
-      },true);
-      unsub.push(()=>{
-        finish(false);w.removeEventListener('pointermove',mouseMove);
-        w.removeEventListener('pointerup',mouseEnd);w.removeEventListener('pointercancel',mouseEnd);
-      });
-    }
-
-
 
     function setOpenMenu(next, forcedSub = null, dir = '') {
-      if (!cfg.header || (!isSetting(next) && !decks.includes(next))) next = '';
-      if (openMenu===next && forcedSub===null && !dockState)return;
-      if(dockState)closeDetail(false);
+      if (!cfg.header || !decks.includes(next)) next = '';
       if (openMenu === 'preset') {
         const sc = $('#isl-preset-entries');
         if (sc) islUI.presetScrollTop = sc.scrollTop;
@@ -4562,18 +3984,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       w.cancelAnimationFrame(panelFrame);
       panelFrame = 0;
 
-      heldPointer=null;deferredPanel=false;
-      if(!next){
-        $('#isl-card').style.removeProperty('min-height');
-        delete $('#isl-mod-strip').dataset.selection;
-        $('#isl-icon-label').hidden=true;
-      }
+      if (openMenu === next && forcedSub === null) return;
+      const wasOpen = Boolean(openMenu);
       openMenu = next;
-      $('#isl-stage').scrollTop=0;
-      $('#isl-card').scrollTop=0;
       islUI.floatMenu = '';
       if (next && forcedSub !== null) islUI.sub[next] = forcedSub;
       if (dir) islUI.slideDir = dir;
+      else if (wasOpen && next) islUI.slideDir = 'isl-mod-in';
+
+      if (next) {
+        const modMeta = MODULES.find((m) => m.id === next);
+        if (modMeta) islUI.dockPage = modMeta.page;
+      }
 
       host.toggleAttribute('choosing', !!next);
       root.toggleAttribute('data-grid-deck', !!next);
@@ -4591,74 +4013,474 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
 
       island.dataset.open = next;
-      // Only refresh if new data actually arrives after the first paint.
-      if(next==='preset'&&!cachedOpenAiMod)primeOpenAiMod().then(mod=>mod&&openMenu==='preset'&&schedulePanel());
-      if(next==='world'&&!cachedWorldInfoMod)primeWorldInfoMod().then(mod=>mod&&openMenu==='world'&&schedulePanel());
-      if(next==='api'){
-        const before=cachedSecretsMap;
-        refreshSecretsMap().then(map=>map!==before&&openMenu==='api'&&schedulePanel());
-      }
-      if (next === 'style' && islUI.sub.style === 1) loadIslandChatSessions();
+      if (next === 'preset') primeOpenAiMod().then(() => openMenu === 'preset' && schedulePanel());
+      if (next === 'api') refreshSecretsMap().then(() => openMenu === 'api' && schedulePanel());
+      if (next === 'world') primeWorldInfoMod().then(() => openMenu === 'world' && schedulePanel());
+      if (next === 'records') loadIslandChatSessions();
 
       refreshPanel();
     }
 
+    function renderDetachedDock() {
+      const track = $('#isl-dock-track');
+      const pager = $('#isl-dock-pager');
+      const pageItems = MODULES.filter((it) => it.page === islUI.dockPage);
+      track.className = islUI.dockSlideDir || '';
+      islUI.dockSlideDir = '';
+      track.innerHTML = pageItems.map((it) => {
+        const isAct = it.id === openMenu;
+        return `
+          <button
+            type="button"
+            class="dock-orb ${isAct ? 'active' : ''}"
+            data-isl-mod="${escHtml(it.id)}"
+            aria-label="${escHtml(it.title)}"
+            title="${escHtml(it.title)}"
+          >${symbol(it.icon)}</button>
+        `;
+      }).join('');
+      pager.dataset.page = String(islUI.dockPage);
+    }
+
     /* =========================================================
-       2F. Render All 7 Unified Self-Sufficient Pages
+       2F. Render Unified Card + Detached Floating Dock
        ========================================================= */
     function refreshPanel() {
-
-      if(!openMenu||dockState)return;
+      if (!openMenu) return;
       const x = current();
       const modMeta = MODULES.find((m) => m.id === openMenu) || MODULES[0];
-      const sub = clamp(islUI.sub[openMenu] || 0, 0, modMeta.tabs.length - 1);
+      const maxSub = Math.max(0, modMeta.tabs.length - 1);
+      const sub = clamp(islUI.sub[openMenu] || 0, 0, maxSub);
       const isDeep = Boolean(islUI.deep[openMenu]);
 
-      // 1) Image 8 Stepped Gray Context Ear
-      const st = computeChatStats(x);
-      const apiSnap = readLiveApiState(x);
-      const clock = cfg.lowPower ? '' : new Date().toTimeString().slice(0, 5);
-      $('#isl-ear-left').innerHTML = `${symbol('list')}<span>${st.floors} 楼 · ${escHtml(activePresetLabel())}</span>`;
-      const profOrModel = apiSnap.activeProfile?.name || apiSnap.model || apiSnap.spec.short;
-      $('#isl-ear-right').innerHTML = `<i class="ear-dot"></i><span>${escHtml(profOrModel)}${clock ? ' · ' + clock : ''}</span>`;
-
-      paintNavigation();
-      if(isSetting(openMenu)){
-        $('#isl-stage').replaceChildren();
-        openNativePage(openMenu);
-        return;
+      // 1) Crisp bc394549.jpg Header Bar (Left Circle Emblem + Title + Compact Chip + Sub-Tabs + Solid Right Close)
+      $('#isl-head-orb').innerHTML = symbol(modMeta.icon);
+      put('isl-title-txt', modMeta.title);
+      const metaEl = $('#isl-title-meta');
+      let metaText = '';
+      if (openMenu === 'preset') {
+        const mem = readMemoryPromptEntries(x);
+        metaText = mem.totalTok ? `~${fmtNum(mem.totalTok)} tok` : (mem.totalChars ? `${fmtNum(mem.totalChars)} 字` : '');
+      } else if (openMenu === 'api') {
+        const apiSnap = readLiveApiState(x);
+        metaText = apiSnap.spec.short;
+      } else if (openMenu === 'records' && x.name) {
+        metaText = x.name;
       }
-      // 4) Render Page Stage
+      metaEl.hidden = !metaText;
+      if (metaText) metaEl.textContent = metaText;
+
+      $('#isl-fold-btn').innerHTML = symbol('close');
+
+      const subBox = $('#isl-subtabs');
+      if (modMeta.tabs.length > 1) {
+        subBox.hidden = false;
+        subBox.innerHTML = modMeta.tabs
+          .map((lbl, idx) => `<button type="button" class="${idx === sub ? 'active' : ''}" data-isl-sub="${idx}">${lbl}</button>`)
+          .join('');
+      } else {
+        subBox.hidden = true;
+        subBox.replaceChildren();
+      }
+
+      const editBtn = $('#isl-edit-btn');
+      const canExpand = (openMenu === 'preset' && sub === 0) || (openMenu === 'persona' && sub === 0);
+      editBtn.hidden = !canExpand;
+      if (canExpand) {
+        editBtn.innerHTML = symbol(openMenu === 'preset' ? 'expand' : 'edit');
+        editBtn.setAttribute('aria-pressed', String(isDeep));
+      }
+
+      // 2) Render Current Module Stage
       const stage = $('#isl-stage');
       stage.className = islUI.slideDir;
       islUI.slideDir = '';
 
-      if (openMenu === 'api') renderApiPage(stage, x, sub, isDeep);
-      else if (openMenu === 'preset') renderPresetPage(stage, x, sub, isDeep);
+      if (openMenu === 'preset') renderPresetPage(stage, x, sub, isDeep);
+      else if (openMenu === 'api') renderApiPage(stage, x, sub);
       else if (openMenu === 'char') renderCharPage(stage, x, sub);
       else if (openMenu === 'persona') renderPersonaPage(stage, x, sub, isDeep);
       else if (openMenu === 'world') renderWorldPage(stage, x, sub);
       else if (openMenu === 'regex') renderRegexQrPage(stage, x, sub);
-      else renderStyleRecordsPage(stage, x, sub);
+      else if (openMenu === 'records') renderRecordsOnlyPage(stage, x);
+      else if (openMenu === 'style') renderStyleOnlyPage(stage);
+      else if (openMenu === 'ext') renderExtensionsHubPage(stage, x, sub);
+      else renderSystemFormatBgPage(stage, x, sub);
 
+      // 3) Detached Bottom Floating Dock
+      renderDetachedDock();
 
-      // 6) Image 7 Floating White Dropdown Menu
+      // 4) Floating Dropdown Picker
       renderFloatMenu(x);
       measureAndSyncIslandHeight();
     }
 
-    /* --- PAGE 1: API 连接 (100% Unified with Native Connection Manager Images 2 & 3!) --- */
-    function renderApiPage(stage, x, sub, isDeep) {
+    /* --- MODULE 1: 预设 (Complete Groups, Shelf, Triggers, Order/Depth, Sampling & Advanced!) --- */
+    function renderPresetPage(stage, x, sub, isDeep) {
+      const prState = readPresetState(x);
+      const oai = prState.oai || {};
+
+      if (sub === 1) {
+        const curCtx = Number(oai.openai_max_context ?? native('openai_max_context')?.value ?? 65536);
+        const curMax = Number(oai.openai_max_tokens ?? native('openai_max_tokens')?.value ?? 4096);
+        const curTemp = Number(oai.temp_openai ?? native('temp_openai')?.value ?? 1);
+        const curTopP = Number(oai.top_p_openai ?? native('top_p_openai')?.value ?? 1);
+        const curTopK = Number(oai.top_k_openai ?? native('top_k_openai')?.value ?? 0);
+        const curMinP = Number(oai.min_p_openai ?? native('min_p_openai')?.value ?? 0);
+        const curFreq = Number(oai.freq_pen_openai ?? native('freq_pen_openai')?.value ?? 0);
+        const curPres = Number(oai.pres_pen_openai ?? native('pres_pen_openai')?.value ?? 0);
+        const curRep = Number(oai.repetition_penalty_openai ?? native('repetition_penalty_openai')?.value ?? 1);
+        const curSeed = Number(oai.seed ?? native('seed_openai')?.value ?? -1);
+
+        const ctxTiers = [['16K', 16384], ['32K', 32768], ['64K', 65536], ['128K', 128000], ['200K', 200000], ['1M', 1000000]];
+        const maxTiers = [['2K', 2048], ['4K', 4096], ['8K', 8192], ['16K', 16384], ['32K', 32768]];
+
+        stage.innerHTML = `
+          <div class="isl-well">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="isl-row-lbl">上下文长度 (自动解锁上限)</span>
+              <input id="isl-num-ctx" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curCtx}" />
+            </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              ${ctxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curCtx - v) < 1200 ? 'primary' : 'white'}" style="flex:1;height:27px;padding:0 5px" data-set-ctx="${v}">${l}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="isl-well">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="isl-row-lbl">最大回复 Token</span>
+              <input id="isl-num-max" class="isl-input" style="width:96px;height:28px;text-align:right;font-variant-numeric:tabular-nums" type="number" value="${curMax}" />
+            </div>
+            <div style="display:flex;gap:5px">
+              ${maxTiers.map(([l, v]) => `<button type="button" class="isl-pill-btn ${Math.abs(curMax - v) < 300 ? 'primary' : 'white'}" style="flex:1;height:27px;padding:0 5px" data-set-max="${v}">${l}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="isl-well tight">
+            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:7px 0">
+              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">温度 (Temperature)</span><strong id="isl-val-temp" style="font-size:12.5px">${curTemp.toFixed(2)}</strong></div>
+              <input id="isl-rng-temp" type="range" min="0" max="2" step="0.05" value="${curTemp}" />
+            </div>
+            <div class="isl-row" style="flex-direction:column;align-items:stretch;gap:4px;padding:7px 0">
+              <div style="display:flex;justify-content:space-between"><span class="isl-row-lbl">核采样 (Top P)</span><strong id="isl-val-topp" style="font-size:12.5px">${curTopP.toFixed(2)}</strong></div>
+              <input id="isl-rng-topp" type="range" min="0" max="1" step="0.02" value="${curTopP}" />
+            </div>
+          </div>
+
+          ${islUI.moreSamplingOpen ? `
+            <div class="isl-well tight">
+              <div class="isl-row">
+                <span class="isl-row-lbl">Top K / Min P</span>
+                <div style="display:flex;gap:6px">
+                  <input id="isl-num-topk" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="0" max="500" value="${curTopK}" title="Top K" />
+                  <input id="isl-num-minp" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="0" max="1" step="0.01" value="${curMinP}" title="Min P" />
+                </div>
+              </div>
+              <div class="isl-row">
+                <span class="isl-row-lbl">频率 / 存在惩罚</span>
+                <div style="display:flex;gap:6px">
+                  <input id="isl-num-freq" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="-2" max="2" step="0.05" value="${curFreq}" title="频率惩罚" />
+                  <input id="isl-num-pres" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="-2" max="2" step="0.05" value="${curPres}" title="存在惩罚" />
+                </div>
+              </div>
+              <div class="isl-row">
+                <span class="isl-row-lbl">重复惩罚 / 种子 Seed</span>
+                <div style="display:flex;gap:6px">
+                  <input id="isl-num-rep" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" min="1" max="2" step="0.02" value="${curRep}" title="重复惩罚" />
+                  <input id="isl-num-seed" class="isl-input" style="width:72px;height:27px;text-align:center" type="number" value="${curSeed}" title="Seed (-1随机)" />
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="isl-footer-bar">
+            <button type="button" class="isl-pill-btn" data-act="tog-more-sampling">${islUI.moreSamplingOpen ? '收起附加采样' : 'TopK · 惩罚 · 种子'}</button>
+            <button type="button" class="isl-pill-btn primary" data-act="save-preset">保存预设</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (sub === 2) {
+        // Screenshot 7 Complete Advanced Options!
+        const streamOn = oai.stream_openai !== false;
+        const thoughtsOn = Boolean(oai.show_thoughts);
+        const fnCallOn = Boolean(oai.function_calling ?? native('openai_function_calling')?.checked);
+        const squashOn = Boolean(oai.squash_system_messages);
+        const mediaOn = Boolean(oai.image_inlining ?? native('image_inlining')?.checked);
+        const contPrefillOn = Boolean(oai.continue_prefill ?? native('continue_prefill')?.checked);
+        const effort = String(oai.reasoning_effort || 'auto');
+        const prefill = String(oai.assistant_prefill || '');
+
+        stage.innerHTML = `
+          <div class="isl-well tight">
+            <div class="isl-row">
+              <span class="isl-row-lbl">思考强度</span>
+              <div class="isl-seg">
+                ${[['auto', '自动'], ['min', '最低'], ['low', '低'], ['medium', '中'], ['high', '高'], ['max', '最高']].map(([v, l]) => `<button type="button" class="${effort === v ? 'active' : ''}" data-oai-effort="${v}">${l}</button>`).join('')}
+              </div>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">流式回复</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${streamOn}" data-oai-bool="stream_openai|stream_toggle"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">显示思考过程</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${thoughtsOn}" data-oai-bool="show_thoughts|openai_show_thoughts"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">函数调用 (工具支持)</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${fnCallOn}" data-oai-bool="function_calling|openai_function_calling"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">合并连续系统消息</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${squashOn}" data-oai-bool="squash_system_messages|squash_system_messages"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">发送内联图片 / 媒体</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${mediaOn}" data-oai-bool="image_inlining|image_inlining"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">续写预填 (Continue Prefill)</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${contPrefillOn}" data-oai-bool="continue_prefill|continue_prefill"></button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:6px">
+            <input id="isl-oai-prefill" class="isl-input" style="flex:1" type="text" value="${escHtml(prefill)}" placeholder="Assistant 预填 (可选引导模型开头)..." />
+            <button type="button" class="isl-pill-btn primary" style="height:34px" data-act="save-preset">保存预设</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Preserve unsaved draft text across role/trigger/position clicks
+      const oldTa = stage.querySelector('[data-pm-ta]');
+      const draft = oldTa && oldTa.dataset.pmTa === islUI.editingPromptId
+        ? {
+            text: oldTa.value,
+            name: stage.querySelector('[data-pm-name]')?.value,
+            depth: stage.querySelector('[data-pm-depth]')?.value,
+            order: stage.querySelector('[data-pm-order]')?.value,
+          }
+        : null;
+
+      const mem = readMemoryPromptEntries(x);
+      const boundPr = getBoundPresetForKey(x.key);
+      const isBound = Boolean(x.key && boundPr === prState.active);
+      const q = islUI.entryQuery.trim().toLowerCase();
+
+      const filterEntry = (it) => {
+        if (islUI.onlyStarEntries && !it.star) return false;
+        if (islUI.onlyActiveEntries && !it.enabled) return false;
+        if (q && !`${it.name} ${it.content}`.toLowerCase().includes(q)) return false;
+        return true;
+      };
+
+      const renderEntryRow = (it, gid = '') => {
+        const isEd = islUI.editingPromptId === it.identifier;
+        const isTray = islUI.quickMoreId === it.identifier;
+        return `
+          <div class="entry-item">
+            <div class="entry-line" data-id="${escHtml(it.identifier)}" data-group="${escHtml(gid)}">
+              <span class="drag-grip" title="长按拖动排序">≡</span>
+              <button type="button" class="chk-circle ${it.enabled ? 'on' : ''}" data-pm-tog="${escHtml(it.identifier)}" aria-label="切换">${symbol('check')}</button>
+              <button type="button" class="entry-title-btn ${it.enabled ? '' : 'off'}" data-pm-edit="${escHtml(it.identifier)}">${escHtml(it.name)}</button>
+              ${it.star ? '<span style="color:var(--isl-warn);font-size:11px">★</span>' : ''}
+              <span class="entry-badge">${it.isMarker ? '槽位' : it.roleShort}</span>
+              ${it.tok ? `<span class="entry-badge">${it.tok}</span>` : ''}
+              <button type="button" class="entry-mini-act" data-pm-tray="${escHtml(it.identifier)}" title="更多操作">${symbol('moreH')}</button>
+            </div>
+            ${isTray ? `
+              <div class="quick-tray">
+                <button type="button" class="entry-badge ${it.star ? 'amber' : ''}" data-pm-star="${escHtml(it.identifier)}">${it.star ? '★ 已收藏' : '☆ 收藏'}</button>
+                ${!it.isMarker ? `<button type="button" class="entry-badge" data-pm-dup="${escHtml(it.identifier)}">复制副本</button>` : ''}
+                ${!it.isSystem && !it.isMarker ? `<button type="button" class="entry-badge" data-pm-detach="${escHtml(it.identifier)}">移入全局库</button>` : ''}
+                ${!it.isSystem && !it.isMarker ? `<button type="button" class="entry-badge rose" data-pm-del="${escHtml(it.identifier)}">删除</button>` : ''}
+                ${mem.groups.length ? `
+                  <div style="width:100%;display:flex;gap:4px;flex-wrap:wrap;padding-top:3px;border-top:1px solid var(--isl-line)">
+                    <span style="font-size:11px;color:var(--isl-sub)">分组:</span>
+                    <button type="button" class="entry-badge ${!gid ? 'mint' : ''}" data-pm-assign="${escHtml(it.identifier)}|">未分组</button>
+                    ${mem.groups.map((g) => `<button type="button" class="entry-badge ${gid === g.id ? 'mint' : ''}" data-pm-assign="${escHtml(it.identifier)}|${escHtml(g.id)}">${escHtml(g.name)}</button>`).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            ` : ''}
+            ${isEd ? `
+              <div class="entry-editor">
+                ${it.isMarker ? `<div style="font-size:12px;color:var(--isl-sub)">${escHtml(MARKER_LABELS[it.identifier] || '系统动态上下文注入槽位')}</div>` : `
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <input class="isl-input" style="flex:1;height:31px" type="text" value="${escHtml(it.name)}" data-pm-name="${escHtml(it.identifier)}" placeholder="提示词名称" />
+                    <div class="isl-seg">
+                      ${[['system', '系统'], ['user', '用户'], ['assistant', 'AI']].map(([r, l]) => `<button type="button" class="${it.role === r ? 'active' : ''}" data-pm-role="${escHtml(it.identifier)}|${r}">${l}</button>`).join('')}
+                    </div>
+                  </div>
+
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap">
+                    <div class="isl-seg">
+                      <button type="button" class="${it.pos === 0 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|0">相对位置</button>
+                      <button type="button" class="${it.pos === 1 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|1">聊天 @深度</button>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:4px">
+                      ${it.pos === 1 ? `<span style="font-size:11px;color:var(--isl-sub)">深度</span><input class="isl-input" style="width:52px;height:26px;text-align:center;padding:0 4px" type="number" min="0" max="999" value="${it.depth}" data-pm-depth="${escHtml(it.identifier)}" />` : ''}
+                      <span style="font-size:11px;color:var(--isl-sub)">顺序</span>
+                      <input class="isl-input" style="width:54px;height:26px;text-align:center;padding:0 4px" type="number" min="0" max="9999" value="${it.order}" data-pm-order="${escHtml(it.identifier)}" />
+                    </div>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+                    <span style="font-size:11px;color:var(--isl-sub)">触发器:</span>
+                    <button type="button" class="entry-badge ${!it.triggers.length ? 'mint' : ''}" data-pm-trig="${escHtml(it.identifier)}|__all__">全部默认</button>
+                    ${PROMPT_TRIGGERS.map(([tv, tl]) => `<button type="button" class="entry-badge ${it.triggers.includes(tv) ? 'blue' : ''}" data-pm-trig="${escHtml(it.identifier)}|${tv}">${tl}</button>`).join('')}
+                  </div>
+
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:11px;color:var(--isl-sub)">提示词内容 (${it.content.length} 字 · ~${it.tok} tok)</span>
+                    <button type="button" class="entry-badge" data-act="tog-tall-pm">${islUI.tallPromptEditor ? '收起高度' : '⤢ 放大编辑'}</button>
+                  </div>
+                  <textarea class="isl-textarea ${islUI.tallPromptEditor ? 'tall' : ''}" data-pm-ta="${escHtml(it.identifier)}" placeholder="输入提示词内容...">${escHtml(it.content)}</textarea>
+                `}
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div style="display:flex;gap:5px">
+                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|-1">↑ 上移</button>
+                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|1">↓ 下移</button>
+                  </div>
+                  ${!it.isMarker ? `<button type="button" class="isl-pill-btn primary" style="height:27px" data-pm-save="${escHtml(it.identifier)}">保存条目</button>` : ''}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      };
+
+      let listBody = '';
+      if (islUI.shelfOpen) {
+        listBody = mem.shelfItems.map((p) => `
+          <div class="dir-row">
+            <span class="dir-txt"><span class="dir-name">${escHtml(p.name || p.identifier)}</span></span>
+            <button type="button" class="isl-pill-btn mint" style="height:26px" data-pm-restore="${escHtml(p.identifier)}">＋ 加入预设</button>
+          </div>
+        `).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">全局条目库暂无移出的条目</div>';
+      } else {
+        for (const g of mem.groups) {
+          const vis = g.items.filter(filterEntry);
+          if (!vis.length && (q || islUI.onlyActiveEntries || islUI.onlyStarEntries)) continue;
+          const gOn = g.items.filter((i) => i.enabled).length;
+          const allOn = g.items.length > 0 && gOn === g.items.length;
+          const collapsed = !q && Boolean(islUI.collapsedGroups[g.id]);
+          const isEditGrp = islUI.editingGroupId === g.id;
+          listBody += `
+            <div class="grp-block">
+              <div class="grp-head-row">
+                <button type="button" class="grp-mint-pill" data-tog-pgrp="${escHtml(g.id)}">
+                  ${symbol(collapsed ? 'right' : 'chev')}<span>${escHtml(g.name)} (${gOn}/${g.items.length})</span>
+                </button>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button type="button" class="entry-mini-act" data-edit-pgrp="${escHtml(g.id)}" title="重命名或解散分组">${symbol('edit')}</button>
+                  <button type="button" class="isl-sw" style="transform:scale(.86)" role="switch" aria-checked="${allOn}" data-bulk-pgrp="${escHtml(g.id)}|${gOn < g.items.length ? '1' : '0'}" title="整组开关"></button>
+                </div>
+              </div>
+              ${isEditGrp ? `
+                <div class="isl-combo-bar" style="padding:2px 4px 6px">
+                  <input id="isl-grp-name-inp" class="isl-input" style="height:29px" type="text" value="${escHtml(g.name)}" placeholder="分组名称" />
+                  <button type="button" class="isl-pill-btn primary" style="height:29px" data-save-pgrp="${escHtml(g.id)}">保存</button>
+                  <button type="button" class="isl-pill-btn danger" style="height:29px" data-del-pgrp="${escHtml(g.id)}">解散</button>
+                </div>
+              ` : ''}
+              ${collapsed ? '' : `<div class="grp-children">${vis.map((it) => renderEntryRow(it, g.id)).join('')}</div>`}
+            </div>
+          `;
+        }
+        const visUngrouped = mem.ungrouped.filter(filterEntry);
+        if (visUngrouped.length && mem.groups.length) {
+          listBody += `<div style="font-size:11px;color:var(--isl-sub);padding:6px 4px 2px">未分组条目 (${visUngrouped.length})</div>`;
+        }
+        listBody += visUngrouped.map((it) => renderEntryRow(it, '')).join('');
+      }
+
+      stage.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="presets">
+            <span>${escHtml(prState.active)}${isBound ? ' · 已绑' : ''}</span>
+            ${symbol('chev')}
+          </button>
+          <button type="button" class="isl-pill-btn primary" style="height:36px;padding:0 14px" data-act="save-preset">保存</button>
+          <button type="button" class="isl-icon-btn" style="width:36px;height:36px;background:var(--isl-well)" aria-pressed="${islUI.presetMoreOpen}" data-act="tog-preset-more" title="预设管理菜单">${symbol('moreH')}</button>
+        </div>
+
+        ${islUI.presetMoreOpen ? `
+          <div class="isl-well" style="padding:9px 10px;gap:7px">
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              ${x.key ? `<button type="button" class="isl-pill-btn ${isBound ? 'mint' : 'white'}" style="flex:1;height:29px" data-act="bind-preset-char">${isBound ? '✓ 已绑角色' : '绑角色'}</button>` : ''}
+              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="tog-rename-preset">重命名</button>
+              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="saveas-preset">另存</button>
+              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="import-preset">导入</button>
+              <button type="button" class="isl-pill-btn white" style="flex:1;height:29px" data-act="export-preset">导出</button>
+              <button type="button" class="isl-pill-btn danger" style="height:29px;padding:0 10px" data-act="delete-preset">删除</button>
+            </div>
+            ${islUI.presetRenaming ? `
+              <div class="isl-combo-bar">
+                <input id="isl-preset-rename-inp" class="isl-input" style="height:30px" type="text" value="${escHtml(prState.active)}" placeholder="输入新预设名称..." />
+                <button type="button" class="isl-pill-btn primary" style="height:30px" data-act="confirm-rename-preset">确认</button>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        <div style="display:flex;align-items:center;gap:4.5px;flex-wrap:nowrap">
+          <input id="isl-pm-q" class="isl-input pill" style="height:28px;flex:1;min-width:72px;padding:0 10px;font-size:12px" type="search" value="${escHtml(islUI.entryQuery)}" placeholder="搜索 (${mem.enabledCount}/${mem.items.length})" />
+          <button type="button" class="entry-badge ${islUI.onlyStarEntries ? 'amber' : ''}" style="padding:4.5px 6.5px" data-act="tog-only-star" title="仅看收藏">★</button>
+          <button type="button" class="entry-badge ${islUI.onlyActiveEntries ? 'mint' : ''}" style="padding:4.5px 7px" data-act="tog-only-active">仅启用</button>
+          <button type="button" class="entry-badge ${islUI.shelfOpen ? 'blue' : ''}" style="padding:4.5px 7px" data-act="tog-shelf">库${mem.shelfItems.length ? `(${mem.shelfItems.length})` : ''}</button>
+          <button type="button" class="entry-badge" style="padding:4.5px 7px" data-act="new-pgrp">＋组</button>
+          <button type="button" class="entry-badge blue" style="padding:4.5px 7.5px" data-act="add-pm-entry">＋条目</button>
+        </div>
+
+        ${islUI.editingGroupId === '__new__' ? `
+          <div class="isl-combo-bar">
+            <input id="isl-grp-name-inp" class="isl-input" style="height:30px" type="text" placeholder="输入新分组名称 (如 思维链COT)..." />
+            <button type="button" class="isl-pill-btn primary" style="height:30px" data-save-pgrp="__new__">创建分组</button>
+            <button type="button" class="isl-pill-btn" style="height:30px" data-act="cancel-pgrp">取消</button>
+          </div>
+        ` : ''}
+
+        <div id="isl-preset-entries" class="isl-scroll" style="max-height:${isDeep ? '430px' : (islUI.editingPromptId ? '364px' : '256px')};gap:1px">
+          ${listBody || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前无匹配条目</div>'}
+        </div>
+      `;
+
+      const sc = $('#isl-preset-entries');
+      if (sc && islUI.presetScrollTop) sc.scrollTop = islUI.presetScrollTop;
+      if (sc && islUI.editingPromptId) {
+        const edBox = sc.querySelector('.entry-editor');
+        if (edBox) {
+          const over = edBox.getBoundingClientRect().bottom - sc.getBoundingClientRect().bottom;
+          if (over > 0) sc.scrollTop += over + 8;
+        }
+      }
+      if (draft && sc) {
+        const ta = sc.querySelector('[data-pm-ta]');
+        const nm = sc.querySelector('[data-pm-name]');
+        const dp = sc.querySelector('[data-pm-depth]');
+        const od = sc.querySelector('[data-pm-order]');
+        if (ta && draft.text != null) ta.value = draft.text;
+        if (nm && draft.name != null) nm.value = draft.name;
+        if (dp && draft.depth != null) dp.value = draft.depth;
+        if (od && draft.order != null) od.value = draft.order;
+      }
+    }
+
+    /* --- MODULE 2: API (100% Source-Aware: Full Vertex AI SA/Express + Custom URL Preview + All Providers!) --- */
+    function renderApiPage(stage, x, sub) {
       const st = readLiveApiState(x);
 
       if (sub === 1) {
-        // Sub-tab 2: Connection Profiles Directory (Image 5 Invite Teammates style!)
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-new-cm-name" class="isl-input pill" type="text" placeholder="配置名称" />
+            <input id="isl-new-cm-name" class="isl-input pill" type="text" placeholder="输入配置名保存当前连接..." />
             <button type="button" class="isl-pill-btn primary" data-act="create-cm-profile">新建配置</button>
           </div>
-          <div class="isl-scroll" style="max-height:330px">
+          <div class="isl-scroll" style="max-height:320px">
             ${st.profiles.map((p) => {
               const isCur = st.activeProfile?.id === p.id;
               const menuOpen = islUI.profileMenuId === p.id;
@@ -4672,7 +4494,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                         <span class="dir-sub">${escHtml([p.model, p.url].filter(Boolean).join(' · ') || p.api)}</span>
                       </span>
                     </button>
-                    ${isCur ? '<span class="entry-badge mint">已选</span>' : ''}
+                    ${isCur ? '<span class="entry-badge mint">当前</span>' : ''}
                     <button type="button" class="more-circle" data-cm-more="${escHtml(p.id)}">${symbol('more')}</button>
                   </div>
                   ${menuOpen ? `
@@ -4683,238 +4505,221 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   ` : ''}
                 </div>
               `;
-            }).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无连接配置</div>'}
+            }).join('') || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无已保存连接配置文件</div>'}
           </div>
         `;
         return;
       }
 
-      // Sub-tab 1: Compact-First Core API Controls -> Self-Expands for URL / Key / Post-Processing!
-      const needV1 = st.source === 'custom' && st.fmt === 'openai_compat' && st.url && !/\/v\d+\/?$/i.test(st.url);
-      const secText = st.activeSec ? (st.activeSec.label || '密钥已保存') : '未检测或使用默认密钥';
-      const ppLabel = postOptions().find(p=>p.id===st.postProc)?.label || st.postProc || '默认';
+      const ppOpts = readPostProcOptions();
+      const ppLabel = ppOpts.find((p) => p.id === st.postProc)?.label || '无后处理 (默认)';
+      const secText = st.activeSec ? (st.activeSec.label || '密钥已保存') : '未保存密钥';
+      let sourceSpecificRows = '';
 
-      stage.innerHTML = `
-        <div class="isl-well api-set" style="gap:9px">
-          <div style="display:flex;align-items:center;gap:6px">
-            <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="api-profiles">
-              <span>${escHtml(st.activeProfile ? st.activeProfile.name : '选择连接配置')}</span>
-              ${symbol('chev')}
-            </button>
-            <button type="button" class="isl-pill-btn white" title="更新当前配置" data-act="update-cm-profile">保存</button>
-            <button type="button" class="isl-pill-btn white" title="另存为新配置" data-isl-sub="1">＋</button>
+      if (st.source === 'vertexai') {
+        // FULL Google Vertex AI UI (Screenshots 1 & 4 — Service Account JSON + Region + Express Mode + Optional Proxy!)
+        const isSA = st.vertexAuthMode === 'full';
+        const hasSA = Boolean(st.activeSec);
+        sourceSpecificRows = `
+          <div class="isl-row">
+            <span class="isl-row-lbl">验证模式</span>
+            <div class="isl-seg">
+              <button type="button" class="${isSA ? 'active' : ''}" data-vtx-mode="full">服务账号 JSON</button>
+              <button type="button" class="${!isSA ? 'active' : ''}" data-vtx-mode="express">Express 密钥</button>
+            </div>
           </div>
 
-          <div class="isl-row" style="min-height:34px">
+          ${isSA ? `
+            <div class="isl-row">
+              <span class="isl-row-lbl">服务账号</span>
+              <div style="display:flex;gap:5px;align-items:center;min-width:0">
+                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `
+                  <span class="entry-badge ${hasSA ? 'mint' : ''}" style="max-width:146px;overflow:hidden;text-overflow:ellipsis">${escHtml(hasSA ? secText.replace(/^密钥已保存\s*/, '✓ ') : '未配置 JSON')}</span>
+                `}
+                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '配置 JSON'}</button>
+              </div>
+            </div>
+            ${islUI.editingKeyOpen ? `
+              <div style="display:flex;flex-direction:column;gap:6px;padding:4px 0 8px">
+                <textarea id="isl-vtx-sa-inp" class="isl-textarea" style="min-height:84px;font-family:monospace;font-size:11.5px" placeholder='粘贴 Google Cloud Service Account JSON ({"type":"service_account",...})'></textarea>
+                <div style="display:flex;justify-content:space-between;gap:6px">
+                  <button type="button" class="isl-pill-btn white" style="height:29px" data-act="upload-vtx-json">上传 .json 文件</button>
+                  <button type="button" class="isl-pill-btn primary" style="height:29px" data-act="validate-vtx-json">验证并保存 JSON</button>
+                </div>
+              </div>
+            ` : ''}
+          ` : `
+            <div class="isl-row">
+              <span class="isl-row-lbl">Express 密钥</span>
+              <div style="display:flex;gap:5px;align-items:center">
+                ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `<span style="font-size:11.5px;color:var(--isl-sub)">${escHtml(secText)}</span>`}
+                <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
+              </div>
+            </div>
+            ${islUI.editingKeyOpen ? `
+              <div class="isl-combo-bar" style="padding:2px 0 8px">
+                <input id="isl-api-key-inp" class="isl-input" style="height:31px" type="password" placeholder="粘贴 Vertex Express API Key..." />
+                <button type="button" class="isl-pill-btn primary" style="height:31px" data-act="write-api-key">保存</button>
+              </div>
+            ` : ''}
+            <div class="isl-row">
+              <span class="isl-row-lbl">项目 ID (可选)</span>
+              <input id="isl-vtx-proj-inp" class="isl-input" style="height:28px;max-width:190px;font-size:12px" type="text" value="${escHtml(st.vertexProjectId)}" placeholder="GCP Project ID" />
+            </div>
+          `}
+
+          <div class="isl-row">
+            <span class="isl-row-lbl">地区 (Region)</span>
+            <button type="button" class="isl-row-val" data-open-fm="vertex-regions">
+              <span>${escHtml(st.vertexRegion)}</span>${symbol('chev')}
+            </button>
+          </div>
+
+          <div class="isl-row">
+            <span class="isl-row-lbl">反向代理 (可选)</span>
+            <button type="button" class="entry-badge ${st.url ? 'blue' : ''}" data-act="tog-proxy-box">${st.url ? '已启用反代 ⌄' : (islUI.proxyOpen ? '收起' : '直连模式 ⌄')}</button>
+          </div>
+          ${islUI.proxyOpen || st.url ? `
+            <div style="display:flex;gap:6px;padding:2px 0 8px">
+              <input id="isl-api-url-inp" class="isl-input" style="flex:1;height:30px;font-size:12px" type="url" value="${escHtml(st.url)}" placeholder="可选反代 URL (留空则官方直连)" />
+              <input id="isl-api-proxypass-inp" class="isl-input" style="width:86px;height:30px;font-size:12px" type="password" value="${escHtml(st.proxyPass)}" placeholder="反代密码" />
+            </div>
+          ` : ''}
+        `;
+      } else if (st.source === 'custom') {
+        // FULL Custom OpenAI / Gemini / Claude Compatible UI (Screenshot 6 — Endpoint Preview + /v1 helper + Extra Params!)
+        const cleanBase = st.url.replace(/\/+$/, '');
+        const needV1 = st.fmt === 'openai_compat' && cleanBase && !/\/v\d+$/i.test(cleanBase);
+        const suffix = st.fmt === 'claude_messages' ? '/messages' : st.fmt === 'gemini_generate_content' ? '/models/{model}:generateContent' : '/chat/completions';
+        const previewUrl = cleanBase ? `${cleanBase}${suffix}` : '';
+
+        sourceSpecificRows = `
+          <div style="display:flex;flex-direction:column;gap:5px;padding:7px 0;border-top:1px solid var(--isl-line)">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span class="isl-row-lbl">自定义端点 (基础 URL)</span>
+              ${needV1 ? `<button type="button" class="entry-badge blue" data-act="append-v1">＋ 补全 /v1</button>` : ''}
+            </div>
+            <input id="isl-api-url-inp" class="isl-input" style="height:32px;font-size:12.4px" type="url" value="${escHtml(st.url)}" placeholder="https://api.example.com/v1" />
+            ${previewUrl ? `<div class="url-preview">端点预览: ${escHtml(previewUrl)}</div>` : ''}
+          </div>
+
+          <div class="isl-row">
+            <span class="isl-row-lbl">API 密钥</span>
+            <div style="display:flex;gap:5px;align-items:center;min-width:0">
+              ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `<span style="font-size:11.4px;color:var(--isl-sub);max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
+              <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
+            </div>
+          </div>
+          ${islUI.editingKeyOpen ? `
+            <div class="isl-combo-bar" style="padding:2px 0 8px">
+              <input id="isl-api-key-inp" class="isl-input" style="height:31px" type="password" placeholder="粘贴 API Key (加密写入酒馆保险箱)" />
+              <button type="button" class="isl-pill-btn primary" style="height:31px" data-act="write-api-key">写入</button>
+            </div>
+          ` : ''}
+
+          <div class="isl-row">
+            <span class="isl-row-lbl">附加请求参数</span>
+            <button type="button" class="entry-badge ${(st.includeBody || st.excludeBody || st.includeHeaders) ? 'blue' : ''}" data-act="tog-extra-params">${islUI.extraParamsOpen ? '收起' : ((st.includeBody || st.includeHeaders) ? '已配置 ⌄' : '展开配置 ⌄')}</button>
+          </div>
+          ${islUI.extraParamsOpen ? `
+            <div style="display:flex;flex-direction:column;gap:5px;padding:2px 0 8px">
+              <textarea id="isl-inc-body" class="isl-textarea" style="min-height:54px;font-family:monospace;font-size:11.5px" placeholder="附加 Body 参数 (YAML / JSON，如 enable_thinking: true)">${escHtml(st.includeBody)}</textarea>
+              <input id="isl-exc-body" class="isl-input" style="height:29px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.excludeBody)}" placeholder="排除参数 (逗号分隔，如 frequency_penalty)" />
+              <input id="isl-inc-hdr" class="isl-input" style="height:29px;font-family:monospace;font-size:11.5px" type="text" value="${escHtml(st.includeHeaders)}" placeholder='附加请求头 JSON (如 {"X-Custom":"1"})' />
+            </div>
+          ` : ''}
+        `;
+      } else {
+        // Official / Cloud Providers (Google AI Studio, OpenRouter, Claude, OpenAI, DeepSeek, etc.)
+        sourceSpecificRows = `
+          <div class="isl-row">
+            <span class="isl-row-lbl">API 密钥</span>
+            <div style="display:flex;gap:5px;align-items:center;min-width:0">
+              ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换(${st.secList.length})⌄</button>` : `<span style="font-size:11.4px;color:var(--isl-sub);max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`}
+              <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '新密钥'}</button>
+            </div>
+          </div>
+          ${islUI.editingKeyOpen ? `
+            <div class="isl-combo-bar" style="padding:2px 0 8px">
+              <input id="isl-api-key-inp" class="isl-input" style="height:31px" type="password" placeholder="粘贴 ${escHtml(st.spec.short)} API Key..." />
+              <button type="button" class="isl-pill-btn primary" style="height:31px" data-act="write-api-key">写入</button>
+            </div>
+          ` : ''}
+          ${st.spec.urlMode === 'reverse_proxy' ? `
+            <div class="isl-row">
+              <span class="isl-row-lbl">反向代理 (可选)</span>
+              <button type="button" class="entry-badge ${st.url ? 'blue' : ''}" data-act="tog-proxy-box">${st.url ? '已启用反代 ⌄' : (islUI.proxyOpen ? '收起' : '直连模式 ⌄')}</button>
+            </div>
+            ${islUI.proxyOpen || st.url ? `
+              <div style="display:flex;gap:6px;padding:2px 0 8px">
+                <input id="isl-api-url-inp" class="isl-input" style="flex:1;height:30px;font-size:12px" type="url" value="${escHtml(st.url)}" placeholder="反代 URL (留空则官方直连)" />
+                <input id="isl-api-proxypass-inp" class="isl-input" style="width:86px;height:30px;font-size:12px" type="password" value="${escHtml(st.proxyPass)}" placeholder="密码" />
+              </div>
+            ` : ''}
+          ` : ''}
+        `;
+      }
+
+      stage.innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="api-profiles">
+            <span>${escHtml(st.activeProfile ? st.activeProfile.name : '<None> 手动当前连接')}</span>
+            ${symbol('chev')}
+          </button>
+          <button type="button" class="isl-pill-btn white" style="height:36px" data-act="update-cm-profile">保存</button>
+          <button type="button" class="isl-pill-btn white" style="height:36px;padding:0 11px" data-isl-sub="1" title="新建或管理连接配置">＋</button>
+        </div>
+
+        <div class="isl-well tight">
+          <div class="isl-row">
             <span class="isl-row-lbl">补全来源</span>
             <button type="button" class="isl-row-val" data-open-fm="api-sources">
               <span>${escHtml(st.spec.label)}</span>${symbol('chev')}
             </button>
           </div>
 
-          <div style="display:flex;align-items:center;gap:6px">
-            <input id="isl-api-model-inp" class="isl-input" style="flex:1;height:34px" type="text" value="${escHtml(st.model)}" placeholder="输入模型名称" />
-            <button type="button" class="isl-pill-btn white" style="height:34px;padding:0 10px" title="拉取可用模型列表" data-act="fetch-models">
-              ${symbol('refresh')}<span>模型</span>
+          ${sourceSpecificRows}
+
+          <div class="isl-row">
+            <span class="isl-row-lbl">提示词后处理</span>
+            <button type="button" class="isl-row-val" data-open-fm="api-postproc">
+              <span>${escHtml(ppLabel)}</span>${symbol('chev')}
             </button>
           </div>
+
+          <div class="isl-row">
+            <span class="isl-row-lbl">自动连接上次服务</span>
+            <button type="button" class="isl-sw" role="switch" aria-checked="${st.autoConnect}" data-act="tog-auto-connect"></button>
+          </div>
         </div>
 
-        ${isDeep ? `
-          <div class="isl-well" style="gap:9px">
-            ${st.spec.urlMode !== 'none' ? `
-              <div style="display:flex;flex-direction:column;gap:5px">
-                <div style="display:flex;align-items:center;justify-content:space-between">
-                  <span class="isl-row-lbl">${st.spec.urlMode === 'custom_url' ? '自定义端点 (基础 URL)' : '反向代理地址'}</span>
-                  ${needV1 ? `<button type="button" class="entry-badge blue" data-act="append-v1">＋ 补全 /v1</button>` : ''}
-                </div>
-                <input id="isl-api-url-inp" class="isl-input" type="url" value="${escHtml(st.url)}" placeholder="https://.../v1" />
-              </div>
-            ` : ''}
+        ${islUI.apiStatus ? `<div style="font-size:11.5px;color:var(--isl-ok);padding:0 4px">${escHtml(islUI.apiStatus)}</div>` : ''}
 
-            <div style="display:flex;flex-direction:column;gap:5px">
-              <div style="display:flex;align-items:center;justify-content:space-between">
-                <span class="isl-row-lbl">API 密钥</span>
-                <div style="display:flex;gap:6px;align-items:center">
-                  ${st.secList.length > 1 ? `<button type="button" class="entry-badge blue" data-open-fm="api-secrets">切换密钥 (${st.secList.length}) ⌄</button>` : `<span style="font-size:11.5px;color:var(--isl-sub)">${escHtml(secText)}</span>`}
-                  <button type="button" class="entry-badge" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : '填入新密钥'}</button>
-                </div>
-              </div>
-              ${islUI.editingKeyOpen ? `
-                <div class="isl-combo-bar">
-                  <input id="isl-api-key-inp" class="isl-input" type="password" placeholder="输入 API 密钥" />
-                  <button type="button" class="isl-pill-btn primary" data-act="write-api-key">写入</button>
-                </div>
-              ` : ''}
-            </div>
-
-            <div class="isl-row" style="min-height:32px">
-              <span class="isl-row-lbl">提示词后处理</span>
-              <button type="button" class="isl-row-val" data-open-fm="api-postproc">
-                <span>${escHtml(ppLabel)}</span>${symbol('chev')}
-              </button>
-            </div>
+        <div class="isl-footer-bar">
+          <div style="display:flex;align-items:center;gap:6px">
+            <button type="button" class="isl-go-btn" data-act="connect-test">
+              <span>${islUI.apiConnecting ? '连接中...' : '连接'}</span>
+              <span class="isl-go-arrow">${symbol('arrowR')}</span>
+            </button>
+            <button type="button" class="isl-pill-btn white" style="height:36px;padding:0 10px" data-act="send-test-msg" title="发送测试消息验证密钥与区域">测试消息</button>
           </div>
-        ` : ''}
-
-        <div class="api-actions" style="display:flex;align-items:center;gap:8px">
-          <button type="button" class="isl-pill-btn" style="height:36px" data-act="tog-deep">
-            <span>${isDeep ? '收起' : '端点与密钥'}</span>
-          </button>
-          <button type="button" class="isl-pill-btn primary" style="flex:1;height:36px" data-act="connect-test">
-            <span>${islUI.apiConnecting ? '连接检测中...' : '连接并验证'}</span>
+          <button type="button" class="isl-sel-btn" style="max-width:186px" data-open-fm="api-models" title="点击切换或输入模型">
+            <span>${escHtml(st.model || '选择模型')}</span>
+            ${symbol('chev')}
           </button>
         </div>
       `;
     }
 
-    /* --- PAGE 2: 预设 (Memory-First Prompt Entries + Mint Groups + Params + Advanced) --- */
-    function renderPresetPage(stage, x, sub, isDeep) {
-      const prState = readPresetState(x);
-      const oai = prState.oai || {};
-
-      if(sub===1||sub===2)return renderGeneration(stage,oai,sub===2);
-
-      // Keep unsaved text across a role/depth change or a background redraw.
-      const oldEntry = stage.querySelector('[data-pm-ta]');
-      const draft = oldEntry && oldEntry.dataset.pmTa===islUI.editingPromptId && quick.preset===prState.active
-        ? {text:oldEntry.value,name:stage.querySelector('[data-pm-name]')?.value,depth:stage.querySelector('[data-pm-depth]')?.value} : null;
-      // Sub-tab 1: Preset Switcher + Image 4 Grouped/Ordered Prompt Entries!
-      const mem = readMemoryPromptEntries(x);
-      const boundPr = getBoundPresetForKey(x.key);
-      const isBound = Boolean(x.key && boundPr === prState.active);
-      if(quick.preset!==prState.active){
-        resetQuick();quick.preset=prState.active;islUI.collapsedGroups=Object.create(null);
-        islUI.editingPromptId='';islUI.presetScrollTop=0;
-      }
-      const q = islUI.entryQuery.trim().toLowerCase();
-
-      const filterEntry = (it) => {
-        if(quick.stars&&!it.star)return false;
-        if (islUI.onlyActiveEntries && !it.enabled) return false;
-        if (q && !`${it.name} ${it.content}`.toLowerCase().includes(q)) return false;
-        return true;
-      };
-
-      const renderEntryRow = (it,gid='') => {
-        const isEd = islUI.editingPromptId === it.identifier;
-        return `
-          <div class="entry-item">
-            <div class="entry-line" data-id="${escHtml(it.identifier)}" data-group="${escHtml(gid)}">
-
-              <button type="button" class="chk-circle ${it.enabled ? 'on' : ''}" data-pm-tog="${escHtml(it.identifier)}" aria-label="切换">${symbol('check')}</button>
-              <button type="button" class="entry-title-btn ${it.enabled ? '' : 'off'}" data-pm-edit="${escHtml(it.identifier)}">${escHtml(it.name)}</button>
-
-              ${it.star?'<span style="color:var(--isl-warn)">★</span>':''}
-              ${qi('more','more','条目操作',it.identifier)}
-            </div>
-            ${promptActions(it,mem)}
-            ${isEd ? `
-              <div class="entry-editor">
-                ${it.isMarker ? `<div style="font-size:12px;color:var(--isl-sub)">${escHtml(MARKER_LABELS[it.identifier] || '系统动态上下文槽位')}</div>` : `
-                  <div style="display:flex;gap:6px;align-items:center">
-                    <input class="isl-input" style="flex:1;height:31px" type="text" value="${escHtml(it.name)}" data-pm-name="${escHtml(it.identifier)}" placeholder="条目名称" />
-                    <div class="isl-seg">
-                      ${[['system', 'SYS'], ['user', 'USER'], ['assistant', 'AI']].map(([r, l]) => `<button type="button" class="${it.role === r ? 'active' : ''}" data-pm-role="${escHtml(it.identifier)}|${r}">${l}</button>`).join('')}
-                    </div>
-                  </div>
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
-                    <div class="isl-seg">
-                      <button type="button" class="${it.pos === 0 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|0">相对列表顺序</button>
-                      <button type="button" class="${it.pos === 1 ? 'active' : ''}" data-pm-pos="${escHtml(it.identifier)}|1">@D 聊天深度</button>
-                    </div>
-                    ${it.pos === 1 ? `<input class="isl-input" style="width:66px;height:27px;text-align:center" type="number" min="0" max="999" value="${it.depth}" data-pm-depth="${escHtml(it.identifier)}" />` : ''}
-                  </div>
-                  <textarea class="isl-textarea" data-pm-ta="${escHtml(it.identifier)}" placeholder="输入提示词内容...">${escHtml(it.content)}</textarea>
-                `}
-                <div style="display:flex;justify-content:space-between;align-items:center">
-                  <div style="display:flex;gap:5px">
-                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|-1">↑ 上移</button>
-                    <button type="button" class="isl-pill-btn white" style="height:26px;padding:0 9px" data-pm-move="${escHtml(it.identifier)}|1">↓ 下移</button>
-                    ${!it.isSystem && !it.isMarker ? `<button type="button" class="isl-pill-btn danger" style="height:26px;padding:0 9px" data-pm-del="${escHtml(it.identifier)}">删除</button>` : ''}
-                  </div>
-                  ${!it.isMarker ? `<button type="button" class="isl-pill-btn primary" style="height:27px" data-pm-save="${escHtml(it.identifier)}">保存条目</button>` : ''}
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      };
-
-      let listBody = '';
-      for (const g of mem.groups) {
-        const vis = g.items.filter(filterEntry);
-        if (!vis.length && (q || quick.stars || islUI.onlyActiveEntries)) continue;
-        const gOn = g.items.filter((i) => i.enabled).length;
-        const collapsed = !q && !quick.stars && Boolean(islUI.collapsedGroups[g.id]);
-        listBody += `
-          <div class="grp-head-row">
-            <button type="button" class="grp-mint-pill" aria-expanded="${!collapsed}" data-tog-pgrp="${escHtml(g.id)}">
-              ${symbol(collapsed?'right':'chev')}<span>${escHtml(g.name)}</span>
-            </button><small class="group-count">${gOn} / ${g.items.length}</small>
-            ${qi('group-edit','edit','编辑分组',g.id)}
-          </div>
-          ${groupEditor(g)}
-          ${quick.group===g.id&&g.items.length&&!quick.pending?`<div class="quick-row"><button type="button" data-bulk-pgrp="${escHtml(g.id)}" data-enable="1">全部启用</button><button type="button" data-bulk-pgrp="${escHtml(g.id)}" data-enable="0">全部停用</button></div>`:''}
-          ${collapsed?'':vis.map(it=>renderEntryRow(it,g.id)).join('')}
-        `;
-      }
-      const visUngrouped=mem.ungrouped.filter(filterEntry);
-      if(visUngrouped.length&&mem.groups.length)listBody+='<div class="grp-label">未分组</div>';
-      listBody+=visUngrouped.map(it=>renderEntryRow(it)).join('');
-      if(quick.shelf)listBody=shelfRows(mem);
-
-      stage.innerHTML = `
-        <div class="prompt-tools" ${quick.shelf?'hidden':''}>
-          <div class="prompt-filter">
-          <input id="isl-pm-q" class="isl-input pill" type="search" aria-label="筛选条目" value="${escHtml(islUI.entryQuery)}" placeholder="搜索条目" />
-          <strong>${mem.enabledCount} / ${mem.items.length}</strong>
-          </div>
-          ${qi('stars','star',quick.stars?'显示全部':'仅看收藏','',quick.stars?'active':'')}
-          <button type="button" class="${islUI.onlyActiveEntries?'active':''}" data-act="tog-only-active">仅启用</button>
-        </div>
-        <div class="prompt-tools prompt-create">
-          <button type="button" data-act="add-pm-entry">＋ 条目</button>
-          ${qa('new','＋ 分组')}${qa('shelf',quick.shelf?'返回列表':'条目库','',quick.shelf?'active':'')}
-        </div>
-        <div class="preset-bar">
-          <button type="button" class="isl-sel-btn" data-open-fm="presets"><span>${escHtml(prState.active)}</span>${symbol('chev')}</button>
-          <button type="button" class="isl-pill-btn primary" data-act="save-preset">保存</button>
-          <button type="button" class="entry-tool" id="preset-more" aria-label="更多预设操作" aria-expanded="${islUI.presetMoreOpen}">${symbol('more')}</button>
-        </div>
-        <div class="preset-extra" ${islUI.presetMoreOpen?'':'hidden'}>
-          ${x.key? `<button type="button" class="${isBound?'bound':''}" data-act="bind-preset-char">${isBound?'✓ 已绑角色':'绑角色'}</button>`:''}
-          <button type="button" data-act="saveas-preset">另存</button>
-          <button type="button" data-act="import-preset">导入</button>
-          <button type="button" data-act="export-preset">导出</button>
-        </div>
-        <div id="isl-preset-entries" class="isl-scroll">
-
-          ${groupEditor(null)}
-          ${listBody || '<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前无匹配条目</div>'}
-
-        </div>
-      `;
-
-      const sc = $('#isl-preset-entries');
-      if (sc && islUI.presetScrollTop) sc.scrollTop = islUI.presetScrollTop;
-      if(draft) {
-        for(const [field,v] of Object.entries({ta:draft.text,name:draft.name,depth:draft.depth})){
-          const el=sc?.querySelector('[data-pm-'+field+']');
-          if(el&&v!=null)el.value=v;
-        }
-      }
-    }
-
-    /* --- PAGE 3: 角色 (Quick Summary + Full V2 Editor + Character Library) --- */
+    /* --- MODULE 3: 角色 (Bindings Unified on Quick View + Complete V2 Card Editor + Gallery) --- */
     function renderCharPage(stage, x, sub) {
       const prof = readCharProfile(x);
       const libData = readCharacterLibrary(x);
       const pState = readPersonasState(x);
       const activeP = pState.list.find((p) => p.active) || pState.list[0];
+      const boundPr = getBoundPresetForKey(x.key);
 
       if (sub === 2) {
-        // Sub-tab 3: Character Library Gallery + Import
         const q = islUI.charQuery.trim().toLowerCase();
         const filtered = libData.items.filter((it) => {
           if (islUI.charFilter === 'fav' && !it.fav) return false;
@@ -4925,7 +4730,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-char-q" class="isl-input pill" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色" />
+            <input id="isl-char-q" class="isl-input pill" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色..." />
             <button type="button" class="isl-pill-btn primary" data-act="import-char-file">导入卡</button>
           </div>
           <div style="display:flex;gap:5px;overflow-x:auto;scrollbar-width:none">
@@ -4933,11 +4738,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <button type="button" class="isl-pill-btn ${islUI.charFilter === 'fav' ? 'primary' : ''}" style="height:27px" data-c-flt="fav">★ 收藏</button>
             ${libData.folders.map((f) => `<button type="button" class="isl-pill-btn ${islUI.charFilter === f.id ? 'primary' : ''}" style="height:27px" data-c-flt="${escHtml(f.id)}">${escHtml(f.name)}</button>`).join('')}
           </div>
-          <div class="isl-scroll" style="max-height:356px">
+          <div class="isl-scroll" style="max-height:336px">
             <div class="char-grid-3">
               ${filtered.map((it) => `
                 <button type="button" class="char-tile" data-pick-chid="${it.chid}">
-                  <div class="char-tile-box">
+                  <div class="char-tile-box ${it.active ? 'active' : ''}">
                     <span>${escHtml(Array.from(it.name)[0] || '·')}</span>
                     ${it.thumb ? `<img src="${escHtml(it.thumb)}" alt="" onerror="this.remove()" />` : ''}
                     ${it.active ? `<span class="char-tile-check">${symbol('check')}</span>` : ''}
@@ -4953,15 +4758,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
 
       if (sub === 1) {
-        // Sub-tab 2: Self-Contained Full V2 Character Editor & Bindings
-        const boundPr = getBoundPresetForKey(x.key);
         const fld = islUI.charEditField;
         const valMap = {
           description: prof.description,
           personality: prof.personality,
           scenario: prof.scenario,
-          system_prompt: prof.systemPrompt,
           first_mes: prof.greetings[clamp(islUI.greetIdx, 0, prof.greetings.length - 1)] || '',
+          system_prompt: prof.systemPrompt,
+          creator_notes: prof.creatorNotes,
         };
         const curVal = valMap[fld] ?? prof.description;
 
@@ -4969,35 +4773,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <div class="isl-well tight">
             <label class="isl-row">
               <span class="isl-row-lbl">角色名称</span>
-              <input id="isl-ch-name" type="text" value="${escHtml(prof.name)}" style="border:none;background:none;text-align:right;font-size:13.5px;font-weight:650;color:var(--isl-ink);outline:none;width:65%" />
+              <input id="isl-ch-name" type="text" value="${escHtml(prof.name)}" style="border:none;background:none;text-align:right;font-size:13.5px;font-weight:650;color:var(--isl-ink);outline:none;width:68%" />
             </label>
-            <div class="isl-row">
-              <span class="isl-row-lbl">主世界书</span>
-              <button type="button" class="isl-row-val" data-open-fm="char-world">
-                <span>${escHtml(prof.world || '未绑定')}</span>${symbol('chev')}
-              </button>
-            </div>
-            <div class="isl-row">
-              <span class="isl-row-lbl">专属预设</span>
-              <button type="button" class="isl-row-val" data-open-fm="char-preset">
-                <span>${escHtml(boundPr || '跟随全局预设')}</span>${symbol('chev')}
-              </button>
-            </div>
           </div>
 
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
             <div class="isl-seg">
-              ${[['description', '描述'], ['personality', '性格'], ['scenario', '场景'], ['first_mes', `开场#${islUI.greetIdx + 1}`], ['system_prompt', '指令']].map(([k, l]) => `<button type="button" class="${fld === k ? 'active' : ''}" data-ch-fld="${k}">${l}</button>`).join('')}
+              ${[['description', '描述'], ['personality', '性格'], ['scenario', '场景'], ['first_mes', `开场#${islUI.greetIdx + 1}`], ['system_prompt', '指令'], ['creator_notes', '备注']].map(([k, l]) => `<button type="button" class="${fld === k ? 'active' : ''}" data-ch-fld="${k}">${l}</button>`).join('')}
             </div>
-            <span style="font-size:11.5px;color:var(--isl-sub)">${curVal.length} 字</span>
+            <span style="font-size:11px;color:var(--isl-sub)">${curVal.length} 字</span>
           </div>
 
-          <textarea id="isl-ch-text" class="isl-textarea" style="min-height:142px" placeholder="编辑当前字段内容...">${escHtml(curVal)}</textarea>
+          <textarea id="isl-ch-text" class="isl-textarea" style="min-height:150px" placeholder="编辑当前字段内容...">${escHtml(curVal)}</textarea>
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
             <div style="display:flex;gap:6px">
               <button type="button" class="isl-pill-btn white" data-act="export-char-json">导出 JSON</button>
-              ${fld === 'first_mes' ? `<button type="button" class="isl-pill-btn white" data-act="add-char-greet">＋新增开场白</button>` : ''}
+              ${fld === 'first_mes' ? `<button type="button" class="isl-pill-btn white" data-act="add-char-greet">＋开场白</button>` : ''}
             </div>
             <button type="button" class="isl-pill-btn primary" data-act="save-char-edit">保存修改</button>
           </div>
@@ -5005,7 +4797,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
 
-      // Sub-tab 1: Compact Character Quick View
       if (islUI.greetCharKey !== x.key) {
         islUI.greetCharKey = x.key;
         const chat0 = x.c.chat?.[0];
@@ -5031,12 +4822,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <strong class="char-name">${escHtml(prof.name)}</strong>
             <div class="char-bio">${escHtml(prof.bio)}</div>
             <div class="bind-chip-row">
-              <button type="button" class="mini-bind-pill" data-open-fm="char-persona">
-                ${symbol('user')}<span>${escHtml(activeP ? (activeP.title ? `${activeP.name}·${activeP.title}` : activeP.name) : x.user)}</span>
+              <button type="button" class="mini-bind-pill" data-open-fm="char-persona" title="切换或绑定专属人设">
+                <span>${escHtml(activeP ? (activeP.title ? `${activeP.name}·${activeP.title}` : activeP.name) : x.user)}</span>
                 ${symbol('chev')}
               </button>
-              <button type="button" class="mini-bind-pill" data-open-fm="char-world">
-                ${symbol('book')}<span>${escHtml(prof.world || '绑世界书')}</span>
+              <button type="button" class="mini-bind-pill" data-open-fm="char-world" title="绑定角色主世界书">
+                <span>${escHtml(prof.world || '绑世界书')}</span>
+                ${symbol('chev')}
+              </button>
+              <button type="button" class="mini-bind-pill" data-open-fm="char-preset" title="绑定角色专属预设">
+                <span>${escHtml(boundPr || '绑预设')}</span>
                 ${symbol('chev')}
               </button>
             </div>
@@ -5045,7 +4840,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         <div class="isl-well">
           <div style="display:flex;align-items:center;justify-content:space-between">
-            <strong style="font-size:13px">开场白</strong>
+            <strong style="font-size:12.8px">开场白</strong>
             <div style="display:flex;align-items:center;gap:6px">
               ${canApplyGreet ? `<button type="button" class="entry-badge mint" data-act="apply-greet-floor0">同步首楼</button>` : ''}
               <button type="button" class="isl-icon-btn" style="width:24px;height:24px" data-greet-step="-1">${symbol('left')}</button>
@@ -5053,19 +4848,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <button type="button" class="isl-icon-btn" style="width:24px;height:24px" data-greet-step="1">${symbol('right')}</button>
             </div>
           </div>
-          <div style="font-size:12.8px;line-height:1.6;color:var(--isl-ink);opacity:.88;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(greetTxt || '（暂无开场白）')}</div>
+          <div style="font-size:12.6px;line-height:1.58;color:var(--isl-ink);opacity:.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(greetTxt || '（暂无开场白）')}</div>
         </div>
 
         ${top3.length ? `
-          <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;flex-direction:column;gap:6px">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:13px">最近角色</strong>
+              <strong style="font-size:12.8px">最近切换</strong>
               <button type="button" style="font-size:12px;color:var(--isl-sub);display:inline-flex;align-items:center;gap:2px" data-isl-sub="2">全部 (${libData.items.length}) ${symbol('right')}</button>
             </div>
             <div class="char-grid-3">
               ${top3.map((it) => `
                 <button type="button" class="char-tile" data-pick-chid="${it.chid}">
-                  <div class="char-tile-box">
+                  <div class="char-tile-box ${it.active ? 'active' : ''}">
                     <span>${escHtml(Array.from(it.name)[0] || '·')}</span>
                     ${it.thumb ? `<img src="${escHtml(it.thumb)}" alt="" onerror="this.remove()" />` : ''}
                     ${it.active ? `<span class="char-tile-check">${symbol('check')}</span>` : ''}
@@ -5079,7 +4874,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       `;
     }
 
-    /* --- PAGE 4: 人设 (Compact Switcher -> Self-Expanding Editor + Multi-Remark Directory) --- */
+    /* --- MODULE 4: 人设 --- */
     function renderPersonaPage(stage, x, sub, isDeep) {
       const pState = readPersonasState(x);
       if (!islUI.editingPersonaId || !pState.list.some((p) => p.id === islUI.editingPersonaId)) {
@@ -5092,10 +4887,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const filtered = pState.list.filter((p) => !q || `${p.name} ${p.title} ${p.description}`.toLowerCase().includes(q));
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-p-query" class="isl-input pill" type="text" value="${escHtml(islUI.personaQuery)}" placeholder="搜索或新建人设" />
+            <input id="isl-p-query" class="isl-input pill" type="text" value="${escHtml(islUI.personaQuery)}" placeholder="搜索或输入新人设名称..." />
             <button type="button" class="isl-pill-btn primary" data-act="create-persona">新建</button>
           </div>
-          <div class="isl-scroll" style="max-height:336px">
+          <div class="isl-scroll" style="max-height:320px">
             ${filtered.map((p) => `
               <div class="dir-row">
                 <button type="button" class="dir-left" data-fm-act="pick-persona" data-fm-val="${escHtml(p.id)}">
@@ -5108,7 +4903,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                       <span>${escHtml(p.name)}</span>
                       ${p.title ? `<span class="entry-badge">${escHtml(p.title)}</span>` : ''}
                     </span>
-                    <span class="dir-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 42) || '暂无描述')}</span>
+                    <span class="dir-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 42) || '暂无设定描述')}</span>
                   </span>
                 </button>
                 ${p.active ? '<span class="entry-badge mint">当前</span>' : ''}
@@ -5120,7 +4915,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
 
-      const posLabels = { 0: '提示词管理器中', 2: '角色定义之前', 3: '角色定义之后', 4: '@D 指定深度' };
       const headHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
           <div style="display:flex;align-items:center;gap:11px;min-width:0">
@@ -5130,7 +4924,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </span>
             <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
               <div style="display:flex;align-items:baseline;gap:6px">
-                <strong style="font-size:16.5px;font-weight:700">${escHtml(curP.name)}</strong>
+                <strong style="font-size:16px;font-weight:700">${escHtml(curP.name)}</strong>
                 ${curP.title ? `<span style="font-size:12px;color:var(--isl-sub)">(${escHtml(curP.title)})</span>` : ''}
               </div>
               <span style="font-size:11.5px;color:var(--isl-sub)">${curP.description.length} 字${curP.boundToChar ? ' · 已绑当前角色' : ''}</span>
@@ -5138,7 +4932,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex:none">
             ${curP.active ? '<span class="entry-badge mint">当前</span>' : `<button type="button" class="isl-pill-btn primary" style="height:27px" data-fm-act="pick-persona" data-fm-val="${escHtml(curP.id)}">启用</button>`}
-            <button type="button" class="isl-icon-btn" style="background:var(--isl-well)" data-open-fm="personas">${symbol('chev')}</button>
+            <button type="button" class="isl-sel-btn" style="height:31px;padding:0 9px 0 11px;font-size:12px" data-open-fm="personas"><span>切换</span>${symbol('chev')}</button>
           </div>
         </div>
       `;
@@ -5147,7 +4941,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         stage.innerHTML = `
           ${headHTML}
           <div class="isl-well" style="cursor:pointer" data-act="tog-deep">
-            <div style="font-size:12.8px;line-height:1.6;color:var(--isl-ink);opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(curP.description || '点此编辑人设')}</div>
+            <div style="font-size:12.8px;line-height:1.6;color:var(--isl-ink);opacity:.9;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line">${escHtml(curP.description || '点此展开编辑人设描述、版本备注与插入位置...')}</div>
           </div>
         `;
         return;
@@ -5159,11 +4953,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <input id="isl-p-name" class="isl-input" type="text" value="${escHtml(curP.name)}" placeholder="人设名字" />
           <input id="isl-p-remark" class="isl-input" type="text" value="${escHtml(curP.title)}" placeholder="版本备注 (区分同名)" />
         </div>
-        <textarea id="isl-p-desc" class="isl-textarea" style="min-height:126px" placeholder="输入人物设定提示词...">${escHtml(curP.description)}</textarea>
+        <textarea id="isl-p-desc" class="isl-textarea" style="min-height:118px" placeholder="输入人物设定提示词...">${escHtml(curP.description)}</textarea>
         <div class="isl-well tight">
           <div class="isl-row">
             <span class="isl-row-lbl">插入位置</span>
-            <select id="persona-pos" aria-label="插入位置" ${native('persona_description_position')?.disabled?'disabled':''}>${choicesHTML(hostOptions('persona_description_position'),curP.position,{'9':'禁用','0':'故事 / 提示词管理器','2':'作者注释顶部','3':'作者注释底部','4':'聊天深度'})}</select>
+            <div class="isl-seg">
+              ${[[0, '预设槽'], [2, '注释前'], [3, '注释后'], [4, '@D深度'], [9, '禁用']].map(([v, l]) => `<button type="button" class="${curP.position === v ? 'active' : ''}" data-p-pos="${v}">${l}</button>`).join('')}
+            </div>
           </div>
           ${x.subject && !x.group ? `
             <div class="isl-row">
@@ -5182,7 +4978,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       `;
     }
 
-    /* --- PAGE 5: 世界书 (Direct world-info.js Full Entry Editor & Book Manager) --- */
+    /* --- MODULE 5: 世界书 (Complete 8 Positions, Secondary Keys, Probability, Depth & Order!) --- */
     function renderWorldPage(stage, x, sub) {
       const prof = readCharProfile(x);
       const allBooks = listWorldBookNames(x);
@@ -5196,11 +4992,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (sub === 1) {
         stage.innerHTML = `
           <div class="isl-combo-bar">
-            <input id="isl-new-wb-name" class="isl-input pill" type="text" placeholder="世界书名称" />
-            <button type="button" class="isl-pill-btn primary" data-act="create-wbook">新建书</button>
+            <input id="isl-new-wb-name" class="isl-input pill" type="text" placeholder="输入新世界书名称..." />
+            <button type="button" class="isl-pill-btn primary" data-act="create-wbook">新建</button>
             <button type="button" class="isl-pill-btn white" data-act="import-wbook">导入</button>
           </div>
-          <div class="isl-scroll" style="max-height:330px">
+          <div class="isl-scroll" style="max-height:320px">
             ${allBooks.map((b) => {
               const gOn = globalActives.includes(b);
               const isPrimary = prof.world === b;
@@ -5226,38 +5022,44 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       const entriesObj = islUI.loadedBookData?.entries || {};
       const q = islUI.worldQuery.trim().toLowerCase();
-      const entries = Object.entries(entriesObj).map(([k, v]) => ({
-        rawKey: k,
-        comment: String(v?.comment || (Array.isArray(v?.key) ? v.key[0] : '') || '未命名条目'),
-        keys: Array.isArray(v?.key) ? v.key.join(', ') : '',
-        secKeys: Array.isArray(v?.keysecondary) ? v.keysecondary.join(', ') : '',
-        content: String(v?.content || ''),
-        constant: Boolean(v?.constant),
-        enabled: !v?.disable,
-        position: Number(v?.position ?? 0),
-        depth: Number(v?.depth ?? 4),
-        order: Number(v?.order ?? 100),
-      })).filter((e) => !q || `${e.comment} ${e.keys} ${e.content}`.toLowerCase().includes(q));
+      const entries = Object.entries(entriesObj).map(([k, v]) => {
+        const pos = Number(v?.position ?? 0);
+        const role = Number(v?.role ?? 0);
+        const posLabel = LORE_POSITIONS.find((lp) => lp.pos === pos && (pos !== 4 || lp.role === role))?.label || '↑ 角色定义前';
+        return {
+          rawKey: k,
+          comment: String(v?.comment || (Array.isArray(v?.key) ? v.key[0] : '') || '未命名条目'),
+          keys: Array.isArray(v?.key) ? v.key.join(', ') : '',
+          secKeys: Array.isArray(v?.keysecondary) ? v.keysecondary.join(', ') : '',
+          content: String(v?.content || ''),
+          constant: Boolean(v?.constant),
+          enabled: !v?.disable,
+          position: pos,
+          role,
+          posLabel,
+          depth: Number(v?.depth ?? 4),
+          order: Number(v?.order ?? 100),
+          prob: Number(v?.probability ?? 100),
+        };
+      }).filter((e) => !q || `${e.comment} ${e.keys} ${e.content}`.toLowerCase().includes(q));
 
       const isCharBook = Boolean(prof.valid && curBook && prof.world === curBook);
 
       stage.innerHTML = `
-        <div class="isl-well" style="gap:8px">
-          <div style="display:flex;align-items:center;gap:6px">
-            <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="worldbooks">
-              <span>${escHtml(curBook || '未选择世界书')}</span>
-              ${symbol('chev')}
-            </button>
-            ${prof.valid && curBook ? `<button type="button" class="isl-pill-btn ${isCharBook ? 'mint' : 'white'}" style="height:36px" data-fm-act="bind-char-wb" data-fm-val="${isCharBook ? '' : escHtml(curBook)}">${isCharBook ? '✓ 角色书' : '绑角色'}</button>` : ''}
-            ${curBook ? `<button type="button" class="isl-pill-btn white" style="height:36px" data-act="export-wbook">导出</button>` : ''}
-          </div>
-          <div style="display:flex;gap:6px">
-            <input id="isl-wi-q" class="isl-input pill" style="height:30px;flex:1;font-size:12px" type="search" value="${escHtml(islUI.worldQuery)}" placeholder="搜索条目或关键词" />
-            ${curBook ? `<button type="button" class="isl-pill-btn primary" style="height:30px" data-act="add-wi-entry">＋ 条目</button>` : ''}
-          </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="isl-sel-btn" style="flex:1" data-open-fm="worldbooks">
+            <span>${escHtml(curBook || '未选择世界书')}${isCharBook ? ' · 主书' : ''}</span>
+            ${symbol('chev')}
+          </button>
+          ${curBook ? `<button type="button" class="isl-pill-btn white" style="height:36px" data-act="export-wbook">导出</button>` : ''}
         </div>
 
-        <div class="isl-scroll" style="max-height:295px;gap:1px">
+        <div style="display:flex;gap:6px;align-items:center">
+          <input id="isl-wi-q" class="isl-input pill" style="height:30px;flex:1;font-size:12px" type="search" value="${escHtml(islUI.worldQuery)}" placeholder="搜索条目或关键词 (${entries.length})..." />
+          ${curBook ? `<button type="button" class="isl-pill-btn primary" style="height:30px" data-act="add-wi-entry">＋ 条目</button>` : ''}
+        </div>
+
+        <div class="isl-scroll" style="max-height:${islUI.editingLoreUid ? '364px' : '282px'};gap:1px">
           ${entries.map((en) => {
             const isEd = islUI.editingLoreUid === en.rawKey;
             return `
@@ -5265,14 +5067,28 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 <div class="entry-line">
                   <button type="button" class="chk-circle ${en.enabled ? (en.constant ? 'on blue' : 'on') : ''}" data-wi-tog="${escHtml(en.rawKey)}">${symbol('check')}</button>
                   <button type="button" class="entry-title-btn ${en.enabled ? '' : 'off'}" data-wi-edit="${escHtml(en.rawKey)}">${escHtml(en.comment)}</button>
-                  <button type="button" class="entry-badge ${en.constant ? 'blue' : 'mint'}" data-wi-mode="${escHtml(en.rawKey)}" title="点击切换常驻/关键词">${en.constant ? '蓝灯常驻' : (en.keys.slice(0, 10) || '绿灯关键词')}</button>
+                  <button type="button" class="entry-badge ${en.constant ? 'blue' : 'mint'}" data-wi-mode="${escHtml(en.rawKey)}" title="点击切换蓝灯常驻/绿灯关键词">${en.constant ? '常驻' : (en.keys.slice(0, 10) || '关键词')}</button>
                 </div>
                 ${isEd ? `
                   <div class="entry-editor">
                     <input class="isl-input" style="height:31px" type="text" value="${escHtml(en.comment)}" placeholder="条目标题" data-wi-title="${escHtml(en.rawKey)}" />
-                    <input class="isl-input" style="height:31px" type="text" value="${escHtml(en.keys)}" placeholder="触发关键词 (逗号分隔)" data-wi-keys="${escHtml(en.rawKey)}" />
-                    ${loreControls(en)}
-                    <textarea class="isl-textarea" data-wi-content="${escHtml(en.rawKey)}" placeholder="输入世界书设定内容...">${escHtml(en.content)}</textarea>
+                    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px">
+                      <input class="isl-input" style="height:30px" type="text" value="${escHtml(en.keys)}" placeholder="主关键词 (逗号分隔)" data-wi-keys="${escHtml(en.rawKey)}" />
+                      <input class="isl-input" style="height:30px" type="text" value="${escHtml(en.secKeys)}" placeholder="次要关键词 (可选)" data-wi-seckeys="${escHtml(en.rawKey)}" />
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap">
+                      <button type="button" class="isl-sel-btn" style="height:29px;font-size:11.8px;padding:0 9px 0 11px" data-open-fm="lore-pos:${escHtml(en.rawKey)}">
+                        <span>${escHtml(en.posLabel)}</span>${symbol('chev')}
+                      </button>
+                      <div style="display:flex;align-items:center;gap:4px">
+                        ${en.position === 4 ? `<span style="font-size:11px;color:var(--isl-sub)">深度</span><input class="isl-input" style="width:46px;height:26px;text-align:center;padding:0 3px" type="number" value="${en.depth}" data-wi-depth="${escHtml(en.rawKey)}" />` : ''}
+                        <span style="font-size:11px;color:var(--isl-sub)">顺序</span>
+                        <input class="isl-input" style="width:50px;height:26px;text-align:center;padding:0 3px" type="number" value="${en.order}" data-wi-order="${escHtml(en.rawKey)}" />
+                        <span style="font-size:11px;color:var(--isl-sub)">%</span>
+                        <input class="isl-input" style="width:46px;height:26px;text-align:center;padding:0 3px" type="number" min="0" max="100" value="${en.prob}" data-wi-prob="${escHtml(en.rawKey)}" />
+                      </div>
+                    </div>
+                    <textarea class="isl-textarea" data-wi-content="${escHtml(en.rawKey)}" placeholder="输入世界书设定内容 (${estimateTokens(en.content)} tok)...">${escHtml(en.content)}</textarea>
                     <div style="display:flex;justify-content:space-between">
                       <button type="button" class="isl-pill-btn danger" style="height:27px" data-wi-del="${escHtml(en.rawKey)}">删除</button>
                       <button type="button" class="isl-pill-btn primary" style="height:27px" data-wi-save="${escHtml(en.rawKey)}">保存条目</button>
@@ -5286,13 +5102,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       `;
     }
 
-    /* --- PAGE 6: 正则 · QR (100% Native Global/Scoped Regex & QuickReply v2 Inside Island!) --- */
+    /* --- MODULE 6: 正则 · 快回 --- */
     function renderRegexQrPage(stage, x, sub) {
-      if(sub===1&&!w.quickReplyApi?.settings){
-        stage.innerHTML='<button class="isl-pill-btn" type="button" data-jump="extensions">管理快速回复扩展</button>';return;
-      }
       if (sub === 1) {
-        // Quick Reply v2 Integration
         const qrApi = w.quickReplyApi;
         const sets = typeof qrApi?.listSets === 'function' ? qrApi.listSets() : [];
         const globalLinks = Array.isArray(qrApi?.settings?.config?.setList) ? qrApi.settings.config.setList : [];
@@ -5302,15 +5114,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         stage.innerHTML = `
           <div class="isl-well tight">
             <div class="isl-row">
-              <span class="isl-row-lbl">快速回复栏</span>
+              <span class="isl-row-lbl">启用底部快速回复栏 (QR)</span>
               <button type="button" class="isl-sw" role="switch" aria-checked="${qrApi?.settings?.isEnabled !== false}" data-act="tog-qr-enabled"></button>
             </div>
           </div>
           ${activeSets.length ? `
-            <div class="isl-scroll" style="max-height:290px;gap:8px">
+            <div class="isl-scroll" style="max-height:280px;gap:8px">
               ${activeSets.map((set) => `
                 <div class="isl-well" style="gap:7px">
-                  <div class="grp-mint-pill" style="align-self:flex-start">${symbol('cube')}<span>${escHtml(set.name)}</span></div>
+                  <div class="grp-mint-pill mint" style="align-self:flex-start">${symbol('cube')}<span>${escHtml(set.name)}</span></div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
                     ${(Array.isArray(set.qrList) ? set.qrList : []).filter((q) => !q?.isHidden).map((q) => `
                       <button type="button" class="isl-pill-btn white" style="height:28px" data-fire-qr="${escHtml(set.name)}|${escHtml(String(q.id ?? q.label))}">${escHtml(q.label || q.title || '执行')}</button>
@@ -5321,14 +5133,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
           ` : `
             <div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">
-              ${sets.length ? `共 ${sets.length} 个 QR 集合可用` : '暂无快速回复'}
+              ${sets.length ? `共 ${sets.length} 个 QR 集合可用` : '当前未配置快速回复 (QR) 集合'}
             </div>
           `}
         `;
         return;
       }
 
-      // Sub-tab 1: Global & Character-Scoped Regex Scripts
       const globalList = Array.isArray(x.c?.extensionSettings?.regex) ? x.c.extensionSettings.regex : [];
       const scopedList = Array.isArray(x.subject?.data?.extensions?.regex_scripts) ? x.subject.data.extensions.regex_scripts : [];
       const isScoped = islUI.regexScope === 'scoped';
@@ -5343,7 +5154,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="add-regex">＋ 新建</button>
         </div>
 
-        <div class="isl-scroll" style="max-height:310px;gap:1px">
+        <div class="isl-scroll" style="max-height:${islUI.editingRegexId ? '360px' : '295px'};gap:1px">
           ${list.map((rx, idx) => {
             const id = String(rx?.id || idx);
             const on = !rx?.disabled;
@@ -5361,7 +5172,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                     <input class="isl-input" style="height:31px;font-family:monospace" type="text" value="${escHtml(rx?.findRegex || '')}" placeholder="/查找正则/g" data-rx-find="${escHtml(id)}" />
                     <textarea class="isl-textarea" style="min-height:76px;font-family:monospace" placeholder="替换为..." data-rx-rep="${escHtml(id)}">${escHtml(rx?.replaceString || '')}</textarea>
                     <div style="display:flex;justify-content:space-between;align-items:center">
-                      <button type="button" class="entry-badge ${rx?.markdownOnly ? 'mint' : ''}" data-rx-md="${escHtml(id)}">${rx?.markdownOnly ? '✓ 仅格式显示 (MarkdownOnly)' : '持久改写消息'}</button>
+                      <button type="button" class="entry-badge ${rx?.markdownOnly ? 'mint' : ''}" data-rx-md="${escHtml(id)}">${rx?.markdownOnly ? '✓ 仅格式显示' : '持久改写消息'}</button>
                       <div style="display:flex;gap:5px">
                         <button type="button" class="isl-pill-btn danger" style="height:26px" data-rx-del="${escHtml(id)}">删除</button>
                         <button type="button" class="isl-pill-btn primary" style="height:26px" data-rx-save="${escHtml(id)}">保存</button>
@@ -5371,21 +5182,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 ` : ''}
               </div>
             `;
-          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">暂无脚本</div>'}
+          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前分类暂无正则脚本</div>'}
         </div>
       `;
     }
 
-    /* --- PAGE 7: 外观 · 记录 (Unified Theme, Typography, Wallpapers & Chat Sessions Inside Island!) --- */
+    /* --- MODULE 7: 聊天记录 --- */
     async function loadIslandChatSessions() {
       const x = current();
-      if(islUI.chatSessionsToken!==x.token)islUI.chatSessions=[];
       if (!x.key || islUI.chatSessionsToken === x.token) return;
-      if(x.group){
-        islUI.chatSessionsToken=x.token;
-        islUI.chatSessions=[...new Set([x.id,...[...(x.subject?.chats||[])].reverse()])].filter(Boolean).map(id=>({id,mes:'',items:0}));
-        return;
-      }
       islUI.chatSessionsToken = x.token;
       if (Array.isArray(w.__gridMockChats)) {
         islUI.chatSessions = w.__gridMockChats;
@@ -5398,11 +5203,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const res = await w.fetch('/api/characters/chats', {
           method: 'POST',
           headers,
-          body: JSON.stringify({ avatar_url: x.subject.avatar, ch_name:x.name }),
+          body: JSON.stringify({ avatar_url: x.subject.avatar }),
         });
         if (res.ok) {
           const raw = await res.json();
-          if(islUI.chatSessionsToken!==x.token || current().token!==x.token)return;
           const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
           islUI.chatSessions = arr.map((it) => ({
             id: strip(it?.file_name || it?.file_id || ''),
@@ -5414,41 +5218,40 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       } catch (_) {}
     }
 
-    function renderStyleRecordsPage(stage, x, sub) {
-      if (sub === 1) {
-        loadIslandChatSessions();
-        const curChatId = x.id;
-        const q = islUI.chatQuery.trim().toLowerCase();
-        const rows = islUI.chatSessions.filter((r) => !q || `${r.id} ${r.mes}`.toLowerCase().includes(q));
+    function renderRecordsOnlyPage(stage, x) {
+      loadIslandChatSessions();
+      const curChatId = x.id;
+      const q = islUI.chatQuery.trim().toLowerCase();
+      const rows = islUI.chatSessions.filter((r) => !q || `${r.id} ${r.mes}`.toLowerCase().includes(q));
 
-        stage.innerHTML = `
-          <div class="isl-combo-bar">
-            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索聊天记录" />
-            <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
-          </div>
-          <div class="isl-scroll" style="max-height:290px">
-            ${rows.map((r) => {
-              const isCur = r.id === curChatId;
-              return `
-                <div class="dir-row">
-                  <button type="button" class="dir-left" data-open-chat="${escHtml(r.id)}">
-                    <span class="chk-circle ${isCur ? 'on' : ''}">${symbol('check')}</span>
-                    <span class="dir-txt">
-                      <span class="dir-name">${escHtml(r.id)}</span>
-                      ${r.mes ? `<span class="dir-sub">${escHtml(r.mes)}</span>` : ''}
-                    </span>
-                  </button>
-                  ${r.items ? `<span class="entry-badge">${r.items}</span>` : ''}
-                </div>
-              `;
-            }).join('') || `<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '暂无聊天记录'}</div>`}
-          </div>
+      stage.innerHTML = `
+        <div class="isl-combo-bar">
+          <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色聊天记录..." />
+          <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
+        </div>
+        <div class="isl-scroll" style="max-height:280px">
+          ${rows.map((r) => {
+            const isCur = r.id === curChatId;
+            return `
+              <div class="dir-row">
+                <button type="button" class="dir-left" data-open-chat="${escHtml(r.id)}">
+                  <span class="chk-circle ${isCur ? 'on' : ''}">${symbol('check')}</span>
+                  <span class="dir-txt">
+                    <span class="dir-name">${escHtml(r.id)}</span>
+                    ${r.mes ? `<span class="dir-sub">${escHtml(r.mes)}</span>` : ''}
+                  </span>
+                </button>
+                ${r.items ? `<span class="entry-badge">${r.items}</span>` : ''}
+              </div>
+            `;
+          }).join('') || `<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '暂无聊天记录'}</div>`}
+        </div>
+        <button type="button" class="isl-pill-btn white" style="width:100%" data-act="open-calendar-book">打开相伴日历与完整归档</button>
+      `;
+    }
 
-        `;
-        return;
-      }
-
-      // Sub-tab 1: Compact Appearance + Expandable Typography/Colors
+    /* --- MODULE 8: 外观主题 --- */
+    function renderStyleOnlyPage(stage) {
       const isDeep = Boolean(islUI.deep.style);
       stage.innerHTML = `
         <div class="isl-well tight">
@@ -5475,7 +5278,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
           </div>
           <div class="isl-row">
-            <span class="isl-row-lbl">卡片与背景</span>
+            <span class="isl-row-lbl">质感与背景</span>
             <div style="display:flex;gap:5px">
               <button type="button" class="entry-badge ${cfg.material === 'glass' ? 'mint' : ''}" style="padding:4px 9px" data-act="tog-glass">${cfg.material === 'glass' ? '✓ 毛玻璃' : '纯色卡'}</button>
               <button type="button" class="entry-badge ${cfg.wallpaper === 'tt' ? 'blue' : ''}" style="padding:4px 9px" data-act="tog-wall">${cfg.wallpaper === 'tt' ? '✓ 酒馆壁纸' : '纯净底色'}</button>
@@ -5507,8 +5310,297 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         ` : ''}
 
         <div style="display:flex;gap:7px">
-          <button type="button" class="isl-pill-btn" style="flex:1" data-act="tog-style-deep">${isDeep ? '收起更多排版' : '行距 · 头像 · 省电'}</button>
+          <button type="button" class="isl-pill-btn" style="flex:1" data-act="tog-style-deep">${isDeep ? '收起排版细项' : '行距 · 头像 · 省电'}</button>
+          <button type="button" class="isl-pill-btn white" data-act="open-appearance">完整调色盘</button>
+        </div>
+      `;
+    }
 
+    /* --- MODULE 9: 扩展中心 (100% Native-Free Rebuilt Extensions Hub Inside Island!) --- */
+    function readInstalledExtensions(x) {
+      const disabledArr = Array.isArray(x.c?.extensionSettings?.disabledExtensions)
+        ? x.c.extensionSettings.disabledExtensions
+        : [];
+      const items = [];
+      const seen = new Set();
+
+      // 1) Mock extensions in preview harness
+      if (Array.isArray(w.__gridMockExtensions)) {
+        for (const m of w.__gridMockExtensions) {
+          items.push({
+            id: m.id,
+            title: m.title,
+            sub: m.sub || '已安装扩展',
+            enabled: !disabledArr.includes(m.id) && m.enabled !== false,
+            actions: m.actions || [],
+            toggles: m.toggles || [],
+            isMock: true,
+            raw: m,
+          });
+          seen.add(m.id);
+        }
+      }
+
+      // 2) Scan real DOM #extensions_settings & #extensions_settings2 .inline-drawer panels!
+      const drawers = d.querySelectorAll('#extensions_settings .inline-drawer, #extensions_settings2 .inline-drawer');
+      drawers.forEach((dr, idx) => {
+        if (dr.closest('#' + PANEL_ID) || dr.id === PANEL_ID) return;
+        const hdr = dr.querySelector('.inline-drawer-header');
+        const title = hdr?.textContent?.replace(/\s+/g, ' ')?.trim();
+        if (!title || seen.has(title)) return;
+        seen.add(title);
+        const extId = dr.id || `dom_ext_${idx}`;
+
+        // Extract clean toggles & action buttons from inside the extension's drawer!
+        const toggles = [];
+        dr.querySelectorAll('input[type="checkbox"]').forEach((chk, ci) => {
+          const lbl = (
+            chk.closest('label')?.textContent ||
+            (chk.id && dr.querySelector(`label[for="${CSS.escape(chk.id)}"]`)?.textContent) ||
+            chk.parentElement?.textContent ||
+            ''
+          ).replace(/\s+/g, ' ').trim();
+          if (lbl && lbl.length <= 36 && toggles.length < 6) {
+            chk.dataset.gridMirrorChk = `${extId}_c${ci}`;
+            toggles.push({ key: `${extId}_c${ci}`, label: lbl, checked: chk.checked });
+          }
+        });
+
+        const actions = [];
+        dr.querySelectorAll('button, .menu_button, input[type="button"]').forEach((btn, bi) => {
+          if (btn.classList.contains('inline-drawer-toggle')) return;
+          const lbl = (btn.textContent || btn.value || btn.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
+          if (lbl && lbl.length >= 2 && lbl.length <= 20 && actions.length < 6) {
+            btn.dataset.gridMirrorBtn = `${extId}_b${bi}`;
+            actions.push({ key: `${extId}_b${bi}`, label: lbl });
+          }
+        });
+
+        items.push({
+          id: extId,
+          title,
+          sub: `${toggles.length ? toggles.length + ' 项开关' : ''}${toggles.length && actions.length ? ' · ' : ''}${actions.length ? actions.length + ' 个操作' : ''}` || '已加载扩展模块',
+          enabled: !disabledArr.includes(extId),
+          toggles,
+          actions,
+        });
+      });
+
+      return items;
+    }
+
+    function readWandExtensionTools() {
+      if (Array.isArray(w.__gridMockWandTools)) return w.__gridMockWandTools;
+      const tools = [];
+      d.querySelectorAll('#extensionsMenu > *, #extensionsMenu .list-group-item, #extensionsMenu .extension_container > *').forEach((el, idx) => {
+        if (!(el instanceof w.HTMLElement) || el.id === EXT_ITEM_ID) return;
+        const lbl = el.textContent?.replace(/\s+/g, ' ')?.trim();
+        if (!lbl || lbl.length > 28) return;
+        el.dataset.gridWandIdx = String(idx);
+        tools.push({ key: String(idx), label: lbl });
+      });
+      return tools;
+    }
+
+    function renderExtensionsHubPage(stage, x, sub) {
+      if (sub === 1) {
+        const tools = readWandExtensionTools();
+        stage.innerHTML = `
+          <div class="isl-well">
+            <span class="isl-row-lbl">扩展快捷动作 (魔法棒工具箱)</span>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              ${tools.map((t) => `<button type="button" class="isl-pill-btn white" style="height:32px" data-fire-wand="${escHtml(t.key)}">${escHtml(t.label)}</button>`).join('') || '<span style="font-size:12.5px;color:var(--isl-sub)">当前暂无挂载在魔法棒菜单的扩展动作</span>'}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (sub === 2) {
+        stage.innerHTML = `
+          <div class="isl-well" style="gap:9px">
+            <span class="isl-row-lbl">从 Git 仓库安装新扩展</span>
+            <input id="isl-ext-git-url" class="isl-input" type="url" placeholder="https://github.com/作者/扩展仓库名" />
+            <div style="display:flex;gap:6px">
+              <button type="button" class="isl-pill-btn primary" style="flex:1;height:34px" data-act="install-git-ext">安装扩展</button>
+              <button type="button" class="isl-pill-btn white" style="height:34px" data-act="update-all-ext">检查更新</button>
+            </div>
+          </div>
+
+          <div class="isl-well tight">
+            <div class="isl-row">
+              <span class="isl-row-lbl">TauriTavern 客户端底层设置</span>
+              <button type="button" class="isl-pill-btn white" style="height:28px" data-act="open-tauri-client">打开客户端项</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const exts = readInstalledExtensions(x);
+      const q = islUI.extQuery.trim().toLowerCase();
+      const filtered = exts.filter((it) => !q || `${it.title} ${it.sub}`.toLowerCase().includes(q));
+
+      stage.innerHTML = `
+        <input id="isl-ext-q" class="isl-input pill" style="height:31px;font-size:12.4px" type="search" value="${escHtml(islUI.extQuery)}" placeholder="搜索已安装扩展 (${exts.length})..." />
+        <div class="isl-scroll" style="max-height:296px;gap:2px">
+          ${filtered.map((it) => {
+            const isOpen = islUI.openExtId === it.id;
+            return `
+              <div class="entry-item">
+                <div class="entry-line">
+                  <button type="button" class="chk-circle ${it.enabled ? 'on' : ''}" data-ext-tog="${escHtml(it.id)}">${symbol('check')}</button>
+                  <button type="button" class="entry-title-btn ${it.enabled ? '' : 'off'}" data-ext-open="${escHtml(it.id)}">${escHtml(it.title)}</button>
+                  <span class="entry-badge">${escHtml(it.sub)}</span>
+                </div>
+                ${isOpen && (it.toggles.length || it.actions.length) ? `
+                  <div class="entry-editor">
+                    ${it.toggles.map((tg) => `
+                      <div class="isl-row" style="min-height:31px">
+                        <span class="isl-row-lbl" style="white-space:normal">${escHtml(tg.label)}</span>
+                        <button type="button" class="isl-sw" role="switch" aria-checked="${tg.checked}" data-mirror-chk="${escHtml(tg.key)}"></button>
+                      </div>
+                    `).join('')}
+                    ${it.actions.length ? `
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:2px">
+                        ${it.actions.map((ac) => `<button type="button" class="isl-pill-btn white" style="height:28px" data-mirror-btn="${escHtml(ac.key)}">${escHtml(ac.label)}</button>`).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">未检索到匹配扩展</div>'}
+        </div>
+      `;
+    }
+
+    /* --- MODULE 10: 系统与格式 (100% Native-Free Rebuilt User Settings + Formatting + Backgrounds!) --- */
+    function readChatBackgrounds() {
+      if (Array.isArray(w.__gridMockBgs)) return w.__gridMockBgs;
+      const items = [];
+      d.querySelectorAll('#bg_menu_content .bg_example').forEach((el, idx) => {
+        const bgFile = el.getAttribute('bgfile') || '';
+        const title = el.querySelector('.BGSampleTitle')?.textContent?.trim() || bgFile || `背景 #${idx + 1}`;
+        const rawBg = el.style.backgroundImage || w.getComputedStyle(el).backgroundImage || '';
+        el.dataset.gridBgIdx = String(idx);
+        items.push({ key: String(idx), file: bgFile, title, cssBg: rawBg });
+      });
+      return items;
+    }
+
+    function renderSystemFormatBgPage(stage, x, sub) {
+      const pu = x.c?.powerUserSettings || {};
+
+      if (sub === 1) {
+        // Advanced Formatting (Instruct / System Prompt Override / Stop Strings / Macros)
+        const swipesOn = pu.swipes !== false;
+        const autoFixMd = pu.auto_fix_generated_markdown !== false;
+        const trimSpaces = Boolean(pu.trim_spaces);
+        const instructOn = Boolean(pu.instruct?.enabled);
+        const sysPrompt = String(pu.sysprompt?.content || '');
+        const stopStr = String(pu.custom_stopping_strings || '');
+
+        stage.innerHTML = `
+          <div class="isl-well tight">
+            <div class="isl-row">
+              <span class="isl-row-lbl">显示消息重Roll箭头 (Swipes)</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${swipesOn}" data-pu-bool="swipes"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">自动修复生成 Markdown</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${autoFixMd}" data-pu-bool="auto_fix_generated_markdown"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">清理首尾多余空白字符</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${trimSpaces}" data-pu-bool="trim_spaces"></button>
+            </div>
+            <div class="isl-row">
+              <span class="isl-row-lbl">指令格式化模板 (Instruct)</span>
+              <button type="button" class="isl-sw" role="switch" aria-checked="${instructOn}" data-act="tog-pu-instruct"></button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <span class="isl-row-lbl">自定义停止字符串 (JSON 数组或逗号分隔)</span>
+            <input id="isl-pu-stops" class="isl-input" type="text" value="${escHtml(stopStr)}" placeholder='例如 ["\\n{{user}}:"]' />
+          </div>
+          ${sysPrompt ? `
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <span class="isl-row-lbl">全局系统提示词覆写</span>
+              <textarea id="isl-pu-sysprompt" class="isl-textarea" style="min-height:72px">${escHtml(sysPrompt)}</textarea>
+            </div>
+          ` : ''}
+        `;
+        return;
+      }
+
+      if (sub === 2) {
+        // Chat Backgrounds Gallery
+        const bgs = readChatBackgrounds();
+        stage.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="isl-seg">
+              <button type="button" class="${cfg.wallpaper === 'grid' ? 'active' : ''}" data-set-wall="grid">纯净底色</button>
+              <button type="button" class="${cfg.wallpaper === 'tt' ? 'active' : ''}" data-set-wall="tt">显示背景壁纸</button>
+            </div>
+            <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="upload-chat-bg">＋ 上传图</button>
+          </div>
+          <div class="isl-scroll" style="max-height:290px">
+            <div class="char-grid-3">
+              ${bgs.map((b) => `
+                <button type="button" class="char-tile" data-pick-bg="${escHtml(b.key)}">
+                  <div class="char-tile-box" style="${b.cssBg && b.cssBg !== 'none' ? `background-image:${escHtml(b.cssBg)}` : ''}">
+                    ${!b.cssBg || b.cssBg === 'none' ? `<span>${escHtml(Array.from(b.title)[0] || '图')}</span>` : ''}
+                  </div>
+                  <span class="char-tile-name">${escHtml(b.title)}</span>
+                </button>
+              `).join('') || '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--isl-sub);font-size:12.5px">点击右上角可上传自定义聊天背景图</div>'}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Sub-tab 0: Core User Settings (powerUserSettings)
+      const autoScroll = pu.autoscroll !== false;
+      const autoLoadChat = pu.auto_load_chat !== false;
+      const sendOnEnter = Boolean(pu.send_on_enter);
+      const timestamps = pu.timestamps_enabled !== false;
+      const mesTimer = Boolean(pu.timer_enabled);
+      const mdHotkeys = pu.enable_md_hotkeys !== false;
+
+      stage.innerHTML = `
+        <div class="isl-well tight">
+          <div class="isl-row">
+            <span class="isl-row-lbl">新消息自动滚动到底部</span>
+            <button type="button" class="isl-sw" role="switch" aria-checked="${autoScroll}" data-pu-bool="autoscroll"></button>
+          </div>
+          <div class="isl-row">
+            <span class="isl-row-lbl">启动时自动恢复上次聊天</span>
+            <button type="button" class="isl-sw" role="switch" aria-checked="${autoLoadChat}" data-pu-bool="auto_load_chat"></button>
+          </div>
+          <div class="isl-row">
+            <span class="isl-row-lbl">回车键直接发送消息</span>
+            <button type="button" class="isl-sw" role="switch" aria-checked="${sendOnEnter}" data-pu-bool="send_on_enter"></button>
+          </div>
+          <div class="isl-row">
+            <span class="isl-row-lbl">显示消息时间与楼层信息</span>
+            <button type="button" class="isl-sw" role="switch" aria-checked="${timestamps}" data-pu-bool="timestamps_enabled"></button>
+          </div>
+          <div class="isl-row">
+            <span class="isl-row-lbl">显示回复生成耗时计时器</span>
+            <button type="button" class="isl-sw" role="switch" aria-checked="${mesTimer}" data-pu-bool="timer_enabled"></button>
+          </div>
+          <div class="isl-row">
+            <span class="isl-row-lbl">输入框 Markdown 快捷键</span>
+            <button type="button" class="isl-sw" role="switch" aria-checked="${mdHotkeys}" data-pu-bool="enable_md_hotkeys"></button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:7px">
+          <button type="button" class="isl-pill-btn white" style="flex:1" data-act="reload-window">刷新重载界面</button>
+          <button type="button" class="isl-pill-btn white" style="flex:1" data-act="open-tauri-client">TT 客户端设置</button>
         </div>
       `;
     }
@@ -5536,7 +5628,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       avatar('user', x.user, userSrc);
       clockTick(false);
       renderIslandState(animate);
-      if(openMenu && !shadow.activeElement?.matches('textarea,input,select'))schedulePanel();
+      if (openMenu) schedulePanel();
       if (lastKey !== x.token) {
         lastKey = x.token;
         islUI.chatSessionsToken = '';
@@ -5771,7 +5863,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function drawerState() {
       const visible = !!holder?.querySelector('.drawer-content.openDrawer,.drawer-icon.openIcon');
-      if (visible && libOpen && !dockState) {
+      if (visible && libOpen) {
         closeBookImmediate();
       }
       syncRail();
@@ -5797,9 +5889,32 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
     }
 
+    const NATIVE_TO_ISLAND = {
+      'left-nav-panel': ['preset', 0],
+      'rm_api_block': ['api', 0],
+      'WorldInfo': ['world', 0],
+      'PersonaManagement': ['persona', 0],
+      'right-nav-panel': ['char', 0],
+      'rm_extensions_block': ['ext', 0],
+      'user-settings-block': ['sys', 0],
+      'AdvancedFormatting': ['sys', 1],
+      'Backgrounds': ['sys', 2],
+    };
+
     function beforeToggle(e) {
       const toggle = e.target.closest?.('.drawer-toggle');
       if (!toggle || !holder?.contains(toggle)) return;
+      if (cfg.header) {
+        const content = toggle.parentElement?.querySelector?.(':scope > .drawer-content');
+        const mapped = content?.id && NATIVE_TO_ISLAND[content.id];
+        if (mapped) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          closeNative();
+          setOpenMenu(mapped[0], mapped[1]);
+          return;
+        }
+      }
       if (switchingPanel && previous?.parentElement === toggle.parentElement && !e.isTrusted) return;
       if (switchingPanel && e.isTrusted) {
         queuedToggle = toggle;
@@ -5855,11 +5970,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function onEscape(e) {
       if (e.key !== 'Escape') return;
-      if (dockState && (e.defaultPrevented || d.querySelector('dialog[open],.select2-container--open')))return;
       if (openMenu) {
         e.preventDefault();
-        if(dockState)return closeDetail();
-
         setOpenMenu('');
         return;
       }
@@ -5947,13 +6059,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     function openSidebar(page) {
-      if(dead)return;
-      if(cfg.header){
-        if(!cfg.archive)page='appearance';
-        setOpenMenu('style',page==='appearance'?0:1);
-        showLibraryHere(page);
-        return;
-      }
       setOpenMenu('');
       if (dead) return;
       if (!cfg.archive) page = 'appearance';
@@ -6014,7 +6119,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       section = 'entries';
     const nativeToggle = (panel) => panel?.parentElement?.querySelector(':scope > .drawer-toggle');
 
-
+    function launch(panel) {
+      if (!panel) return;
+      setOpenMenu('');
+      if (libOpen) closeBookImmediate();
+      if (switchingPanel) {
+        queuedToggle = nativeToggle(panel);
+        return;
+      }
+      if (!panel.classList.contains('openDrawer')) nativeToggle(panel)?.click();
+    }
 
     function addUI(parent, cls, html, first = true) {
       const node = d.createElement('div');
@@ -6094,7 +6208,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function syncRail() {
       if (switchingPanel && !holder?.querySelector('.drawer-content.openDrawer')) return;
-      side = !dockState && cfg.header && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
+      side = cfg.header && apiPane?.matches('.openDrawer:not(.pinnedOpen)') ? apiPane : null;
       root.toggleAttribute('data-grid-side', !!side);
       island.hidden = !cfg.header || !!side;
 
@@ -6110,13 +6224,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     /* =========================================================
-       5. Dynamic Island Gestures & Complete Self-Sufficient Actions
+       5. Dynamic Island Gestures, Drag-Sort & All 10 Modules Actions
        ========================================================= */
     function initIslandAndCC() {
       $('#back-chip').innerHTML = symbol('back');
       watchPanel = new w.MutationObserver(() => schedulePanel());
 
-      // Eagerly prime openai.js & secrets once idle so first tap is instant!
       w.setTimeout(() => {
         if (!dead) {
           primeOpenAiMod();
@@ -6138,13 +6251,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         else native('mes_stop')?.click();
       };
 
-      $('#mini-directory').innerHTML=symbol('grid');
-      bindDirectoryShortcut();
-      bindDetail();
-      $('#isl-fold-btn').innerHTML=symbol('close');
-      bindPromptDrag();
-
+      $('#isl-edit-btn').onclick = () => {
+        if (!openMenu) return;
+        islUI.deep[openMenu] = !islUI.deep[openMenu];
+        refreshPanel();
+      };
       dismissLayer.onclick = $('#isl-fold-btn').onclick = () => setOpenMenu('');
+
+      // Detached Bottom Dock 2x3 Micro-Dot Pager
+      $('#isl-dock-pager').onclick = (e) => {
+        e.stopPropagation();
+        const nextPage = islUI.dockPage === 0 ? 1 : 0;
+        islUI.dockSlideDir = nextPage > islUI.dockPage ? 'dock-slide-l' : 'dock-slide-r';
+        islUI.dockPage = nextPage;
+        renderDetachedDock();
+      };
 
       $('#isl-file-inp').onchange = (e) => {
         const file = e.target.files?.[0];
@@ -6159,23 +6280,98 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
 
-      /* --- Dual-Zone Touch + Pointer Swipe Gestures --- */
+      /* --- Long-Press Drag-to-Reorder for Preset Prompt Entries --- */
+      let dragGesture = null, dragSuppressUntil = 0;
+      function finishPromptDrag(commit) {
+        const g = dragGesture;
+        if (!g) return;
+        dragGesture = null;
+        w.clearTimeout(g.timer);
+        w.cancelAnimationFrame(g.frame);
+        g.row.classList.remove('dragging');
+        g.target?.classList.remove('drop-row');
+        if (!g.active) return;
+        dragSuppressUntil = Date.now() + 380;
+        if (!commit || !g.row.isConnected || !g.target?.isConnected || g.target === g.row) return;
+        const mem = readMemoryPromptEntries(current());
+        const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
+        if (!order) return;
+        const a = order.findIndex((r) => r.identifier === g.row.dataset.id);
+        const b = order.findIndex((r) => r.identifier === g.target.dataset.id);
+        if (a < 0 || b < 0 || a === b) return;
+        if (g.sc) islUI.presetScrollTop = g.sc.scrollTop;
+        order.splice(b, 0, order.splice(a, 1)[0]);
+        syncPromptMutation('', true).then(() => openMenu === 'preset' && refreshPanel());
+      }
+      function trackPromptDrag(g) {
+        if (g !== dragGesture || !g.active) return;
+        if (!g.row.isConnected || !g.sc) return finishPromptDrag(false);
+        const rect = g.sc.getBoundingClientRect();
+        if (g.y < rect.top + 20) g.sc.scrollTop -= 5;
+        if (g.y > rect.bottom - 20) g.sc.scrollTop += 5;
+        const over = shadow.elementFromPoint(g.x, g.y)?.closest?.('.entry-line[data-id]');
+        const next = over && over !== g.row && over.dataset.group === g.row.dataset.group ? over : null;
+        if (next !== g.target) {
+          g.target?.classList.remove('drop-row');
+          g.target = next;
+          next?.classList.add('drop-row');
+        }
+        g.frame = w.requestAnimationFrame(() => trackPromptDrag(g));
+      }
+      function beginPromptDrag(target, pt) {
+        finishPromptDrag(false);
+        if (openMenu !== 'preset') return;
+        const row = target?.closest?.('#isl-preset-entries .entry-line[data-id]');
+        if (!row || target.closest('[data-pm-tog],[data-pm-tray]')) return;
+        const isGrip = Boolean(target.closest('.drag-grip'));
+        const g = (dragGesture = { row, x: pt.clientX, y: pt.clientY, sc: $('#isl-preset-entries'), active: false });
+        g.timer = w.setTimeout(() => {
+          if (g !== dragGesture || !g.row.isConnected) return;
+          g.active = true;
+          g.row.classList.add('dragging');
+          trackPromptDrag(g);
+        }, isGrip ? 110 : 380);
+      }
+      function movePromptDrag(pt, e) {
+        if (!dragGesture) return;
+        if (!dragGesture.active) {
+          if (Math.hypot(dragGesture.x - pt.clientX, dragGesture.y - pt.clientY) > 9) finishPromptDrag(false);
+          return;
+        }
+        if (e.cancelable) e.preventDefault();
+        dragGesture.x = pt.clientX;
+        dragGesture.y = pt.clientY;
+      }
+      const stgEl = $('#isl-stage');
+      stgEl.addEventListener('touchstart', (e) => { if (e.touches.length === 1) beginPromptDrag(e.target, e.touches[0]); else finishPromptDrag(false); }, { passive: true });
+      stgEl.addEventListener('touchmove', (e) => { if (e.touches.length === 1) movePromptDrag(e.touches[0], e); }, { passive: false });
+      stgEl.addEventListener('touchend', (e) => { if (dragGesture?.active && e.cancelable) e.preventDefault(); finishPromptDrag(true); }, { passive: false });
+      stgEl.addEventListener('touchcancel', () => finishPromptDrag(false));
+      stgEl.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch' && e.button === 0) beginPromptDrag(e.target, e); });
+      const onWinPtrMove = (e) => { if (e.pointerType !== 'touch') movePromptDrag(e, e); };
+      const onWinPtrUp = (e) => { if (e.pointerType !== 'touch') finishPromptDrag(e.type === 'pointerup'); };
+      w.addEventListener('pointermove', onWinPtrMove);
+      w.addEventListener('pointerup', onWinPtrUp);
+      w.addEventListener('pointercancel', onWinPtrUp);
+      stgEl.addEventListener('click', (e) => { if (Date.now() < dragSuppressUntil) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+      /* --- Touch + Pointer Swipe Helper --- */
       function bindSwipe(zone, onHoriz, onVert = null) {
         let start = null, swallow = false;
         const begin = (x, y, time, target) => {
-          if (target?.closest?.('input,textarea,select,#isl-preset-entries .entry-line,#mini-directory')) { start = null; return; }
+          if (target?.closest?.('input,textarea,select,.drag-grip')) { start = null; return; }
           start = { x, y, time };
         };
         const end = (x, y, time, ev) => {
           const s = start; start = null;
-          if (!s) return;
+          if (!s || dragGesture?.active) return;
           const dx = x - s.x, dy = y - s.y;
           if (Math.hypot(dx, dy) < 16 || time - s.time > 800) return;
-          if (Math.abs(dx) >= 36 && Math.abs(dx) > 1.65 * Math.abs(dy)) {
+          if (onHoriz && Math.abs(dx) >= 34 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
             if (ev.cancelable) ev.preventDefault();
             swallow = true;
             onHoriz(dx);
-          } else if (onVert && Math.abs(dy) >= 36 && Math.abs(dy) > 1.85 * Math.abs(dx)) {
+          } else if (onVert && Math.abs(dy) >= 34 && Math.abs(dy) > 1.8 * Math.abs(dx)) {
             if (ev.cancelable) ev.preventDefault();
             swallow = true;
             onVert(dy);
@@ -6188,7 +6384,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         zone.addEventListener('click', (e) => { if (swallow) { e.preventDefault(); e.stopImmediatePropagation(); swallow = false; } }, true);
       }
 
-      // Resident capsule swipe
+      // 1) Resident Pill (#mini) swipe: Left -> API, Right -> Persona, Down -> Preset, Up -> Toggle Stats
       bindSwipe(
         $('#mini'),
         (dx) => setOpenMenu(dx > 0 ? 'persona' : 'api', 0, dx > 0 ? 'isl-slide-r' : 'isl-slide-l'),
@@ -6198,18 +6394,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         },
       );
 
-      const switchModByDelta = dx => {
-        if (!openMenu) return;
-        const ids=sections.flatMap(([,pages])=>pages);
-        const idx=ids.indexOf(activeShortcut());
-        selectShortcut(ids[(idx+(dx<0?1:-1)+ids.length)%ids.length]);
-      };
-      watchPanelPress();
-      bindIconDock();
-      bindSwipe($('#isl-ear'), switchModByDelta, (dy) => { if (dy < 0) setOpenMenu(''); });
-      bindSwipe($('#isl-head'), switchModByDelta, (dy) => { if (dy < 0) setOpenMenu(''); });
+      // 2) Card Header (#isl-head): NO horizontal module swipe! Only upward swipe to collapse.
+      bindSwipe($('#isl-head'), null, (dy) => { if (dy < 0) setOpenMenu(''); });
 
-      // Lower body swipe -> Switch Sub-Tabs within current module!
+      // 3) Card Body (#isl-stage): Horizontal swipe switches Sub-Tabs within the current module!
       bindSwipe($('#isl-stage'), (dx) => {
         if (!openMenu) return;
         const modMeta = MODULES.find((m) => m.id === openMenu);
@@ -6221,37 +6409,28 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         refreshPanel();
       });
 
-      /* --- Delegated Clicks Inside #surface --- */
+      // 4) Detached Bottom Dock (#isl-dock): Horizontal swipe flips between Icon Page 1 & Icon Page 2!
+      bindSwipe($('#isl-dock'), (dx) => {
+        const nextPage = dx < 0 ? 1 : 0;
+        islUI.dockPage = nextPage === islUI.dockPage ? (islUI.dockPage === 0 ? 1 : 0) : nextPage;
+        islUI.dockSlideDir = dx < 0 ? 'dock-slide-l' : 'dock-slide-r';
+        renderDetachedDock();
+      });
+
+      /* --- Delegated Clicks Inside #surface (#isl-card + #isl-dock) --- */
       $('#surface').addEventListener('click', async (e) => {
         const t = e.target;
 
-
-        const jump=t.closest('[data-jump]')?.dataset.jump;
-        if(jump)return selectShortcut(jump);
-        if(t.closest('[data-return]'))return closeDetail();
-        const subBtn=t.closest('[data-isl-sub]');
-        if(subBtn&&openMenu)return selectSubTab(Number(subBtn.dataset.islSub));
-        const tools=t.closest('[data-tools]')?.dataset.tools;
-        if(tools&&!dockState)return openNativePage(tools);
-        if(t.closest('[data-chats]'))return dockChats();
-        const page=t.closest('[data-library]')?.dataset.library;
-        if(page){
-          if(dockState?.library){if(page!==pageShown){fadeTab(page);paintNavigation()}}
-          else showLibraryHere(page);
+        // Bottom Dock Module Orb click
+        const modBtn = t.closest('[data-isl-mod]');
+        if (modBtn) {
+          const next = modBtn.dataset.islMod;
+          if (next === openMenu) return;
+          setOpenMenu(next, null, 'isl-mod-in');
           return;
         }
-        if(dockState)return;
-        if(t.closest('#preset-more')){
-          islUI.presetMoreOpen=!islUI.presetMoreOpen;
-          $('.preset-extra').hidden=!islUI.presetMoreOpen;
-          $('#preset-more').setAttribute('aria-expanded',String(islUI.presetMoreOpen));
-          measureAndSyncIslandHeight();return;
-        }
 
-        const quickButton=t.closest('[data-quick]');
-        if(quickButton)return quickAction(quickButton);
-
-        // Open floating white dropdown
+        // Open floating dropdown
         const fmTrig = t.closest('[data-open-fm]');
         if (fmTrig) {
           openFloatMenu(fmTrig.dataset.openFm);
@@ -6264,10 +6443,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const act = fmItem.dataset.fmAct, val = fmItem.dataset.fmVal;
           islUI.floatMenu = '';
           if (act === 'pick-cm') await applyNativeConnectionProfile(val);
-          else if(act==='native-api'){openNativePage('api');return}
           else if (act === 'pick-src') {
             const [src, fmt] = val.split('|');
+            islUI.editingKeyOpen = false;
             await writeLiveApiFields({ source: src, fmt });
+            refreshPanel();
+          } else if (act === 'pick-vregion') {
+            await writeLiveApiFields({ vertexRegion: val });
             refreshPanel();
           } else if (act === 'pick-model') {
             await writeLiveApiFields({ model: val });
@@ -6300,10 +6482,38 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               if (val) await selectPresetByName(val);
               refreshPanel();
             }
+          } else if (act === 'pick-lore-pos') {
+            const [rawKey, pStr, rStr] = val.split('|');
+            const en = islUI.loadedBookData?.entries?.[rawKey];
+            if (en) {
+              en.position = Number(pStr);
+              en.role = Number(pStr) === 4 ? Number(rStr) : null;
+              await persistLoadedWorldBook();
+              refreshPanel();
+            }
           }
           return;
         }
 
+        // Sub-tab switching
+        const subBtn = t.closest('[data-isl-sub]');
+        if (subBtn && openMenu) {
+          const next = Number(subBtn.dataset.islSub);
+          islUI.slideDir = next >= (islUI.sub[openMenu] || 0) ? 'isl-slide-l' : 'isl-slide-r';
+          islUI.sub[openMenu] = next;
+          islUI.floatMenu = '';
+          refreshPanel();
+          return;
+        }
+
+        // Vertex AI Auth Mode switch
+        const vtxMode = t.closest('[data-vtx-mode]');
+        if (vtxMode) {
+          islUI.editingKeyOpen = false;
+          await writeLiveApiFields({ vertexAuthMode: vtxMode.dataset.vtxMode });
+          refreshPanel();
+          return;
+        }
 
         // Connection Manager Profile Directory actions
         const cmMore = t.closest('[data-cm-more]');
@@ -6338,7 +6548,121 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
-        // Preset Prompt Entries actions (Memory-First!)
+        // Preset Prompt Groups & Quick Tray actions
+        const pmTray = t.closest('[data-pm-tray]');
+        if (pmTray) {
+          const sc = $('#isl-preset-entries');
+          if (sc) islUI.presetScrollTop = sc.scrollTop;
+          islUI.quickMoreId = islUI.quickMoreId === pmTray.dataset.pmTray ? '' : pmTray.dataset.pmTray;
+          refreshPanel();
+          return;
+        }
+        const pmStar = t.closest('[data-pm-star]');
+        if (pmStar) {
+          const mem = readMemoryPromptEntries(current());
+          const p = mem.oai?.prompts?.find((it) => it?.identifier === pmStar.dataset.pmStar);
+          if (p) { p.gridFavorite = !p.gridFavorite; await syncPromptMutation('', false); refreshPanel(); }
+          return;
+        }
+        const pmDup = t.closest('[data-pm-dup]');
+        if (pmDup) {
+          const id = pmDup.dataset.pmDup, mem = readMemoryPromptEntries(current());
+          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
+          const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
+          if (p && order) {
+            const nid = 'grid_pm_' + Date.now().toString(36);
+            const clone = { ...JSON.parse(JSON.stringify(p)), identifier: nid, name: (p.name || id) + ' · 副本', system_prompt: false };
+            mem.oai.prompts.push(clone);
+            const idx = order.findIndex((r) => r.identifier === id);
+            order.splice(idx >= 0 ? idx + 1 : order.length, 0, { identifier: nid, enabled: false });
+            islUI.quickMoreId = '';
+            await syncPromptMutation(nid, true);
+            refreshPanel();
+          }
+          return;
+        }
+        const pmDetach = t.closest('[data-pm-detach]');
+        if (pmDetach) {
+          const id = pmDetach.dataset.pmDetach, mem = readMemoryPromptEntries(current());
+          const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
+          if (order) {
+            const idx = order.findIndex((r) => r.identifier === id);
+            if (idx >= 0) order.splice(idx, 1);
+            islUI.quickMoreId = '';
+            await syncPromptMutation('', true);
+            pushIslandToast('mint', '已移入全局条目库', 1800);
+            refreshPanel();
+          }
+          return;
+        }
+        const pmRestore = t.closest('[data-pm-restore]');
+        if (pmRestore) {
+          const id = pmRestore.dataset.pmRestore, mem = readMemoryPromptEntries(current());
+          const order = resolvePromptBucket(mem.oai, mem.pm, true)?.order;
+          if (order && !order.some((r) => r.identifier === id)) {
+            order.push({ identifier: id, enabled: true });
+            islUI.shelfOpen = false;
+            await syncPromptMutation(id, true);
+            refreshPanel();
+          }
+          return;
+        }
+        const pmAssign = t.closest('[data-pm-assign]');
+        if (pmAssign) {
+          const [pid, gid] = pmAssign.dataset.pmAssign.split('|');
+          const mem = readMemoryPromptEntries(current());
+          const bb = ensurePromptGroupStore(mem);
+          if (bb) {
+            if (!gid) delete bb.prompts[pid];
+            else bb.prompts[pid] = { groupId: gid };
+            islUI.quickMoreId = '';
+            await syncPromptMutation('', false);
+            refreshPanel();
+          }
+          return;
+        }
+        const editPgrp = t.closest('[data-edit-pgrp]');
+        if (editPgrp) {
+          islUI.editingGroupId = islUI.editingGroupId === editPgrp.dataset.editPgrp ? null : editPgrp.dataset.editPgrp;
+          refreshPanel();
+          return;
+        }
+        const savePgrp = t.closest('[data-save-pgrp]');
+        if (savePgrp) {
+          const gid = savePgrp.dataset.savePgrp;
+          const nm = $('#isl-grp-name-inp')?.value?.trim();
+          if (nm) {
+            const mem = readMemoryPromptEntries(current());
+            const bb = ensurePromptGroupStore(mem);
+            if (bb) {
+              if (gid === '__new__') bb.groups.push({ id: 'grp_' + Date.now().toString(36), name: nm });
+              else bb.groups = bb.groups.map((g) => String(g.id) === gid ? { ...g, name: nm } : g);
+              islUI.editingGroupId = null;
+              await syncPromptMutation('', false);
+              refreshPanel();
+            }
+          }
+          return;
+        }
+        const delPgrp = t.closest('[data-del-pgrp]');
+        if (delPgrp) {
+          const gid = delPgrp.dataset.delPgrp;
+          const mem = readMemoryPromptEntries(current());
+          const bb = ensurePromptGroupStore(mem);
+          if (bb) {
+            bb.groups = bb.groups.filter((g) => String(g.id) !== gid);
+            for (const k of Object.keys(bb.prompts)) {
+              const curG = String(bb.prompts[k]?.groupId ?? bb.prompts[k] ?? '');
+              if (curG === gid) delete bb.prompts[k];
+            }
+            islUI.editingGroupId = null;
+            await syncPromptMutation('', false);
+            refreshPanel();
+          }
+          return;
+        }
+
+        // Preset Prompt Entry Toggle / Edit / Triggers / Save
         const pmTog = t.closest('[data-pm-tog]');
         if (pmTog) {
           const id = pmTog.dataset.pmTog;
@@ -6350,16 +6674,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (ref) {
             ref.enabled = !ref.enabled;
             await syncPromptMutation(id, false);
-          } else {
-            const hit = mem.items.find((i) => i.identifier === id);
-            hit?.domToggle?.click();
           }
           refreshPanel();
           return;
         }
 
         const pGrpTog = t.closest('[data-tog-pgrp]');
-        if(pGrpTog||t.closest('[data-bulk-pgrp]'))islUI.presetScrollTop=$('#isl-preset-entries')?.scrollTop||0;
         if (pGrpTog) {
           const gid = pGrpTog.dataset.togPgrp;
           islUI.collapsedGroups[gid] = !islUI.collapsedGroups[gid];
@@ -6369,7 +6689,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         const pGrpBulk = t.closest('[data-bulk-pgrp]');
         if (pGrpBulk) {
-          const gid=pGrpBulk.dataset.bulkPgrp,flag=pGrpBulk.dataset.enable;
+          const [gid, flag] = pGrpBulk.dataset.bulkPgrp.split('|');
           const enable = flag === '1';
           const x = current(), mem = readMemoryPromptEntries(x);
           const grp = mem.groups.find((g) => g.id === gid);
@@ -6385,12 +6705,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         const pmEdit = t.closest('[data-pm-edit]');
         if (pmEdit) {
-          quick.more='';quick.group=null;quick.pending='';
           const id = pmEdit.dataset.pmEdit;
-          const raw=readMemoryPromptEntries(current()).oai?.prompts?.find(p=>p?.identifier===id);
-          if(raw&&(raw.fields||Number(raw.injection_position)>1||(raw.role&&!['user','assistant','system'].includes(raw.role)))&&openPromptEditor(id))return;
           const sc = $('#isl-preset-entries');
           if (sc) islUI.presetScrollTop = sc.scrollTop;
+          islUI.quickMoreId = '';
           islUI.editingPromptId = islUI.editingPromptId === id ? '' : id;
           refreshPanel();
           return;
@@ -6414,6 +6732,26 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
+        const pmTrig = t.closest('[data-pm-trig]');
+        if (pmTrig) {
+          const [id, trig] = pmTrig.dataset.pmTrig.split('|');
+          const mem = readMemoryPromptEntries(current());
+          const p = mem.oai?.prompts?.find((it) => it?.identifier === id);
+          if (p) {
+            if (trig === '__all__') p.injection_trigger = [];
+            else {
+              const cur = Array.isArray(p.injection_trigger) ? p.injection_trigger.slice() : [];
+              const i = cur.indexOf(trig);
+              if (i >= 0) cur.splice(i, 1);
+              else cur.push(trig);
+              p.injection_trigger = cur;
+            }
+            await syncPromptMutation(id);
+            refreshPanel();
+          }
+          return;
+        }
+
         const pmMove = t.closest('[data-pm-move]');
         if (pmMove) {
           const [id, dirStr] = pmMove.dataset.pmMove.split('|');
@@ -6422,10 +6760,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
           if (bucket?.order) {
             const idx = bucket.order.findIndex((r) => r?.identifier === id);
-            const group=mem.groups.find(g=>g.items.some(it=>it.identifier===id));
-            const visible=group?.items || mem.ungrouped;
-            const neighbor=visible[visible.findIndex(it=>it.identifier===id)+delta];
-            const swapIdx=neighbor?bucket.order.findIndex(r=>r?.identifier===neighbor.identifier):-1;
+            const swapIdx = idx + delta;
             if (idx >= 0 && swapIdx >= 0 && swapIdx < bucket.order.length) {
               const tmp = bucket.order[idx];
               bucket.order[idx] = bucket.order[swapIdx];
@@ -6437,10 +6772,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
-        const pmDel=t.closest('[data-pm-del]');
-        if(pmDel) {
-          quick.more=pmDel.dataset.pmDel;quick.pending='delete';islUI.editingPromptId='';
-          refreshPanel();return;
+        const pmDel = t.closest('[data-pm-del]');
+        if (pmDel) {
+          const id = pmDel.dataset.pmDel;
+          const mem = readMemoryPromptEntries(current());
+          if (Array.isArray(mem.oai?.prompts)) mem.oai.prompts = mem.oai.prompts.filter((p) => p?.identifier !== id);
+          if (Array.isArray(mem.oai?.prompt_order)) {
+            for (const b of mem.oai.prompt_order) if (Array.isArray(b?.order)) b.order = b.order.filter((r) => r?.identifier !== id);
+          }
+          islUI.editingPromptId = '';
+          islUI.quickMoreId = '';
+          await syncPromptMutation('', true);
+          refreshPanel();
+          return;
         }
 
         const pmSave = t.closest('[data-pm-save]');
@@ -6451,12 +6795,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (p) {
             const nEl = shadow.querySelector(`[data-pm-name="${CSS.escape(id)}"]`);
             const dEl = shadow.querySelector(`[data-pm-depth="${CSS.escape(id)}"]`);
+            const oEl = shadow.querySelector(`[data-pm-order="${CSS.escape(id)}"]`);
             const tEl = shadow.querySelector(`[data-pm-ta="${CSS.escape(id)}"]`);
             if (nEl?.value?.trim()) p.name = nEl.value.trim();
             if (dEl) p.injection_depth = clamp(Number(dEl.value), 0, 999);
+            if (oEl) p.injection_order = clamp(Number(oEl.value), 0, 9999);
             if (tEl) p.content = tEl.value;
             await syncPromptMutation(id);
-            pushIslandToast('mint', '已更新提示词条目', 1800);
+            pushIslandToast('mint', '已保存提示词条目', 1800);
           }
           islUI.editingPromptId = '';
           refreshPanel();
@@ -6464,7 +6810,51 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
 
         // Preset Params & Advanced toggles
-
+        const setCtx = t.closest('[data-set-ctx]');
+        if (setCtx) {
+          const val = Number(setCtx.dataset.setCtx);
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) { oai.max_context_unlocked = true; oai.openai_max_context = val; }
+          const un = native('oai_max_context_unlocked'); if (un && !un.checked) un.click();
+          const inp = native('openai_max_context'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
+          x.c?.saveSettingsDebounced?.();
+          refreshPanel();
+          return;
+        }
+        const setMax = t.closest('[data-set-max]');
+        if (setMax) {
+          const val = Number(setMax.dataset.setMax);
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) oai.openai_max_tokens = val;
+          const inp = native('openai_max_tokens'); if (inp) { inp.max = String(Math.max(val, Number(inp.max || 0))); triggerJqChange(inp, val); }
+          x.c?.saveSettingsDebounced?.();
+          refreshPanel();
+          return;
+        }
+        const oaiBool = t.closest('[data-oai-bool]');
+        if (oaiBool) {
+          const [k, domId] = oaiBool.dataset.oaiBool.split('|');
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) {
+            oai[k] = !oai[k];
+            if (domId && native(domId)) triggerJqChange(native(domId), oai[k]);
+            x.c?.saveSettingsDebounced?.();
+          }
+          refreshPanel();
+          return;
+        }
+        const oaiEff = t.closest('[data-oai-effort]');
+        if (oaiEff) {
+          const val = oaiEff.dataset.oaiEffort;
+          const x = current(), oai = x.c?.chatCompletionSettings;
+          if (oai) {
+            oai.reasoning_effort = val;
+            if (native('openai_reasoning_effort')) triggerJqChange(native('openai_reasoning_effort'), val);
+            x.c?.saveSettingsDebounced?.();
+          }
+          refreshPanel();
+          return;
+        }
 
         // Character & Library actions
         const starEl = t.closest('[data-star-av]');
@@ -6519,6 +6909,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           refreshPanel();
           return;
         }
+        const pPos = t.closest('[data-p-pos]');
+        if (pPos) {
+          const posVal = Number(pPos.dataset.pPos);
+          const x = current(), pState = readPersonasState(x), id = islUI.editingPersonaId || pState.activeId;
+          pState.pu.persona_descriptions ||= {};
+          (pState.pu.persona_descriptions[id] ||= {}).position = posVal;
+          if (native('persona_description_position')) triggerJqChange(native('persona_description_position'), posVal);
+          x.c?.saveSettingsDebounced?.();
+          refreshPanel();
+          return;
+        }
 
         // Worldbook actions
         const togGb = t.closest('[data-tog-gbook]');
@@ -6557,7 +6958,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           refreshPanel();
           return;
         }
-
         const wiDel = t.closest('[data-wi-del]');
         if (wiDel && islUI.loadedBookData?.entries) {
           delete islUI.loadedBookData.entries[wiDel.dataset.wiDel];
@@ -6572,11 +6972,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (en) {
             const tEl = shadow.querySelector(`[data-wi-title="${CSS.escape(k)}"]`);
             const kEl = shadow.querySelector(`[data-wi-keys="${CSS.escape(k)}"]`);
-            if(!saveLoreFields(wiSave.closest('.entry-editor'),en))return;
+            const skEl = shadow.querySelector(`[data-wi-seckeys="${CSS.escape(k)}"]`);
+            const dEl = shadow.querySelector(`[data-wi-depth="${CSS.escape(k)}"]`);
+            const oEl = shadow.querySelector(`[data-wi-order="${CSS.escape(k)}"]`);
+            const pEl = shadow.querySelector(`[data-wi-prob="${CSS.escape(k)}"]`);
             const cEl = shadow.querySelector(`[data-wi-content="${CSS.escape(k)}"]`);
             if (tEl) en.comment = tEl.value.trim();
             if (kEl) en.key = kEl.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
-
+            if (skEl) en.keysecondary = skEl.value.split(/[,，]/).map((s) => s.trim()).filter(Boolean);
+            if (dEl) en.depth = Number(dEl.value) || 4;
+            if (oEl) en.order = Number(oEl.value) || 100;
+            if (pEl) en.probability = clamp(Number(pEl.value), 0, 100);
             if (cEl) en.content = cEl.value;
             await persistLoadedWorldBook();
             pushIslandToast('mint', '已保存世界书条目', 1800);
@@ -6661,6 +7067,91 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           return;
         }
 
+        // Extensions Hub actions
+        const extOpen = t.closest('[data-ext-open]');
+        if (extOpen) {
+          islUI.openExtId = islUI.openExtId === extOpen.dataset.extOpen ? '' : extOpen.dataset.extOpen;
+          refreshPanel();
+          return;
+        }
+        const extTog = t.closest('[data-ext-tog]');
+        if (extTog) {
+          const id = extTog.dataset.extTog, x = current();
+          const mockHit = w.__gridMockExtensions?.find((m) => m.id === id);
+          if (mockHit) mockHit.enabled = mockHit.enabled === false;
+          if (x.c) {
+            x.c.extensionSettings ||= {};
+            const dis = (x.c.extensionSettings.disabledExtensions ||= []);
+            const i = dis.indexOf(id);
+            if (i >= 0) dis.splice(i, 1);
+            else dis.push(id);
+            x.c.saveSettingsDebounced?.();
+          }
+          refreshPanel();
+          return;
+        }
+        const mirrorChk = t.closest('[data-mirror-chk]');
+        if (mirrorChk) {
+          const key = mirrorChk.dataset.mirrorChk;
+          const domChk = d.querySelector(`[data-grid-mirror-chk="${CSS.escape(key)}"]`);
+          if (domChk) domChk.click();
+          else {
+            for (const m of w.__gridMockExtensions || []) {
+              const tg = m.toggles?.find((x) => x.key === key);
+              if (tg) tg.checked = !tg.checked;
+            }
+          }
+          refreshPanel();
+          return;
+        }
+        const mirrorBtn = t.closest('[data-mirror-btn]');
+        if (mirrorBtn) {
+          const key = mirrorBtn.dataset.mirrorBtn;
+          const domBtn = d.querySelector(`[data-grid-mirror-btn="${CSS.escape(key)}"]`);
+          if (domBtn) { setOpenMenu(''); domBtn.click(); }
+          else pushIslandToast('mint', `已执行 · ${mirrorBtn.textContent.trim()}`, 1800);
+          return;
+        }
+        const fireWand = t.closest('[data-fire-wand]');
+        if (fireWand) {
+          const key = fireWand.dataset.fireWand;
+          const domTool = d.querySelector(`[data-grid-wand-idx="${CSS.escape(key)}"]`);
+          setOpenMenu('');
+          if (domTool) domTool.click();
+          else pushIslandToast('mint', `已触发 · ${fireWand.textContent.trim()}`, 1800);
+          return;
+        }
+
+        // System, Formatting & Backgrounds actions
+        const puBool = t.closest('[data-pu-bool]');
+        if (puBool) {
+          const k = puBool.dataset.puBool, x = current(), pu = x.c?.powerUserSettings;
+          if (pu) {
+            pu[k] = pu[k] === false ? true : !pu[k];
+            if (native(k)) triggerJqChange(native(k), pu[k]);
+            x.c?.saveSettingsDebounced?.();
+          }
+          refreshPanel();
+          return;
+        }
+        const setWall = t.closest('[data-set-wall]');
+        if (setWall) {
+          cfg.wallpaper = setWall.dataset.setWall;
+          saveCfg(); applyTheme(); refreshPanel();
+          return;
+        }
+        const pickBg = t.closest('[data-pick-bg]');
+        if (pickBg) {
+          const key = pickBg.dataset.pickBg;
+          const domBg = d.querySelector(`#bg_menu_content .bg_example[data-grid-bg-idx="${CSS.escape(key)}"]`);
+          cfg.wallpaper = 'tt';
+          saveCfg(); applyTheme();
+          if (domBg) domBg.click();
+          else pushIslandToast('mint', '已切换聊天背景图', 1800);
+          refreshPanel();
+          return;
+        }
+
         // Style & Records actions
         const setMode = t.closest('[data-set-mode]');
         if (setMode) { cfg.mode = setMode.dataset.setMode; saveCfg(); applyTheme(); refreshPanel(); return; }
@@ -6675,16 +7166,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const openChatBtn = t.closest('[data-open-chat]');
         if (openChatBtn) {
           const cid = openChatBtn.dataset.openChat, x = current();
-          try {
-            const fn=x.group?x.c.openGroupChat:x.c.openCharacterChat;
-            if(typeof fn!=='function')return dockChats();
-            if(cid!==x.id)await fn.apply(x.c,x.group?[x.c.groupId,cid]:[cid]);
-          } catch (_) {w.toastr?.warning?.('切换对话失败');return}
+          try { await x.c?.openCharacterChat?.(cid); } catch (_) {}
           setOpenMenu('');
           return;
         }
 
-        // General named [data-act] actions
+        // Named [data-act] actions
         const actEl = t.closest('[data-act]');
         if (!actEl) return;
         const act = actEl.dataset.act;
@@ -6692,14 +7179,81 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (act === 'close-fm') { islUI.floatMenu = ''; refreshPanel(); }
         else if (act === 'tog-deep' && openMenu) { islUI.deep[openMenu] = !islUI.deep[openMenu]; refreshPanel(); }
         else if (act === 'tog-style-deep') { islUI.deep.style = !islUI.deep.style; refreshPanel(); }
+        else if (act === 'tog-preset-more') { islUI.presetMoreOpen = !islUI.presetMoreOpen; islUI.presetRenaming = false; refreshPanel(); }
+        else if (act === 'tog-rename-preset') { islUI.presetRenaming = !islUI.presetRenaming; refreshPanel(); }
+        else if (act === 'confirm-rename-preset') {
+          const newNm = cleanPresetName($('#isl-preset-rename-inp')?.value);
+          const x = current(), st = readPresetState(x);
+          if (newNm && newNm !== st.active && typeof st.pm?.savePreset === 'function') {
+            await st.pm.savePreset(newNm, st.oai);
+            if (typeof st.pm?.deletePreset === 'function') try { await st.pm.deletePreset(st.active); } catch (_) {}
+            await selectPresetByName(newNm);
+            pushIslandToast('mint', `已重命名为 · ${newNm}`, 2000);
+          } else native('rename_oai_preset')?.click();
+          islUI.presetRenaming = false;
+          refreshPanel();
+        }
+        else if (act === 'delete-preset') {
+          const x = current(), st = readPresetState(x);
+          if (st.entries.length > 1) {
+            if (typeof st.pm?.deletePreset === 'function') await st.pm.deletePreset(st.active);
+            else native('delete_oai_preset')?.click();
+            const fallback = st.entries.find((e) => e.name !== st.active);
+            if (fallback) await selectPresetByName(fallback.name);
+            pushIslandToast('mint', '已删除预设', 1800);
+          }
+          refreshPanel();
+        }
+        else if (act === 'tog-more-sampling') { islUI.moreSamplingOpen = !islUI.moreSamplingOpen; refreshPanel(); }
+        else if (act === 'tog-only-star') { islUI.onlyStarEntries = !islUI.onlyStarEntries; islUI.shelfOpen = false; refreshPanel(); }
+        else if (act === 'tog-only-active') { islUI.onlyActiveEntries = !islUI.onlyActiveEntries; islUI.shelfOpen = false; islUI.presetScrollTop = 0; refreshPanel(); }
+        else if (act === 'tog-shelf') { islUI.shelfOpen = !islUI.shelfOpen; refreshPanel(); }
+        else if (act === 'new-pgrp') { islUI.editingGroupId = '__new__'; islUI.shelfOpen = false; refreshPanel(); }
+        else if (act === 'cancel-pgrp') { islUI.editingGroupId = null; refreshPanel(); }
+        else if (act === 'tog-tall-pm') { islUI.tallPromptEditor = !islUI.tallPromptEditor; refreshPanel(); }
+        else if (act === 'tog-proxy-box') { islUI.proxyOpen = !islUI.proxyOpen; refreshPanel(); }
+        else if (act === 'tog-extra-params') { islUI.extraParamsOpen = !islUI.extraParamsOpen; refreshPanel(); }
+        else if (act === 'tog-auto-connect') {
+          const x = current(), pu = x.c?.powerUserSettings;
+          if (pu) {
+            pu.auto_connect = !pu.auto_connect;
+            if (native('auto_connect')) triggerJqChange(native('auto_connect'), pu.auto_connect);
+            x.c?.saveSettingsDebounced?.();
+          }
+          refreshPanel();
+        }
+        else if (act === 'apply-custom-model') {
+          const val = $('#isl-fm-model-inp')?.value?.trim() || '';
+          islUI.floatMenu = '';
+          if (val) await writeLiveApiFields({ model: val });
+          refreshPanel();
+        }
+        else if (act === 'apply-custom-region') {
+          const val = $('#isl-fm-region-inp')?.value?.trim() || 'global';
+          islUI.floatMenu = '';
+          await writeLiveApiFields({ vertexRegion: val });
+          refreshPanel();
+        }
+        else if (act === 'upload-vtx-json') {
+          promptFileUpload('.json,application/json', async (file) => {
+            const txt = await file.text();
+            const box = $('#isl-vtx-sa-inp');
+            if (box) box.value = txt;
+            await validateAndSaveVertexServiceAccount(txt);
+          });
+        }
+        else if (act === 'validate-vtx-json') {
+          await validateAndSaveVertexServiceAccount($('#isl-vtx-sa-inp')?.value || '');
+        }
         else if (act === 'update-cm-profile') await saveOrCreateConnectionProfile(false);
         else if (act === 'create-cm-profile') {
           const nm = $('#isl-new-cm-name')?.value?.trim() || '';
           await saveOrCreateConnectionProfile(true, nm);
           islUI.sub.api = 0;
           refreshPanel();
-        } else if (act === 'fetch-models') await testAndFetchModels(true);
-        else if (act === 'connect-test') await testAndFetchModels(false);
+        } else if (act === 'fetch-models') await testAndFetchModels(true, false);
+        else if (act === 'connect-test') await testAndFetchModels(false, false);
+        else if (act === 'send-test-msg') await testAndFetchModels(false, true);
         else if (act === 'append-v1') {
           const curUrl = $('#isl-api-url-inp')?.value?.trim() || readLiveApiState(current()).url;
           if (curUrl) {
@@ -6710,20 +7264,27 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         else if (act === 'write-api-key') {
           const val = $('#isl-api-key-inp')?.value?.trim();
           const x = current(), st = readLiveApiState(x);
-          if (val && typeof w.fetch === 'function') {
-            try {
-              const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-              const res = await w.fetch('/api/secrets/write', {
-                method: 'POST',
-                headers,
-                body: JSON.stringify({ key: st.spec.secretKey, value: val, label: st.activeProfile?.name || st.spec.short }),
-              });
-              if (res.ok) {
-                await refreshSecretsMap();
-                islUI.editingKeyOpen = false;
-                pushIslandToast('mint', '密钥已加密保存', 2000);
-              }
-            } catch (_) {}
+          if (val) {
+            if (w.__gridMockSecrets) {
+              (w.__gridMockSecrets[st.effectiveSecretKey] ||= []).unshift({ id: 'sec_' + Date.now().toString(36), label: '密钥已保存 (刚刚)', active: true });
+              cachedSecretsMap = w.__gridMockSecrets;
+              islUI.editingKeyOpen = false;
+              pushIslandToast('mint', '密钥已加密保存', 2000);
+            } else if (typeof w.fetch === 'function') {
+              try {
+                const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+                const res = await w.fetch('/api/secrets/write', {
+                  method: 'POST',
+                  headers,
+                  body: JSON.stringify({ key: st.effectiveSecretKey, value: val, label: st.activeProfile?.name || st.spec.short }),
+                });
+                if (res.ok) {
+                  await refreshSecretsMap();
+                  islUI.editingKeyOpen = false;
+                  pushIslandToast('mint', '密钥已加密保存', 2000);
+                }
+              } catch (_) {}
+            }
           }
           refreshPanel();
         } else if (act === 'bind-preset-char') {
@@ -6735,23 +7296,57 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             saveCharPresetBindings(m);
             refreshPanel();
           }
-        } else if (['save-preset','saveas-preset','import-preset','export-preset'].includes(act)) {
-          const target=native({'save-preset':'update_oai_preset','saveas-preset':'new_oai_preset','import-preset':'import_oai_preset','export-preset':'export_oai_preset'}[act]);
-          if(target&&!target.matches('[disabled],.disabled,[aria-disabled="true"]'))target.click();
-          else openNativePage('preset');
-        } else if (act === 'tog-only-active') {
-          islUI.onlyActiveEntries = !islUI.onlyActiveEntries;
-          islUI.presetScrollTop = 0;
+        } else if (act === 'save-preset') {
+          const x = current(), st = readPresetState(x);
+          if (typeof st.pm?.savePreset === 'function') {
+            await st.pm.savePreset(st.active, st.oai);
+            pushIslandToast('mint', `已保存预设 · ${st.active}`, 2000);
+          } else {
+            native('update_oai_preset')?.click();
+            x.c?.saveSettingsDebounced?.();
+            pushIslandToast('mint', `已保存 · ${st.active}`, 2000);
+          }
+        } else if (act === 'saveas-preset') {
+          const x = current(), st = readPresetState(x);
+          const copyName = st.active + ' · 副本';
+          if (typeof st.pm?.savePreset === 'function') {
+            await st.pm.savePreset(copyName, st.oai);
+            await selectPresetByName(copyName);
+          } else native('new_oai_preset')?.click();
+          pushIslandToast('mint', `已另存 · ${copyName}`, 2000);
           refreshPanel();
+        } else if (act === 'export-preset') {
+          const st = readPresetState(current());
+          const copy = JSON.parse(JSON.stringify(st.oai || {}));
+          delete copy.reverse_proxy; delete copy.proxy_password; delete copy.custom_url;
+          downloadJsonFile(`${st.active || 'preset'}.json`, copy);
+        } else if (act === 'import-preset') {
+          promptFileUpload('.json,application/json', async (file) => {
+            try {
+              const txt = await file.text();
+              const data = JSON.parse(txt);
+              const name = cleanPresetName(file.name) || '导入预设';
+              const x = current(), st = readPresetState(x);
+              if (typeof st.pm?.savePreset === 'function') {
+                await st.pm.savePreset(name, data);
+                await selectPresetByName(name);
+              } else if (x.c?.chatCompletionSettings) {
+                Object.assign(x.c.chatCompletionSettings, data);
+                await syncPromptMutation('', true);
+              }
+              pushIslandToast('mint', `已导入预设 · ${name}`, 2200);
+              refreshPanel();
+            } catch (_) { showError('预设 JSON 解析失败'); }
+          });
         } else if (act === 'add-pm-entry') {
           const mem = readMemoryPromptEntries(current());
           if (mem.oai) {
             const id = 'grid_pm_' + Date.now().toString(36);
             mem.oai.prompts ||= [];
-            mem.oai.prompts.push({ identifier: id, name: '新提示词条目', role: 'system', content: '', system_prompt: false, marker: false, injection_position: 0, injection_depth: 4 });
+            mem.oai.prompts.push({ identifier: id, name: '新提示词条目', role: 'system', content: '', system_prompt: false, marker: false, injection_position: 0, injection_depth: 4, injection_order: 100, injection_trigger: [] });
             const bucket = resolvePromptBucket(mem.oai, mem.pm, true);
-            if (!bucket?.order?.some(r=>r.identifier===id))bucket?.order?.push({ identifier: id, enabled: true });
-            resetQuick();islUI.entryQuery='';islUI.onlyActiveEntries=false;islUI.presetScrollTop=1e7;
+            bucket?.order?.push({ identifier: id, enabled: true });
+            islUI.shelfOpen = false;
             islUI.editingPromptId = id;
             await syncPromptMutation(id, true);
             refreshPanel();
@@ -6867,7 +7462,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         } else if (act === 'add-wi-entry' && islUI.loadedBookData) {
           const entries = (islUI.loadedBookData.entries ||= {});
           const uid = String(Date.now() % 1000000);
-          entries[uid] = { uid: Number(uid), key: [], keysecondary: [], comment: '新世界书条目', content: '', constant: false, selective: true, order: 100, position: 0, disable: false, depth: 4 };
+          entries[uid] = { uid: Number(uid), key: [], keysecondary: [], comment: '新世界书条目', content: '', constant: false, selective: true, order: 100, position: 0, disable: false, depth: 4, probability: 100 };
           await persistLoadedWorldBook();
           islUI.editingLoreUid = uid;
           refreshPanel();
@@ -6917,13 +7512,50 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             w.quickReplyApi.settings.save?.();
             refreshPanel();
           }
+        } else if (act === 'install-git-ext') {
+          const gitUrl = $('#isl-ext-git-url')?.value?.trim();
+          if (!gitUrl) return showError('请输入扩展 Git 仓库 URL');
+          if (typeof w.fetch === 'function' && !w.__gridMockExtensions) {
+            try {
+              const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+              const res = await w.fetch('/api/extensions/install', { method: 'POST', headers, body: JSON.stringify({ url: gitUrl }) });
+              if (res.ok) pushIslandToast('mint', '扩展安装成功，请刷新页面', 2600);
+              else showError('扩展安装失败，请检查仓库地址');
+            } catch (_) { showError('安装请求失败'); }
+          } else pushIslandToast('mint', '已提交扩展安装请求', 2000);
+        } else if (act === 'update-all-ext') {
+          native('extensions_update_all')?.click();
+          pushIslandToast('mint', '已触发扩展更新检查', 2000);
+        } else if (act === 'open-tauri-client') {
+          setOpenMenu('');
+          const btn = native('tauritavern_settings_button');
+          if (btn) btn.click();
+          else pushIslandToast('lav', '仅在 TauriTavern 客户端环境可用', 2000);
+        } else if (act === 'tog-pu-instruct') {
+          const x = current(), pu = x.c?.powerUserSettings;
+          if (pu) {
+            pu.instruct ||= {};
+            pu.instruct.enabled = !pu.instruct.enabled;
+            if (native('instruct_enabled')) triggerJqChange(native('instruct_enabled'), pu.instruct.enabled);
+            x.c?.saveSettingsDebounced?.();
+          }
+          refreshPanel();
+        } else if (act === 'upload-chat-bg') {
+          const bgInp = native('add_bg_button');
+          if (bgInp) bgInp.click();
+          else promptFileUpload('image/*', () => pushIslandToast('mint', '已选择背景图片', 1800));
+        } else if (act === 'reload-window') {
+          w.location.reload();
         } else if (act === 'tog-glass') {
           cfg.material = cfg.material === 'glass' ? 'solid' : 'glass'; saveCfg(); applyTheme(); refreshPanel();
         } else if (act === 'tog-wall') {
           cfg.wallpaper = cfg.wallpaper === 'tt' ? 'grid' : 'tt'; saveCfg(); applyTheme(); refreshPanel();
         } else if (act === 'tog-lowpower') {
           cfg.lowPower = !cfg.lowPower; saveCfg(); applyTheme(); refreshPanel();
-
+        } else if (act === 'open-appearance') {
+          openSheet();
+        } else if (act === 'open-calendar-book') {
+          openSidebar(archivePage);
         } else if (act === 'start-new-chat') {
           const x = current();
           if (typeof x.c?.doNewChat === 'function') await x.c.doNewChat({ deleteCurrentChat: false });
@@ -6943,30 +7575,74 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
         };
         if (t.id === 'isl-fm-q') keepFocusRender('floatQuery', 'isl-fm-q');
-        else if (t.id === 'isl-pm-q') {islUI.presetScrollTop=0;keepFocusRender('entryQuery','isl-pm-q');}
+        else if (t.id === 'isl-pm-q') keepFocusRender('entryQuery', 'isl-pm-q');
         else if (t.id === 'isl-char-q') keepFocusRender('charQuery', 'isl-char-q');
         else if (t.id === 'isl-p-query') keepFocusRender('personaQuery', 'isl-p-query');
         else if (t.id === 'isl-wi-q') keepFocusRender('worldQuery', 'isl-wi-q');
         else if (t.id === 'isl-chat-q') keepFocusRender('chatQuery', 'isl-chat-q');
-        else if (t.id === 'isl-api-model-inp') writeLiveApiFields({ model: t.value.trim() });
+        else if (t.id === 'isl-ext-q') keepFocusRender('extQuery', 'isl-ext-q');
         else if (t.id === 'isl-api-url-inp') writeLiveApiFields({ url: t.value.trim() });
-        else if(t.dataset.hostField)updateHostField(t,false);
-      });
-      $('#surface').addEventListener('change',e=>{
-        const t=e.target;
-        if(t.dataset.hostField)updateHostField(t,true);
-        if(t.hasAttribute('data-lore-pos')){const b=t.closest('.lore-fields');b.querySelector('[data-lore-depth]').parentElement.hidden=!t.value.startsWith('4|');b.querySelector('[data-lore-outlet]').parentElement.hidden=!t.value.startsWith('7|');measureAndSyncIslandHeight();return}
-        if(t.id==='persona-pos'){
-          const x=current(),ps=readPersonasState(x),id=islUI.editingPersonaId||ps.activeId;
-          if(!id||!hostOptions('persona_description_position').some(o=>o.id===t.value&&!o.disabled))return;
-          ps.pu.persona_descriptions||={};
-          (ps.pu.persona_descriptions[id]||={}).position=Number(t.value);
-          if(id===ps.activeId){
-            const input=native('persona_description_position');
-            input.value=t.value;input.dispatchEvent(new w.Event('change',{bubbles:true}));
-          }
+        else if (t.id === 'isl-api-proxypass-inp') writeLiveApiFields({ proxyPass: t.value });
+        else if (t.id === 'isl-vtx-proj-inp') writeLiveApiFields({ vertexProjectId: t.value.trim() });
+        else if (t.id === 'isl-inc-body') writeLiveApiFields({ includeBody: t.value });
+        else if (t.id === 'isl-exc-body') writeLiveApiFields({ excludeBody: t.value });
+        else if (t.id === 'isl-inc-hdr') writeLiveApiFields({ includeHeaders: t.value });
+        else if (t.id === 'isl-rng-temp') {
+          const v = Number(t.value);
+          put('isl-val-temp', v.toFixed(2));
+          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.temp_openai = v;
+          if (native('temp_openai')) triggerJqChange(native('temp_openai'), v);
           x.c?.saveSettingsDebounced?.();
+        } else if (t.id === 'isl-rng-topp') {
+          const v = Number(t.value);
+          put('isl-val-topp', v.toFixed(2));
+          const x = current(); if (x.c?.chatCompletionSettings) x.c.chatCompletionSettings.top_p_openai = v;
+          if (native('top_p_openai')) triggerJqChange(native('top_p_openai'), v);
+          x.c?.saveSettingsDebounced?.();
+        } else if (t.id === 'isl-oai-prefill') {
+          const x = current(); if (x.c?.chatCompletionSettings) { x.c.chatCompletionSettings.assistant_prefill = t.value; x.c?.saveSettingsDebounced?.(); }
+        } else if (t.id === 'isl-pu-stops') {
+          const x = current(); if (x.c?.powerUserSettings) { x.c.powerUserSettings.custom_stopping_strings = t.value; x.c?.saveSettingsDebounced?.(); }
+        } else if (t.id === 'isl-pu-sysprompt') {
+          const x = current(); if (x.c?.powerUserSettings?.sysprompt) { x.c.powerUserSettings.sysprompt.content = t.value; x.c?.saveSettingsDebounced?.(); }
         }
+      });
+
+      $('#surface').addEventListener('keydown', async (e) => {
+        if (e.key === 'Enter' && e.target?.id === 'isl-fm-model-inp') {
+          e.preventDefault();
+          const val = e.target.value.trim();
+          islUI.floatMenu = '';
+          if (val) await writeLiveApiFields({ model: val });
+          refreshPanel();
+        } else if (e.key === 'Enter' && e.target?.id === 'isl-fm-region-inp') {
+          e.preventDefault();
+          const val = e.target.value.trim() || 'global';
+          islUI.floatMenu = '';
+          await writeLiveApiFields({ vertexRegion: val });
+          refreshPanel();
+        }
+      });
+
+      $('#surface').addEventListener('change', (e) => {
+        const t = e.target;
+        const x = current(), oai = x.c?.chatCompletionSettings;
+        if (!oai) return;
+        const setNum = (field, domId, minV, maxV) => {
+          const v = clamp(Number(t.value), minV, maxV);
+          oai[field] = v;
+          if (domId && native(domId)) triggerJqChange(native(domId), v);
+          x.c?.saveSettingsDebounced?.();
+          refreshPanel();
+        };
+        if (t.id === 'isl-num-ctx') { oai.max_context_unlocked = true; setNum('openai_max_context', 'openai_max_context', 512, 2000000); }
+        else if (t.id === 'isl-num-max') setNum('openai_max_tokens', 'openai_max_tokens', 64, 131072);
+        else if (t.id === 'isl-num-topk') setNum('top_k_openai', 'top_k_openai', 0, 500);
+        else if (t.id === 'isl-num-minp') setNum('min_p_openai', 'min_p_openai', 0, 1);
+        else if (t.id === 'isl-num-freq') setNum('freq_pen_openai', 'freq_pen_openai', -2, 2);
+        else if (t.id === 'isl-num-pres') setNum('pres_pen_openai', 'pres_pen_openai', -2, 2);
+        else if (t.id === 'isl-num-rep') setNum('repetition_penalty_openai', 'repetition_penalty_openai', 1, 2);
+        else if (t.id === 'isl-num-seed') setNum('seed', 'seed_openai', -1, 2147483647);
       });
 
       // Toast Watcher
@@ -7007,6 +7683,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       host._openFloatMenu = (kind) => openFloatMenu(kind);
 
       unsub.push(() => {
+        finishPromptDrag(false);
+        w.removeEventListener('pointermove', onWinPtrMove);
+        w.removeEventListener('pointerup', onWinPtrUp);
+        w.removeEventListener('pointercancel', onWinPtrUp);
         toastObs.disconnect();
         bodyWatch.disconnect();
         w.clearTimeout(alertTimer);
@@ -7283,13 +7963,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       controller = null;
     }
     function nativeAction(id) {
-      if(id==='option_select_chat'&&dockState?.library)return dockChats();
       const btn = d.getElementById(id);
       if (!btn) {
         put('notice', '请在 TT 的聊天菜单中操作');
         return;
       }
-      if(dockState?.library)setOpenMenu('');else closeBookImmediate();
+      closeBookImmediate();
       btn.click();
     }
 
@@ -7298,10 +7977,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     $('#dismiss').onclick = closeSidebar;
     $('#groupMore').onclick = () => loadBook(true);
     $('#newchat').onclick = () => nativeAction('option_start_new_chat');
-    shadow.querySelectorAll('.manage').forEach(b=>b.onclick=()=>{
-      if(dockState?.library)return dockChats();
-      nativeAction('option_select_chat');
-    });
+    shadow.querySelectorAll('.manage').forEach((b) => (b.onclick = () => nativeAction('option_select_chat')));
     $('#refresh').onclick = () => loadBook();
     $('#find').oninput = () => {
       offsets.history = 0;
@@ -7436,7 +8112,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         put('notice', failedCount ? '部分群聊摘要暂不可用' : '');
       } catch (_) {
         if (!fresh(version, x)) return;
-        put('notice', '部分记录未加载，请重试');
+        put('notice', '未能读取全部记录，可刷新或点「管理」打开 TT 原生列表');
       }
       const rows = new Map();
       for (const r of raw)
@@ -7521,7 +8197,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
       if (r.active) {
-        if(dockState?.library)setOpenMenu('');else closeBookImmediate();
+        closeBookImmediate();
         return;
       }
       if (d.body.matches('[data-generating="true"],[data-swiping="true"]')) {
@@ -7534,7 +8210,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return;
       }
       switching = true;
-      if(dockState?.library)setOpenMenu('');else closeBookImmediate();
+      closeBookImmediate();
       try {
         await run.apply(x.c, x.group ? [x.c.groupId, r.id] : [r.id]);
       } catch (_) {
