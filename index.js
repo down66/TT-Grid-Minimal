@@ -2021,11 +2021,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .island-pop button.danger{color:#e14e52;border-top:1px solid var(--isl-edge);border-radius:0;margin-top:4px}
 #island .island-pop svg{color:inherit;flex:none}
 #island .island-pop label select{font-size:13px;flex:1;margin:0;padding:3px 4px;min-width:0;background:var(--isl-well);border-radius:8px}
-/* Smooth virtual-keyboard adaptation (no abrupt header hiding, no focus stutter) */
-#island[data-kb]{top:var(--kb-top,8px);max-height:var(--kb-h,100dvh);transition:none}
+/* iOS Notes-style smooth keyboard writing mode (keeps slim top bar w/ 完成 button, maximizes pure text canvas) */
+#isl-kb-done{display:none;height:24px;padding:0 10px;border-radius:999px;background:var(--isl-bg);color:var(--isl-ink);font-size:11.8px;font-weight:620;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+#island[data-kb]{top:var(--kb-top,6px);max-height:var(--kb-h,100dvh);transition:none}
 #island[data-kb] :is(#isl-dock,.isl-dock-handle){display:none}
-#island[data-kb] #isl-card{max-height:calc(var(--kb-h,100dvh) - 34px);transition:none}
-#island[data-kb] :is(#isl-stage,.gp,.gp-editor,.gp-form,.identity-page,.profile-form,.profile-scroll){min-height:0}
+#island[data-kb] #isl-card{max-height:calc(var(--kb-h,100dvh) - 16px);transition:none}
+#island[data-kb="note"] #isl-ear{display:none}
+#island[data-kb="note"] #isl-kb-done{display:inline-flex;align-items:center;justify-content:center}
+#island[data-kb="note"] :is(#isl-edit-btn,#isl-fold-btn){display:none}
+#island[data-kb="note"] #isl-stage{flex:1 1 auto;padding:6px 10px 8px;border-radius:12px;margin:0 6px 6px}
+#island[data-kb="note"] :is(.gp,.gp-editor,.gp-form,.identity-page,.profile-form,.profile-scroll){flex:1 1 auto;min-height:0;gap:4px}
+#island[data-kb="note"] :is(.gp footer,.identity-page footer,.gp-editor details,.gp-form>label:not(:has(textarea))){display:none}
+#island[data-kb="note"] :is(.gp-editor textarea,.identity-page textarea,.char-bio-input,.greet-card textarea){flex:1 1 auto;height:calc(var(--kb-h,320px) - 78px)!important;min-height:170px;margin:0!important;background:transparent!important;border:none!important;padding:6px 4px!important;font-size:14px!important;line-height:1.68!important}
 #island .gp-editor .gp-form{scroll-padding-block:8px}
 #island .gp-editor :focus{outline-offset:-2px}
 #island .preset-controls{overflow:hidden;gap:9px}
@@ -2189,26 +2196,34 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .profile-photo{padding:0;border:none;position:relative;background:none;flex:none}
 .portrait{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;position:relative;background:var(--isl-well);font-size:17px;font-weight:550;color:var(--isl-sub);overflow:hidden;flex:none}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
-/* Character Settings & Details Redesign (图1: Crisp 92px Custom Banner + Blue-Box Actions w/ Export + Red-Box Pinned Preview) */
-#island .profile-photo.char{padding:3.5px;background:var(--isl-bg);box-shadow:0 2px 8px rgba(0,0,0,.1);border-radius:50%;z-index:2}
-.profile-photo.char .portrait{width:70px;height:70px}
-.profile-photo.char:after{content:'';width:16px;height:16px;background:#22c55e;border-radius:50%;border:2.5px solid var(--isl-bg);position:absolute;right:1px;bottom:2px;box-sizing:border-box;z-index:3}
-.char-banner{position:relative;height:92px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#e8eaef 0%,#f5f5f8 55%,#e4e6ec 100%);border:1px solid var(--isl-line);flex:none;cursor:pointer}
+/* Character Settings & Details (Full-Bleed 108px Banner + Drag-Zoom Cropper + Exact 图5 Avatar & Bubble) */
+#island .profile-photo.char{padding:4px;background:var(--isl-bg);box-shadow:0 2px 10px rgba(0,0,0,.09);border-radius:50%;z-index:4;flex:none}
+.profile-photo.char .portrait{width:70px;height:70px;border-radius:50%;overflow:hidden}
+.profile-photo.char .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;display:block}
+.profile-photo.char:after{content:'';width:18px;height:18px;background:#22c55e;border-radius:50%;border:3px solid var(--isl-bg);position:absolute;right:1px;bottom:1px;box-sizing:border-box;z-index:5}
+.char-banner{position:relative;margin:-11px -12px 0;height:108px;border-radius:14px 14px 0 0;overflow:hidden;background:linear-gradient(135deg,#e8eaef 0%,#f5f5f8 55%,#e4e6ec 100%);border-bottom:1px solid var(--isl-line);flex:none;cursor:pointer}
 :host(:not([light])) .char-banner{background:linear-gradient(135deg,#2a2a30 0%,#222227 55%,#2e2e36 100%)}
 .char-banner img{width:100%;height:100%;object-fit:cover;display:block}
-.char-banner-tools{position:absolute;top:6px;right:6px;display:flex;gap:4px;z-index:2}
-#island .char-banner-btn{min-height:22px;height:22px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.86);border:1px solid rgba(0,0,0,.07);color:#3a3a42;font-size:10.5px;font-weight:540;box-shadow:none}
-:host(:not([light])) #island .char-banner-btn{background:rgba(28,28,34,.82);border-color:rgba(255,255,255,.12);color:#e4e4ec}
-.char-hero{display:flex;align-items:flex-start;gap:6px;margin-top:-36px;padding:0 4px;position:relative;z-index:2}
-/* Shifted DOWN to align vertically with the middle of the circular avatar */
-.note-bubble-wrap{position:relative;display:flex;align-items:center;min-width:0;flex:1;margin-top:26px}
-#island .note-bubble{position:relative;display:inline-flex;align-items:center;gap:6px;margin-left:10px;border-radius:14px;box-shadow:0 2px 7px rgba(0,0,0,.055);background:var(--isl-bg);border:1px solid var(--isl-edge);max-width:calc(100% - 12px);min-height:32px;padding:5px 10px 5px 8px;font-size:11.8px;font-weight:560;color:var(--isl-ink);line-height:1.35;text-align:left;cursor:pointer}
+.char-banner-tools{position:absolute;top:7px;right:8px;display:flex;gap:4px;z-index:2}
+#island .char-banner-btn{min-height:22px;height:22px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(0,0,0,.08);color:#3a3a42;font-size:10.5px;font-weight:540;box-shadow:none}
+:host(:not([light])) #island .char-banner-btn{background:rgba(28,28,34,.85);border-color:rgba(255,255,255,.12);color:#e4e4ec}
+.char-hero{display:flex;align-items:flex-start;gap:6px;margin-top:-39px;padding:0 2px;position:relative;z-index:4}
+/* Exact 图5 Bubble Geometry & Vertical Alignment */
+.note-bubble-wrap{position:relative;display:flex;align-items:center;min-width:0;flex:1;margin-top:32px}
+#island .note-bubble{position:relative;display:inline-flex;align-items:center;gap:8px;margin-left:12px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.055);background:var(--isl-bg);border:1px solid var(--isl-edge);max-width:calc(100% - 14px);min-height:38px;padding:7px 14px 7px 10px;font-size:12.5px;font-weight:620;color:var(--isl-ink);line-height:1.38;text-align:left;cursor:pointer}
 #island .note-bubble:hover{background:var(--isl-well)}
-.note-bubble-plus{width:15px;height:15px;border-radius:50%;background:var(--isl-ink);color:var(--isl-bg);display:grid;place-items:center;flex:none}
-.note-bubble-plus svg{width:9.5px;height:9.5px;stroke-width:2.4}
+.note-bubble-plus{width:18px;height:18px;border-radius:50%;background:var(--isl-ink);color:var(--isl-bg);display:grid;place-items:center;flex:none}
+.note-bubble-plus svg{width:10.5px;height:10.5px;stroke-width:2.4}
 .note-bubble span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.note-bubble:before{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);left:-12px;top:4px;box-sizing:border-box;z-index:1}
-.note-bubble:after{content:'';position:absolute;width:11px;height:11px;border-radius:50%;background:var(--isl-bg);border-top:1px solid var(--isl-edge);border-left:1px solid var(--isl-edge);left:6px;top:-5px;transform:rotate(32deg);box-sizing:border-box;z-index:1}
+.note-bubble:before{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:var(--isl-bg);border:1px solid var(--isl-edge);left:-14px;top:-7px;box-sizing:border-box;z-index:1}
+.note-bubble:after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:var(--isl-bg);border-top:1px solid var(--isl-edge);border-left:1px solid var(--isl-edge);left:5px;top:-7px;transform:rotate(35deg);box-sizing:border-box;z-index:1}
+/* Banner Drag & Zoom Position Cropper Modal */
+.banner-crop-stage{position:relative;width:100%;height:112px;border-radius:10px;overflow:hidden;background:var(--isl-well);border:1px solid var(--isl-edge);touch-action:none;cursor:grab;user-select:none}
+.banner-crop-stage:active{cursor:grabbing}
+.banner-crop-stage img{position:absolute;top:50%;left:50%;max-width:none;max-height:none;pointer-events:none;user-select:none;transform-origin:center center}
+.banner-crop-ctrl{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--isl-sub)}
+.banner-crop-ctrl input[type=range]{flex:1;accent-color:var(--isl-ink);height:4px;cursor:pointer}
+.banner-crop-hint{font-size:10.8px;color:var(--isl-muted);text-align:center}
 /* 图1 Blue-Box Action Row: Circular Icons + Gray Export Pill */
 .char-info-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
 .char-identity{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
@@ -2229,8 +2244,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 /* 图1 Red-Box Pinned-Thread Description Preview */
 .char-thread-card{display:flex;gap:9px;padding:10px 2px 2px;border-top:1px solid var(--isl-line)}
 .char-thread-rail{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:32px}
-.char-thread-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--isl-well);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--isl-sub);flex:none}
-.char-thread-av img{width:100%;height:100%;object-fit:cover}
+.char-thread-av{position:relative;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--isl-well);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--isl-sub);flex:none}
+.char-thread-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;border-radius:50%}
 .char-thread-line{width:1.5px;flex:1;min-height:24px;background:var(--isl-line);border-radius:99px}
 .char-thread-main{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
 .char-thread-pin{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--isl-muted);font-weight:500}
@@ -2292,36 +2307,39 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .profile-name strong{font-size:15px}
 .profile-name small{font-size:11.5px}
 .person-page .bio-text{border:0;text-align:left;white-space:pre-wrap;font-size:12.5px;font-weight:400;display:block;background:var(--isl-well);line-height:1.62;padding:11px;border-radius:11px;overflow:auto;overflow-wrap:anywhere;max-height:38dvh;min-height:120px}
-/* Persona Current Page Redesign (图2 Layout + 图3/图4 Light Gray & White + 图5 Link Pills) */
-.p-card{border:1px solid var(--isl-edge);border-radius:13px;overflow:hidden;background:var(--isl-bg);display:flex;flex-direction:column}
-.p-bar{display:flex;align-items:center;gap:5px;padding:6px 8px;background:var(--isl-well);border-bottom:1px solid var(--isl-line)}
-#island .p-addr{flex:1;min-width:0;height:26px;min-height:26px;padding:0 9px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11.2px;font-weight:480;justify-content:flex-start;gap:5px;box-shadow:none}
+/* Persona Current Page (Flat edge-to-edge browser card — zero nesting + 图1 circular shadow avatar) */
+.p-card{margin:-11px -12px -12px;border:none;border-radius:14px 14px 18px 18px;overflow:hidden;background:var(--isl-bg);display:flex;flex-direction:column}
+.p-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:var(--isl-well);border-bottom:1px solid var(--isl-line)}
+#island .p-addr{flex:1;min-width:0;height:27px;min-height:27px;padding:0 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11.2px;font-weight:480;justify-content:flex-start;gap:5px;box-shadow:none}
 #island .p-addr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #island .p-addr svg{width:12.5px;height:12.5px;color:var(--isl-muted);flex:none}
-#island .p-bar-ico{width:25px;height:25px;min-height:25px;padding:0;border-radius:7px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);flex:none;box-shadow:none}
+#island .p-bar-ico{width:26px;height:26px;min-height:26px;padding:0;border-radius:8px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);flex:none;box-shadow:none}
 #island .p-bar-ico:hover{color:var(--isl-ink);background:var(--isl-well-hv)}
 #island .p-bar-ico.danger:hover{color:var(--isl-danger);background:var(--isl-danger-bg)}
 #island .p-bar-ico svg{width:12.5px;height:12.5px;stroke-width:1.65}
-.p-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:7px 8px;background:var(--isl-bg);border-bottom:1px solid var(--isl-line)}
-#island .p-pills button{height:28px;min-height:28px;padding:0 6px;border-radius:999px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.2px;font-weight:520;gap:4px;white-space:nowrap;box-shadow:none}
+.p-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px 10px;background:var(--isl-bg);border-bottom:1px solid var(--isl-line)}
+#island .p-pills button{height:29px;min-height:29px;padding:0 8px;border-radius:999px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.5px;font-weight:520;gap:5px;white-space:nowrap;box-shadow:none}
 #island .p-pills button:hover{background:var(--isl-well)}
-#island .p-pills button svg{width:12.5px;height:12.5px;color:var(--isl-sub);stroke-width:1.65;flex:none}
-.p-body{display:flex;gap:10px;padding:10px;background:var(--isl-bg);min-height:136px}
-.p-left{width:92px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-#island .p-left .profile-photo .portrait{width:88px;height:88px;border-radius:11px;border:1px solid var(--isl-line)}
-#island .p-left .profile-photo .portrait img{border-radius:11px}
-.p-left strong{font-size:12.8px;font-weight:640;color:var(--isl-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#island .p-left .p-pick-btn{height:22px;min-height:22px;padding:0 9px;font-size:10.8px;border-radius:999px}
-.p-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;border-left:1px solid var(--isl-line);padding-left:10px}
-.p-right-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid var(--isl-line);font-size:11px;font-weight:560;color:var(--isl-sub)}
-.p-right-desc{flex:1;font-size:11.8px;line-height:1.58;color:var(--isl-ink);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-height:132px;overflow-y:auto;cursor:pointer;scrollbar-width:thin}
+#island .p-pills button svg{width:13px;height:13px;color:var(--isl-sub);stroke-width:1.65;flex:none}
+.p-body{display:flex;gap:12px;padding:12px 11px;background:var(--isl-bg);min-height:208px}
+/* 图1 Exact Circular Shadow Avatar + Crisp Name Typography (No Banner) */
+.p-left{width:104px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:4px 0}
+#island .p-left .profile-photo{padding:0;border:none;background:none}
+#island .p-left .profile-photo .portrait{width:76px;height:76px;border-radius:50%;border:3px solid var(--isl-bg);box-shadow:0 5px 18px rgba(0,0,0,.1);background:var(--isl-well)}
+#island .p-left .profile-photo .portrait img{border-radius:50%;object-fit:cover}
+.p-left strong{font-size:15.5px;font-weight:700;letter-spacing:-.015em;color:var(--isl-ink);line-height:1.25;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-left-sub{font-size:11px;color:var(--isl-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#island .p-left .p-pick-btn{height:22px;min-height:22px;padding:0 10px;font-size:10.8px;border-radius:999px}
+.p-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--isl-line);padding-left:11px}
+.p-right-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:5px;border-bottom:1px solid var(--isl-line);font-size:11px;font-weight:560;color:var(--isl-sub)}
+.p-right-desc{flex:1;font-size:12px;line-height:1.62;color:var(--isl-ink);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-height:168px;max-height:230px;overflow-y:auto;cursor:pointer;scrollbar-width:thin}
 .p-right-desc.empty{color:var(--isl-muted)}
-.p-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;background:var(--isl-well);border-top:1px solid var(--isl-line);flex-wrap:wrap}
-.p-links{display:inline-flex;align-items:center;gap:4px}
-#island .p-link-pill{height:24px;min-height:24px;padding:0 8px;border-radius:7px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:10.8px;font-weight:520;gap:3px;box-shadow:none}
+.p-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;background:var(--isl-well);border-top:1px solid var(--isl-line);flex-wrap:nowrap}
+.p-links{display:inline-flex;align-items:center;gap:4px;flex:none}
+#island .p-link-pill{height:26px;min-height:26px;padding:0 8px;border-radius:8px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11px;font-weight:520;gap:3px;box-shadow:none;white-space:nowrap}
 #island .p-link-pill.on{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink)}
 #island .p-link-pill svg{width:11px;height:11px;stroke-width:1.7}
-.p-pos-sel{height:24px;padding:0 18px 0 7px;border-radius:7px;background:var(--isl-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%238c8c96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 5px center/10px 10px no-repeat;border:1px solid var(--isl-line);color:var(--isl-sub);font:500 10.8px/1 inherit;appearance:none;-webkit-appearance:none;cursor:pointer}
+.p-pos-sel{height:26px;min-height:26px;min-width:76px;max-width:108px;padding:0 20px 0 9px;line-height:24px;border-radius:8px;background:var(--isl-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%238c8c96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center/10px 10px no-repeat;border:1px solid var(--isl-line);color:var(--isl-sub);font:500 11px/24px inherit;appearance:none;-webkit-appearance:none;cursor:pointer;box-sizing:border-box;flex:none}
 /* Persona Library Cards */
 .p-lib-list{display:flex;flex-direction:column;gap:6px;max-height:min(52dvh,380px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:1px}
 .p-lib-card{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:11px;background:var(--isl-bg);border:1px solid var(--isl-edge);transition:background-color .14s}
@@ -2405,6 +2423,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         </div>
         <div id="isl-subtabs"></div>
         <div class="isl-head-actions">
+          <button id="isl-kb-done" type="button" aria-label="完成输入">完成</button>
           <button id="isl-edit-btn" class="isl-icon-btn" type="button" aria-label="展开长列表" aria-pressed="false" hidden></button>
           <button id="isl-fold-btn" class="isl-icon-btn" type="button" aria-label="收起灵动岛"></button>
         </div>
@@ -3898,6 +3917,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       charFilter: 'all',
       // Persona
       editingPersonaId: '',
+      personaEditingDesc: false,
       personaQuery: '',
       // Worldbook
       activeBookName: '',
@@ -4143,12 +4163,63 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const places={0:'预设槽',2:'注释前',3:'注释后',4:'聊天深度',9:'禁用'};
       const roleOptions=Array.from(native('persona_depth_role')?.options||[]);
 
-      if(edit || draft) {
+      if(!draft && islUI.personaEditingDesc) {
+        island.setAttribute('data-detail','');
+        put('isl-title-txt','编辑人设描述');
+        const leaveDesc=()=>{
+          if(page.hasAttribute('data-dirty') && !w.confirm('放弃未保存的人设描述修改？')) return;
+          islUI.personaEditingDesc=false;
+          refreshPanel();
+        };
+        $('#isl-detail-back').onclick=leaveDesc;
+        stage.innerHTML=`<form class="identity-page person-page" data-person="${E(id)}" data-desc-editor="1">
+          <div class="profile-scroll">
+            <textarea name="description" class="char-bio-input" aria-label="人设描述" placeholder="填写人物背景、性格等…">${E(person.description)}</textarea>
+          </div>
+          <footer>
+            <small class="bio-count">${person.description.length} 字</small>
+            <button type="button" data-p-desc-cancel>取消</button>
+            <button type="submit" class="solid">保存描述</button>
+          </footer>
+        </form>`;
+        const page=stage.firstElementChild;
+        stage.scrollTop=0;
+        page.oninput=e=>{
+          page.setAttribute('data-dirty','');
+          const cnt=page.querySelector('.bio-count');
+          if(cnt) cnt.textContent=e.target.value.length+' 字';
+        };
+        page.onclick=e=>{
+          if(e.target.closest('[data-p-desc-cancel]')) leaveDesc();
+        };
+        page.onsubmit=e=>{
+          e.preventDefault();
+          const desc=String(new FormData(page).get('description')||'');
+          const pu=x.c?.powerUserSettings;
+          if(pu) {
+            pu.persona_descriptions ||= {};
+            const entry=(pu.persona_descriptions[id] ||= {position:person.position,depth:person.depth,role:person.role,title:person.title});
+            entry.description=desc;
+            if(person.active && native('persona_description')) {
+              native('persona_description').value=desc;
+              notifyControl(native('persona_description'));
+            }
+            x.c?.saveSettingsDebounced?.();
+            page.removeAttribute('data-dirty');
+            islUI.personaEditingDesc=false;
+            pushIslandToast('mint','已保存人设描述',1600);
+            refreshPanel();
+          }
+        };
+        return;
+      }
+
+      if(draft) {
         const head=`<div class="person-head">
           ${portrait(person)}
-          <div class="profile-name"><strong>${E(draft?(person.source?'复制人设':'新建人设'):person.name)}</strong>
-          <small>${E(person.title||'')}${person.title?' · ':''}<span data-count>${person.description.length} 字</span></small></div>
-          ${draft?'<input id="draft-photo" type="file" accept="image/*" hidden>':''}</div>`;
+          <div class="profile-name"><strong>${E(person.source?'复制人设':'新建人设')}</strong>
+          <small><span data-count>${person.description.length} 字</span></small></div>
+          <input id="draft-photo" type="file" accept="image/*" hidden></div>`;
         stage.innerHTML=`<div class="identity-page person-page" data-person="${E(id)}">${head}
           <form class="profile-form">
             <div class="profile-scroll">
@@ -4158,11 +4229,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <div class="profile-line">插入位置<select name="position">${(sizes.length?sizes:Object.keys(places).map(value=>({value}))).map(o=>gpOption(o.value,places[o.value]||o.text,Number(o.value)===person.position)).join('')}</select></div>
             <div class="profile-pair" data-depth ${person.position===4?'':'hidden'}><label>深度<input name="depth" type="number" min="0" max="9999" value="${person.depth}" required></label>
             <label>角色<select name="role">${(roleOptions.length?roleOptions:['系统','用户','AI'].map((text,value)=>({text,value}))).map(o=>gpOption(o.value,o.text,Number(o.value)===person.role)).join('')}</select></label></div>
-            ${!x.group && x.subject?.avatar && (draft||person.active)?`<label class="profile-line">绑定当前角色<input type="checkbox" name="bind" data-char="${E(x.subject.avatar)}" ${!draft && (personaApi?.isPersonaLocked?.('character')??person.boundToChar)?'checked':''}></label>`:''}
             </div>
             <footer><button type="button" data-cancel>取消</button>
-              ${!draft?`<button type="button" data-duplicate>复制</button>${person.active?'<button type="button" class="danger" data-remove>删除</button>':''}`:''}
-              <button type="submit" class="solid">${draft?'创建并启用':'保存人设'}</button></footer>
+              <button type="submit" class="solid">创建并启用</button></footer>
           </form>
         </div>`;
       } else {
@@ -4182,17 +4251,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <div class="p-pills">
               <button type="button" data-people>${gpIcon('userCircle')}<span>切换人设</span></button>
               <button type="button" data-p-lore>${gpIcon('book')}<span>人设世界书</span></button>
-              <button type="button" data-edit-persona="${E(id)}">${gpIcon('edit')}<span>编辑资料</span></button>
             </div>
             <div class="p-body">
               <div class="p-left">
                 ${portrait(person)}
                 <strong title="${E(person.name)}">${E(person.name)}</strong>
+                <span class="p-left-sub">@${E(person.title || '人设')}</span>
                 ${person.active?'<span class="entry-badge mint">当前</span>':`<button type="button" class="p-pick-btn" data-pick="${E(id)}">启用</button>`}
               </div>
               <div class="p-right">
-                <div class="p-right-head"><span>人设描述</span><span>${person.description.length} 字</span></div>
-                <div class="p-right-desc ${descText?'':'empty'}" data-edit-persona="${E(id)}" role="button" tabindex="0">${E(descText||'暂无人物描述，点击编辑…')}</div>
+                <div class="p-right-head"><span>人设描述</span><span>点击编辑 ›</span></div>
+                <div class="p-right-desc ${descText?'':'empty'}" data-edit-persona="${E(id)}" role="button" tabindex="0">${E(descText||'暂无人物描述，点击进入编辑…')}</div>
               </div>
             </div>
             <div class="p-foot">
@@ -5501,32 +5570,35 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           anchor.focus({preventScroll:true});
         }
       };
-      let rafId=0, lastKbH=0;
+      let rafId=0, lastKbH=0, lastMode='';
       const syncViewport=()=>{
         rafId=0;
         if(dead) return;
         const vp=w.visualViewport;
         const activeEl=shadow.activeElement;
-        const inField=!!activeEl?.matches('input:not([type=checkbox]),textarea');
+        const isNoteArea=!!activeEl?.matches('.gp-editor textarea,.identity-page textarea');
+        const inField=isNoteArea||!!activeEl?.matches('input:not([type=checkbox]),textarea');
         const kbOpen=Boolean(vp && inField && (w.innerHeight - vp.height > 110));
         if(kbOpen) {
-          const kbH=Math.max(220,Math.floor(vp.height - 12));
-          const kbTop=Math.max(4,Math.floor(8 + (vp.offsetTop||0)));
-          if(kbH!==lastKbH || !island.hasAttribute('data-kb')) {
-            lastKbH=kbH;
+          const mode=isNoteArea?'note':'input';
+          const kbH=Math.max(220,Math.floor(vp.height - 10));
+          const kbTop=Math.max(4,Math.floor(6 + (vp.offsetTop||0)));
+          if(kbH!==lastKbH || mode!==lastMode) {
+            lastKbH=kbH; lastMode=mode;
             island.style.setProperty('--kb-h',kbH+'px');
             island.style.setProperty('--kb-top',kbTop+'px');
-            island.setAttribute('data-kb','');
+            island.setAttribute('data-kb',mode);
           }
-          if(activeEl?.scrollIntoView) activeEl.scrollIntoView({block:'nearest'});
-        } else if(island.hasAttribute('data-kb')) {
-          lastKbH=0;
+          if(!isNoteArea && activeEl?.scrollIntoView) activeEl.scrollIntoView({block:'nearest'});
+        } else if(lastMode) {
+          lastKbH=0; lastMode='';
           island.removeAttribute('data-kb');
           island.style.removeProperty('--kb-h');
           island.style.removeProperty('--kb-top');
         }
       };
       const scheduleSync=()=>{if(!rafId) rafId=w.requestAnimationFrame(syncViewport);};
+      $('#isl-kb-done').onclick=()=>{shadow.activeElement?.blur?.();scheduleSync();};
       d.addEventListener('pointerdown',dismiss,true);
       d.addEventListener('keydown',escape,true);
       shadow.addEventListener('focusout',scheduleSync);
@@ -5982,7 +6054,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       const useNative = liveId(sub);
       if (openMenu!=='char'||sub) islUI.charEditingDesc=false;
-      if ((openMenu!=='preset'||useNative||sub) && !(openMenu==='char'&&!sub&&islUI.charEditingDesc)) island.removeAttribute('data-detail');
+      if (openMenu!=='persona'||sub) islUI.personaEditingDesc=false;
+      if ((openMenu!=='preset'||useNative||sub) && !(openMenu==='char'&&!sub&&islUI.charEditingDesc) && !(openMenu==='persona'&&!sub&&islUI.personaEditingDesc)) island.removeAttribute('data-detail');
       if (!useNative) releaseLive();
       const orb = $('#isl-head-orb');
       orb.disabled=true;
@@ -6016,10 +6089,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
 
       const editBtn = $('#isl-edit-btn');
-      const canExpand = (openMenu === 'preset' && sub === 0) || (openMenu === 'persona' && sub === 0);
-      editBtn.hidden = !canExpand || !!newPersona;
+      const canExpand = openMenu === 'preset' && sub === 0;
+      editBtn.hidden = !canExpand;
       if (canExpand) {
-        editBtn.innerHTML = symbol(openMenu === 'preset' ? 'expand' : 'edit');
+        editBtn.innerHTML = symbol('expand');
         editBtn.setAttribute('aria-pressed', String(isDeep));
       }
 
@@ -6281,23 +6354,99 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         await saveCharacterEdits({});
       }
     }
+    function openBannerCropper(x, prof, imgSrc) {
+      $('#isl-card').querySelector('.char-note-modal')?.remove();
+      const modal = d.createElement('div');
+      modal.className = 'char-note-modal';
+      modal.innerHTML = `<div class="char-note-box">
+        <header><span>调整横幅位置与大小</span><button type="button" class="isl-icon-btn" data-bc-close aria-label="关闭">${symbol('close')}</button></header>
+        <div class="banner-crop-stage"><img src="${escHtml(imgSrc)}" alt="" draggable="false" /></div>
+        <div class="banner-crop-hint">拖动图片调整位置，滑块调整缩放</div>
+        <div class="banner-crop-ctrl">
+          <span>缩放</span>
+          <input type="range" min="1" max="2.6" step="0.02" value="1" data-bc-zoom />
+          <span data-bc-pct>100%</span>
+        </div>
+        <div class="note-acts">
+          <button type="button" class="api-mini-btn" data-bc-reset>重置</button>
+          <button type="button" class="api-mini-btn" data-bc-close>取消</button>
+          <button type="button" class="api-mini-btn pri" data-bc-save>应用横幅</button>
+        </div>
+      </div>`;
+      $('#isl-card').append(modal);
+      const box = modal.querySelector('.banner-crop-stage');
+      const img = box.querySelector('img');
+      const slider = modal.querySelector('[data-bc-zoom]');
+      const pct = modal.querySelector('[data-bc-pct]');
+      let zoom = 1, dx = 0, dy = 0, baseW = 0, baseH = 0, drag = null;
+      const clampOffsets = () => {
+        const bw = box.clientWidth || 300, bh = box.clientHeight || 112;
+        const maxX = Math.max(0, (baseW * zoom - bw) / 2);
+        const maxY = Math.max(0, (baseH * zoom - bh) / 2);
+        dx = clamp(dx, -maxX, maxX);
+        dy = clamp(dy, -maxY, maxY);
+      };
+      const renderTransform = () => {
+        clampOffsets();
+        img.style.width = baseW + 'px';
+        img.style.height = baseH + 'px';
+        img.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${zoom})`;
+        pct.textContent = Math.round(zoom * 100) + '%';
+      };
+      img.onload = () => {
+        const bw = box.clientWidth || 300, bh = box.clientHeight || 112;
+        const ratio = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
+        baseW = img.naturalWidth * ratio;
+        baseH = img.naturalHeight * ratio;
+        renderTransform();
+      };
+      if (img.complete && img.naturalWidth) img.onload();
+      slider.oninput = () => { zoom = Number(slider.value) || 1; renderTransform(); };
+      box.onpointerdown = (ev) => {
+        ev.preventDefault();
+        box.setPointerCapture?.(ev.pointerId);
+        drag = { x: ev.clientX, y: ev.clientY, dx, dy };
+      };
+      box.onpointermove = (ev) => {
+        if (!drag) return;
+        dx = drag.dx + (ev.clientX - drag.x);
+        dy = drag.dy + (ev.clientY - drag.y);
+        renderTransform();
+      };
+      box.onpointerup = box.onpointercancel = () => { drag = null; };
+      modal.onclick = async (ev) => {
+        if (ev.target === modal || ev.target.closest('[data-bc-close]')) return modal.remove();
+        if (ev.target.closest('[data-bc-reset]')) {
+          zoom = 1; dx = 0; dy = 0; slider.value = '1'; renderTransform(); return;
+        }
+        if (ev.target.closest('[data-bc-save]')) {
+          const bw = box.clientWidth || 300, bh = box.clientHeight || 112;
+          const outW = 900, outH = Math.round(outW * (bh / bw));
+          const cv = d.createElement('canvas');
+          cv.width = outW; cv.height = outH;
+          const ctx = cv.getContext('2d');
+          if (ctx && img.naturalWidth) {
+            const drawW = (baseW * zoom) * (outW / bw);
+            const drawH = (baseH * zoom) * (outH / bh);
+            const drawX = (outW - drawW) / 2 + dx * (outW / bw);
+            const drawY = (outH - drawH) / 2 + dy * (outH / bh);
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+          }
+          modal.inert = true;
+          try {
+            await saveCharBanner(x, prof, cv.toDataURL('image/jpeg', 0.86));
+            modal.remove();
+            refreshPanel();
+          } finally { modal.inert = false; }
+        }
+      };
+    }
     function pickCharBanner(x, prof) {
       promptFileUpload('image/*', (file) => {
         const reader = new FileReader();
         reader.onload = () => {
-          const img = new Image();
-          img.onload = async () => {
-            const maxW = 900;
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            const cv = d.createElement('canvas');
-            cv.width = Math.max(1, Math.round(img.width * scale));
-            cv.height = Math.max(1, Math.round(img.height * scale));
-            cv.getContext('2d')?.drawImage(img, 0, 0, cv.width, cv.height);
-            const url = cv.toDataURL('image/jpeg', 0.84);
-            await saveCharBanner(x, prof, url);
-            refreshPanel();
-          };
-          img.src = String(reader.result || '');
+          const rawUrl = String(reader.result || '');
+          if (rawUrl) openBannerCropper(x, prof, rawUrl);
         };
         reader.readAsDataURL(file);
       });
@@ -7848,7 +7997,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (editP) {
           islUI.editingPersonaId = editP.dataset.editPersona;
           islUI.sub.persona = 0;
-          islUI.deep.persona = true;
+          islUI.personaEditingDesc = true;
           refreshPanel();
           return;
         }
