@@ -104,6 +104,7 @@ export async function onGridMinimalDisable() {
     avatarStyle: 'threads',
     avatarSize: 40,
     inputStyle: 'float',
+    islandStyle: 'classic',
     wallpaper: 'grid',
     material: 'solid',
     glassOpacity: 78,
@@ -156,6 +157,7 @@ export async function onGridMinimalDisable() {
           avatarStyle: ['threads', 'ins', 'circle', 'square'].includes(r.avatarStyle) ? r.avatarStyle : 'threads',
           avatarSize: clamp(r.avatarSize ?? 40, 34, 48),
           inputStyle: r.inputStyle === 'dock' ? 'dock' : 'float',
+          islandStyle: r.islandStyle === 'compact' ? 'compact' : 'classic',
           wallpaper: r.wallpaper === 'tt' ? 'tt' : 'grid',
           material: r.material === 'glass' ? 'glass' : 'solid',
           glassOpacity: clamp(r.glassOpacity ?? 78, 40, 96),
@@ -658,6 +660,75 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   font-variant-numeric:tabular-nums;
 }
 #island[data-state="done"] #now-title{color:var(--isl-ok)}
+
+/* Compact Dual-Avatar Dynamic Island Style (图7 — Light & Dark Dual Support) */
+#island[data-pill="compact"]:not([data-open]){
+  width:min(74vw,246px);
+  height:40px;
+}
+#island[data-pill="compact"]:not([data-open])[data-state="typing"],
+#island[data-pill="compact"]:not([data-open])[data-state="notice"]{
+  width:min(82vw,278px);
+  height:40px;
+}
+#island[data-pill="compact"] #mini{
+  padding:0 5px;
+  gap:6px;
+  background:#141416;
+  border-color:rgba(255,255,255,.1);
+  box-shadow:0 6px 20px -4px rgba(0,0,0,.44);
+}
+:host([light]) #island[data-pill="compact"] #mini{
+  background:#ffffff;
+  border-color:rgba(24,24,32,.09);
+  box-shadow:0 5px 18px -4px rgba(24,24,36,.12),0 1px 3px rgba(24,24,36,.05);
+}
+#island[data-pill="compact"] #mini-core{
+  justify-content:space-between;
+  gap:8px;
+}
+#island[data-pill="compact"] #mini-char,
+#island[data-pill="compact"] #mini-user{
+  width:30px;
+  height:30px;
+}
+#island[data-pill="compact"] #mini-char .face,
+#island[data-pill="compact"] #mini-user .face{
+  width:30px;
+  height:30px;
+}
+#island[data-pill="compact"] #slot-stage{
+  flex:1;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  max-width:none;
+}
+#island[data-pill="compact"] #slot-stage::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#22c55e;
+  flex:none;
+  box-shadow:0 0 0 2px rgba(34,197,94,.18);
+}
+#island[data-pill="compact"] #now-title{
+  font-size:13px;
+  font-weight:560;
+  color:#f4f4f6;
+}
+:host([light]) #island[data-pill="compact"] #now-title{
+  color:#202026;
+}
+#island[data-pill="compact"] #now-detail,
+#island[data-pill="compact"] #typing-wave{
+  display:none!important;
+}
+#island[data-pill="compact"][data-state="typing"] #mini-user{
+  display:grid!important;
+}
 
 #status-mark{
   width:28px;
@@ -2000,6 +2071,41 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .gp-editor details[open]{padding-bottom:10px}
 #island .gp .gp-form details input[type=checkbox]{margin:0}
 #island .gp .gp-form details label:has(input[type=checkbox]){font-size:12px}
+/* Worldbook Mac Finder Gray List Style (图6 — Neutral Gray Selection, Zero Blue!) */
+.wb-mac{display:flex;flex-direction:column;gap:7px;min-height:0;min-width:0}
+.wb-mac-top{display:flex;align-items:center;gap:5px;flex:none}
+.wb-mac-top select{flex:1;min-width:0;height:30px;padding:0 10px;border-radius:8px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:12px;font-weight:580}
+.wb-mac-top input{flex:1;min-width:0;height:28px;padding:0 10px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11.8px;outline:none}
+#island .wb-mac-btn{height:28px;min-height:28px;padding:0 9px;border-radius:7px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.2px;font-weight:540;display:inline-flex;align-items:center;justify-content:center;gap:3.5px;white-space:nowrap;flex:none}
+#island .wb-mac-btn:hover{background:var(--isl-well-hv)}
+#island .wb-mac-btn.pri{background:var(--isl-btn);color:var(--isl-btn-fg);border-color:transparent}
+#island .wb-mac-btn svg{width:12px;height:12px;stroke-width:1.7}
+.wb-mac-frame{border:1px solid var(--isl-edge);border-radius:10px;overflow:hidden;background:var(--isl-bg);display:flex;flex-direction:column;min-height:0}
+.wb-mac-thead{display:grid;grid-template-columns:1fr 78px 54px;align-items:center;gap:6px;height:24px;padding:0 8px;background:linear-gradient(180deg,var(--isl-bg) 0%,var(--isl-well) 100%);border-bottom:1px solid var(--isl-edge);font-size:10.2px;font-weight:600;color:var(--isl-sub);flex:none}
+.wb-mac-thead.lib{grid-template-columns:1fr 56px 56px}
+.wb-mac-thead span:nth-child(n+2){border-left:1px solid var(--isl-line);padding-left:6px;white-space:nowrap}
+.wb-mac-list{overflow-y:auto;max-height:min(46dvh,320px);overscroll-behavior:contain;scrollbar-width:thin}
+.wb-mac-row{display:grid;grid-template-columns:1fr 78px 54px;align-items:center;gap:6px;min-height:33px;padding:3px 8px;border-bottom:1px solid var(--isl-line);background:var(--isl-bg);transition:background-color .12s}
+.wb-mac-row.lib{grid-template-columns:1fr 56px 56px}
+.wb-mac-row:nth-child(even){background:color-mix(in srgb,var(--isl-well) 40%,var(--isl-bg))}
+.wb-mac-row:hover,.wb-mac-row.selected{background:var(--isl-well-hv)!important}
+.wb-mac-row.off{opacity:.52}
+.wb-mac-namecell{display:flex;align-items:center;gap:5px;min-width:0}
+#island .wb-mac-chk{width:17px;height:17px;min-height:17px;padding:0;border-radius:4px;border:1px solid var(--isl-edge);background:var(--isl-bg);color:transparent;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#island .wb-mac-chk.on{background:var(--isl-ink);border-color:var(--isl-ink);color:var(--isl-bg)}
+#island .wb-mac-chk svg{width:11px;height:11px;stroke-width:2.3}
+#island .wb-mac-title{flex:1;min-width:0;padding:2px 0;min-height:24px;border:none;background:transparent;text-align:left;justify-content:flex-start;gap:4px;font-size:11.8px;font-weight:500;color:var(--isl-ink)}
+#island .wb-mac-title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#island .wb-mac-title svg{width:12.5px;height:12.5px;color:var(--isl-muted);flex:none}
+.wb-mac-col{font-size:10.5px;color:var(--isl-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px;font-variant-numeric:tabular-nums}
+#island .wb-mac-mode{height:20px;min-height:20px;padding:0 5px;border-radius:5px;background:var(--isl-well);border:1px solid var(--isl-line);font-size:10px;font-weight:520;color:var(--isl-sub)}
+#island .wb-mac-mode:hover{background:var(--isl-bg);color:var(--isl-ink)}
+#island .wb-mac-bind{height:22px;min-height:22px;padding:0 7px;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-edge);font-size:10.5px;font-weight:520;color:var(--isl-sub)}
+#island .wb-mac-bind.on{background:var(--isl-well-hv);color:var(--isl-ink);border-color:var(--isl-muted);font-weight:600}
+.wb-mac-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 9px;background:linear-gradient(180deg,var(--isl-well) 0%,color-mix(in srgb,var(--isl-well) 85%,var(--isl-edge)) 100%);border-top:1px solid var(--isl-edge);font-size:10.6px;color:var(--isl-sub)}
+.wb-mac-foot-r{display:inline-flex;align-items:center;gap:4px}
+.wb-mac-tag{display:inline-block;padding:1px 5px;border-radius:4px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:9.8px;font-weight:540}
+.wb-mac-sec{padding:4px 8px;font-size:10px;font-weight:600;color:var(--isl-muted);background:var(--isl-well);border-bottom:1px solid var(--isl-line)}
 .gp-folder summary{font-size:12px;color:var(--isl-sub);border-bottom:1px solid var(--isl-edge)}
 .gp-folder[open] summary svg{transform:none}
 .gp-folder:not([open]) summary svg{transform:rotate(-90deg)}
@@ -2021,11 +2127,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .island-pop button.danger{color:#e14e52;border-top:1px solid var(--isl-edge);border-radius:0;margin-top:4px}
 #island .island-pop svg{color:inherit;flex:none}
 #island .island-pop label select{font-size:13px;flex:1;margin:0;padding:3px 4px;min-width:0;background:var(--isl-well);border-radius:8px}
-/* Smooth mobile keyboard writing mode (hides ear, dock & page chat bar; keeps slim 30px footer) */
+/* Smooth mobile keyboard writing mode (animated collapse transitions instead of abrupt snapping) */
 #isl-kb-done{display:none;height:24px;padding:0 9px;border-radius:999px;background:var(--isl-bg);color:var(--isl-ink);font-size:11.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-#island[data-kb]{top:4px;max-height:calc(100dvh - 8px);transition:none}
-#island[data-kb] :is(#isl-ear,#isl-dock,.isl-dock-handle){display:none!important}
-#island[data-kb] #isl-card{max-height:calc(100dvh - 8px);transition:none}
+#isl-ear{transition:max-height .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,border-width .2s ease;max-height:32px;overflow:hidden}
+.isl-dock-handle{transition:max-height .22s cubic-bezier(.22,1,.36,1),opacity .16s ease,margin .22s ease;max-height:12px}
+#isl-dock{transition:max-height .24s cubic-bezier(.22,1,.36,1),opacity .18s ease,padding .24s ease;max-height:56px}
+#island[data-kb]{top:4px;max-height:calc(100dvh - 8px);transition:top .22s cubic-bezier(.22,1,.36,1),max-height .24s cubic-bezier(.22,1,.36,1)}
+#island[data-kb] #isl-ear{max-height:0!important;opacity:0!important;border-width:0!important;pointer-events:none!important}
+#island[data-kb] .isl-dock-handle{max-height:0!important;opacity:0!important;margin-top:0!important;pointer-events:none!important}
+#island[data-kb] #isl-dock{max-height:0!important;opacity:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden!important;pointer-events:none!important}
+#island[data-kb] #isl-card{max-height:calc(100dvh - 8px);transition:max-height .24s cubic-bezier(.22,1,.36,1)}
 #island[data-kb="note"] #isl-kb-done{display:inline-flex;align-items:center;justify-content:center}
 #island[data-kb="note"] :is(#isl-edit-btn,#isl-fold-btn){display:none}
 #island[data-kb="note"] #isl-stage{flex:1 1 auto;padding:7px 10px 7px!important;border-radius:12px;margin:0 6px 6px}
@@ -2203,11 +2314,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .profile-photo.char .portrait{width:70px;height:70px;border-radius:50%;overflow:hidden}
 .profile-photo.char .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;display:block}
 .profile-photo.char:after{content:'';width:18px;height:18px;background:#22c55e;border-radius:50%;border:3px solid var(--isl-bg);position:absolute;right:1px;bottom:1px;box-sizing:border-box;z-index:5}
-.char-banner{position:relative;margin:0;width:100%;height:126px;border-radius:14px 14px 0 0;overflow:hidden;background:linear-gradient(135deg,#e8eaef 0%,#f5f5f8 55%,#e4e6ec 100%);border-bottom:1px solid var(--isl-line);flex:none;cursor:pointer}
+.char-banner{position:relative;margin:0;width:100%;height:158px;border-radius:14px 14px 0 0;overflow:hidden;background:linear-gradient(135deg,#e8eaef 0%,#f5f5f8 55%,#e4e6ec 100%);border-bottom:1px solid var(--isl-line);flex:none;cursor:pointer}
 :host(:not([light])) .char-banner{background:linear-gradient(135deg,#2a2a30 0%,#222227 55%,#2e2e36 100%)}
 .char-banner img{width:100%;height:100%;object-fit:cover;display:block}
 .char-body-pad{padding:0 12px;display:flex;flex-direction:column;gap:9px}
-.char-hero{display:flex;align-items:flex-start;gap:6px;margin-top:-39px;padding:0 2px;position:relative;z-index:4}
+.char-hero{display:flex;align-items:flex-start;gap:6px;margin-top:-52px;padding:0 2px;position:relative;z-index:4}
 .char-wb-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 #island .char-wb-pill{display:flex;align-items:center;justify-content:space-between;gap:5px;height:30px;min-height:30px;padding:0 10px;border-radius:9px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.4px;font-weight:520;box-shadow:none}
 #island .char-wb-pill:hover{background:var(--isl-well)}
@@ -2315,7 +2426,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .profile-name strong{font-size:15px}
 .profile-name small{font-size:11.5px}
 .person-page .bio-text{border:0;text-align:left;white-space:pre-wrap;font-size:12.5px;font-weight:400;display:block;background:var(--isl-well);line-height:1.62;padding:11px;border-radius:11px;overflow:auto;overflow-wrap:anywhere;max-height:38dvh;min-height:120px}
-/* Persona Browser Window (No outer #isl-head on Persona Current & Library — clean unified browser card) */
+/* Persona Browser Window (Only hide outer #isl-head when NOT in detail/draft edit mode) */
 #island[data-open=persona]:not([data-detail]) #isl-head{display:none!important}
 #island[data-open=persona]:not([data-detail]) #isl-stage{margin:6px 6px 0;padding:0!important;border-radius:16px;overflow:hidden}
 .p-card{margin:0;border:none;border-radius:16px;overflow:hidden;background:var(--isl-bg);display:flex;flex-direction:column;width:100%}
@@ -2324,73 +2435,83 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   radial-gradient(circle at 3px 3px,var(--isl-muted) 2px,transparent 2.4px),
   radial-gradient(circle at 11px 3px,color-mix(in srgb,var(--isl-muted) 65%,transparent) 2px,transparent 2.4px),
   radial-gradient(circle at 19px 3px,color-mix(in srgb,var(--isl-muted) 32%,transparent) 2px,transparent 2.4px)}
-#island .p-addr{flex:1;min-width:0;height:26px;min-height:26px;padding:0 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11.4px;font-weight:520;justify-content:center;gap:5px;box-shadow:none}
+#island .p-addr{flex:1;min-width:0;height:26px;min-height:26px;padding:0 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11.4px;font-weight:520;display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:none}
 #island .p-addr:hover{background:var(--isl-well-hv)}
 #island .p-addr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #island .p-addr svg{width:12px;height:12px;color:var(--isl-muted);flex:none}
-#island .p-bar-ico{width:25px;height:25px;min-height:25px;padding:0;border-radius:7px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);flex:none;box-shadow:none}
+#island .p-bar-ico{width:25px;height:25px;min-height:25px;padding:0;border-radius:7px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:none}
 #island .p-bar-ico:hover{color:var(--isl-ink);background:var(--isl-well-hv)}
 #island .p-bar-ico.danger:hover{color:var(--isl-danger);background:var(--isl-danger-bg)}
 #island .p-bar-ico svg{width:12.5px;height:12.5px;stroke-width:1.65}
 .p-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px 10px;background:var(--isl-bg);border-bottom:1px solid var(--isl-line)}
-#island .p-pills button{height:28px;min-height:28px;padding:0 8px;border-radius:999px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.4px;font-weight:520;gap:5px;white-space:nowrap;box-shadow:none}
+#island .p-pills button{height:28px;min-height:28px;padding:0 8px;border-radius:999px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.4px;font-weight:520;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:none}
 #island .p-pills button:hover{background:var(--isl-well)}
 #island .p-pills button svg{width:12.5px;height:12.5px;color:var(--isl-sub);stroke-width:1.65;flex:none}
-.p-body{display:flex;gap:11px;padding:11px 10px;background:var(--isl-bg);min-height:224px}
-/* 图2 Style Left Column: Circular Shadow Avatar + Crisp Name + Micro Info Pills + INS Linear Action Icons */
-.p-left{width:112px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:2px 0}
+.p-body{display:flex;gap:11px;padding:11px 10px;background:var(--isl-bg);min-height:232px}
+/* 图2 Style Left Column: Circular Shadow Avatar + Name + Meta Chips + Expanded Icon+Text Action Buttons */
+.p-left{width:118px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:2px 0}
 #island .p-left .profile-photo{padding:0;border:none;background:none}
-#island .p-left .profile-photo .portrait{width:74px;height:74px;border-radius:50%;border:3px solid var(--isl-bg);box-shadow:0 5px 16px rgba(0,0,0,.1);background:var(--isl-well)}
+#island .p-left .profile-photo .portrait{width:70px;height:70px;border-radius:50%;border:3px solid var(--isl-bg);box-shadow:0 5px 16px rgba(0,0,0,.1);background:var(--isl-well)}
 #island .p-left .profile-photo .portrait img{border-radius:50%;object-fit:cover}
-.p-left strong{font-size:15px;font-weight:700;letter-spacing:-.015em;color:var(--isl-ink);line-height:1.25;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#island .p-left-sub{min-height:auto;padding:1px 6px;border:none;background:transparent;font-size:10.8px;color:var(--isl-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:none}
+.p-left strong{font-size:14.8px;font-weight:700;letter-spacing:-.015em;color:var(--isl-ink);line-height:1.25;margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#island .p-left-sub{min-height:auto;padding:1px 6px;border:none;background:transparent;font-size:10.6px;color:var(--isl-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:none}
 #island .p-left-sub:hover{color:var(--isl-ink);background:var(--isl-well)}
 .p-meta-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;width:100%}
-.p-meta-chip{font-size:9.8px;color:var(--isl-sub);padding:1.5px 6px;border-radius:999px;border:1px solid var(--isl-edge);background:var(--isl-bg);white-space:nowrap;font-variant-numeric:tabular-nums}
-.p-left-acts{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px}
-#island .p-left .p-pick-btn{height:22px;min-height:22px;padding:0 10px;font-size:10.5px;border-radius:999px;margin-top:1px}
+.p-meta-chip{font-size:9.6px;color:var(--isl-sub);padding:1.5px 6px;border-radius:999px;border:1px solid var(--isl-edge);background:var(--isl-bg);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 图2 Style Icon + Text Action Buttons */
+.p-left-acts{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;margin-top:3px}
+#island .p-left-btn{height:25px;min-height:25px;padding:0 6px;border-radius:8px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-sub);font-size:10.5px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;box-shadow:none}
+#island .p-left-btn:hover{color:var(--isl-ink);background:var(--isl-well)}
+#island .p-left-btn.full{grid-column:1/-1}
+#island .p-left-btn.danger:hover{color:var(--isl-danger);background:var(--isl-danger-bg);border-color:transparent}
+#island .p-left-btn svg{width:11.5px;height:11.5px;stroke-width:1.65;flex:none}
+#island .p-left .p-pick-btn{height:23px;min-height:23px;width:100%;padding:0 8px;font-size:10.6px;border-radius:8px;margin-top:1px}
 .p-right{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;border-left:1px solid var(--isl-line);padding-left:10px}
 .p-right-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid var(--isl-line);font-size:11px;font-weight:560;color:var(--isl-sub)}
-.p-right-desc{flex:1;font-size:12px;line-height:1.62;color:var(--isl-ink);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px;max-height:245px;overflow-y:auto;cursor:pointer;scrollbar-width:thin}
+.p-right-desc{flex:1;font-size:12px;line-height:1.62;color:var(--isl-ink);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-height:185px;max-height:245px;overflow-y:auto;cursor:pointer;scrollbar-width:thin}
 .p-right-desc.empty{color:var(--isl-muted)}
 .p-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;background:var(--isl-well);border-top:1px solid var(--isl-line);flex-wrap:nowrap}
 .p-links{display:inline-flex;align-items:center;gap:4px;flex:none}
-#island .p-link-pill{height:26px;min-height:26px;padding:0 8px;border-radius:8px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11px;font-weight:520;gap:3px;box-shadow:none;white-space:nowrap}
+#island .p-link-pill{height:26px;min-height:26px;padding:0 8px;border-radius:8px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11px;font-weight:520;display:inline-flex;align-items:center;justify-content:center;gap:3px;box-shadow:none;white-space:nowrap}
 #island .p-link-pill.on{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink)}
 #island .p-link-pill svg{width:11px;height:11px;stroke-width:1.7}
 #island .identity-page .p-pos-sel{height:26px!important;min-height:26px!important;min-width:74px;max-width:106px;padding:0 20px 0 9px!important;margin:0!important;line-height:24px!important;border-radius:8px;background:var(--isl-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%238c8c96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center/10px 10px no-repeat!important;border:1px solid var(--isl-line)!important;color:var(--isl-sub)!important;font:500 11px/24px inherit!important;appearance:none;-webkit-appearance:none;cursor:pointer;box-sizing:border-box;flex:none}
-/* Mac Finder Persona Library (图4 2-Column Split + 图3 Compact Footer) */
+/* Mac Finder Persona Library (Grouped by Name on Left + Crisp Mac List Rows on Right) */
 .p-finder{display:flex;flex-direction:column;width:100%;background:var(--isl-bg)}
-.p-finder-search{height:25px;min-width:0;width:108px;padding:0 9px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11px;outline:none}
-.p-finder-body{display:flex;min-height:240px;max-height:min(50dvh,340px);overflow:hidden}
-.p-finder-side{width:92px;flex:none;background:var(--isl-well);border-right:1px solid var(--isl-line);padding:6px 5px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:2px}
+.p-finder-search{height:25px;min-width:0;width:96px;padding:0 9px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11px;outline:none}
+.p-finder-body{display:flex;min-height:244px;max-height:min(50dvh,340px);overflow:hidden}
+.p-finder-side{width:96px;flex:none;background:var(--isl-well);border-right:1px solid var(--isl-line);padding:6px 5px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:2px}
 .p-finder-side::-webkit-scrollbar{display:none}
-.p-finder-side-ttl{font-size:9.8px;font-weight:600;color:var(--isl-muted);padding:2px 6px 4px;letter-spacing:.02em}
-.p-finder-nav{width:100%;height:26px;padding:0 7px;border-radius:7px;text-align:left;font-size:11.2px;font-weight:480;color:var(--isl-sub);display:flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:none}
+.p-finder-side-ttl{font-size:9.6px;font-weight:600;color:var(--isl-muted);padding:2px 6px 4px;letter-spacing:.02em}
+.p-finder-nav{width:100%;height:26px;padding:0 6px;border-radius:6px;text-align:left;font-size:11.2px;font-weight:480;color:var(--isl-sub);display:flex;align-items:center;justify-content:space-between;gap:4px;overflow:hidden;flex:none}
 .p-finder-nav:hover{background:rgba(128,128,140,.1);color:var(--isl-ink)}
 .p-finder-nav.on{background:var(--isl-bg);color:var(--isl-ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.p-finder-nav span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p-finder-main{flex:1;min-width:0;overflow-y:auto;padding:7px 8px;display:flex;flex-direction:column;gap:5px;scrollbar-width:thin}
-.p-lib-card{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:10px;background:var(--isl-bg);border:1px solid var(--isl-line);transition:background-color .14s}
-.p-lib-card.chosen{background:var(--isl-well);border-color:var(--isl-edge)}
-.p-lib-main{display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-align:left;background:none;border:none;padding:0;cursor:pointer}
-.p-lib-av{width:34px;height:34px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--isl-sub);overflow:hidden;flex:none;position:relative}
+.p-finder-nav>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.p-finder-nav>b{font-size:9.5px;font-weight:500;color:var(--isl-muted);flex:none;font-variant-numeric:tabular-nums}
+.p-finder-main{flex:1;min-width:0;overflow-y:auto;padding:0;display:flex;flex-direction:column;scrollbar-width:thin}
+.p-finder-colhead{display:flex;align-items:center;justify-content:space-between;padding:4px 9px;background:linear-gradient(180deg,var(--isl-bg) 0%,var(--isl-well) 100%);border-bottom:1px solid var(--isl-line);font-size:10px;font-weight:560;color:var(--isl-muted);position:sticky;top:0;z-index:2}
+.p-lib-row{display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid var(--isl-line);background:var(--isl-bg);transition:background-color .12s}
+.p-lib-row:nth-child(even){background:color-mix(in srgb,var(--isl-well) 45%,var(--isl-bg))}
+.p-lib-row.chosen{background:var(--isl-well-hv)}
+.p-lib-main{display:flex;align-items:center;gap:7px;flex:1;min-width:0;text-align:left;background:none;border:none;padding:0;cursor:pointer}
+.p-lib-av{width:30px;height:30px;border-radius:7px;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;font-size:11.5px;font-weight:600;color:var(--isl-sub);overflow:hidden;flex:none;position:relative}
 .p-lib-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .p-lib-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.p-lib-name{font-size:12px;font-weight:600;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.p-lib-sub{font-size:10.5px;color:var(--isl-sub);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-lib-name{font-size:11.8px;font-weight:600;color:var(--isl-ink);display:flex;align-items:center;gap:4px;min-width:0}
+.p-lib-name>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-lib-remark{font-size:9.8px;font-weight:500;color:var(--isl-sub);background:var(--isl-well);border:1px solid var(--isl-line);border-radius:4px;padding:0 4px;flex:none;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-lib-sub{font-size:10.4px;color:var(--isl-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p-lib-acts{display:flex;align-items:center;gap:3px;flex:none}
-.p-lib-btn{width:24px;height:24px;border-radius:6px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub);display:grid;place-items:center}
-.p-lib-btn:hover{color:var(--isl-ink);background:var(--isl-well-hv)}
+.p-lib-btn{width:24px;height:24px;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);display:inline-flex;align-items:center;justify-content:center}
+.p-lib-btn:hover{color:var(--isl-ink);background:var(--isl-well)}
 .p-lib-btn.danger:hover{color:var(--isl-danger);background:var(--isl-danger-bg)}
 .p-lib-btn svg{width:12px;height:12px;stroke-width:1.65}
-/* 图3 Compact Minimal Footer Bar */
-.p-finder-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--isl-well);border-top:1px solid var(--isl-line)}
-.p-finder-foot-l{display:inline-flex;align-items:center;gap:10px;font-size:11px;color:var(--isl-sub)}
-.p-finder-foot-btn{display:inline-flex;align-items:center;gap:4px;font-size:11.2px;font-weight:520;color:var(--isl-sub);padding:3px 7px;border-radius:7px}
-.p-finder-foot-btn:hover{color:var(--isl-ink);background:var(--isl-bg)}
-.p-finder-foot-btn.pri{background:var(--isl-bg);color:var(--isl-ink);border:1px solid var(--isl-edge);padding:3px 10px;border-radius:999px;font-weight:580}
-.p-finder-foot-btn svg{width:12.5px;height:12.5px;stroke-width:1.65}
+/* Compact Mac Finder Footer Bar */
+.p-finder-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;background:var(--isl-well);border-top:1px solid var(--isl-line)}
+.p-finder-foot-l{display:inline-flex;align-items:center;gap:6px;font-size:10.8px;color:var(--isl-sub)}
+.p-finder-foot-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:540;color:var(--isl-ink);padding:3px 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge)}
+.p-finder-foot-btn:hover{background:var(--isl-well-hv)}
+.p-finder-foot-btn svg{width:12px;height:12px;stroke-width:1.7}
 #island:has(.people-pop) .person-page{min-height:min(340px,45dvh)}
 #island .people-pop{width:calc(100% - 28px);background:var(--isl-bg);border-radius:20px}
 #island .people-pop button,.people-library .dir-row{border-radius:15px;min-height:56px;padding:8px 10px}
@@ -2606,6 +2727,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <button type="button" data-val="dock">底部贴合</button>
             </div>
           </div>
+          <div class="group">
+            <div class="lbl">灵动岛收起样式</div>
+            <div class="seg" data-bind="islandStyle">
+              <button type="button" data-val="classic">经典双行</button>
+              <button type="button" data-val="compact">极简双头像</button>
+            </div>
+          </div>
           <div class="group controls">
             <div class="row"><span>原生主题防冲突（防开屏闪屏）</span><button role="switch" type="button" class="switch" aria-label="原生主题防冲突" data-option="syncTheme"></button></div>
             <div class="row"><span>灵动岛顶栏</span><button role="switch" type="button" class="switch" aria-label="灵动岛顶栏" data-option="header"></button></div>
@@ -2686,7 +2814,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     let expanded = false,
       libOpen = false,
       openMenu = '',
-      lastOpenMenu = 'preset',
+      lastOpenMenu = (()=>{try{return w.localStorage.getItem('ttgm_last_mod')||'preset';}catch(_){return 'preset';}})(),
 
       frame = 0,
       pending = 0,
@@ -3861,7 +3989,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         detail = typing ? '对方正在输入中' : name;
       } else if (typing) {
         stateName = 'typing';
-        title = x.name;
+        title = cfg.islandStyle === 'compact' ? '正在输入...' : x.name;
         detail = '对方正在输入中';
       } else if (doneInfo) {
         stateName = 'done';
@@ -3873,6 +4001,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         sizeMode = 'wide';
         title = [st.floors + ' 楼', st.tokenText || st.wordsText].filter(Boolean).join(' · ');
         detail = activePresetLabel() || clock;
+      } else if (cfg.islandStyle === 'compact' && x.key) {
+        title = x.name;
       }
 
       island.dataset.state = stateName;
@@ -3955,6 +4085,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       // Persona
       editingPersonaId: '',
       personaEditingDesc: false,
+      personaGroup: '',
       personaQuery: '',
       // Worldbook
       activeBookName: '',
@@ -4131,10 +4262,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     async function uploadPersonaImage(draft,mod,c) {
       let file=draft.file;
       if(!file) {
-        const path=draft.source?mod.getUserAvatar(draft.source):'img/user-default.png';
-        const res=await fetch(path);
-        if(!res.ok) throw Error('无法读取默认头像，请点头像选择图片');
-        file=await res.blob();
+        const candidates=[draft.thumb, draft.source?mod.getUserAvatar?.(draft.source):'', draft.source?resolvePersonaThumbUrl(c,draft.source):'', 'img/user-default.png'].filter(Boolean);
+        for(const url of candidates) {
+          try {
+            const res=await fetch(url);
+            if(res.ok) { file=await res.blob(); break; }
+          } catch(_) {}
+        }
+        if(!file) {
+          const cv=d.createElement('canvas'); cv.width=128; cv.height=128;
+          const ctx=cv.getContext('2d');
+          if(ctx) { ctx.fillStyle='#e4e5ea'; ctx.fillRect(0,0,128,128); ctx.fillStyle='#7c7c88'; ctx.font='bold 52px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(Array.from(draft.name||'P')[0],64,66); }
+          file=await new Promise(r=>cv.toBlob(r,'image/png'));
+        }
       }
       const form=new FormData();
       form.append('avatar',file,'avatar.png');
@@ -4259,10 +4399,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
 
       if(draft) {
+        island.setAttribute('data-detail','');
+        put('isl-title-txt',person.source?'复制人设':'新建人设');
+        const leaveDraft=()=>{
+          if(leaveIdentity()) {islUI.editingPersonaId=state.activeId;islUI.deep.persona=false;refreshPanel();}
+        };
+        $('#isl-detail-back').onclick=leaveDraft;
         const head=`<div class="person-head">
           ${portrait(person)}
           <div class="profile-name"><strong>${E(person.source?'复制人设':'新建人设')}</strong>
-          <small><span data-count>${person.description.length} 字</span></small></div>
+          <small>点击左侧头像上传 · <span data-count>${person.description.length} 字</span></small></div>
           <input id="draft-photo" type="file" accept="image/*" hidden></div>`;
         stage.innerHTML=`<div class="identity-page person-page" data-person="${E(id)}">${head}
           <form class="profile-form">
@@ -4307,11 +4453,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   ${person.active?'<span class="p-meta-chip">当前</span>':''}
                 </div>
                 <div class="p-left-acts">
-                  <button type="button" class="p-bar-ico" data-p-rename title="重命名">${gpIcon('edit')}</button>
-                  <button type="button" class="p-bar-ico" data-duplicate title="复制人设">${gpIcon('copy')}</button>
-                  ${person.active?`<button type="button" class="p-bar-ico danger" data-remove title="删除人设">${gpIcon('bin')}</button>`:''}
+                  <button type="button" class="p-left-btn" data-p-rename>${gpIcon('edit')}<span>改名</span></button>
+                  <button type="button" class="p-left-btn" data-duplicate>${gpIcon('copy')}<span>复制</span></button>
+                  ${person.active?`<button type="button" class="p-left-btn full danger" data-remove>${gpIcon('bin')}<span>删除人设</span></button>`:`<button type="button" class="p-left-btn full" data-pick="${E(id)}">设为当前</button>`}
                 </div>
-                ${!person.active?`<button type="button" class="p-pick-btn" data-pick="${E(id)}">设为当前</button>`:''}
               </div>
               <div class="p-right">
                 <div class="p-right-head"><span>人设描述 · ${person.description.length} 字</span><span>点击编辑 ›</span></div>
@@ -4627,58 +4772,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function renderWorldEntries(stage,x,curBook,sections) {
       const E=escHtml, B=gpBtn, mod=cachedWorldInfoMod;
       const data=islUI.loadedBookName===curBook?islUI.loadedBookData:null;
-      const prev=stage.querySelector('.gw');
-      if(prev && prev.bookData===data && prev.bookName===curBook && (prev.contains(shadow.activeElement)||prev.querySelector('details[open]'))) return;
-      const options=sections.map(([title,names])=>`<optgroup label="${title}">${names.map(b=>gpOption(b,b,b===curBook)).join('')}</optgroup>`).join('');
-      stage.innerHTML=`<div class="gp gw"><div class="gp-bar"><select name="book" aria-label="世界书">${options||'<option>暂无世界书</option>'}</select>
-        ${data?'<button data-act="export-wbook">导出</button>'+B('create','新建条目','plus','','primary'):''}</div>
-        ${data?`<div class="gp-bar"><input type="search" aria-label="搜索世界书" placeholder="搜索标题、关键词、正文" value="${E(islUI.worldQuery)}">${B('replace','替换')}</div>
-          <div class="gp-bar" hidden data-replace><input placeholder="替换正文为…" name="replacement">${B('apply','替换正文')}</div><div class="gp-list"></div>`:gpEmpty(!curBook?'请先新建或导入世界书':islUI.failedBook===curBook?'读取失败':'正在读取…')+(curBook&&islUI.failedBook===curBook?B('retry','重试'):'')}</div>`;
-      const box=stage.firstElementChild, list=box.querySelector('.gp-list');
-      box.bookName=curBook; box.bookData=data;
-      function renderRows() {
-        if(!list) return;
-        const q=islUI.worldQuery.trim().toLowerCase();
-        const rows=Object.entries(data.entries).filter(([,v])=>v && (!q || [v.comment,v.key,v.keysecondary,v.content].join(' ').toLowerCase().includes(q)))
-          .sort(([,a],[,b])=>(a.displayIndex??a.uid)-(b.displayIndex??b.uid));
-        list.innerHTML=rows.slice(0,wiLimit).map(([id,v])=>{
-          const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
-          const places=[...LORE_POSITIONS,{val:'7|0',label:'出口'}];
-          const mode=v.constant?'常驻':v.vectorized?'向量':'关键词';
-          const position=places.find(a=>a.val===pos+'|'+role)?.label || '位置 '+pos;
-          return `<article data-uid="${E(id)}">
-            <div class="gp-row">${B('enable',v.disable?'启用':'停用',v.disable?'':'check',id,'tick '+(v.disable?'':'on'))}
-            <button class="gp-name" data-gp="expand">${E(v.comment||v.key?.[0]||'未命名条目')}</button>${B('expand','编辑','edit',id)}</div>
-            <div class="gw-meta"><button data-gp="mode">${mode}</button><button data-gp="expand">${E(position)}${pos===4?' '+Number(v.depth??4):''}</button><span>序 ${Number(v.order??100)}</span><span>${Number(v.probability??100)}%</span></div>
-            <details ${islUI.editingLoreUid===id?'open':''}><summary>编辑</summary></details>
-          </article>`;
-        }).join('') || gpEmpty('暂无匹配条目');
-        if(rows.length>wiLimit) list.insertAdjacentHTML('beforeend',B('more','继续显示 · '+(rows.length-wiLimit)));
-        for(const det of list.querySelectorAll('details[open]')) fill(det);
-        list.scrollTop=wiScroll;
-      }
-      function fill(det) {
-        if(det.querySelector('form')) return;
-        const v=data.entries[det.closest('article').dataset.uid];
-        const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
-        const positions=[...LORE_POSITIONS,{val:'7|0',label:'出口'}];
-        const val=pos+'|'+role;
-        if(!positions.some(p=>p.val===val)) positions.push({val,label:'位置 '+pos});
-        det.insertAdjacentHTML('beforeend',`<form class="gp-form">
-          <label>标题<input name="comment" value="${E(v.comment)}"></label>
-          <label>关键词<input name="key" value="${E(v.key?.join(', '))}"></label>
-          <label>次要关键词<input name="keysecondary" value="${E(v.keysecondary?.join(', '))}"></label>
-          <label>正文<textarea name="content">${E(v.content)}</textarea></label>
-          <div class="gp-controls"><label>位置<select name="pos">${positions.map(p=>gpOption(p.val,p.label,p.val===val)).join('')}</select></label>
-          <label>深度<input type="number" min="0" required name="depth" value="${Number(v.depth??4)}"></label>
-          <label>顺序<input type="number" required name="order" value="${Number(v.order??100)}"></label>
-          <label>概率 %<input type="number" min="0" max="100" required name="probability" value="${Number(v.probability??100)}"></label></div>
-          <label>出口名称<input name="outletName" value="${E(v.outletName)}"></label>
-          <footer>${B('remove','删除','','','danger')}${B('duplicate','复制')}<button type="submit" class="primary">保存</button></footer></form>`);
-      }
-      renderRows();
-      if(list) list.onscroll=()=>wiScroll=list.scrollTop;
-      async function change(mutator) {
+
+      async function change(mutator, stayOpen=false) {
         if(wiBusy || !data || data!==islUI.loadedBookData || curBook!==islUI.loadedBookName) return;
         wiBusy=true;
         const draft=structuredClone(data);
@@ -4687,12 +4782,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           await persistLoadedWorldBook(curBook,draft);
           if(data===islUI.loadedBookData) {
             islUI.loadedBookData=draft;
-            islUI.editingLoreUid=focus || '';
+            islUI.editingLoreUid=stayOpen ? (focus || islUI.editingLoreUid) : (focus || '');
             if(focus) {wiLimit=Math.max(wiLimit,Object.keys(draft.entries).length);islUI.worldQuery='';}
-            if(box.isConnected) {
-              refreshPanel();
-              if(focus) stage.querySelector(`[data-uid="${CSS.escape(focus)}"]`)?.scrollIntoView({block:'nearest'});
-            }
+            if(stage.isConnected) refreshPanel();
           }
         } catch(err) { showError(err.message||'世界书保存失败'); }
         finally { wiBusy=false; }
@@ -4705,15 +4797,147 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           mod?.setWIOriginalDataValue?.(draft,v.uid,paths[k]||'extensions.'+k.replace(/[A-Z]/g,m=>'_'+m.toLowerCase()),k==='disable'?!value:value);
         }
       }
+
+      // Dedicated Full-Page Worldbook Entry Editor (when editingLoreUid is set)
+      if(data && islUI.editingLoreUid && data.entries?.[islUI.editingLoreUid]) {
+        const id=islUI.editingLoreUid, v=data.entries[id];
+        const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
+        const positions=[...LORE_POSITIONS,{val:'7|0',label:'出口'}];
+        const val=pos+'|'+role;
+        if(!positions.some(p=>p.val===val)) positions.push({val,label:'位置 '+pos});
+        island.setAttribute('data-detail','');
+        put('isl-title-txt','编辑条目 · '+(v.comment||v.key?.[0]||'未命名'));
+        const leaveEntry=()=>{
+          if(!leaveWorld()) return;
+          islUI.editingLoreUid='';
+          refreshPanel();
+        };
+        $('#isl-detail-back').onclick=leaveEntry;
+        stage.innerHTML=`<form class="gp gp-editor gw" data-uid="${E(id)}">
+          <div class="gp-form">
+            <label>标题<input name="comment" value="${E(v.comment)}" placeholder="条目标题"></label>
+            <label>关键词<input name="key" value="${E(v.key?.join(', '))}" placeholder="逗号分隔关键词"></label>
+            <label>次要关键词<input name="keysecondary" value="${E(v.keysecondary?.join(', '))}" placeholder="可选次要关键词"></label>
+            <label>正文<textarea name="content" placeholder="输入世界书条目正文…">${E(v.content)}</textarea></label>
+            <div class="gp-controls">
+              <label>位置<select name="pos">${positions.map(p=>gpOption(p.val,p.label,p.val===val)).join('')}</select></label>
+              <label>深度<input type="number" min="0" required name="depth" value="${Number(v.depth??4)}"></label>
+              <label>顺序<input type="number" required name="order" value="${Number(v.order??100)}"></label>
+              <label>概率 %<input type="number" min="0" max="100" required name="probability" value="${Number(v.probability??100)}"></label>
+            </div>
+            <label>出口名称<input name="outletName" value="${E(v.outletName)}" placeholder="可选"></label>
+          </div>
+          <footer>
+            <button type="button" class="danger" data-wb-ed="remove">删除</button>
+            <button type="button" data-wb-ed="duplicate">复制</button>
+            <button type="submit" class="primary">保存条目</button>
+          </footer>
+        </form>`;
+        const form=stage.firstElementChild;
+        stage.scrollTop=0;
+        form.oninput=()=>form.setAttribute('data-unsaved','');
+        form.onclick=e=>{
+          const op=e.target.closest('[data-wb-ed]')?.dataset.wbEd;
+          if(!op) return;
+          if(op==='remove' && w.confirm('删除此世界书条目？')) {
+            form.removeAttribute('data-unsaved');
+            change(draft=>{
+              mod?.deleteWIOriginalDataValue?.(draft,v.uid);
+              delete draft.entries[id];
+              return '';
+            });
+          } else if(op==='duplicate') {
+            form.removeAttribute('data-unsaved');
+            change(draft=>{
+              const entry=mod?.createWorldInfoEntry?.(curBook,draft);
+              if(!entry) throw Error('酒馆无法创建条目');
+              Object.assign(entry,structuredClone(v),{uid:entry.uid,comment:(v.comment||'条目')+' · 副本'});
+              return String(entry.uid);
+            },true);
+          }
+        };
+        form.onsubmit=e=>{
+          e.preventDefault();
+          const fields=Object.fromEntries(new FormData(form));
+          const [position,nextRole]=fields.pos.split('|').map(Number);
+          delete fields.pos;
+          for(const k of ['key','keysecondary']) {
+            const keys=v[k]||[];
+            fields[k]=fields[k]===keys.join(', ')?keys:fields[k].split(/[,，]/).map(t=>t.trim()).filter(Boolean);
+          }
+          for(const k of ['depth','probability','order']) fields[k]=Number(fields[k]);
+          form.removeAttribute('data-unsaved');
+          change(draft=>{
+            patch(draft,id,{...fields,position,role:position===4?nextRole:null});
+            return '';
+          });
+          pushIslandToast('mint','已保存世界书条目',1500);
+        };
+        return;
+      }
+
+      const prev=stage.querySelector('.gw');
+      if(prev && prev.bookData===data && prev.bookName===curBook && prev.contains(shadow.activeElement)) return;
+      const options=sections.map(([title,names])=>`<optgroup label="${title}">${names.map(b=>gpOption(b,b,b===curBook)).join('')}</optgroup>`).join('');
+      const allEntries=data?Object.entries(data.entries).filter(([,v])=>v):[];
+      const enabledCount=allEntries.filter(([,v])=>!v.disable).length;
+      stage.innerHTML=`<div class="gp gw wb-mac">
+        <div class="wb-mac-top">
+          <select name="book" aria-label="世界书">${options||'<option>暂无世界书</option>'}</select>
+          ${data?`<button type="button" class="wb-mac-btn" data-act="export-wbook">导出</button><button type="button" class="wb-mac-btn pri" data-gp="create">${gpIcon('plus')}新建</button>`:''}
+        </div>
+        ${data?`
+          <div class="wb-mac-top">
+            <input type="search" aria-label="搜索世界书" placeholder="搜索标题、关键词、正文..." value="${E(islUI.worldQuery)}">
+            <button type="button" class="wb-mac-btn" data-gp="replace">替换</button>
+          </div>
+          <div class="wb-mac-top" hidden data-replace>
+            <input placeholder="替换为正文..." name="replacement">
+            <button type="button" class="wb-mac-btn pri" data-gp="apply">应用替换</button>
+          </div>
+          <div class="wb-mac-frame">
+            <div class="wb-mac-thead"><span>名称</span><span>触发 · 位置</span><span>序 / 率</span></div>
+            <div class="wb-mac-list"></div>
+            <div class="wb-mac-foot">
+              <span>${allEntries.length} 个项目 · 已启用 ${enabledCount} 项</span>
+              <span class="wb-mac-foot-r">点击条目编辑</span>
+            </div>
+          </div>
+        `:gpEmpty(!curBook?'请先新建或导入世界书':islUI.failedBook===curBook?'读取失败':'正在读取…')+(curBook&&islUI.failedBook===curBook?B('retry','重试'):'')}
+      </div>`;
+      const box=stage.firstElementChild, list=box.querySelector('.wb-mac-list');
+      box.bookName=curBook; box.bookData=data;
+      function renderRows() {
+        if(!list) return;
+        const q=islUI.worldQuery.trim().toLowerCase();
+        const rows=allEntries.filter(([,v])=>!q || [v.comment,v.key,v.keysecondary,v.content].join(' ').toLowerCase().includes(q))
+          .sort(([,a],[,b])=>(a.displayIndex??a.uid)-(b.displayIndex??b.uid));
+        const places=[...LORE_POSITIONS,{val:'7|0',label:'出口'}];
+        list.innerHTML=rows.slice(0,wiLimit).map(([id,v])=>{
+          const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
+          const mode=v.constant?'常驻':v.vectorized?'向量':'词';
+          const position=places.find(a=>a.val===pos+'|'+role)?.label || '位'+pos;
+          return `<div class="wb-mac-row ${v.disable?'off':''}" data-uid="${E(id)}">
+            <div class="wb-mac-namecell">
+              <button type="button" class="wb-mac-chk ${v.disable?'':'on'}" data-gp="enable" title="${v.disable?'启用':'停用'}">${v.disable?'':gpIcon('check')}</button>
+              <button type="button" class="wb-mac-title" data-gp="expand">${gpIcon('book')}<span>${E(v.comment||v.key?.[0]||'未命名条目')}</span></button>
+            </div>
+            <div class="wb-mac-col"><button type="button" class="wb-mac-mode" data-gp="mode" title="切换触发模式">${mode}</button> ${E(position.slice(0,3))}</div>
+            <div class="wb-mac-col">${Number(v.order??100)}·${Number(v.probability??100)}%</div>
+          </div>`;
+        }).join('') || gpEmpty('暂无匹配条目');
+        if(rows.length>wiLimit) list.insertAdjacentHTML('beforeend',`<div style="padding:6px;text-align:center">${B('more','继续显示 · '+(rows.length-wiLimit))}</div>`);
+        list.scrollTop=wiScroll;
+      }
+      renderRows();
+      if(list) list.onscroll=()=>wiScroll=list.scrollTop;
       box.oninput=e=>{
-        if(e.target.form) e.target.form.setAttribute('data-unsaved','');
         if(e.target.type==='search') {
-          if(!leaveWorld()) { e.target.value=islUI.worldQuery;return; }
-          islUI.worldQuery=e.target.value;wiLimit=40;wiScroll=0;renderRows();}
+          islUI.worldQuery=e.target.value;wiLimit=40;wiScroll=0;renderRows();
+        }
       };
       box.onchange=async e=>{
         if(e.target.name!=='book') return;
-        if(!leaveWorld()) {e.target.value=curBook;return;}
         islUI.activeBookName=e.target.value;
         islUI.worldQuery=islUI.editingLoreUid='';
         wiLimit=40;wiScroll=0;
@@ -4723,29 +4947,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       box.onclick=async e=>{
         const op=e.target.closest('[data-gp]')?.dataset.gp;
         if(!op) return;
-        const article=e.target.closest('article'),id=article?.dataset.uid,v=data?.entries[id];
-        if(['more','enable','mode','remove','duplicate','create','apply'].includes(op) && !leaveWorld()) return;
+        const rowEl=e.target.closest('[data-uid]'), id=rowEl?.dataset.uid, v=data?.entries[id];
         if(op==='retry') {const request=ensureWorldBookLoaded(curBook);refreshPanel();await request;schedulePanel();}
         if(op==='more') {wiLimit+=40;renderRows();}
-        if(op==='expand') {
-          if(!leaveWorld()) return;
-          for(const opened of list.querySelectorAll('details[open]')) if(opened.parentNode!==article) {opened.open=false;opened.replaceChildren(d.createElement('summary'));}
-          const det=article.querySelector('details');
-          fill(det);det.open=!det.open;islUI.editingLoreUid=det.open?id:'';
-          measureAndSyncIslandHeight();
+        if(op==='expand' && id) {
+          islUI.editingLoreUid=id;
+          refreshPanel();
         }
-        if(op==='enable') change(draft=>patch(draft,id,{disable:!v.disable}));
-        if(op==='mode') change(draft=>patch(draft,id,{constant:!v.constant&&!v.vectorized,vectorized:!!v.constant}));
-        if(op==='remove' && w.confirm('删除此世界书条目？')) change(draft=>{
-          mod?.deleteWIOriginalDataValue?.(draft,v.uid);
-          delete draft.entries[id];
-        });
-        if(op==='duplicate'||op==='create') change(draft=>{
+        if(op==='enable' && id) change(draft=>patch(draft,id,{disable:!v.disable}));
+        if(op==='mode' && id) change(draft=>patch(draft,id,{constant:!v.constant&&!v.vectorized,vectorized:!!v.constant}));
+        if(op==='create') change(draft=>{
           const entry=mod?.createWorldInfoEntry?.(curBook,draft);
           if(!entry) throw Error('酒馆无法创建条目');
-          if(v) Object.assign(entry,structuredClone(v),{uid:entry.uid,comment:(v.comment||'条目')+' · 副本'});
           return String(entry.uid);
-        });
+        },true);
         if(op==='replace') {const area=box.querySelector('[data-replace]');area.hidden=!area.hidden;measureAndSyncIslandHeight();}
         if(op==='apply') {
           const search=islUI.worldQuery, replacement=box.querySelector('[name=replacement]').value;
@@ -4756,19 +4971,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             for(const k of ids) patch(draft,k,{content:data.entries[k].content.split(search).join(replacement)});
           });
         }
-      };
-      box.onsubmit=e=>{
-        e.preventDefault();
-        const id=e.target.closest('article').dataset.uid;
-        const fields=Object.fromEntries(new FormData(e.target));
-        const [position,role]=fields.pos.split('|').map(Number);
-        delete fields.pos;
-        for(const k of ['key','keysecondary']) {
-          const keys=data.entries[id][k]||[];
-          fields[k]=fields[k]===keys.join(', ')?keys:fields[k].split(/[,，]/).map(t=>t.trim()).filter(Boolean);
-        }
-        for(const k of ['depth','probability','order']) fields[k]=Number(fields[k]);
-        change(draft=>patch(draft,id,{...fields,position,role:position===4?role:null}));
       };
     }
 
@@ -6036,7 +6238,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function setOpenMenu(next, forcedSub = null, dir = '') {
       if ((!cfg.header && next!=='style') || !decks.includes(next)) next = '';
-      if (next) lastOpenMenu = next;
+      if (next) {
+        lastOpenMenu = next;
+        try { w.localStorage.setItem('ttgm_last_mod', next); } catch (_) {}
+      }
       if(['char','persona'].includes(openMenu) && (next!==openMenu || forcedSub!==null) && !leaveIdentity()) return;
       if(next==='persona' && openMenu!==next) {
         islUI.editingPersonaId='';
@@ -6143,7 +6348,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const useNative = liveId(sub);
       if (openMenu!=='char'||sub) islUI.charEditingDesc=false;
       if (openMenu!=='persona'||sub) islUI.personaEditingDesc=false;
-      if ((openMenu!=='preset'||useNative||sub) && !(openMenu==='char'&&!sub&&islUI.charEditingDesc) && !(openMenu==='persona'&&!sub&&islUI.personaEditingDesc)) island.removeAttribute('data-detail');
+      const keepDetail = (openMenu==='preset'&&!useNative&&!sub) || (openMenu==='char'&&!sub&&islUI.charEditingDesc) || (openMenu==='persona'&&!sub&&(islUI.personaEditingDesc||!!newPersona)) || (openMenu==='world'&&!sub&&!!islUI.editingLoreUid);
+      if (!keepDetail) island.removeAttribute('data-detail');
       if (!useNative) releaseLive();
       const orb = $('#isl-head-orb');
       orb.disabled=true;
@@ -6858,7 +7064,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       if (sub === 1) {
         const q = islUI.personaQuery.trim().toLowerCase();
-        const filtered = pState.list.filter((p) => !q || `${p.name} ${p.title} ${p.description}`.toLowerCase().includes(q));
+        const groupMap = new Map();
+        for (const p of pState.list) {
+          const k = (p.name || '未命名').trim();
+          if (!groupMap.has(k)) groupMap.set(k, []);
+          groupMap.get(k).push(p);
+        }
+        const groups = Array.from(groupMap.entries());
+        if (islUI.personaGroup && !groupMap.has(islUI.personaGroup)) islUI.personaGroup = '';
+        const baseList = islUI.personaGroup ? (groupMap.get(islUI.personaGroup) || []) : pState.list;
+        const filtered = baseList.filter((p) => !q || `${p.name} ${p.title} ${p.description}`.toLowerCase().includes(q));
         const activeP = pState.list.find((p) => p.active);
         stage.innerHTML = `
           <div class="p-finder">
@@ -6872,24 +7087,32 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
             <div class="p-finder-body">
               <div class="p-finder-side">
-                <div class="p-finder-side-ttl">全部 (${pState.list.length})</div>
-                ${pState.list.map((p) => `
-                  <button type="button" class="p-finder-nav ${p.active ? 'on' : ''}" data-fm-act="pick-persona" data-fm-val="${escHtml(p.id)}" title="${escHtml(p.name)}">
-                    <span>${escHtml(p.name)}</span>
+                <div class="p-finder-side-ttl">同名分组</div>
+                <button type="button" class="p-finder-nav ${!islUI.personaGroup ? 'on' : ''}" data-p-group="">
+                  <span>全部</span><b>${pState.list.length}</b>
+                </button>
+                ${groups.map(([gName, items]) => `
+                  <button type="button" class="p-finder-nav ${islUI.personaGroup === gName ? 'on' : ''}" data-p-group="${escHtml(gName)}" title="${escHtml(gName)}">
+                    <span>${escHtml(gName)}</span><b>${items.length}</b>
                   </button>
                 `).join('')}
               </div>
               <div class="p-finder-main people-library">
+                <div class="p-finder-colhead"><span>${islUI.personaGroup ? escHtml(islUI.personaGroup) : '全部人设'} · ${filtered.length} 项</span><span>操作</span></div>
                 ${filtered.map((p) => `
-                  <div class="p-lib-card ${p.active ? 'chosen' : ''}">
+                  <div class="p-lib-row ${p.active ? 'chosen' : ''}">
                     <button type="button" class="p-lib-main" data-fm-act="pick-persona" data-fm-val="${escHtml(p.id)}">
                       <span class="p-lib-av">
                         <span>${escHtml(Array.from(p.name)[0] || '·')}</span>
                         ${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="" onerror="this.remove()" />` : ''}
                       </span>
                       <span class="p-lib-txt">
-                        <span class="p-lib-name"><span>${escHtml(p.name)}</span>${p.active ? '<span class="entry-badge mint">当前</span>' : ''}</span>
-                        <span class="p-lib-sub">${escHtml([p.title, p.description.replace(/\s+/g, ' ').slice(0, 44)].filter(Boolean).join(' · ') || '暂无设定描述')}</span>
+                        <span class="p-lib-name">
+                          <span>${escHtml(p.name)}</span>
+                          ${p.title ? `<span class="p-lib-remark">${escHtml(p.title)}</span>` : ''}
+                          ${p.active ? '<span class="entry-badge mint">当前</span>' : ''}
+                        </span>
+                        <span class="p-lib-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 60) || '暂无设定描述')}</span>
                       </span>
                     </button>
                     <div class="p-lib-acts">
@@ -6902,7 +7125,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
             <div class="p-finder-foot">
               <span class="p-finder-foot-l">当前：${escHtml(activeP?.name || '未选择')}</span>
-              <button type="button" class="p-finder-foot-btn pri" data-act="create-persona">${gpIcon('plus')}<span>新建人设</span></button>
+              <button type="button" class="p-finder-foot-btn" data-act="create-persona">${gpIcon('plus')}<span>新建人设</span></button>
             </div>
           </div>
         `;
@@ -6926,30 +7149,38 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       if (sub === 1) {
         stage.innerHTML = `
-          <div class="isl-combo-bar">
-            <input id="isl-new-wb-name" class="isl-input pill" type="text" placeholder="输入新世界书名称..." />
-            <button type="button" class="isl-pill-btn primary" data-act="create-wbook">新建</button>
-            <button type="button" class="isl-pill-btn white" data-act="import-wbook">导入</button>
-          </div>
-          <div class="isl-scroll" style="max-height:320px">
-            ${sections.map(([heading,names])=>'<strong style="font-size:12px;color:var(--isl-sub);margin-top:10px">'+escHtml(heading)+'</strong>'+names.map((b)=>{
-              const gOn = globalActives.includes(b);
-              const isPrimary = prof.world === b;
-              return `
-                <div class="dir-row">
-                  <button type="button" class="dir-left" data-fm-act="pick-wbook" data-fm-val="${escHtml(b)}">
-                    <span title="全局启用" class="chk-circle ${gOn ? 'on' : ''}" data-tog-gbook="${escHtml(b)}">${symbol('check')}</span>
-                    <span class="dir-txt">
-                      <span class="dir-name">
-                        <span>${escHtml(b)}</span>
-                        ${isPrimary ? '<span class="entry-badge mint">角色主书</span>' : gOn ? '<span class="entry-badge blue">全局开启</span>' : ''}
-                      </span>
-                    </span>
-                  </button>
-                  ${prof.valid ? `<button type="button" class="isl-pill-btn ${isPrimary ? 'mint' : 'white'}" style="height:26px;font-size:11.5px" data-fm-act="bind-char-wb" data-fm-val="${isPrimary ? '' : escHtml(b)}">${isPrimary ? '已绑' : '绑角色'}</button>` : ''}
-                </div>
-              `;
-            }).join('')).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub)">暂无世界书</div>'}
+          <div class="wb-mac">
+            <div class="wb-mac-top">
+              <input id="isl-new-wb-name" type="text" placeholder="输入新世界书名称..." />
+              <button type="button" class="wb-mac-btn pri" data-act="create-wbook">新建</button>
+              <button type="button" class="wb-mac-btn" data-act="import-wbook">导入</button>
+            </div>
+            <div class="wb-mac-frame">
+              <div class="wb-mac-thead lib"><span>世界书名称</span><span>状态</span><span>绑定</span></div>
+              <div class="wb-mac-list">
+                ${sections.map(([heading,names])=>`<div class="wb-mac-sec">${escHtml(heading)}</div>`+names.map((b)=>{
+                  const gOn = globalActives.includes(b);
+                  const isPrimary = prof.world === b;
+                  const isCur = b === curBook;
+                  return `
+                    <div class="wb-mac-row lib ${isCur ? 'selected' : ''}">
+                      <div class="wb-mac-namecell">
+                        <button type="button" class="wb-mac-chk ${gOn ? 'on' : ''}" data-tog-gbook="${escHtml(b)}" title="全局启用">${gOn ? gpIcon('check') : ''}</button>
+                        <button type="button" class="wb-mac-title" data-fm-act="pick-wbook" data-fm-val="${escHtml(b)}">${gpIcon('book')}<span>${escHtml(b)}</span></button>
+                      </div>
+                      <div class="wb-mac-col">${isPrimary ? '<span class="wb-mac-tag">角色书</span>' : gOn ? '<span class="wb-mac-tag">全局开</span>' : '—'}</div>
+                      <div class="wb-mac-col">
+                        ${prof.valid ? `<button type="button" class="wb-mac-bind ${isPrimary ? 'on' : ''}" data-fm-act="bind-char-wb" data-fm-val="${isPrimary ? '' : escHtml(b)}">${isPrimary ? '已绑' : '绑角色'}</button>` : '—'}
+                      </div>
+                    </div>
+                  `;
+                }).join('')).join('') || gpEmpty('暂无世界书')}
+              </div>
+              <div class="wb-mac-foot">
+                <span>${allBooks.length} 本世界书 · 全局已开 ${globalActives.length} 本</span>
+                <span>点击书名查看条目</span>
+              </div>
+            </div>
           </div>
         `;
         return;
@@ -7925,12 +8156,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         zone.addEventListener('click', (e) => { if (swallow) { e.preventDefault(); e.stopImmediatePropagation(); swallow = false; } }, true);
       }
 
-      // 1) Resident Pill (#mini) swipe: Left -> API, Right -> Persona, Down -> Preset, Up -> Toggle Stats
+      // 1) Resident Pill (#mini) swipe: Left -> API, Right -> Persona, Down -> Last Opened Page, Up -> Toggle Stats
       bindSwipe(
         $('#mini'),
         (dx) => setOpenMenu(dx > 0 ? 'persona' : 'api', 0, dx > 0 ? 'isl-slide-r' : 'isl-slide-l'),
         (dy) => {
-          if (dy > 0) setOpenMenu('preset', 0);
+          if (dy > 0) setOpenMenu(lastOpenMenu || 'preset');
           else { idleAltSlot = !idleAltSlot; renderIslandState(true); }
         },
       );
@@ -8097,6 +8328,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const cFlt = t.closest('[data-c-flt]');
         if (cFlt) { islUI.charFilter = cFlt.dataset.cFlt; refreshPanel(); return; }
 
+        const pGrp = t.closest('[data-p-group]');
+        if (pGrp) {
+          islUI.personaGroup = pGrp.dataset.pGroup;
+          refreshPanel();
+          return;
+        }
         const delP = t.closest('[data-del-persona]');
         if (delP) {
           const pid = delP.dataset.delPersona;
@@ -9376,6 +9613,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.setAttribute('data-grid-mode', effMode);
       root.setAttribute('data-grid-avatar', cfg.avatarStyle);
       root.setAttribute('data-grid-input', cfg.inputStyle);
+      island.dataset.pill = cfg.islandStyle === 'compact' ? 'compact' : 'classic';
+      lastSlotSig = '';
+      renderIslandState(false);
       root.dataset.gridWallpaper = cfg.wallpaper;
       root.dataset.gridMaterial = cfg.material;
       let st = d.getElementById(STYLE_ID);
