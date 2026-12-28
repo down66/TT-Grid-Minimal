@@ -929,7 +929,8 @@ body {
 #ttas_agent_run_timeline_mount > * {
   pointer-events: auto !important;
 }
-#chat[data-tt-text-focus]:focus-within ~ #form_sheld {
+#chat[data-tt-text-focus]:focus-within ~ #form_sheld,
+html[data-grid-island-kb] #form_sheld {
   display: none !important;
 }
 #dialogue_del_mes:is([style*='block'], [style*='flex']) {
