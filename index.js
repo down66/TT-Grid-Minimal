@@ -101,6 +101,7 @@ export async function onGridMinimalDisable() {
     bubble: true,
     lowPower: false,
     reduceMotion: false,
+    scrollGuard: true,
     avatarStyle: 'threads',
     avatarSize: 40,
     chatStyle: 'bubble',
@@ -755,7 +756,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:grid!important;
 }
 
-/* Podcast Minimal Top Bar Style (Exact 图2/图5 Top Red Box + Rich Deep Top Gradient!) */
+/* Podcast Minimal Top Bar Style (Exact 图2/图5 Top Red Box + Rich Deep Top Gradient + Side Inset!) */
 #island[data-pill="podcast"]:not([data-open]){
   left:0;
   top:0;
@@ -763,7 +764,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   width:100vw;
   max-width:none;
   height:66px;
-  padding:8px 14px 24px;
+  padding:8px 22px 24px;
   align-items:flex-start;
   background:linear-gradient(180deg,rgba(13,13,15,.99) 0%,rgba(13,13,15,.92) 46%,rgba(13,13,15,.54) 76%,rgba(13,13,15,0) 100%);
 }
@@ -771,7 +772,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   background:linear-gradient(180deg,rgba(245,245,247,.99) 0%,rgba(245,245,247,.94) 48%,rgba(245,245,247,.58) 76%,rgba(245,245,247,0) 100%);
 }
 #island[data-pill="podcast"] #mini{
-  padding:0 6px;
+  padding:0 4px;
   gap:8px;
   border-radius:0;
   background:transparent;
@@ -783,7 +784,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   gap:10px;
 }
 #island[data-pill="podcast"] #mini-char,
-#island[data-pill="podcast"] #mini-user{
+#island[data-pill="podcast"] #mini-user,
+#island[data-pill="podcast"] #typing-wave,
+#island[data-pill="podcast"] #stop-pill{
   display:none!important;
 }
 #island[data-pill="podcast"] #slot-stage{
@@ -2590,9 +2593,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island[data-open=style] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
 #isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,454px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
 #isl-stage>#appearance .ap-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px;background:transparent;border:none;flex:none}
-#isl-stage>#appearance .ap-tabs{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:1;padding:0;background:transparent;border:none;margin:0}
-#isl-stage>#appearance .ap-tabs .tab{flex:0 0 auto;height:28px;min-height:28px;border-radius:9px;font-size:12px;font-weight:520;color:var(--isl-sub);padding:0 12px;border:1px solid transparent;background:transparent}
+#isl-stage>#appearance .ap-tabs{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:1;padding:0;background:transparent;border:none;margin:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#isl-stage>#appearance .ap-tabs::-webkit-scrollbar{display:none}
+#isl-stage>#appearance .ap-tabs .tab{flex:0 0 auto;width:auto;height:29px;min-height:29px;border-radius:9px;font-size:12px;font-weight:520;color:var(--isl-sub);padding:0 11px;border:1px solid transparent;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background-color .14s,color .14s,border-color .14s}
+#isl-stage>#appearance .ap-tabs .tab svg{width:13px;height:13px;stroke-width:1.65;flex:none;color:var(--isl-muted)}
 #isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg);border-color:var(--isl-edge);color:var(--isl-ink);font-weight:620;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#isl-stage>#appearance .ap-tabs .tab.active svg{color:var(--isl-ink)}
 #isl-stage>#appearance .ap-tabs .tab.active::after{display:none}
 #isl-stage>#appearance .ap-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 10px;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:12px;scrollbar-width:thin}
 #isl-stage>#appearance .group{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:10px;padding:8px 9px;margin-bottom:7px;gap:7px}
@@ -3023,9 +3029,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     <section id="appearance" class="scroller" hidden>
       <div class="ap-bar">
         <div class="tabs ap-tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="ui">美化</button>
-          <button type="button" class="tab" data-tab="text">正文</button>
-          <button type="button" class="tab" data-tab="sys">设置</button>
+          <button type="button" class="tab active" data-tab="ui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>美化</span></button>
+          <button type="button" class="tab" data-tab="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h12M4 18h14"/></svg><span>正文</span></button>
+          <button type="button" class="tab" data-tab="sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><span>设置</span></button>
         </div>
         <button type="button" class="p-bar-ico" data-act="close-island" title="收起"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
@@ -3149,6 +3155,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <div class="pane" data-pane="sys">
             <div class="group controls">
               <div class="row"><span>灵动岛顶栏</span><button role="switch" type="button" class="switch" aria-label="灵动岛顶栏" data-option="header"></button></div>
+              <div class="row"><span>阅读位置保护</span><button role="switch" type="button" class="switch" aria-label="阅读位置保护" data-option="scrollGuard"></button></div>
+              <span class="sub">修复上滑加载历史聊天及点「删除消息」时的页面乱跳，手动滑动立即释放。</span>
               <div class="row"><span>减少动效</span><button role="switch" type="button" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div>
               <div class="row"><span>省电模式</span><button role="switch" type="button" class="switch" aria-label="省电模式" data-option="lowPower"></button></div>
               <span class="sub">原生主题防冲突、档案与记录、发送气泡动画已内置默认开启。</span>
@@ -4378,14 +4386,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         detail = typing ? '对方正在输入中' : name;
       } else if (typing) {
         stateName = 'typing';
-        title = cfg.islandStyle === 'compact' ? '正在输入...' : x.name;
-        detail = '对方正在输入中';
+        if (cfg.islandStyle === 'podcast') {
+          title = '对方正在输入中..';
+          detail = '';
+        } else {
+          title = cfg.islandStyle === 'compact' ? '正在输入...' : x.name;
+          detail = '对方正在输入中';
+        }
       } else if (doneInfo) {
         stateName = 'done';
         tone = 'mint';
         glyph = 'check';
-        title = '回复完成';
-        detail = doneInfo.floor + ' 楼  ·  ' + fmtNum(doneInfo.chars) + ' 字';
+        title = cfg.islandStyle === 'podcast' ? 'Winter Lover' : '回复完成';
+        detail = cfg.islandStyle === 'podcast' ? clock : (doneInfo.floor + ' 楼  ·  ' + fmtNum(doneInfo.chars) + ' 字');
+      } else if (cfg.islandStyle === 'podcast') {
+        title = 'Winter Lover';
+        detail = clock;
       } else if (idleAltSlot && x.key) {
         sizeMode = 'wide';
         title = [st.floors + ' 楼', st.tokenText || st.wordsText].filter(Boolean).join(' · ');
@@ -4394,6 +4410,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         title = x.name;
       }
 
+      root.toggleAttribute('data-grid-generating', typing);
       island.dataset.state = stateName;
       island.dataset.size = sizeMode;
       island.style.setProperty(
@@ -10822,6 +10839,247 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       scheduleWelcomeHome();
     }
 
+    /* --- MODULE 10: TT 阅读位置保护（合并「删除消息保持位置」+「上滑加载历史消息防乱跳锚定」）--- */
+    let disposeScrollGuardFn = null;
+    function syncScrollGuard() {
+      if (disposeScrollGuardFn) {
+        disposeScrollGuardFn();
+        disposeScrollGuardFn = null;
+      }
+      if (dead || !cfg.scrollGuard) return;
+      try { w.__ttKeepDeletePositionV1?.(); } catch (_) {}
+
+      // 1) 删除消息保持阅读位置（完整兼容 TauriTavern 2.4.0）
+      let stopDel;
+      function onDeleteMenu(event) {
+        stopDel?.();
+        if (!event.target?.closest?.('#option_delete_mes')) return;
+        const chat = d.getElementById('chat');
+        const bar = d.getElementById('dialogue_del_mes');
+        if (!chat || !bar || bar.getClientRects().length || !chat.clientHeight) return;
+
+        const bounds = chat.getBoundingClientRect();
+        const mid = (bounds.top + bounds.bottom) / 2;
+        const rows = chat.querySelectorAll('.mes[mesid]');
+        let anchor, offset, best = Infinity;
+        for (let i = rows.length - 1; i >= 0; --i) {
+          const row = rows[i];
+          const r = row.getBoundingClientRect();
+          if (!r.height || r.top >= bounds.bottom) continue;
+          if (r.bottom <= bounds.top) break;
+          const distance = Math.max(0, r.top - mid, mid - r.bottom);
+          if (distance < best) {
+            anchor = row;
+            offset = r.top - bounds.top;
+            best = distance;
+          }
+          if (!best) break;
+        }
+        if (!anchor) return;
+        const id = anchor.getAttribute('mesid');
+        const atEnd = chat.scrollHeight - chat.scrollTop - chat.clientHeight <= 3;
+        const controller = new w.AbortController();
+        const opt = { capture: true, passive: true, signal: controller.signal };
+        let active = false, frame = 0;
+        const observer = new w.MutationObserver(sync);
+        let timeout = w.setTimeout(cancel, 1500);
+        stopDel = cancel;
+
+        function cancel() {
+          controller.abort();
+          observer.disconnect();
+          w.clearTimeout(timeout);
+          w.cancelAnimationFrame(frame);
+          if (stopDel === cancel) stopDel = undefined;
+        }
+        function valid() {
+          return !controller.signal.aborted && chat.isConnected && chat.contains(anchor)
+            && anchor.getAttribute('mesid') === id && bar.getClientRects().length;
+        }
+        function restore() {
+          if (!valid()) return cancel();
+          const delta = atEnd ? chat.scrollHeight - chat.clientHeight - chat.scrollTop
+            : anchor.getBoundingClientRect().top - chat.getBoundingClientRect().top - offset;
+          if (Math.abs(delta) > 1) chat.scrollTop += delta;
+        }
+        function queue() {
+          if (!frame) frame = w.requestAnimationFrame(() => { frame = 0; restore(); });
+        }
+        function sync() {
+          if (!valid()) return cancel();
+          if (active) return;
+          active = true;
+          w.clearTimeout(timeout);
+          timeout = w.setTimeout(cancel, 550);
+          chat.addEventListener('scroll', queue, opt);
+          w.visualViewport?.addEventListener('resize', queue, opt);
+          restore();
+          w.queueMicrotask(restore);
+          queue();
+        }
+        function onFocus(e) {
+          if (active || !e.target?.matches?.('.del_checkbox') || !chat.contains(e.target)) return;
+          sync();
+          if (!active) return;
+          const r = e.target.getBoundingClientRect();
+          const b = chat.getBoundingClientRect();
+          if (r.bottom > b.top && r.top < b.bottom) return;
+          const box = anchor.querySelector('.del_checkbox');
+          const rect = box?.getBoundingClientRect();
+          if (rect && rect.top >= b.top && rect.bottom <= b.bottom) {
+            box.focus({ preventScroll: true });
+          } else {
+            e.target.blur();
+          }
+        }
+        observer.observe(bar, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+        w.addEventListener('focus', onFocus, opt);
+        for (const name of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide']) {
+          w.addEventListener(name, cancel, opt);
+        }
+      }
+
+      // 2) 上滑加载历史消息防乱跳锚定（兼容 iOS WKWebView & TauriTavern bounded 虚拟窗口）
+      const chat = d.getElementById('chat');
+      let upAnchor = null;
+      let upAnchorId = '';
+      let upAnchorOffset = 0;
+      let upLastScrollTop = chat ? chat.scrollTop : 0;
+      let upAdjusting = false;
+      let upUserTouching = false;
+      let upRaf = 0;
+      let upMutObs = null;
+      let upResizeObs = null;
+
+      function captureAnchor() {
+        if (!chat || !chat.clientHeight || upAdjusting) return;
+        if (chat.querySelector(':scope > .welcomePanel')) { upAnchor = null; return; }
+        const distFromBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight;
+        // 在底部附近时不锁定，避免影响正常流式输出自动滚底
+        if (distFromBottom <= 72) {
+          upAnchor = null;
+          upAnchorId = '';
+          return;
+        }
+        const bounds = chat.getBoundingClientRect();
+        const targetY = bounds.top + Math.min(120, bounds.height * 0.25);
+        const rows = chat.querySelectorAll(':scope > .mes[mesid]');
+        let picked = null, pickedOffset = 0, bestDist = Infinity;
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i].getBoundingClientRect();
+          if (!r.height || r.bottom <= bounds.top + 8) continue;
+          if (r.top >= bounds.bottom) break;
+          const dVal = Math.abs(r.top - targetY);
+          if (dVal < bestDist) {
+            bestDist = dVal;
+            picked = rows[i];
+            pickedOffset = r.top - bounds.top;
+          }
+        }
+        if (picked) {
+          upAnchor = picked;
+          upAnchorId = picked.getAttribute('mesid') || '';
+          upAnchorOffset = pickedOffset;
+        }
+      }
+
+      function compensateScrollJump() {
+        if (!chat || !upAnchor || !chat.contains(upAnchor)) { upAnchor = null; return; }
+        if (upAnchor.getAttribute('mesid') !== upAnchorId) { upAnchor = null; return; }
+        const bounds = chat.getBoundingClientRect();
+        const curOffset = upAnchor.getBoundingClientRect().top - bounds.top;
+        const delta = curOffset - upAnchorOffset;
+        if (Math.abs(delta) > 2 && Math.abs(delta) < chat.scrollHeight) {
+          upAdjusting = true;
+          chat.scrollTop += delta;
+          upLastScrollTop = chat.scrollTop;
+          w.requestAnimationFrame(() => {
+            if (upAnchor && chat.contains(upAnchor) && !upUserTouching) {
+              const d2 = (upAnchor.getBoundingClientRect().top - chat.getBoundingClientRect().top) - upAnchorOffset;
+              if (Math.abs(d2) > 2 && Math.abs(d2) < 2400) chat.scrollTop += d2;
+            }
+            upAdjusting = false;
+            upLastScrollTop = chat.scrollTop;
+          });
+        }
+      }
+
+      function onChatScroll() {
+        if (!chat || upAdjusting) return;
+        upLastScrollTop = chat.scrollTop;
+        if (!upRaf) {
+          upRaf = w.requestAnimationFrame(() => {
+            upRaf = 0;
+            captureAnchor();
+          });
+        }
+      }
+      function onTouchStart() { upUserTouching = true; captureAnchor(); }
+      function onTouchEnd() { upUserTouching = false; captureAnchor(); }
+
+      if (chat) {
+        chat.addEventListener('scroll', onChatScroll, { passive: true });
+        chat.addEventListener('touchstart', onTouchStart, { passive: true });
+        chat.addEventListener('touchend', onTouchEnd, { passive: true });
+        chat.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+        upMutObs = new w.MutationObserver((muts) => {
+          if (!upAnchor || !chat.contains(upAnchor)) { captureAnchor(); return; }
+          let addedAbove = false;
+          for (const m of muts) {
+            if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length)) {
+              for (const n of m.addedNodes) {
+                if (n instanceof w.HTMLElement && (n.matches('.mes[mesid]') || n.tagName === 'TT-CHAT-SPACER')) {
+                  if (upResizeObs) upResizeObs.observe(n);
+                  if (n.compareDocumentPosition(upAnchor) & w.Node.DOCUMENT_POSITION_FOLLOWING) addedAbove = true;
+                }
+              }
+              for (const n of m.removedNodes) {
+                if (n instanceof w.HTMLElement && (n.matches('.mes[mesid]') || n.tagName === 'TT-CHAT-SPACER')) {
+                  addedAbove = true;
+                }
+              }
+            } else if (m.type === 'attributes' && m.target?.tagName === 'TT-CHAT-SPACER') {
+              if (m.target.compareDocumentPosition(upAnchor) & w.Node.DOCUMENT_POSITION_FOLLOWING) addedAbove = true;
+            }
+          }
+          if (addedAbove) compensateScrollJump();
+        });
+        upMutObs.observe(chat, { childList: true, attributes: true, attributeFilter: ['style'], subtree: false });
+
+        if (typeof w.ResizeObserver === 'function') {
+          upResizeObs = new w.ResizeObserver((entries) => {
+            if (!upAnchor || !chat.contains(upAnchor) || upAdjusting) return;
+            for (const ent of entries) {
+              const el = ent.target;
+              if (el !== upAnchor && (el.compareDocumentPosition(upAnchor) & w.Node.DOCUMENT_POSITION_FOLLOWING)) {
+                compensateScrollJump();
+                break;
+              }
+            }
+          });
+          chat.querySelectorAll(':scope > .mes[mesid], :scope > tt-chat-spacer').forEach((n) => upResizeObs.observe(n));
+        }
+        captureAnchor();
+      }
+
+      w.addEventListener('click', onDeleteMenu, true);
+
+      disposeScrollGuardFn = () => {
+        stopDel?.();
+        w.removeEventListener('click', onDeleteMenu, true);
+        w.cancelAnimationFrame(upRaf);
+        upMutObs?.disconnect();
+        upResizeObs?.disconnect();
+        if (chat) {
+          chat.removeEventListener('scroll', onChatScroll);
+          chat.removeEventListener('touchstart', onTouchStart);
+          chat.removeEventListener('touchend', onTouchEnd);
+          chat.removeEventListener('touchcancel', onTouchEnd);
+        }
+      };
+    }
+
     function initTT() {
       initRail();
       initIslandAndCC();
@@ -10830,6 +11088,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       configureOptions();
       watchDrawers();
       watchWelcomeHome();
+      syncScrollGuard();
       refreshBar(false);
       clearance();
       const meta = d.querySelector('meta[name="theme-color"]'),
@@ -10840,6 +11099,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       motion.addEventListener?.('change', updateOptions);
       unsub.push(() => {
         freePrevious();
+        if (disposeScrollGuardFn) { disposeScrollGuardFn(); disposeScrollGuardFn = null; }
+        root.removeAttribute('data-grid-generating');
         if (chatHomeObs) { chatHomeObs.disconnect(); chatHomeObs = null; }
         w.clearTimeout(homeSyncTimer);
         d.querySelectorAll('.gm-home-messages').forEach((n) => n.remove());
@@ -11557,6 +11818,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       host.toggleAttribute('light', effMode === 'day');
       syncNativeThemeBridge(effMode);
       updateOptions();
+      syncScrollGuard();
       syncEntryMode();
       syncSheetUI();
       renderIslandState(false);

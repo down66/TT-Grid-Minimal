@@ -6360,9 +6360,12 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop
   color: transparent !important;
   z-index: 4 !important;
 }
-html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_but:not(.displayNone):not([style*='display: none']),
-html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop:not(.displayNone):not([style*='display: none']) {
+html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_but:not(.displayNone):not([style*='display: none']):not([style*='display:none']),
+html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop:not(.displayNone):not([style*='display: none']):not([style*='display:none']) {
   display: flex !important;
+}
+html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop {
+  z-index: 5 !important;
 }
 html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_but::before {
   content: '' !important;
@@ -6374,10 +6377,13 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_but
   -webkit-mask: var(--pod-ic-play) center / contain no-repeat !important;
   mask: var(--pod-ic-play) center / contain no-repeat !important;
 }
+/* 生成中：发送/播放按钮切换为方块停止图标，结束后自动变回播放图标 (Fixes 图1底部红框!) */
+html[data-grid-mode][data-grid-input='podcast'][data-grid-generating] body #sheld #send_form #send_but::before,
 html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop::before {
   content: '' !important;
   width: 11px !important;
   height: 11px !important;
+  margin-left: 0 !important;
   display: block !important;
   background: var(--pod-send-fg) !important;
   -webkit-mask: var(--pod-ic-stop) center / contain no-repeat !important;
