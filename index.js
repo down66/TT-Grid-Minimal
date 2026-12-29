@@ -755,19 +755,20 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:grid!important;
 }
 
-/* Podcast Minimal Top Bar Style (Exact 图2 Top Red Box + Legible Dark/Light Top Gradient!) */
+/* Podcast Minimal Top Bar Style (Exact 图2/图5 Top Red Box + Rich Deep Top Gradient!) */
 #island[data-pill="podcast"]:not([data-open]){
   left:0;
   top:0;
   transform:none;
   width:100vw;
   max-width:none;
-  height:44px;
-  padding:4px 12px 8px;
-  background:linear-gradient(180deg,rgba(10,10,12,.92) 0%,rgba(10,10,12,.68) 62%,rgba(10,10,12,0) 100%);
+  height:66px;
+  padding:8px 14px 24px;
+  align-items:flex-start;
+  background:linear-gradient(180deg,rgba(13,13,15,.99) 0%,rgba(13,13,15,.92) 46%,rgba(13,13,15,.54) 76%,rgba(13,13,15,0) 100%);
 }
 :host([light]) #island[data-pill="podcast"]:not([data-open]){
-  background:linear-gradient(180deg,rgba(245,245,247,.95) 0%,rgba(245,245,247,.72) 65%,rgba(245,245,247,0) 100%);
+  background:linear-gradient(180deg,rgba(245,245,247,.99) 0%,rgba(245,245,247,.94) 48%,rgba(245,245,247,.58) 76%,rgba(245,245,247,0) 100%);
 }
 #island[data-pill="podcast"] #mini{
   padding:0 6px;
@@ -1778,16 +1779,19 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .char-lib-ico{width:28px;height:28px;border-radius:8px;background:transparent;color:var(--isl-ink);display:grid;place-items:center}
 .char-lib-ico svg{width:15.5px;height:15.5px;stroke-width:1.6}
 .char-lib-searchrow{display:flex;align-items:center;gap:6px}
-.char-gal-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.char-gal-card{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--isl-well);border:1px solid transparent;border-radius:9px;padding:7px 7px 10px;text-align:center;min-width:0;cursor:pointer}
-.char-gal-card.active{border-color:var(--isl-edge);background:var(--isl-bg);box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.char-gal-img{position:relative;width:100%;aspect-ratio:1/1.05;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--isl-edge) 35%,var(--isl-bg));display:grid;place-items:center;font-size:22px;font-weight:600;color:var(--isl-muted)}
-.char-gal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
-.char-gal-heart{position:absolute;top:11px;right:11px;z-index:3;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--isl-bg) 78%,transparent);color:var(--isl-ink);display:grid;place-items:center}
-.char-gal-heart svg{width:13.5px;height:13.5px;stroke-width:1.7}
+.char-gal-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:1px}
+.char-gal-card{position:relative;display:flex;flex-direction:column;align-items:stretch;background:var(--isl-well);border:none;border-radius:3px;padding:0;text-align:center;min-width:0;overflow:hidden;cursor:pointer;transition:transform .14s ease}
+.char-gal-card:active{transform:scale(.985)}
+.char-gal-card.active{box-shadow:inset 0 0 0 1.5px var(--isl-ink)}
+.char-gal-img{position:relative;width:100%;aspect-ratio:4/4.45;border-radius:0;overflow:hidden;background:color-mix(in srgb,var(--isl-edge) 32%,var(--isl-bg));display:grid;place-items:center;font-size:22px;font-weight:500;color:var(--isl-muted)}
+.char-gal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.char-gal-heart{position:absolute;top:7px;right:7px;z-index:3;width:26px;height:26px;border-radius:50%;background:transparent;border:none;color:#ffffff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.48));display:grid;place-items:center;padding:0}
+.char-gal-heart svg{width:16px;height:16px;stroke-width:1.6}
+.char-gal-heart.on{color:#18181b;filter:drop-shadow(0 1px 2px rgba(255,255,255,.65))}
 .char-gal-heart.on svg{fill:currentColor}
-.char-gal-name{margin-top:8px;font-size:12.4px;font-weight:560;color:var(--isl-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.char-gal-sub{margin-top:2px;font-size:10.6px;color:var(--isl-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.char-gal-meta{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px 10px;background:var(--isl-well);min-width:0}
+.char-gal-name{font-size:12px;font-weight:480;line-height:1.3;color:var(--isl-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.01em}
+.char-gal-sub{margin-top:2px;font-size:10.5px;font-weight:400;line-height:1.25;color:var(--isl-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Character Details Page (图7: Minimalist Flat White Top Profile+Tags Card + Opening Greeting Card with Bottom Linear Icon Bar) */
 .cd-top-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:9px}
 .cd-top-row{display:flex;align-items:center;gap:10px;min-width:0}
@@ -2554,7 +2558,27 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-stage>#profile #month{font-size:12.8px}
 #isl-stage>#profile .sq{width:28px;height:28px}
 .rec-page{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
-.rec-scroll{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+.rec-scroll{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;border-radius:10px;overflow-x:hidden}
+.rec-row{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:none;border-radius:0;background:var(--isl-bg);text-align:left;cursor:pointer;box-sizing:border-box;transition:background .14s ease}
+.rec-row.pinned{background:color-mix(in srgb,var(--isl-well) 74%,var(--isl-bg))}
+.rec-row.cur{background:color-mix(in srgb,var(--isl-well) 94%,var(--isl-bg))}
+.rec-row:active{background:var(--isl-well)}
+.rec-row + .rec-row::before{content:"";position:absolute;left:64px;right:10px;top:0;height:1px;background:var(--isl-line);pointer-events:none}
+.rec-row.pinned + .rec-row:not(.pinned)::before{left:0;right:0}
+.rec-av{position:relative;flex:none;width:44px;height:44px;border-radius:14px;overflow:hidden;background:var(--isl-well);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--isl-sub)}
+.rec-row.pinned .rec-av{padding:2px;border:1.5px solid color-mix(in srgb,var(--isl-ink) 55%,var(--isl-edge));box-sizing:border-box}
+.rec-row.pinned .rec-av img{border-radius:11px}
+.rec-av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.rec-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rec-title-line{display:flex;align-items:center;gap:5px;min-width:0}
+.rec-name{font-size:13.2px;font-weight:620;color:var(--isl-ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-cur-dot{width:6px;height:6px;border-radius:50%;background:var(--isl-ink);flex:none}
+.rec-preview{font-size:11.6px;line-height:1.36;color:var(--isl-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.rec-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch;padding:1px 0;gap:6px;min-width:44px}
+.rec-time-row{display:inline-flex;align-items:center;gap:3px;font-size:10.6px;font-weight:460;color:var(--isl-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec-chk{width:13px;height:13px;color:var(--isl-ink);opacity:.82;flex:none}
+.rec-pin-ic{width:14px;height:14px;color:var(--isl-muted);flex:none}
+.rec-badge{min-width:20px;height:20px;padding:0 6px;border-radius:7px;background:var(--isl-ink);color:var(--isl-bg);font-size:10.5px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
 #island[data-open=style] #isl-head{display:none!important}
 #island[data-open=style] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
 #isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,454px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
@@ -8081,8 +8105,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                         <span>${escHtml(Array.from(it.name)[0] || '·')}</span>
                         ${it.thumb ? `<img src="${escHtml(it.thumb)}" alt="" onerror="this.remove()" />` : ''}
                       </div>
-                      <span class="char-gal-name">${escHtml(it.name)}</span>
-                      <span class="char-gal-sub">${escHtml(subText)}</span>
+                      <div class="char-gal-meta">
+                        <span class="char-gal-name">${escHtml(it.name)}</span>
+                        <span class="char-gal-sub">${escHtml(subText)}</span>
+                      </div>
                     </div>
                   `;
                 }).join('') || '<div style="grid-column:1/-1;padding:28px;text-align:center;color:var(--isl-sub);font-size:12px">暂无匹配角色</div>'}
@@ -8706,7 +8732,31 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       `;
     }
 
-    /* --- MODULE 7: 聊天记录 --- */
+    /* --- MODULE 7: 聊天记录 (图3风格：仅当前角色，圆角头像，前两条置顶+双勾已读，其余时间+圆角计数胶囊) --- */
+    function formatRecTime(raw) {
+      if (!raw) return '';
+      try {
+        const s = String(raw).trim();
+        let dt = new Date(s);
+        if (Number.isNaN(dt.getTime())) {
+          const m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T@]+(\d{1,2})[h:](\d{1,2}))?/);
+          if (m) dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0), Number(m[5] || 0));
+        }
+        if (!Number.isNaN(dt.getTime())) {
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          if (dt.toDateString() === now.toDateString()) return `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+          const yest = new Date(now);
+          yest.setDate(now.getDate() - 1);
+          if (dt.toDateString() === yest.toDateString()) return '昨天';
+          return `${dt.getMonth() + 1}/${dt.getDate()}`;
+        }
+        const tm = s.match(/(\d{1,2}:\d{2})/);
+        if (tm) return tm[1];
+      } catch (_) {}
+      return '';
+    }
+
     async function loadIslandChatSessions() {
       const x = current();
       if (!x.key || islUI.chatSessionsToken === x.token) return;
@@ -8729,8 +8779,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
           islUI.chatSessions = arr.map((it) => ({
             id: strip(it?.file_name || it?.file_id || ''),
-            mes: String(it?.mes || '').replace(/\s+/g, ' ').slice(0, 60),
+            mes: String(it?.mes || '').replace(/\s+/g, ' ').slice(0, 90),
             items: it?.chat_items ?? '',
+            time: formatRecTime(it?.last_mes || it?.file_name || ''),
           })).filter((r) => r.id);
           schedulePanel();
         }
@@ -8755,29 +8806,42 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const curChatId = x.id;
       const q = islUI.chatQuery.trim().toLowerCase();
       const rows = islUI.chatSessions.filter((r) => !q || `${r.id} ${r.mes}`.toLowerCase().includes(q));
+      const charAv = (x.key && !x.group && x.subject?.avatar && x.subject.avatar !== 'none')
+        ? resolveCharThumbUrl(x.c, x.subject.avatar)
+        : '';
+      const charIni = Array.from(x.name || '·')[0] || '·';
+      const svgDoubleCheck = `<svg class="rec-chk" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7.5 5 11l6.5-7"/><path d="M7 11l1.2 1.2L16 4"/></svg>`;
+      const svgPin = `<svg class="rec-pin-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 3.4 16.6 7.8l-1.5 1.5-2.6.4-2.5 2.5.4 2.5-1.2 1.2-3.2-3.2-3.2 3.2-.5-.5 3.2-3.2-3.2-3.2 1.2-1.2 2.5.4 2.5-2.5.4-2.6z"/></svg>`;
 
       stage.innerHTML = `
         <div class="rec-page">
           <div class="isl-combo-bar">
-            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色聊天记录..." />
+            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色对话..." />
             <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
           </div>
           <div class="rec-scroll">
-            ${rows.map((r) => {
+            ${rows.map((r, idx) => {
               const isCur = r.id === curChatId;
+              const isTopTwo = idx < 2;
+              const timeStr = r.time || formatRecTime(r.id) || (isCur ? '刚刚' : '');
+              const countStr = r.items ? String(r.items) : '1';
               return `
-                <div class="dir-row">
-                  <button type="button" class="dir-left" data-open-chat="${escHtml(r.id)}">
-                    <span class="chk-circle ${isCur ? 'on' : ''}">${symbol('check')}</span>
-                    <span class="dir-txt">
-                      <span class="dir-name">${escHtml(r.id)}</span>
-                      ${r.mes ? `<span class="dir-sub">${escHtml(r.mes)}</span>` : ''}
+                <button type="button" class="rec-row ${isTopTwo ? 'pinned' : ''} ${isCur ? 'cur' : ''}" data-open-chat="${escHtml(r.id)}">
+                  <span class="rec-av">${charAv ? `<img src="${escHtml(charAv)}" alt="" onerror="this.remove()" />` : escHtml(charIni)}</span>
+                  <span class="rec-mid">
+                    <span class="rec-title-line">
+                      <span class="rec-name">${escHtml(r.id)}</span>
+                      ${isCur ? '<span class="rec-cur-dot" title="当前对话"></span>' : ''}
                     </span>
-                  </button>
-                  ${r.items ? `<span class="entry-badge">${r.items}</span>` : ''}
-                </div>
+                    <span class="rec-preview">${escHtml(r.mes || '点击进入该段对话记录')}</span>
+                  </span>
+                  <span class="rec-right">
+                    <span class="rec-time-row">${isTopTwo ? svgDoubleCheck : ''}<span>${escHtml(timeStr)}</span></span>
+                    ${isTopTwo ? svgPin : `<span class="rec-badge">${escHtml(countStr)}</span>`}
+                  </span>
+                </button>
               `;
-            }).join('') || `<div style="padding:24px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '暂无聊天记录'}</div>`}
+            }).join('') || `<div style="padding:26px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '当前角色暂无对话记录'}</div>`}
           </div>
         </div>
       `;
@@ -8826,6 +8890,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       else root.style.removeProperty('--grid-user-av');
       clockTick(false);
       renderIslandState(animate);
+      scheduleWelcomeHome();
       if (openMenu) schedulePanel();
       if (lastKey !== x.token) {
         lastKey = x.token;
@@ -10261,6 +10326,424 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
     }
 
+    /* --- MODULE 9: 首页聊天页面 (图1 Messages 完整复刻 · 替代原 welcomePanel) --- */
+    const HOME_PIN_KEY = 'grid_minimal_home_pins_v1';
+    const homeUI = {
+      filter: 'all',
+      query: '',
+      searchOpen: false,
+      sheetTarget: null, // { key, chid, avatar, name, fileId, nativeIdx }
+      charChatsCache: new Map(),
+      pins: (() => {
+        try { return new Set(JSON.parse(w.localStorage.getItem(HOME_PIN_KEY) || '[]')); }
+        catch (_) { return new Set(); }
+      })(),
+    };
+    const saveHomePins = () => {
+      try { w.localStorage.setItem(HOME_PIN_KEY, JSON.stringify([...homeUI.pins])); } catch (_) {}
+    };
+    let homeSyncTimer = 0;
+
+    function readNativeRecentChats(wp, c) {
+      const nodes = Array.from(wp.querySelectorAll('.recentChat'));
+      const chars = Array.isArray(c?.characters) ? c.characters : [];
+      return nodes.map((el, idx) => {
+        const avAttr = el.getAttribute('data-avatar') || el.dataset?.avatar || '';
+        const fileAttr = el.getAttribute('data-file') || el.dataset?.file || '';
+        const chNameEl = el.querySelector('.chatName, .chatNameContainer, .recentChatName');
+        const msgEl = el.querySelector('.chatMessage, .chatMessageContainer');
+        const dateEl = el.querySelector('.chatDate, .recentChatDate');
+        const countEl = el.querySelector('.chatMessageCount, .chatCount, .fa-comments + span, .recentChatCount');
+        const imgEl = el.querySelector('img');
+        const rawTitle = (chNameEl?.textContent || '').trim();
+        let chid = -1;
+        let charObj = null;
+        if (avAttr) {
+          chid = chars.findIndex((ch) => ch && ch.avatar === avAttr);
+          if (chid >= 0) charObj = chars[chid];
+        }
+        if (!charObj && imgEl?.src) {
+          const decoded = decodeURIComponent(imgEl.src);
+          chid = chars.findIndex((ch) => ch && ch.avatar && decoded.includes(ch.avatar));
+          if (chid >= 0) charObj = chars[chid];
+        }
+        if (!charObj && rawTitle) {
+          chid = chars.findIndex((ch) => ch && ch.name && (rawTitle === ch.name || rawTitle.startsWith(ch.name + ' ') || rawTitle.startsWith(ch.name + '–') || rawTitle.startsWith(ch.name + '-')));
+          if (chid >= 0) charObj = chars[chid];
+        }
+        const avatarFile = charObj?.avatar || avAttr || '';
+        const thumb = avatarFile ? resolveCharThumbUrl(c, avatarFile) : (imgEl?.src || '');
+        const charName = charObj?.name || rawTitle.split(/\s*[–—-]\s*/)[0] || '未命名';
+        const chatTitle = fileAttr ? strip(fileAttr) : (rawTitle || charName);
+        const preview = (msgEl?.textContent || '').replace(/\s+/g, ' ').trim();
+        const dateText = (dateEl?.textContent || '').trim();
+        const isNativePinned = el.classList.contains('pinned') || !!el.querySelector('.pinChat.pinned, .fa-thumbtack.pinned, [data-pinned="true"]');
+        const countMatch = (countEl?.textContent || el.textContent || '').match(/\b(\d+)\b/);
+        const count = countEl ? (countEl.textContent || '').trim() : (countMatch ? countMatch[1] : '');
+        const key = `${avatarFile || charName}::${fileAttr || chatTitle || idx}`;
+        return {
+          key,
+          nativeIdx: idx,
+          el,
+          chid,
+          avatar: avatarFile,
+          thumb,
+          charName,
+          title: chatTitle,
+          preview: preview || '点击进入对话',
+          time: formatRecTime(dateText) || dateText.slice(0, 10),
+          count,
+          fileId: fileAttr ? strip(fileAttr) : '',
+          pinned: isNativePinned || homeUI.pins.has(key),
+        };
+      });
+    }
+
+    async function fetchHomeCharChats(charObj) {
+      if (!charObj?.avatar || typeof w.fetch !== 'function') return [];
+      const x = current();
+      try {
+        const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+        const res = await w.fetch('/api/characters/chats', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ avatar_url: charObj.avatar }),
+        });
+        if (!res.ok) return [];
+        const raw = await res.json();
+        const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
+        const list = arr.map((it) => {
+          const fid = strip(it?.file_name || it?.file_id || '');
+          const key = `${charObj.avatar}::${fid}`;
+          return {
+            key,
+            nativeIdx: -1,
+            el: null,
+            chid: (x.c?.characters || []).indexOf(charObj),
+            avatar: charObj.avatar,
+            thumb: resolveCharThumbUrl(x.c, charObj.avatar),
+            charName: charObj.name || '未命名',
+            title: fid || charObj.name || '未命名',
+            preview: String(it?.mes || '').replace(/\s+/g, ' ').trim() || '点击进入对话',
+            time: formatRecTime(it?.last_mes || it?.file_name || ''),
+            count: it?.chat_items ? String(it.chat_items) : '',
+            fileId: fid,
+            pinned: homeUI.pins.has(key),
+          };
+        }).filter((r) => r.fileId);
+        homeUI.charChatsCache.set(charObj.avatar, list);
+        return list;
+      } catch (_) { return []; }
+    }
+
+    function renderWelcomeHome(wp) {
+      if (!wp || dead) return;
+      const x = current(), c = x.c;
+      const chars = (Array.isArray(c?.characters) ? c.characters : [])
+        .map((ch, chid) => ch ? ({
+          chid,
+          name: ch.name || '未命名',
+          avatar: ch.avatar || '',
+          thumb: ch.avatar ? resolveCharThumbUrl(c, ch.avatar) : '',
+          lastChat: Number(ch.date_last_chat || ch.date_added || 0),
+        }) : null)
+        .filter(Boolean);
+
+      const recentItems = readNativeRecentChats(wp, c);
+      const recentRank = new Map();
+      recentItems.forEach((r, i) => {
+        if (r.avatar && !recentRank.has(r.avatar)) recentRank.set(r.avatar, i);
+      });
+      chars.sort((a, b) => {
+        const ra = recentRank.has(a.avatar) ? recentRank.get(a.avatar) : 99999;
+        const rb = recentRank.has(b.avatar) ? recentRank.get(b.avatar) : 99999;
+        if (ra !== rb) return ra - rb;
+        return (b.lastChat || 0) - (a.lastChat || 0);
+      });
+
+      const activeChar = homeUI.filter !== 'all' ? chars.find((ch) => ch.avatar === homeUI.filter) : null;
+      if (activeChar && !homeUI.charChatsCache.has(activeChar.avatar)) {
+        const rawCh = c?.characters?.[activeChar.chid];
+        if (rawCh) {
+          homeUI.charChatsCache.set(activeChar.avatar, recentItems.filter((r) => r.avatar === activeChar.avatar));
+          fetchHomeCharChats(rawCh).then(() => {
+            const curWp = d.querySelector('#chat > .welcomePanel');
+            if (curWp) renderWelcomeHome(curWp);
+          });
+        }
+      }
+
+      let rows = activeChar
+        ? (homeUI.charChatsCache.get(activeChar.avatar) || recentItems.filter((r) => r.avatar === activeChar.avatar))
+        : recentItems.slice();
+
+      rows = rows.map((r) => ({ ...r, pinned: r.pinned || homeUI.pins.has(r.key) }));
+      const q = homeUI.query.trim().toLowerCase();
+      if (q) {
+        rows = rows.filter((r) => `${r.charName} ${r.title} ${r.preview}`.toLowerCase().includes(q));
+      }
+      rows.sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+      let box = wp.querySelector(':scope > .gm-home-messages');
+      if (!box) {
+        box = d.createElement('div');
+        box.className = 'gm-home-messages';
+        wp.prepend(box);
+      }
+
+      const menuSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h12"/></svg>`;
+      const searchSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>`;
+      const plusSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`;
+      const pinSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.2 19.8 9.5l-1.8 1.8-3 .5-2.8 2.8.5 3-1.4 1.4-3.8-3.8-3.5 3.5-.8-.8 3.5-3.5-3.8-3.8 1.4-1.4 3 .5 2.8-2.8.5-3z"/></svg>`;
+      const renameSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.8a2.1 2.1 0 0 1 3 3L8.2 18.1 4 19.5l1.4-4.2z"/><path d="M14 6.3 17.7 10"/></svg>`;
+      const delSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.5 7V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3V7"/><path d="M6.8 7l.9 12.2c.1.9.8 1.6 1.7 1.6h5.2c.9 0 1.6-.7 1.7-1.6L17.2 7"/><path d="M10 11.2v5.6M14 11.2v5.6"/></svg>`;
+      const closeSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+
+      const st = homeUI.sheetTarget;
+      const sheetOpen = !!st;
+      const isPinnedTarget = st ? homeUI.pins.has(st.key) || !!st.pinned : false;
+
+      box.innerHTML = `
+        <div class="gmh-topbar">
+          <button type="button" class="gmh-icon-btn" data-gmh-menu aria-label="打开菜单">${menuSvg}</button>
+          <span class="gmh-spacer"></span>
+          <button type="button" class="gmh-icon-btn" data-gmh-search-tog aria-label="搜索聊天">${searchSvg}</button>
+        </div>
+        ${homeUI.searchOpen || homeUI.query ? `
+          <div class="gmh-search-wrap">
+            <input type="search" class="gmh-search-inp" data-gmh-q value="${escHtml(homeUI.query)}" placeholder="搜索角色或聊天内容..." />
+          </div>
+        ` : ''}
+        <div class="gmh-stories" role="list">
+          <button type="button" class="gmh-story gmh-story-add" data-gmh-add-char>
+            <span class="gmh-story-ring dashed">${plusSvg}</span>
+            <span class="gmh-story-name">新建角色</span>
+          </button>
+          ${chars.map((ch) => `
+            <button type="button" class="gmh-story" data-gmh-new-chat="${ch.chid}" title="与 ${escHtml(ch.name)} 新建聊天">
+              <span class="gmh-story-ring">${ch.thumb ? `<img src="${escHtml(ch.thumb)}" alt="" loading="lazy" onerror="this.remove()" />` : `<span>${escHtml(Array.from(ch.name)[0] || '·')}</span>`}</span>
+              <span class="gmh-story-name">${escHtml(ch.name)}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="gmh-sec-title">Chats</div>
+        <div class="gmh-pills" role="tablist">
+          <button type="button" class="gmh-pill ${homeUI.filter === 'all' ? 'on' : ''}" data-gmh-filter="all">All</button>
+          ${chars.slice(0, 24).map((ch) => `
+            <button type="button" class="gmh-pill ${homeUI.filter === ch.avatar ? 'on' : ''}" data-gmh-filter="${escHtml(ch.avatar)}">${escHtml(ch.name)}</button>
+          `).join('')}
+        </div>
+        <div class="gmh-list">
+          ${rows.map((r, i) => `
+            <div class="gmh-row ${r.pinned ? 'pinned' : ''}" data-gmh-row="${i}">
+              <button type="button" class="gmh-av" data-gmh-av="${i}" title="管理此对话">
+                ${r.thumb ? `<img src="${escHtml(r.thumb)}" alt="" loading="lazy" onerror="this.remove()" />` : `<span>${escHtml(Array.from(r.charName)[0] || '·')}</span>`}
+              </button>
+              <button type="button" class="gmh-row-main" data-gmh-open="${i}">
+                <span class="gmh-row-mid">
+                  <span class="gmh-row-name">${escHtml(homeUI.filter === 'all' ? r.charName : r.title)}</span>
+                  <span class="gmh-row-sub">${escHtml(r.preview)}</span>
+                </span>
+                <span class="gmh-row-right">
+                  <span class="gmh-row-time">${escHtml(r.time)}</span>
+                  ${r.pinned
+                    ? `<span class="gmh-row-pin" aria-label="已置顶">${pinSvg}</span>`
+                    : (r.count ? `<span class="gmh-row-badge">${escHtml(r.count)}</span>` : '')}
+                </span>
+              </button>
+            </div>
+          `).join('') || `<div class="gmh-empty">${activeChar ? `${escHtml(activeChar.name)} 暂无聊天记录` : '暂无最近聊天，点击上方角色头像即可开启新对话'}</div>`}
+        </div>
+        ${sheetOpen ? `
+          <div class="gmh-sheet-mask" data-gmh-sheet-close>
+            <div class="gmh-sheet-wrap" onclick="event.stopPropagation()">
+              <div class="gmh-sheet-card">
+                <button type="button" class="gmh-sheet-item" data-gmh-act="pin">
+                  <span class="gmh-sheet-ico">${pinSvg}</span>
+                  <span class="gmh-sheet-txt">
+                    <span class="gmh-sheet-title">${isPinnedTarget ? '取消置顶' : '置顶聊天'}</span>
+                    <span class="gmh-sheet-desc">${isPinnedTarget ? '取消固定在对话列表顶部' : '将此段对话固定在列表最上方'}</span>
+                  </span>
+                </button>
+                <button type="button" class="gmh-sheet-item" data-gmh-act="rename">
+                  <span class="gmh-sheet-ico">${renameSvg}</span>
+                  <span class="gmh-sheet-txt">
+                    <span class="gmh-sheet-title">重命名聊天</span>
+                    <span class="gmh-sheet-desc">修改当前对话记录的显示名称</span>
+                  </span>
+                </button>
+                <button type="button" class="gmh-sheet-item danger" data-gmh-act="delete">
+                  <span class="gmh-sheet-ico">${delSvg}</span>
+                  <span class="gmh-sheet-txt">
+                    <span class="gmh-sheet-title">删除聊天</span>
+                    <span class="gmh-sheet-desc">永久删除这条聊天记录，操作不可恢复</span>
+                  </span>
+                </button>
+              </div>
+              <button type="button" class="gmh-sheet-x" data-gmh-sheet-close aria-label="关闭">${closeSvg}</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      const qInp = box.querySelector('[data-gmh-q]');
+      if (qInp) {
+        qInp.oninput = () => {
+          homeUI.query = qInp.value;
+          const pos = qInp.selectionStart ?? homeUI.query.length;
+          renderWelcomeHome(wp);
+          const nextInp = wp.querySelector('[data-gmh-q]');
+          if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
+        };
+      }
+
+      box.onclick = async (e) => {
+        const t = e.target;
+        if (t.closest('[data-gmh-menu]')) {
+          setOpenMenu(openMenu ? '' : (lastOpenMenu || 'preset'));
+          return;
+        }
+        if (t.closest('[data-gmh-search-tog]')) {
+          homeUI.searchOpen = !homeUI.searchOpen;
+          if (!homeUI.searchOpen) homeUI.query = '';
+          renderWelcomeHome(wp);
+          if (homeUI.searchOpen) w.requestAnimationFrame(() => wp.querySelector('[data-gmh-q]')?.focus());
+          return;
+        }
+        if (t.closest('[data-gmh-add-char]')) {
+          const btn = d.getElementById('rm_button_create') || d.getElementById('character_import_file');
+          if (btn) btn.click();
+          else setOpenMenu('char', 2);
+          return;
+        }
+        const newChatBtn = t.closest('[data-gmh-new-chat]');
+        if (newChatBtn) {
+          const chid = Number(newChatBtn.dataset.gmhNewChat);
+          if (Number.isFinite(chid) && chid >= 0) {
+            try {
+              if (typeof c?.selectCharacterById === 'function') await c.selectCharacterById(chid, { switchMenu: false });
+              else d.querySelector(`.character_select[chid="${chid}"]`)?.click();
+              if (typeof c?.doNewChat === 'function') await c.doNewChat({ deleteCurrentChat: false });
+              else d.getElementById('option_start_new_chat')?.click();
+            } catch (_) {}
+          }
+          return;
+        }
+        const fltBtn = t.closest('[data-gmh-filter]');
+        if (fltBtn) {
+          homeUI.filter = fltBtn.dataset.gmhFilter || 'all';
+          renderWelcomeHome(wp);
+          return;
+        }
+        const avBtn = t.closest('[data-gmh-av]');
+        if (avBtn) {
+          const idx = Number(avBtn.dataset.gmhAv);
+          const row = rows[idx];
+          if (row) {
+            homeUI.sheetTarget = row;
+            renderWelcomeHome(wp);
+          }
+          return;
+        }
+        const openBtn = t.closest('[data-gmh-open]');
+        if (openBtn) {
+          const idx = Number(openBtn.dataset.gmhOpen);
+          const row = rows[idx];
+          if (!row) return;
+          if (row.el) {
+            row.el.click();
+          } else if (row.chid >= 0 && row.fileId) {
+            try {
+              if (typeof c?.selectCharacterById === 'function') await c.selectCharacterById(row.chid, { switchMenu: false });
+              await c?.openCharacterChat?.(row.fileId);
+            } catch (_) {}
+          }
+          return;
+        }
+        if (t.closest('[data-gmh-sheet-close]')) {
+          homeUI.sheetTarget = null;
+          renderWelcomeHome(wp);
+          return;
+        }
+        const actBtn = t.closest('[data-gmh-act]');
+        if (actBtn && homeUI.sheetTarget) {
+          const act = actBtn.dataset.gmhAct;
+          const target = homeUI.sheetTarget;
+          homeUI.sheetTarget = null;
+          if (act === 'pin') {
+            const nativePin = target.el?.querySelector('.pinChat, .fa-thumbtack, [title*="置顶"], [title*="Pin"]');
+            if (homeUI.pins.has(target.key)) homeUI.pins.delete(target.key);
+            else homeUI.pins.add(target.key);
+            saveHomePins();
+            if (nativePin) nativePin.click();
+            renderWelcomeHome(wp);
+          } else if (act === 'rename') {
+            const nativeRen = target.el?.querySelector('.renameChatButton, .fa-pen-to-square, .fa-edit, [title*="重命名"], [title*="Rename"]');
+            if (nativeRen) {
+              nativeRen.click();
+            } else if (target.avatar && target.fileId) {
+              const nextName = w.prompt('输入新的聊天名称', target.fileId);
+              if (nextName && nextName.trim() && nextName.trim() !== target.fileId) {
+                try {
+                  const headers = c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+                  await w.fetch('/api/chats/rename', {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({ is_group: false, avatar_url: target.avatar, original_file: `${target.fileId}.jsonl`, renamed_file: `${nextName.trim()}.jsonl` }),
+                  });
+                  homeUI.charChatsCache.delete(target.avatar);
+                } catch (_) {}
+              }
+            }
+            renderWelcomeHome(wp);
+          } else if (act === 'delete') {
+            const nativeDel = target.el?.querySelector('.deleteChatButton, .fa-trash, .fa-trash-can, [title*="删除"], [title*="Delete"]');
+            if (nativeDel) {
+              nativeDel.click();
+            } else if (target.avatar && target.fileId && w.confirm(`确定删除聊天「${target.fileId}」吗？`)) {
+              try {
+                const headers = c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+                await w.fetch('/api/chats/delete', {
+                  method: 'POST',
+                  headers,
+                  body: JSON.stringify({ chatfile: `${target.fileId}.jsonl`, avatar_url: target.avatar }),
+                });
+                homeUI.charChatsCache.delete(target.avatar);
+              } catch (_) {}
+            }
+            renderWelcomeHome(wp);
+          }
+        }
+      };
+    }
+
+    function scheduleWelcomeHome() {
+      w.clearTimeout(homeSyncTimer);
+      homeSyncTimer = w.setTimeout(() => {
+        if (dead) return;
+        const wp = d.querySelector('#chat > .welcomePanel');
+        if (wp) renderWelcomeHome(wp);
+      }, 40);
+    }
+
+    let chatHomeObs = null;
+    function watchWelcomeHome() {
+      if (chatHomeObs) chatHomeObs.disconnect();
+      const chatEl = d.getElementById('chat');
+      if (!chatEl) return;
+      chatHomeObs = new w.MutationObserver((muts) => {
+        for (const m of muts) {
+          if (m.target?.closest?.('.gm-home-messages')) continue;
+          if (chatEl.querySelector(':scope > .welcomePanel')) {
+            scheduleWelcomeHome();
+            break;
+          }
+        }
+      });
+      chatHomeObs.observe(chatEl, { childList: true, subtree: true });
+      scheduleWelcomeHome();
+    }
+
     function initTT() {
       initRail();
       initIslandAndCC();
@@ -10268,6 +10751,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       installPanel();
       configureOptions();
       watchDrawers();
+      watchWelcomeHome();
       refreshBar(false);
       clearance();
       const meta = d.querySelector('meta[name="theme-color"]'),
@@ -10278,6 +10762,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       motion.addEventListener?.('change', updateOptions);
       unsub.push(() => {
         freePrevious();
+        if (chatHomeObs) { chatHomeObs.disconnect(); chatHomeObs = null; }
+        w.clearTimeout(homeSyncTimer);
+        d.querySelectorAll('.gm-home-messages').forEach((n) => n.remove());
         if (meta && old) meta.content = old;
         w.clearTimeout(minuteTimer);
         w.clearTimeout(panelTimer);
@@ -10970,6 +11457,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.setAttribute('data-grid-avatar', cfg.avatarStyle);
       root.setAttribute('data-grid-chat', cfg.chatStyle === 'snow' ? 'snow' : 'bubble');
       root.setAttribute('data-grid-input', cfg.inputStyle);
+      const sendTa = d.getElementById('send_textarea');
+      if (sendTa) {
+        if (!sendTa.dataset.gmOrigPh) sendTa.dataset.gmOrigPh = sendTa.getAttribute('placeholder') || '';
+        if (cfg.inputStyle === 'podcast') sendTa.setAttribute('placeholder', '첫 눈 My lover');
+        else sendTa.setAttribute('placeholder', sendTa.dataset.gmOrigPh);
+      }
       island.dataset.pill = ['classic', 'compact', 'podcast'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
       lastSlotSig = '';
       renderIslandState(false);
