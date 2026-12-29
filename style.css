@@ -10,6 +10,11 @@
   --chat-line-height: 1.72; /* 正文行高 */
   --chat-text-color: var(--text-primary); /* 正文字色（可填具体色值如 #e5e5ea） */
   --chat-font-weight: 400; /* 正文字重（400 / 450 / 500） */
+  --chat-mes-width: 96%; /* 文本/消息卡片宽度 */
+  --chat-para-gap: 0.75em; /* 段落间距 */
+  --chat-mes-gap: 14px; /* 消息间距 */
+  --chat-letter-spacing: 0em; /* 字间距 */
+  --chat-text-indent: 0em; /* 首行缩进 */
 
   /* 2. “” 对话引号 (.mes_text q) */
   --quote-talk-font-size: 15.5px; /* 对话字号（填 inherit 则跟随正文） */
@@ -374,7 +379,7 @@ body {
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  gap: 16px !important;
+  gap: var(--chat-mes-gap, 14px) !important;
 }
 :root[data-grid-input='dock'] #chat {
   padding-bottom: 16px !important;
@@ -482,7 +487,7 @@ body {
 /* 6. 聊天气泡、INS/Threads 头像与操作栏 */
 .mes {
   position: relative !important;
-  width: 96% !important;
+  width: var(--chat-mes-width, 96%) !important;
   max-width: 880px !important;
   margin: 0 !important;
   padding: 15px !important;
@@ -855,8 +860,17 @@ body {
   color: var(--chat-text-color) !important;
   font-size: var(--chat-font-size) !important;
   font-weight: var(--chat-font-weight) !important;
+  letter-spacing: var(--chat-letter-spacing, 0em) !important;
   width: 100% !important;
   box-sizing: border-box !important;
+}
+.mes_text p {
+  margin-top: 0 !important;
+  margin-bottom: var(--chat-para-gap, 0.75em) !important;
+  text-indent: var(--chat-text-indent, 0em) !important;
+}
+.mes_text p:last-child {
+  margin-bottom: 0 !important;
 }
 .mes:not(.smallSysMes) .mes_media_wrapper {
   grid-row: 11 !important;
@@ -2104,19 +2118,19 @@ input[type='range']::-webkit-slider-thumb {
     padding: 10px 12px 0 !important;
   }
   .mes {
-    width: 98% !important;
+    width: var(--chat-mes-width, 98%) !important;
   }
 }
 @media screen and (max-width: 600px) {
   #chat {
     padding: 12px 8px calc(80px + env(safe-area-inset-bottom, 0px)) !important;
-    gap: 13px !important;
+    gap: var(--chat-mes-gap, 13px) !important;
   }
   :root[data-grid-input='dock'] #chat {
     padding-bottom: 14px !important;
   }
   .mes {
-    width: 100% !important;
+    width: var(--chat-mes-width, 100%) !important;
     padding: 13px !important;
   }
   #form_sheld {
