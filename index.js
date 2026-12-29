@@ -103,6 +103,7 @@ export async function onGridMinimalDisable() {
     reduceMotion: false,
     avatarStyle: 'threads',
     avatarSize: 40,
+    chatStyle: 'bubble',
     inputStyle: 'float',
     islandStyle: 'classic',
     wallpaper: 'grid',
@@ -163,8 +164,9 @@ export async function onGridMinimalDisable() {
           bubble: true,
           avatarStyle: ['threads', 'ins', 'circle', 'square'].includes(r.avatarStyle) ? r.avatarStyle : 'threads',
           avatarSize: clamp(r.avatarSize ?? 40, 34, 48),
-          inputStyle: r.inputStyle === 'dock' ? 'dock' : 'float',
-          islandStyle: r.islandStyle === 'compact' ? 'compact' : 'classic',
+          chatStyle: r.chatStyle === 'snow' ? 'snow' : 'bubble',
+          inputStyle: ['float', 'dock', 'snow'].includes(r.inputStyle) ? r.inputStyle : 'float',
+          islandStyle: ['classic', 'compact', 'snow'].includes(r.islandStyle) ? r.islandStyle : 'classic',
           wallpaper: r.wallpaper === 'tt' ? 'tt' : 'grid',
           material: r.material === 'glass' ? 'glass' : 'solid',
           glassOpacity: clamp(r.glassOpacity ?? 78, 40, 96),
@@ -463,12 +465,12 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   --isl-btn-soft:linear-gradient(180deg,#2d2d33 0%,#242429 100%);
   --isl-dock-bg:transparent;
   --isl-dock-edge:transparent;
-  --isl-dock-btn:#292a31;
-  --isl-dock-btn-hv:#353640;
-  --isl-dock-fg:#b6b8c4;
-  --isl-dock-act:#f2f2f7;
-  --isl-dock-ring:transparent;
-  --isl-dock-act-fg:#16161b;
+  --isl-dock-btn:#222329;
+  --isl-dock-btn-hv:#2c2d35;
+  --isl-dock-fg:#9c9eab;
+  --isl-dock-act:#343640;
+  --isl-dock-ring:rgba(255,255,255,.14);
+  --isl-dock-act-fg:#f2f2f7;
   --isl-ok:#34c759;
   --isl-ok-bg:rgba(52,199,89,.16);
   --isl-ok-fg:#86efac;
@@ -509,34 +511,34 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 :host([light]) #island{
-  /* Soft Porcelain & Silver-Gradient Palette (图5 + 图6: Non-iOS Soft Monochrome) */
+  /* Soft Snow-Porcelain & Silver Hairline Palette (图2 www.hrtloaf.com Exact Tone, Zero Black!) */
   --isl-tab-active:#ffffff;
-  --isl-wave:#3a3a42;
+  --isl-wave:#4c4e58;
   --isl-drag:#38a169;
   --isl-bg:#ffffff;
-  --isl-shell-bg:linear-gradient(180deg,#f2f3f6 0%,#ebedf1 100%);
+  --isl-shell-bg:linear-gradient(180deg,#f5f5f7 0%,#ededf0 100%);
   --isl-head-bg:transparent;
-  --isl-well:#f4f4f7;
-  --isl-well-hv:#eaeaf0;
+  --isl-well:#f6f6f8;
+  --isl-well-hv:#ededf1;
   --isl-in:#ffffff;
-  --isl-pill:#f5f5f8;
-  --isl-pill-edge:rgba(32,32,40,.09);
-  --isl-ink:#32323a;
-  --isl-sub:#7c7c88;
-  --isl-muted:#a6a6b0;
-  --isl-line:rgba(32,32,40,.075);
-  --isl-edge:rgba(32,32,40,.09);
-  --isl-btn:linear-gradient(180deg,#52525c 0%,#3a3a42 100%);
+  --isl-pill:#f7f7f9;
+  --isl-pill-edge:rgba(160,162,174,.32);
+  --isl-ink:#32333b;
+  --isl-sub:#828490;
+  --isl-muted:#a8aab4;
+  --isl-line:rgba(155,158,170,.2);
+  --isl-edge:rgba(155,158,170,.34);
+  --isl-btn:linear-gradient(180deg,#646672 0%,#4d4f5a 100%);
   --isl-btn-fg:#ffffff;
-  --isl-btn-soft:linear-gradient(180deg,#ffffff 0%,#f2f2f6 100%);
+  --isl-btn-soft:linear-gradient(180deg,#ffffff 0%,#f6f6f8 100%);
   --isl-dock-bg:transparent;
   --isl-dock-edge:transparent;
-  --isl-dock-btn:#dfe1e9;
-  --isl-dock-btn-hv:#d3d6e1;
-  --isl-dock-fg:#4a4c58;
-  --isl-dock-act:#2a2b33;
-  --isl-dock-ring:transparent;
-  --isl-dock-act-fg:#ffffff;
+  --isl-dock-btn:#f7f7f9;
+  --isl-dock-btn-hv:#efeff3;
+  --isl-dock-fg:#868894;
+  --isl-dock-act:#ffffff;
+  --isl-dock-ring:rgba(148,151,164,.42);
+  --isl-dock-act-fg:#2d2e36;
   --isl-ok:#22b55b;
   --isl-ok-bg:#eaf8ef;
   --isl-ok-fg:#1a7f42;
@@ -742,6 +744,84 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 #island[data-pill="compact"][data-state="typing"] #mini-user{
   display:grid!important;
+}
+
+/* First Snow Fade Top Bar Style (图9 Poetic Snow Notification Pill — Night & Day) */
+#island[data-pill="snow"]:not([data-open]){
+  width:min(90vw,374px);
+  height:42px;
+}
+#island[data-pill="snow"] #mini{
+  padding:0 6px 0 8px;
+  gap:8px;
+  border-radius:999px;
+  background:rgba(18,18,22,.92);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 8px 24px -6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+}
+:host([light]) #island[data-pill="snow"] #mini{
+  background:rgba(252,252,254,.94);
+  border-color:rgba(24,24,32,.1);
+  box-shadow:0 6px 20px -5px rgba(24,24,36,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+#island[data-pill="snow"] #mini-core{
+  justify-content:flex-start;
+  gap:9px;
+}
+#island[data-pill="snow"] #mini-char{
+  width:28px;
+  height:28px;
+}
+#island[data-pill="snow"] #mini-char .face{
+  width:28px;
+  height:28px;
+}
+#island[data-pill="snow"] #mini-user{
+  display:none!important;
+}
+#island[data-pill="snow"] #slot-stage{
+  flex:1;
+  max-width:none;
+  align-items:flex-start;
+  text-align:left;
+  position:relative;
+  padding-right:48px;
+}
+#island[data-pill="snow"] #slot-stage::after{
+  content:"展开";
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  height:22px;
+  padding:0 10px;
+  border-radius:999px;
+  background:#ededeb;
+  color:#161618;
+  font-size:10.5px;
+  font-weight:620;
+  line-height:22px;
+  letter-spacing:.03em;
+}
+:host([light]) #island[data-pill="snow"] #slot-stage::after{
+  background:#282932;
+  color:#ffffff;
+}
+#island[data-pill="snow"] #now-title{
+  font-size:12.4px;
+  font-weight:580;
+  color:#f2f2f4;
+}
+:host([light]) #island[data-pill="snow"] #now-title{
+  color:#1c1d24;
+}
+#island[data-pill="snow"] #now-detail{
+  font-size:10.2px;
+  color:rgba(230,226,232,.56);
+  letter-spacing:.04em;
+}
+:host([light]) #island[data-pill="snow"] #now-detail{
+  color:rgba(60,62,72,.62);
 }
 
 #status-mark{
@@ -1051,48 +1131,13 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 
 /* =========================================================
-   3. Integrated Bottom Dock Tray (#isl-dock + 图7 Dot Indicator Pill)
+   3. Integrated Bottom Dock Tray (#isl-dock — 图2 Porcelain Style, Zero Black!)
    ========================================================= */
-.isl-dock-dots{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:5.5px;
-  height:14px;
-  padding:0 7px;
-  border-radius:999px;
-  background:#1a1a1f;
-  margin:5px auto 0;
-  flex:none;
-  pointer-events:auto;
-  box-shadow:0 1px 2px rgba(0,0,0,.08);
-}
-:host(:not([light])) .isl-dock-dots{
-  background:#0f0f12;
-  border:1px solid rgba(255,255,255,.08);
-}
-.isl-dock-dots button{
-  width:4.5px;
-  height:4.5px;
-  padding:0;
-  border-radius:999px;
-  background:rgba(255,255,255,.32);
-  opacity:.8;
-  transition:width .24s cubic-bezier(.22,1,.36,1),height .24s cubic-bezier(.22,1,.36,1),background-color .2s ease,opacity .2s ease,transform .24s cubic-bezier(.22,1,.36,1);
-}
-.isl-dock-dots button.on{
-  width:5.5px;
-  height:5.5px;
-  background:#ffffff;
-  opacity:1;
-  transform:scale(1.08);
-}
-#island[data-typing] .isl-dock-dots{display:none}
 #isl-dock{
   pointer-events:auto;
   position:relative;
   width:100%;
-  padding:5px 9px 8px;
+  padding:7px 9px 9px;
   background:transparent;
   border:none;
   box-shadow:none;
@@ -1118,10 +1163,10 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .dock-orb{
   position:relative;
   height:27px;
-  padding:0 9.5px;
+  padding:0 10px;
   border-radius:999px;
   background:var(--isl-dock-btn);
-  border:none;
+  border:1px solid var(--isl-line);
   color:var(--isl-dock-fg,var(--isl-sub));
   display:inline-flex;
   align-items:center;
@@ -1130,28 +1175,32 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   flex:none;
   white-space:nowrap;
   font-size:11.2px;
-  font-weight:540;
+  font-weight:520;
   transition:
     background-color .16s ease,
     color .16s ease,
+    border-color .16s ease,
     transform .15s cubic-bezier(.22,1,.36,1);
 }
 .dock-orb svg{
   width:12.5px;
   height:12.5px;
-  stroke-width:1.68;
+  stroke-width:1.62;
   flex:none;
 }
-.dock-orb:hover{
-  background:var(--isl-dock-btn-hv);
-  color:var(--isl-ink);
+@media(hover:hover) and (pointer:fine){
+  .dock-orb:hover{
+    background:var(--isl-dock-btn-hv);
+    color:var(--isl-ink);
+  }
 }
 .dock-orb:active{transform:scale(.95)}
 .dock-orb.active{
   background:var(--isl-dock-act);
+  border-color:var(--isl-dock-ring);
   color:var(--isl-dock-act-fg);
   font-weight:620;
-  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
 }
 
 #isl-dock-pager{display:none!important}
@@ -1709,37 +1758,59 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .mini-bind-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini-bind-pill svg{width:11px;height:11px;color:var(--isl-sub)}
 
-.char-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.char-tile{display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0}
-.char-tile-box{
-  position:relative;
-  width:100%;
-  aspect-ratio:1/1.04;
-  border-radius:14px;
-  overflow:hidden;
-  background:var(--isl-well);
-  background-size:cover;
-  background-position:center;
-  display:grid;
-  place-items:center;
-  font-size:18px;
-  font-weight:650;
-  color:var(--isl-sub);
-  border:1.5px solid transparent;
-}
-.char-tile-box.active{border-color:var(--isl-ok)}
-.char-tile-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.char-tile-check{
-  position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;
-  background:#fff;color:#18181b;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2);
-}
-.char-tile-check svg{width:11.5px;height:11.5px;stroke-width:2.6}
-.char-tile-star{
-  position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:50%;
-  background:rgba(20,20,24,.46);color:#fff;font-size:10.5px;display:grid;place-items:center;
-}
-.char-tile-star.on{color:#facc15}
-.char-tile-name{font-size:11.8px;font-weight:580;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:2px}
+/* Character Library Gallery (图6: Minimalist 2-Column Editorial Cards + Top Sort/Search/Import) */
+.char-lib-wrap{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.char-lib-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;flex:none}
+.char-lib-sel{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%23787a86' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 2px center/12px 12px no-repeat;border:none;padding:3px 18px 3px 2px;font:540 12.2px/1.3 inherit;color:var(--isl-ink);cursor:pointer;max-width:65%;text-overflow:ellipsis}
+.char-lib-top-r{display:inline-flex;align-items:center;gap:4px;flex:none}
+.char-lib-ico{width:28px;height:28px;border-radius:8px;background:transparent;color:var(--isl-ink);display:grid;place-items:center}
+.char-lib-ico svg{width:15.5px;height:15.5px;stroke-width:1.6}
+.char-lib-searchrow{display:flex;align-items:center;gap:6px}
+.char-gal-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.char-gal-card{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--isl-well);border:1px solid transparent;border-radius:9px;padding:7px 7px 10px;text-align:center;min-width:0;cursor:pointer}
+.char-gal-card.active{border-color:var(--isl-ink);background:var(--isl-bg)}
+.char-gal-img{position:relative;width:100%;aspect-ratio:1/1.05;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--isl-edge) 35%,var(--isl-bg));display:grid;place-items:center;font-size:22px;font-weight:600;color:var(--isl-muted)}
+.char-gal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.char-gal-heart{position:absolute;top:11px;right:11px;z-index:3;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--isl-bg) 78%,transparent);color:var(--isl-ink);display:grid;place-items:center}
+.char-gal-heart svg{width:13.5px;height:13.5px;stroke-width:1.7}
+.char-gal-heart.on svg{fill:currentColor}
+.char-gal-name{margin-top:8px;font-size:12.4px;font-weight:560;color:var(--isl-ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.char-gal-sub{margin-top:2px;font-size:10.6px;color:var(--isl-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Character Details Page (图7: Minimalist Flat White Top Profile+Tags Card + Opening Greeting Card with Bottom Linear Icon Bar) */
+.cd-top-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:11px;padding:10px 11px;display:flex;flex-direction:column;gap:9px}
+.cd-top-row{display:flex;align-items:center;gap:10px;min-width:0}
+.cd-av{position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--isl-sub);flex:none}
+.cd-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.cd-name-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cd-name-lbl{font-size:10.6px;color:var(--isl-muted);font-weight:480}
+#island .cd-name-inp{margin:0!important;padding:2px 0!important;height:24px!important;min-height:24px!important;background:transparent!important;border:none!important;border-radius:0!important;font-size:14.2px!important;font-weight:640!important;color:var(--isl-ink)!important;outline:none!important}
+.cd-tags-box{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--isl-line)}
+.cd-tags-list{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.cd-tag-chip{display:inline-flex;align-items:center;gap:4px;height:23px;padding:0 5px 0 8px;border-radius:6px;background:var(--isl-well);border:1px solid var(--isl-line);font-size:10.8px;color:var(--isl-sub)}
+#island .cd-tag-chip button{width:15px!important;height:15px!important;min-height:15px!important;padding:0!important;border:none!important;background:transparent!important;color:var(--isl-muted)!important;font-size:12px!important;line-height:1;border-radius:50%;box-shadow:none!important}
+.cd-tag-addrow{display:flex;align-items:center;gap:5px}
+#island .cd-tag-inp{flex:1;min-width:0;height:26px!important;min-height:26px!important;margin:0!important;padding:0 9px!important;border-radius:7px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;font-size:11.4px!important;color:var(--isl-ink)!important}
+#island .cd-tag-btn{height:26px!important;min-height:26px!important;padding:0 10px!important;border-radius:7px!important;background:var(--isl-bg)!important;border:1px solid var(--isl-edge)!important;font-size:11px!important;font-weight:540!important;color:var(--isl-ink)!important;box-shadow:none!important}
+.cd-greet-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.cd-greet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-bottom:1px solid var(--isl-line)}
+.cd-greet-head-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cd-greet-head-l .cd-av{width:32px;height:32px;font-size:12px}
+.cd-greet-ttl{display:flex;flex-direction:column;min-width:0}
+.cd-greet-ttl strong{font-size:12.4px;font-weight:620;color:var(--isl-ink);line-height:1.25}
+.cd-greet-ttl span{font-size:10.4px;color:var(--isl-muted);line-height:1.25}
+.cd-greet-head-r{display:flex;flex-direction:column;align-items:flex-end;font-size:10.4px;color:var(--isl-muted);font-variant-numeric:tabular-nums;flex:none}
+.cd-greet-carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cd-greet-carousel::-webkit-scrollbar{display:none}
+.cd-greet-slide{flex:0 0 100%;scroll-snap-align:center;min-width:0}
+#island .cd-greet-slide textarea{margin:0!important;width:100%;height:clamp(175px,31dvh,285px)!important;padding:10px 12px!important;background:var(--isl-bg)!important;border:none!important;border-radius:0!important;font-size:12.8px!important;line-height:1.65!important;color:var(--isl-ink)!important;resize:none;outline:none!important}
+.cd-greet-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;border-top:1px solid var(--isl-line);background:var(--isl-bg)}
+.cd-greet-pager{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--isl-sub);font-variant-numeric:tabular-nums}
+#island .cd-ico-act{width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;border:none!important;border-radius:7px!important;background:transparent!important;color:var(--isl-sub)!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:none!important}
+#island .cd-ico-act:disabled{opacity:.3;pointer-events:none}
+#island .cd-ico-act.danger{color:var(--isl-danger)!important}
+#island .cd-ico-act svg{width:15px;height:15px;stroke-width:1.6}
+.cd-greet-acts{display:inline-flex;align-items:center;gap:3px}
+#island .cd-save-pill{height:26px!important;min-height:26px!important;padding:0 11px!important;border-radius:7px!important;background:var(--isl-btn)!important;color:var(--isl-btn-fg)!important;border:none!important;font-size:11.2px!important;font-weight:560!important;margin-left:3px;box-shadow:none!important}
 
 .url-preview{
   font-size:11px;
@@ -2013,7 +2084,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 /* Shared page grid. Only the list or the form scrolls. */
 #isl-detail-back{display:none}
-#island[data-detail] #isl-detail-back{display:grid;place-items:center;width:28px;height:28px;border:none;border-radius:8px;background:transparent;color:var(--isl-ink);margin-left:-4px}
+#island[data-detail] #isl-head{padding-left:6px!important}
+#island[data-detail] #isl-stage{border-top-left-radius:0!important}
+#island[data-detail] #isl-detail-back{display:grid;place-items:center;width:26px;height:26px;border:none;border-radius:8px;background:transparent;color:var(--isl-ink);margin-left:-4px}
 #island[data-detail] #isl-detail-back:hover{background:var(--isl-well)}
 #isl-detail-back svg{width:16px;height:16px;stroke-width:1.75}
 #island[data-detail] :is(#isl-head-orb,#isl-title-meta,#isl-subtabs,#isl-edit-btn){display:none!important}
@@ -2024,7 +2097,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp button{display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:600;min-height:34px;cursor:pointer;border-radius:20px;gap:5px}
 .gp svg{width:16px;height:16px;flex:none}
 .gp button:has(svg){padding:0;width:33px;border:0;background:transparent;color:var(--isl-sub)}
-.gp button:hover,.gp button:active,.gp .soft,.gp button.active{color:var(--isl-ink);background:var(--isl-well)}
+.gp button:active,.gp .soft,.gp button.active{color:var(--isl-ink);background:var(--isl-well)}
+@media(hover:hover) and (pointer:fine){
+  .gp button:hover,.fm-item:hover{color:var(--isl-ink);background:var(--isl-well)}
+}
 .gp button.active svg{fill:currentColor}
 .gp button.active[data-gp=only]{background:var(--isl-ink);color:var(--isl-bg)}
 .gp button.primary,.gp button.add{background:var(--isl-ink);color:var(--isl-bg);border:0;padding:0 16px;min-height:36px}
@@ -2079,18 +2155,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .ed-field.grow{flex:1 1 110px}
 .ed-field.w-num{flex:0 0 68px}
 .ed-lbl{font-size:10.4px;font-weight:560;color:var(--isl-sub);padding-left:2px;white-space:nowrap}
-#island .ed-inp,#island .ed-sel{height:29px!important;min-height:29px!important;margin:0!important;padding:0 9px!important;border-radius:8px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;color:var(--isl-ink)!important;font-size:11.8px!important;line-height:27px!important;font-weight:450!important;box-sizing:border-box;width:100%}
-#island .ed-inp.num{text-align:center;font-variant-numeric:tabular-nums;padding:0 6px!important}
+#island .ed-inp,#island .ed-sel{height:28px!important;min-height:28px!important;margin:0!important;padding:0 8px!important;border-radius:8px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;color:var(--isl-ink)!important;font-size:11.8px!important;line-height:26px!important;font-weight:450!important;box-sizing:border-box;width:100%}
+#island .ed-inp.num{text-align:center;font-variant-numeric:tabular-nums;padding:0 5px!important}
 #island .ed-sel{padding-right:22px!important;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%238c8c96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 6px center!important;background-size:11px 11px!important}
-.ed-keys-row.muted{opacity:.58}
-.ed-seg{display:inline-flex;gap:3px;padding:2px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);height:29px;align-items:center}
-#island .ed-seg button{height:23px!important;min-height:23px!important;padding:0 8px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;color:var(--isl-sub)!important;font-size:10.8px!important;font-weight:540!important;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:none!important}
+.ed-adv{border:1px solid var(--isl-line);border-radius:9px;background:var(--isl-well);padding:0 8px}
+.ed-adv summary{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;font-size:11.2px;font-weight:540;color:var(--isl-sub);cursor:pointer;list-style:none}
+.ed-adv summary::-webkit-details-marker{display:none}
+.ed-adv summary svg{width:12px;height:12px;color:var(--isl-muted);transition:transform .16s ease}
+.ed-adv[open] summary svg{transform:rotate(180deg)}
+.ed-adv-body{display:flex;flex-direction:column;gap:6px;padding:2px 0 8px;border-top:1px solid var(--isl-line)}
+.ed-keys-row.muted{opacity:.62}
+.ed-seg{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);height:28px;align-items:center}
+#island .ed-seg button{width:auto!important;height:22px!important;min-height:22px!important;padding:0 7px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;color:var(--isl-sub)!important;font-size:10.6px!important;font-weight:540!important;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;box-shadow:none!important}
 #island .ed-seg button i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45;display:block;flex:none}
 #island .ed-seg button.on{background:var(--isl-bg)!important;color:var(--isl-ink)!important;border-color:var(--isl-edge)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
 #island .ed-seg button.on.blue i{background:#3b82f6;opacity:1}
 #island .ed-seg button.on.green i{background:#22c55e;opacity:1}
 .ed-rec-wrap{position:relative;display:flex;flex-direction:column;gap:3px}
-#island .ed-multi-trig{width:100%;height:28px!important;min-height:28px!important;padding:0 9px!important;border-radius:8px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;color:var(--isl-ink)!important;font-size:11.4px!important;font-weight:480!important;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:none!important}
+#island .ed-multi-trig{width:100%!important;height:27px!important;min-height:27px!important;padding:0 8px!important;border-radius:8px!important;background:var(--isl-bg)!important;border:1px solid var(--isl-line)!important;color:var(--isl-ink)!important;font-size:11.2px!important;font-weight:480!important;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:none!important}
 #island .ed-multi-trig>span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #island .ed-multi-trig svg{width:12px;height:12px;color:var(--isl-muted);flex:none}
 .ed-multi-pop{margin-top:3px;padding:5px 7px;border-radius:9px;background:var(--isl-bg);border:1px solid var(--isl-edge);box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:4px}
@@ -2099,23 +2181,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 /* 图5 Centerpiece: Clean Floating Shadow Card + Slim Linear Toolbar + Soft Inset Writing Canvas */
 .ed-body-card{display:flex;flex-direction:column;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.04);overflow:hidden;flex:1 1 auto;min-height:0}
 .ed-body-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;background:var(--isl-bg);border-bottom:1px solid var(--isl-line);flex:none}
-.ed-body-ttl{font-size:11px;font-weight:600;color:var(--isl-ink);white-space:nowrap}
-.ed-body-tools{display:inline-flex;align-items:center;gap:4px;min-width:0}
-.ed-char-cnt{font-size:10.2px;color:var(--isl-muted);font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:2px}
-#island .ed-tool-pill{height:22px!important;min-height:22px!important;padding:0 7px!important;border-radius:6px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;color:var(--isl-sub)!important;font-size:10.4px!important;font-weight:500!important;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;box-shadow:none!important}
-#island .ed-tool-pill:hover{color:var(--isl-ink)!important;background:var(--isl-well-hv)!important}
-#island .ed-tool-pill svg{width:11px;height:11px;stroke-width:1.7}
-#island .ed-textarea{display:block;width:100%;margin:0!important;padding:9px 10px!important;border:none!important;border-radius:0!important;background:var(--isl-well)!important;color:var(--isl-ink)!important;font-size:12.6px!important;line-height:1.6!important;height:clamp(138px,26dvh,250px);min-height:120px;resize:vertical;white-space:pre-wrap;outline:none}
+.ed-body-ttl{font-size:11.2px;font-weight:600;color:var(--isl-ink);white-space:nowrap}
+.ed-body-tools{display:inline-flex;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap}
+.ed-char-cnt{font-size:10.4px;color:var(--isl-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#island .ed-tool-pill{width:auto!important;height:22px!important;min-height:22px!important;padding:0 7px!important;border-radius:6px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;color:var(--isl-sub)!important;font-size:10.5px!important;font-weight:500!important;display:inline-flex!important;align-items:center;justify-content:center;gap:3.5px;white-space:nowrap;flex:none;box-shadow:none!important}
+#island .ed-tool-pill svg{width:11px;height:11px;stroke-width:1.7;flex:none}
+#island .ed-textarea{display:block;width:100%;margin:0!important;padding:9px 10px!important;border:none!important;border-radius:0!important;background:var(--isl-well)!important;color:var(--isl-ink)!important;font-size:12.8px!important;line-height:1.62!important;height:clamp(165px,32dvh,290px);min-height:130px;resize:vertical;white-space:pre-wrap;outline:none}
 .ed-shell.ed-full .ed-scroll>:not(.ed-body-card){display:none!important}
-.ed-shell.ed-full .ed-textarea{height:clamp(250px,52dvh,450px)!important}
-/* Compact Low-Height Bottom Action Bar (图5 + 图6) */
+.ed-shell.ed-full .ed-textarea{height:clamp(260px,54dvh,460px)!important}
+/* Compact Low-Height Bottom Action Bar (图5 + 图6 — Fixed Widths!) */
 #island .ed-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 1px 0!important;border-top:none!important;flex:none;min-height:28px}
-.ed-foot-uid{font-size:10.2px;color:var(--isl-muted);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.ed-foot-acts{display:inline-flex;align-items:center;gap:4px;flex:none}
-#island .ed-btn{height:25px!important;min-height:25px!important;min-width:0!important;padding:0 8px!important;border-radius:7px!important;background:var(--isl-bg)!important;border:1px solid var(--isl-edge)!important;color:var(--isl-ink)!important;font-size:11px!important;font-weight:540!important;display:inline-flex;align-items:center;justify-content:center;gap:3.5px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.03)!important}
-#island .ed-btn:hover{background:var(--isl-well)!important}
-#island .ed-btn svg{width:11.5px;height:11.5px;stroke-width:1.7}
-#island .ed-btn.pri{background:var(--isl-btn)!important;color:var(--isl-btn-fg)!important;border-color:transparent!important;padding:0 11px!important}
+.ed-foot-uid{font-size:10.2px;color:var(--isl-muted);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
+.ed-foot-acts{display:inline-flex;align-items:center;gap:5px;flex:none}
+#island .ed-btn{width:auto!important;height:26px!important;min-height:26px!important;min-width:0!important;padding:0 8px!important;border-radius:7px!important;background:var(--isl-bg)!important;border:1px solid var(--isl-edge)!important;color:var(--isl-ink)!important;font-size:11px!important;font-weight:540!important;display:inline-flex!important;align-items:center;justify-content:center;gap:3.5px;white-space:nowrap;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.03)!important}
+#island .ed-btn svg{width:11.5px;height:11.5px;stroke-width:1.7;flex:none}
+#island .ed-btn.pri{background:var(--isl-btn)!important;color:var(--isl-btn-fg)!important;border-color:transparent!important;padding:0 12px!important}
 #island .ed-btn.danger{color:var(--isl-danger)!important;border-color:color-mix(in srgb,var(--isl-danger) 30%,var(--isl-edge))!important}
 .gp label{display:block;font-weight:600;font-size:13px}
 .gp label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
@@ -2163,97 +2243,100 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .gp-editor details[open]{padding-bottom:10px}
 #island .gp .gp-form details input[type=checkbox]{margin:0}
 #island .gp .gp-form details label:has(input[type=checkbox]){font-size:12px}
-/* Worldbook Flat Single-Layer Shell (Eliminates 3-Container Nesting, Neutral Gray Selection) */
+/* Worldbook 2-Layer Minimalist Browser Window (图2 + 图5 Style, Eliminates 3rd Nested Container, Larger Rows, Touch-Safe!) */
 #island[data-open=world]:not([data-detail]) #isl-head{display:none!important}
-#island[data-open=world]:not([data-detail]) #isl-stage{margin:6px 6px 0;padding:0!important;border-radius:16px;overflow:hidden}
-.wb-shell{display:flex;flex-direction:column;width:100%;min-height:0;min-width:0;background:var(--isl-bg);color:var(--isl-ink)}
-.wb-bar{display:flex;align-items:center;gap:6px;padding:7px 9px;background:var(--isl-well);border-bottom:1px solid var(--isl-line);flex:none}
-.wb-seg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:9px;background:color-mix(in srgb,var(--isl-edge) 55%,transparent);min-width:0}
-#island .wb-seg button{height:24px;min-height:24px;padding:0 6px;border:none;border-radius:7px;background:transparent;color:var(--isl-sub);font-size:11.4px;font-weight:540;box-shadow:none;white-space:nowrap}
-#island .wb-seg button.on{background:var(--isl-bg);color:var(--isl-ink);font-weight:640;box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.wb-body{display:flex;flex-direction:column;gap:6px;padding:8px 9px 9px;min-height:0;min-width:0}
+#island[data-open=world]:not([data-detail]) #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
+.wb-shell{display:flex;flex-direction:column;gap:6px;width:100%;min-height:0;min-width:0;background:transparent;color:var(--isl-ink)}
+.wb-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px;background:transparent;border:none;flex:none}
+.wb-nav-pills{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:1}
+#island .wb-nav-pills button{height:28px;min-height:28px;padding:0 11px;border-radius:9px;background:transparent;border:1px solid transparent;color:var(--isl-sub);font-size:12px;font-weight:520;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;box-shadow:none;transition:background-color .14s,color .14s,border-color .14s}
+#island .wb-nav-pills button svg{width:13px;height:13px;stroke-width:1.65;flex:none;color:var(--isl-muted)}
+#island .wb-nav-pills button.on{background:var(--isl-bg);border-color:var(--isl-edge);color:var(--isl-ink);font-weight:620;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#island .wb-nav-pills button.on svg{color:var(--isl-ink)}
+/* Single Clean White Sheet (Layer 2 directly inside Outer Shell Layer 1) */
+.wb-sheet{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:12px;overflow:hidden}
+.wb-sheet-tools{display:flex;flex-direction:column;gap:6px;padding:8px 9px;background:var(--isl-bg);border-bottom:1px solid var(--isl-line);flex:none}
 .wb-mac{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
 .wb-mac-top{display:flex;align-items:center;gap:5px;flex:none;min-width:0}
-.wb-mac-top input{flex:1;min-width:0;height:28px;padding:0 10px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11.8px;outline:none}
-#island .wb-book-trig{flex:1;min-width:0;height:29px;min-height:29px;padding:0 9px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.8px;font-weight:580;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}
-#island .wb-book-trig:hover{background:var(--isl-well-hv)}
+.wb-mac-top input{flex:1;min-width:0;height:30px;padding:0 10px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:12.2px;outline:none}
+#island .wb-book-trig{flex:1;min-width:0;height:31px;min-height:31px;padding:0 10px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:12.4px;font-weight:580;display:inline-flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}
 #island .wb-book-trig>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
-#island .wb-book-trig svg{width:12px;height:12px;color:var(--isl-sub);flex:none}
-#island .wb-mac-btn{height:28px;min-height:28px;padding:0 8px;border-radius:7px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.2px;font-weight:540;display:inline-flex;align-items:center;justify-content:center;gap:3.5px;white-space:nowrap;flex:none}
-#island .wb-mac-btn:hover{background:var(--isl-well-hv)}
-#island .wb-mac-btn.ico{width:28px;padding:0}
+#island .wb-book-trig svg{width:12.5px;height:12.5px;color:var(--isl-sub);flex:none}
+#island .wb-mac-btn{height:30px;min-height:30px;width:auto!important;padding:0 9px;border-radius:8px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.6px;font-weight:540;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;flex:none}
+#island .wb-mac-btn.ico{width:30px!important;padding:0}
 #island .wb-mac-btn.pri{background:var(--isl-btn);color:var(--isl-btn-fg);border-color:transparent}
 #island .wb-mac-btn.danger{color:var(--isl-danger);border-color:color-mix(in srgb,var(--isl-danger) 35%,var(--isl-edge))}
-#island .wb-mac-btn.active{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink)}
-#island .wb-mac-btn svg{width:13px;height:13px;stroke-width:1.7}
-.wb-multi-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);font-size:11px;color:var(--isl-sub);flex:none}
+#island .wb-mac-btn.active{background:var(--isl-well-hv);color:var(--isl-ink);border-color:var(--isl-muted)}
+#island .wb-mac-btn svg{width:13.5px;height:13.5px;stroke-width:1.7}
+.wb-multi-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);font-size:11.4px;color:var(--isl-sub);flex:none}
 .wb-multi-acts{display:inline-flex;align-items:center;gap:4px}
-.wb-mac-frame{border:1px solid var(--isl-edge);border-radius:9px;overflow:hidden;background:var(--isl-bg);display:flex;flex-direction:column;min-height:0}
-.wb-mac-thead{display:grid;grid-template-columns:minmax(0,1fr) 98px 40px;align-items:center;gap:6px;height:24px;padding:0 8px;background:linear-gradient(180deg,var(--isl-bg) 0%,var(--isl-well) 100%);border-bottom:1px solid var(--isl-edge);font-size:10.2px;font-weight:600;color:var(--isl-sub);flex:none}
-.wb-mac-thead.lib{grid-template-columns:minmax(0,1fr) 54px 44px}
+.wb-mac-thead{display:grid;grid-template-columns:minmax(0,1fr) 108px 44px;align-items:center;gap:6px;height:27px;padding:0 10px;background:var(--isl-well);border-bottom:1px solid var(--isl-line);font-size:10.8px;font-weight:600;color:var(--isl-sub);flex:none}
+.wb-mac-thead.lib{grid-template-columns:minmax(0,1fr) 58px 48px}
 .wb-mac-thead span:nth-child(n+2){border-left:1px solid var(--isl-line);padding-left:6px;white-space:nowrap}
-.wb-mac-list{overflow-y:auto;max-height:min(46dvh,324px);overscroll-behavior:contain;scrollbar-width:thin}
-.wb-mac-row{display:grid;grid-template-columns:minmax(0,1fr) 98px 40px;align-items:center;gap:6px;min-height:34px;padding:4px 8px;border-bottom:1px solid var(--isl-line);background:var(--isl-bg);transition:background-color .12s}
-.wb-mac-row.lib{grid-template-columns:minmax(0,1fr) 54px 44px}
-.wb-mac-row:nth-child(even){background:color-mix(in srgb,var(--isl-well) 40%,var(--isl-bg))}
-.wb-mac-row:hover,.wb-mac-row.selected{background:var(--isl-well-hv)!important}
+.wb-mac-list{overflow-y:auto;max-height:min(48dvh,350px);overscroll-behavior:contain;scrollbar-width:thin}
+.wb-mac-row{display:grid;grid-template-columns:minmax(0,1fr) 108px 44px;align-items:center;gap:6px;min-height:41px;padding:6px 10px;border-bottom:1px solid var(--isl-line);background:var(--isl-bg)}
+.wb-mac-row.lib{grid-template-columns:minmax(0,1fr) 58px 48px}
+.wb-mac-row:nth-child(even){background:color-mix(in srgb,var(--isl-well) 36%,var(--isl-bg))}
+.wb-mac-row.selected{background:var(--isl-well-hv)!important}
+@media(hover:hover) and (pointer:fine){
+  .wb-mac-row:hover{background:var(--isl-well-hv)!important}
+  #island .wb-mac-btn:hover,#island .wb-book-trig:hover{background:var(--isl-well-hv)}
+  #island .wb-mac-editbtn:hover{background:var(--isl-well-hv)}
+}
 .wb-mac-row.off{opacity:.54}
-.wb-mac-namecell{display:flex;align-items:flex-start;gap:6px;min-width:0}
-#island .wb-mac-chk{width:16px;height:16px;min-height:16px;margin-top:2px;padding:0;border-radius:4px;border:1px solid var(--isl-muted);background:var(--isl-bg);color:transparent;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.wb-mac-namecell{display:flex;align-items:flex-start;gap:7px;min-width:0}
+#island .wb-mac-chk{width:18px;height:18px;min-height:18px;margin-top:2px;padding:0;border-radius:4.5px;border:1px solid var(--isl-muted);background:var(--isl-bg);color:transparent;display:inline-flex;align-items:center;justify-content:center;flex:none}
 #island .wb-mac-chk.on{background:var(--isl-ink);border-color:var(--isl-ink);color:var(--isl-bg)}
 #island .wb-mac-chk.del-on{background:var(--isl-danger);border-color:var(--isl-danger);color:#fff}
-#island .wb-mac-chk svg{width:10.5px;height:10.5px;stroke-width:2.4}
-#island .wb-mac-title{flex:1;min-width:0;padding:1px 0;min-height:20px;border:none;background:transparent;display:flex;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;font-size:11.6px;font-weight:500;line-height:1.38;color:var(--isl-ink);border-radius:4px}
+#island .wb-mac-chk svg{width:11.5px;height:11.5px;stroke-width:2.4}
+#island .wb-mac-title{flex:1;min-width:0;width:auto!important;padding:1px 0;min-height:22px;border:none;background:transparent!important;display:flex;align-items:flex-start;justify-content:flex-start;gap:5px;text-align:left;font-size:12.8px;font-weight:500;line-height:1.42;color:var(--isl-ink);border-radius:4px}
 #island .wb-mac-title span{min-width:0;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#island .wb-mac-title svg{width:12px;height:12px;margin-top:2px;color:var(--isl-muted);flex:none}
-.wb-mac-col{font-size:10.4px;color:var(--isl-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:4px;min-width:0}
+#island .wb-mac-title svg{width:13px;height:13px;margin-top:3px;color:var(--isl-muted);flex:none}
+.wb-mac-col{font-size:11.4px;color:var(--isl-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:4px;min-width:0}
 .wb-mac-col.num{justify-content:flex-end;padding-left:2px}
-#island .wb-mac-mode{height:19px;min-height:19px;padding:0 5px;border-radius:4px;background:var(--isl-well);border:1px solid var(--isl-line);font-size:9.8px;font-weight:560;color:var(--isl-sub);flex:none}
-#island .wb-mac-mode.const{color:#3b82f6;background:color-mix(in srgb,#3b82f6 12%,var(--isl-bg));border-color:color-mix(in srgb,#3b82f6 25%,transparent)}
-#island .wb-mac-mode.kw{color:#16a34a;background:color-mix(in srgb,#22c55e 12%,var(--isl-bg));border-color:color-mix(in srgb,#22c55e 25%,transparent)}
-.wb-mac-pos{font-size:10.2px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#island .wb-mac-editbtn{height:22px;min-height:22px;padding:0 7px;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-edge);font-size:10.4px;font-weight:520;color:var(--isl-ink);white-space:nowrap}
-#island .wb-mac-editbtn:hover{background:var(--isl-well-hv)}
-.wb-mac-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 9px;background:var(--isl-well);border-top:1px solid var(--isl-line);font-size:10.5px;color:var(--isl-sub)}
+#island .wb-mac-mode{height:21px;min-height:21px;width:auto!important;padding:0 6px;border-radius:5px;background:var(--isl-well);border:1px solid var(--isl-line);font-size:10.5px;font-weight:560;color:var(--isl-sub);flex:none}
+#island .wb-mac-mode.const{color:#3b82f6;background:color-mix(in srgb,#3b82f6 11%,var(--isl-bg));border-color:color-mix(in srgb,#3b82f6 24%,transparent)}
+#island .wb-mac-mode.kw{color:#16a34a;background:color-mix(in srgb,#22c55e 11%,var(--isl-bg));border-color:color-mix(in srgb,#22c55e 24%,transparent)}
+.wb-mac-pos{font-size:11px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#island .wb-mac-editbtn{height:24px;min-height:24px;width:auto!important;padding:0 8px;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-edge);font-size:11px;font-weight:520;color:var(--isl-ink);white-space:nowrap}
+.wb-mac-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:var(--isl-well);border-top:1px solid var(--isl-line);font-size:11px;color:var(--isl-sub)}
 .wb-mac-foot-r{display:inline-flex;align-items:center;gap:4px}
-.wb-mac-tag{display:inline-block;padding:1px 5px;border-radius:4px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:9.6px;font-weight:540;white-space:nowrap}
+.wb-mac-tag{display:inline-block;padding:1.5px 6px;border-radius:5px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:10px;font-weight:540;white-space:nowrap}
 .wb-mac-tag.on{color:var(--isl-ink);background:var(--isl-well-hv)}
-.wb-mac-sec{padding:4px 8px;font-size:10px;font-weight:600;color:var(--isl-muted);background:var(--isl-well);border-bottom:1px solid var(--isl-line)}
+.wb-mac-sec{padding:5px 10px;font-size:10.5px;font-weight:600;color:var(--isl-muted);background:var(--isl-well);border-bottom:1px solid var(--isl-line)}
 /* Worldbook Custom Categorized Dropdown Popover */
-.wb-book-pop{width:calc(100% - 18px)!important;max-height:260px;padding:6px!important;border-radius:14px!important}
-.wb-book-pop-q{width:100%;height:28px;padding:0 10px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11.5px;margin-bottom:5px;outline:none}
-.wb-book-pop-sec{font-size:9.8px;font-weight:620;color:var(--isl-muted);padding:4px 6px 2px}
-#island .wb-book-pop button{min-height:30px!important;padding:4px 8px!important;border-radius:8px!important;font-size:11.6px!important;gap:6px!important;justify-content:space-between!important}
-#island .wb-book-pop button .wb-pop-l{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:1;text-align:left}
+.wb-book-pop{width:calc(100% - 14px)!important;max-height:270px;padding:6px!important;border-radius:14px!important}
+.wb-book-pop-q{width:100%;height:30px;padding:0 10px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:12px;margin-bottom:5px;outline:none}
+.wb-book-pop-sec{font-size:10.2px;font-weight:620;color:var(--isl-muted);padding:5px 6px 2px}
+#island .wb-book-pop button{min-height:34px!important;padding:5px 8px!important;border-radius:8px!important;font-size:12.2px!important;gap:6px!important;justify-content:space-between!important}
+#island .wb-book-pop button .wb-pop-l{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1;text-align:left}
 #island .wb-book-pop button .wb-pop-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* Worldbook Status / Folders / Favorite Entries Vault Page */
-.wb-status-scroll{display:flex;flex-direction:column;gap:8px;overflow-y:auto;max-height:min(54dvh,390px);padding:8px 9px 10px;scrollbar-width:thin}
-.wb-st-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;gap:6px}
-.wb-st-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.4px;font-weight:620;color:var(--isl-ink)}
-.wb-st-head small{font-size:10.2px;font-weight:450;color:var(--isl-muted)}
-.wb-st-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:26px;font-size:11.4px}
-.wb-st-lbl{color:var(--isl-sub);font-size:10.8px;flex:none}
-.wb-st-chips{display:flex;flex-wrap:wrap;gap:4px;min-width:0;flex:1;justify-content:flex-end}
-#island .wb-st-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;height:23px;min-height:23px;padding:0 8px;border-radius:6px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:10.8px;font-weight:520;box-shadow:none}
-#island .wb-st-chip:hover{background:var(--isl-well-hv)}
+/* Worldbook Status / Folders / Favorite Entries Vault Page (Directly inside 2-layer .wb-sheet) */
+.wb-status-scroll{display:flex;flex-direction:column;gap:0;overflow-y:auto;max-height:min(54dvh,400px);padding:0;scrollbar-width:thin}
+.wb-st-sec{padding:9px 11px;display:flex;flex-direction:column;gap:7px}
+.wb-st-sec+.wb-st-sec{border-top:1px solid var(--isl-line)}
+.wb-st-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:620;color:var(--isl-ink)}
+.wb-st-head small{font-size:10.6px;font-weight:450;color:var(--isl-muted)}
+.wb-st-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;font-size:12px}
+.wb-st-lbl{color:var(--isl-sub);font-size:11.4px;flex:none}
+.wb-st-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0;flex:1;justify-content:flex-end}
+#island .wb-st-chip{display:inline-flex;align-items:center;gap:4px;max-width:100%;height:25px;min-height:25px;padding:0 8px;border-radius:7px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11.2px;font-weight:520;box-shadow:none}
 #island .wb-st-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px}
-#island .wb-st-chip svg{width:11px;height:11px;color:var(--isl-sub);flex:none}
-.wb-st-empty{font-size:10.8px;color:var(--isl-muted)}
-.wb-folder-item{border:1px solid var(--isl-line);border-radius:8px;background:var(--isl-well);padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+#island .wb-st-chip svg{width:11.5px;height:11.5px;color:var(--isl-sub);flex:none}
+.wb-st-empty{font-size:11.2px;color:var(--isl-muted)}
+.wb-folder-item{border:1px solid var(--isl-line);border-radius:9px;background:var(--isl-well);padding:7px 9px;display:flex;flex-direction:column;gap:6px}
 .wb-folder-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.wb-folder-name{display:inline-flex;align-items:center;gap:5px;font-size:11.4px;font-weight:600;color:var(--isl-ink);min-width:0}
-.wb-folder-name svg{width:12.5px;height:12.5px;color:var(--isl-sub);flex:none}
-.wb-folder-acts{display:inline-flex;align-items:center;gap:3px}
-#island .wb-mini-ico{width:22px;height:22px;min-height:22px;padding:0;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);display:inline-flex;align-items:center;justify-content:center}
-#island .wb-mini-ico:hover{color:var(--isl-ink);background:var(--isl-well-hv)}
-#island .wb-mini-ico.danger:hover{color:var(--isl-danger);background:var(--isl-danger-bg)}
-#island .wb-mini-ico svg{width:11.5px;height:11.5px}
-.wb-vault-list{display:flex;flex-direction:column;gap:4px}
-.wb-vault-row{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line)}
+.wb-folder-name{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--isl-ink);min-width:0}
+.wb-folder-name svg{width:13px;height:13px;color:var(--isl-sub);flex:none}
+.wb-folder-acts{display:inline-flex;align-items:center;gap:4px}
+#island .wb-mini-ico{width:24px;height:24px;min-height:24px;padding:0;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);display:inline-flex;align-items:center;justify-content:center}
+#island .wb-mini-ico svg{width:12px;height:12px}
+.wb-vault-list{display:flex;flex-direction:column;gap:5px}
+.wb-vault-row{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:8px;background:var(--isl-well);border:1px solid var(--isl-line)}
 .wb-vault-row.off{opacity:.58}
 .wb-vault-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.wb-vault-ttl{font-size:11.4px;font-weight:580;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wb-vault-sub{font-size:10px;color:var(--isl-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-vault-ttl{font-size:12.2px;font-weight:580;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-vault-sub{font-size:10.4px;color:var(--isl-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gp-folder summary{font-size:12px;color:var(--isl-sub);border-bottom:1px solid var(--isl-edge)}
 .gp-folder[open] summary svg{transform:none}
 .gp-folder:not([open]) summary svg{transform:rotate(-90deg)}
@@ -2271,7 +2354,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .gp-heading .gp-tag b{font-size:12.5px;font-weight:400}
 #island .island-pop{z-index:20;position:absolute;width:min(182px,70%);padding:5px;border:1px solid var(--isl-edge);border-radius:16px;box-shadow:0 9px 28px #10102020,0 1px 4px #10102012;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--isl-bg);color:var(--isl-ink);pointer-events:auto}
 #island .island-pop :is(button,label){display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:none;border-radius:10px;background:none;color:inherit;font-size:13px;font-weight:500;min-height:37px;padding:5px 10px}
-#island .island-pop button:is(:hover,:focus-visible,.chosen){background:var(--isl-well)}
+#island .island-pop button.chosen{background:var(--isl-well)}
+@media(hover:hover) and (pointer:fine){
+  #island .island-pop button:hover{background:var(--isl-well)}
+}
 #island .island-pop button.danger{color:#e14e52;border-top:1px solid var(--isl-edge);border-radius:0;margin-top:4px}
 #island .island-pop svg{color:inherit;flex:none}
 #island .island-pop label select{font-size:13px;flex:1;margin:0;padding:3px 4px;min-width:0;background:var(--isl-well);border-radius:8px}
@@ -2436,16 +2522,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .api-prof-cta.cur{background:var(--isl-well);color:var(--isl-sub);border:1px solid var(--isl-line)}
 .api-profile-editor .isl-input{width:100%;min-width:0}
 .api-profile-editor .api-footer{padding-top:4px;border:0}
-/* Compact Flat Appearance Shell (Aligned with Persona / Worldbook Non-iOS UI, Fixes 图8 Dark Contrast!) */
+/* Compact 2-Layer Appearance Shell (Matches 图2/图5 Worldbook Pill Nav, Zero Black!) */
 #island[data-open=style] #isl-head{display:none!important}
-#island[data-open=style] #isl-stage{margin:6px 6px 0;padding:0!important;border-radius:16px;overflow:hidden}
-#isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,450px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;overflow:hidden}
-#isl-stage>#appearance .ap-bar{display:flex;align-items:center;gap:6px;padding:7px 9px;background:var(--isl-well);border-bottom:1px solid var(--isl-line);flex:none}
-#isl-stage>#appearance .ap-tabs{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:9px;background:color-mix(in srgb,var(--isl-edge) 55%,transparent);min-width:0;border:none;margin:0}
-#isl-stage>#appearance .ap-tabs .tab{height:24px;min-height:24px;border-radius:7px;font-size:11.4px;font-weight:540;color:var(--isl-sub);padding:0 6px}
-#isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg);color:var(--isl-ink);font-weight:640;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+#island[data-open=style] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
+#isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,454px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
+#isl-stage>#appearance .ap-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px;background:transparent;border:none;flex:none}
+#isl-stage>#appearance .ap-tabs{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:1;padding:0;background:transparent;border:none;margin:0}
+#isl-stage>#appearance .ap-tabs .tab{flex:0 0 auto;height:28px;min-height:28px;border-radius:9px;font-size:12px;font-weight:520;color:var(--isl-sub);padding:0 12px;border:1px solid transparent;background:transparent}
+#isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg);border-color:var(--isl-edge);color:var(--isl-ink);font-weight:620;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 #isl-stage>#appearance .ap-tabs .tab.active::after{display:none}
-#isl-stage>#appearance .ap-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 10px;scrollbar-width:thin}
+#isl-stage>#appearance .ap-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 10px;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:12px;scrollbar-width:thin}
 #isl-stage>#appearance .group{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:10px;padding:8px 9px;margin-bottom:7px;gap:7px}
 #isl-stage>#appearance .lbl{font-size:11.6px;font-weight:600;color:var(--isl-ink)}
 #isl-stage>#appearance .sub{font-size:10.6px;color:var(--isl-sub);line-height:1.45}
@@ -2801,12 +2887,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       </div>
       <div id="isl-stage"></div>
       <div id="isl-float-menu" hidden></div>
-      <div class="isl-dock-dots" id="isl-dock-dots" role="tablist" aria-label="功能栏页面指示">
-        <button type="button" class="on" data-dot="0" aria-label="第 1 组"></button>
-        <button type="button" data-dot="1" aria-label="第 2 组"></button>
-        <button type="button" data-dot="2" aria-label="第 3 组"></button>
-        <button type="button" data-dot="3" aria-label="第 4 组"></button>
-      </div>
       <div id="isl-dock" role="toolbar" aria-label="灵动岛底部功能栏">
         <div id="isl-dock-track"></div>
         <button id="isl-dock-pager" type="button" data-page="0" aria-label="切换图标分组" title="点击或左右滑动翻页">
@@ -2877,7 +2957,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     <section id="appearance" class="scroller" hidden>
       <div class="ap-bar">
-        <span class="p-bar-dots" aria-hidden="true"></span>
         <div class="tabs ap-tabs" role="tablist">
           <button type="button" class="tab active" data-tab="ui">美化</button>
           <button type="button" class="tab" data-tab="text">正文</button>
@@ -2888,6 +2967,30 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       <div class="ap-scroll">
         <div class="body">
           <div class="pane active" data-pane="ui">
+            <div class="group">
+              <div class="lbl">正文样式</div>
+              <div class="seg" data-bind="chatStyle">
+                <button type="button" data-val="bubble">气泡卡片</button>
+                <button type="button" data-val="snow">初雪渐隐</button>
+              </div>
+              <div class="sub">气泡卡片保留经典圆角卡片；初雪渐隐为无框雪景渐隐风（适配日夜）。</div>
+            </div>
+            <div class="group">
+              <div class="lbl">顶栏样式</div>
+              <div class="seg" data-bind="islandStyle">
+                <button type="button" data-val="classic">经典双行</button>
+                <button type="button" data-val="compact">极简双头像</button>
+                <button type="button" data-val="snow">初雪渐隐</button>
+              </div>
+            </div>
+            <div class="group">
+              <div class="lbl">底栏输入框样式</div>
+              <div class="seg" data-bind="inputStyle">
+                <button type="button" data-val="float">悬浮胶囊</button>
+                <button type="button" data-val="dock">底部贴合</button>
+                <button type="button" data-val="snow">初雪渐隐</button>
+              </div>
+            </div>
             <div class="group">
               <div class="lbl">主题日夜模式</div>
               <div class="seg" data-bind="mode">
@@ -2905,7 +3008,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <div class="sub" id="wallpaper-note"></div>
             </div>
             <div class="group">
-              <div class="lbl">消息卡片</div>
+              <div class="lbl">消息卡片材质</div>
               <div class="seg" data-bind="material">
                 <button type="button" data-val="solid">纯色</button>
                 <button type="button" data-val="glass">毛玻璃</button>
@@ -2936,10 +3039,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 </div>
               </div>
               <input type="range" id="rng-avatarSize" min="34" max="48" step="1"/>
-            </div>
-            <div class="group">
-              <div class="row"><span class="lbl">底部输入框</span><div class="seg" data-bind="inputStyle" style="width:154px"><button type="button" data-val="float">悬浮胶囊</button><button type="button" data-val="dock">底部贴合</button></div></div>
-              <div class="row"><span class="lbl">灵动岛收起</span><div class="seg" data-bind="islandStyle" style="width:154px"><button type="button" data-val="classic">经典双行</button><button type="button" data-val="compact">极简双头像</button></div></div>
             </div>
           </div>
 
@@ -4287,6 +4386,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       charEditField: 'description',
       charEditingDesc: false,
       charQuery: '',
+      charSearchOpen: false,
       charFilter: 'all',
       // Persona
       editingPersonaId: '',
@@ -4896,6 +4996,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const nextFirst = patch.first_mes !== undefined ? String(patch.first_mes) : prof.firstMes;
       const nextAlts = patch.alternate_greetings !== undefined ? patch.alternate_greetings : prof.alts;
       const nextWorld = patch.world !== undefined ? String(patch.world).trim() : prof.world;
+      const nextTags = Array.isArray(patch.tags) ? patch.tags.map((t) => String(t).trim()).filter(Boolean) : (Array.isArray(data.tags) ? data.tags : Array.isArray(ch.tags) ? ch.tags : []);
 
       const payload = {
         avatar: prof.avatar,
@@ -4906,6 +5007,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         first_mes: nextFirst,
         mes_example: String(ch.mes_example ?? data.mes_example ?? ''),
         creatorcomment: nextNotes,
+        tags: nextTags,
         data: {
           ...data,
           name: nextName,
@@ -4916,6 +5018,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           creator_notes: nextNotes,
           first_mes: nextFirst,
           alternate_greetings: nextAlts,
+          tags: nextTags,
           extensions: { ...(data.extensions || {}), world: nextWorld },
         },
       };
@@ -4926,7 +5029,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const res=await w.fetch('/api/characters/merge-attributes',{method:'POST',headers,body:JSON.stringify(payload)});
         if(!res.ok) throw Error('角色保存失败 · '+res.status);
       } catch(err) {showError(err.message);return false;}
-      Object.assign(ch, { name: nextName, description: nextDesc, personality: nextPers, scenario: nextScen, first_mes: nextFirst, creatorcomment: nextNotes, data: payload.data });
+      Object.assign(ch, { name: nextName, description: nextDesc, personality: nextPers, scenario: nextScen, first_mes: nextFirst, creatorcomment: nextNotes, tags: nextTags, data: payload.data });
+      if (Array.isArray(patch.tags) && x.c?.tagMap && Array.isArray(x.c?.tags)) {
+        const ids = [];
+        for (const tName of nextTags) {
+          let found = x.c.tags.find((t) => t?.name === tName);
+          if (!found) {
+            found = { id: 'tag_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: tName, color: '', color2: '', folder_type: 'NONE' };
+            x.c.tags.push(found);
+          }
+          ids.push(found.id);
+        }
+        x.c.tagMap[prof.avatar] = ids;
+        x.c.saveSettingsDebounced?.();
+      }
       if(current().subject?.avatar===prof.avatar) {
         for(const [id,value] of [['description_textarea',nextDesc],['firstmessage_textarea',nextFirst],['character_name_pole',nextName]]) {
           const field=native(id);
@@ -5195,11 +5311,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     function wbNavBar(activeSub) {
       return `<div class="wb-bar">
-        <span class="p-bar-dots" aria-hidden="true"></span>
-        <div class="wb-seg" role="tablist">
-          <button type="button" class="${activeSub===2?'on':''}" data-isl-sub="2">状态</button>
-          <button type="button" class="${activeSub===0?'on':''}" data-isl-sub="0">条目</button>
-          <button type="button" class="${activeSub===1?'on':''}" data-isl-sub="1">书库</button>
+        <div class="wb-nav-pills" role="tablist">
+          <button type="button" class="${activeSub===2?'on':''}" data-isl-sub="2">${gpIcon('grid')}<span>状态</span></button>
+          <button type="button" class="${activeSub===0?'on':''}" data-isl-sub="0">${gpIcon('book')}<span>条目</span></button>
+          <button type="button" class="${activeSub===1?'on':''}" data-isl-sub="1">${gpIcon('folder')}<span>书库</span></button>
         </div>
         <button type="button" class="p-bar-ico" data-act="close-island" title="收起">${symbol('close')}</button>
       </div>`;
@@ -5233,63 +5348,59 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         <div class="gp-form ed-scroll">
           <div class="ed-row-2">
             <div class="ed-field grow">
-              <span class="ed-lbl">条目标题 / 备注</span>
-              <input class="ed-inp" name="comment" value="${E(entry.comment || '')}" placeholder="条目标题或备注">
+              <input class="ed-inp" name="comment" value="${E(entry.comment || '')}" placeholder="条目标题 / 备注">
             </div>
-            <div class="ed-field">
-              <span class="ed-lbl">触发方式</span>
-              <div class="ed-seg" data-trig-seg>
-                <button type="button" class="${isConst ? 'on blue' : ''}" data-trig-mode="const"><i></i>蓝灯常驻</button>
-                <button type="button" class="${!isConst ? 'on green' : ''}" data-trig-mode="kw"><i></i>绿灯触发</button>
-              </div>
-              <input type="hidden" name="constant" value="${isConst ? '1' : '0'}">
+            <div class="ed-seg" data-trig-seg>
+              <button type="button" class="${isConst ? 'on blue' : ''}" data-trig-mode="const"><i></i>蓝灯常驻</button>
+              <button type="button" class="${!isConst ? 'on green' : ''}" data-trig-mode="kw"><i></i>绿灯触发</button>
             </div>
-          </div>
-
-          <div class="ed-row-2 ed-keys-row ${isConst ? 'muted' : ''}" data-keys-wrap>
-            <div class="ed-field grow">
-              <span class="ed-lbl">触发词</span>
-              <input class="ed-inp" name="key" value="${E((entry.key || []).join(', '))}" placeholder="${isConst ? '蓝灯常驻无需触发词；切回绿灯可预填...' : '逗号分隔主触发词...'}">
-            </div>
-            <div class="ed-field grow">
-              <span class="ed-lbl">备用触发词（可留空）</span>
-              <input class="ed-inp" name="keysecondary" value="${E((entry.keysecondary || []).join(', '))}" placeholder="可选次要关键词...">
-            </div>
+            <input type="hidden" name="constant" value="${isConst ? '1' : '0'}">
           </div>
 
           <div class="ed-row-3">
             <div class="ed-field grow">
-              <span class="ed-lbl">插入位置</span>
-              <select class="ed-sel" name="pos">${positions.map((p) => gpOption(p.val, p.label, p.val === val)).join('')}</select>
+              <select class="ed-sel" name="pos" aria-label="插入位置">${positions.map((p) => gpOption(p.val, p.label, p.val === val)).join('')}</select>
             </div>
             <div class="ed-field w-num" data-depth-box ${pos === 4 ? '' : 'hidden'}>
-              <span class="ed-lbl">深度 @D</span>
-              <input class="ed-inp num" type="number" min="0" name="depth" value="${Number(entry.depth ?? 4)}">
+              <input class="ed-inp num" type="number" min="0" name="depth" value="${Number(entry.depth ?? 4)}" placeholder="深度" title="深度 @D">
             </div>
             <div class="ed-field w-num">
-              <span class="ed-lbl">顺序权重</span>
-              <input class="ed-inp num" type="number" required name="order" value="${Number(entry.order ?? 100)}">
+              <input class="ed-inp num" type="number" required name="order" value="${Number(entry.order ?? 100)}" placeholder="顺序" title="顺序权重">
             </div>
           </div>
 
-          <div class="ed-rec-wrap">
-            <span class="ed-lbl">防递归扫描</span>
-            <button type="button" class="ed-multi-trig" data-rec-toggle>
-              ${gpIcon('shield')}<span data-rec-txt>${E(recLabel())}</span>${gpIcon('down')}
-            </button>
-            <div class="ed-multi-pop" data-rec-pop hidden>
-              <label class="ed-chk-opt"><input type="checkbox" name="excludeRecursion" ${recState.excludeRecursion ? 'checked' : ''}><span>不可递归（不被其他条目触发）</span></label>
-              <label class="ed-chk-opt"><input type="checkbox" name="preventRecursion" ${recState.preventRecursion ? 'checked' : ''}><span>防止进一步递归（不触发其他条目）</span></label>
-              <label class="ed-chk-opt"><input type="checkbox" name="delayUntilRecursion" ${recState.delayUntilRecursion ? 'checked' : ''}><span>延迟递归（仅递归阶段触发）</span></label>
+          <details class="ed-adv" ${!isConst ? 'open' : ''}>
+            <summary><span data-adv-sum>触发词与防递归 · ${E(recLabel())}</span>${gpIcon('down')}</summary>
+            <div class="ed-adv-body">
+              <div class="ed-row-2 ed-keys-row ${isConst ? 'muted' : ''}" data-keys-wrap>
+                <div class="ed-field grow">
+                  <span class="ed-lbl">触发词</span>
+                  <input class="ed-inp" name="key" value="${E((entry.key || []).join(', '))}" placeholder="${isConst ? '蓝灯常驻无需触发词；切回绿灯可预填' : '逗号分隔主触发词'}">
+                </div>
+                <div class="ed-field grow">
+                  <span class="ed-lbl">备用触发词（可留空）</span>
+                  <input class="ed-inp" name="keysecondary" value="${E((entry.keysecondary || []).join(', '))}" placeholder="可选次要关键词">
+                </div>
+              </div>
+              <div class="ed-rec-wrap">
+                <button type="button" class="ed-multi-trig" data-rec-toggle>
+                  ${gpIcon('shield')}<span data-rec-txt>${E(recLabel())}</span>${gpIcon('down')}
+                </button>
+                <div class="ed-multi-pop" data-rec-pop hidden>
+                  <label class="ed-chk-opt"><input type="checkbox" name="excludeRecursion" ${recState.excludeRecursion ? 'checked' : ''}><span>不可递归（不被其他条目触发）</span></label>
+                  <label class="ed-chk-opt"><input type="checkbox" name="preventRecursion" ${recState.preventRecursion ? 'checked' : ''}><span>防止进一步递归（不触发其他条目）</span></label>
+                  <label class="ed-chk-opt"><input type="checkbox" name="delayUntilRecursion" ${recState.delayUntilRecursion ? 'checked' : ''}><span>延迟递归（仅递归阶段触发）</span></label>
+                </div>
+              </div>
             </div>
-          </div>
+          </details>
 
           <div class="ed-body-card">
             <div class="ed-body-head">
-              <span class="ed-body-ttl">条目正文设定</span>
+              <span class="ed-body-ttl">正文设定</span>
               <div class="ed-body-tools">
-                <span class="ed-char-cnt" data-cnt>正文 ${String(entry.content || '').length} 字</span>
-                <button type="button" class="ed-tool-pill" data-ed-copy>${gpIcon('copy')}<span>复制正文</span></button>
+                <span class="ed-char-cnt" data-cnt>${String(entry.content || '').length} 字</span>
+                <button type="button" class="ed-tool-pill" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
                 <button type="button" class="ed-tool-pill" data-ed-full>${gpIcon('max')}<span>全屏</span></button>
               </div>
             </div>
@@ -5351,8 +5462,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
         if (['excludeRecursion', 'preventRecursion', 'delayUntilRecursion'].includes(e.target.name)) {
           recState[e.target.name] = e.target.checked;
+          const txt = recLabel();
           const lbl = form.querySelector('[data-rec-txt]');
-          if (lbl) lbl.textContent = recLabel();
+          if (lbl) lbl.textContent = txt;
+          const sum = form.querySelector('[data-adv-sum]');
+          if (sum) sum.textContent = '触发词与防递归 · ' + txt;
         }
       };
       form.onclick = async (e) => {
@@ -5494,41 +5608,43 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const selSet=new Set(islUI.wbEntrySelected);
       stage.innerHTML=`<div class="wb-shell gp gw">
         ${wbNavBar(0)}
-        <div class="wb-body">
-          <div class="wb-mac-top">
-            <button type="button" class="wb-book-trig" data-gp="pick-book" title="${E(curBook||'选择世界书')}">
-              <span>${E(curBook||'选择世界书')}</span>${gpIcon('down')}
-            </button>
+        <div class="wb-sheet">
+          <div class="wb-sheet-tools">
+            <div class="wb-mac-top">
+              <button type="button" class="wb-book-trig" data-gp="pick-book" title="${E(curBook||'选择世界书')}">
+                <span>${E(curBook||'选择世界书')}</span>${gpIcon('down')}
+              </button>
+              ${data?`
+                <button type="button" class="wb-mac-btn" data-act="export-wbook" title="导出世界书">导出</button>
+                <button type="button" class="wb-mac-btn ico pri" data-gp="create" title="新建条目" aria-label="新建条目">${gpIcon('plus')}</button>
+                <button type="button" class="wb-mac-btn ico ${multi?'active':''}" data-gp="multi-toggle" title="多选删除条目" aria-label="多选删除">${gpIcon('bin')}</button>
+              `:''}
+            </div>
             ${data?`
-              <button type="button" class="wb-mac-btn" data-act="export-wbook" title="导出世界书">导出</button>
-              <button type="button" class="wb-mac-btn ico pri" data-gp="create" title="新建条目" aria-label="新建条目">${gpIcon('plus')}</button>
-              <button type="button" class="wb-mac-btn ico ${multi?'active':''}" data-gp="multi-toggle" title="多选删除条目" aria-label="多选删除">${gpIcon('bin')}</button>
+              ${multi?`<div class="wb-multi-bar">
+                <span>已选 <b>${selSet.size}</b> 项</span>
+                <div class="wb-multi-acts">
+                  <button type="button" class="wb-mac-btn" data-gp="multi-all">全选</button>
+                  <button type="button" class="wb-mac-btn danger" data-gp="multi-del" ${selSet.size?'':'disabled'}>删除所选</button>
+                  <button type="button" class="wb-mac-btn" data-gp="multi-cancel">取消</button>
+                </div>
+              </div>`:`
+              <div class="wb-mac-top">
+                <input type="search" aria-label="搜索世界书" placeholder="搜索标题、关键词、正文..." value="${E(islUI.worldQuery)}">
+                <button type="button" class="wb-mac-btn" data-gp="replace">替换</button>
+              </div>
+              <div class="wb-mac-top" hidden data-replace>
+                <input placeholder="替换为正文..." name="replacement">
+                <button type="button" class="wb-mac-btn pri" data-gp="apply">应用替换</button>
+              </div>`}
             `:''}
           </div>
           ${data?`
-            ${multi?`<div class="wb-multi-bar">
-              <span>已选 <b>${selSet.size}</b> 项</span>
-              <div class="wb-multi-acts">
-                <button type="button" class="wb-mac-btn" data-gp="multi-all">全选</button>
-                <button type="button" class="wb-mac-btn danger" data-gp="multi-del" ${selSet.size?'':'disabled'}>删除所选</button>
-                <button type="button" class="wb-mac-btn" data-gp="multi-cancel">取消</button>
-              </div>
-            </div>`:`
-            <div class="wb-mac-top">
-              <input type="search" aria-label="搜索世界书" placeholder="搜索标题、关键词、正文..." value="${E(islUI.worldQuery)}">
-              <button type="button" class="wb-mac-btn" data-gp="replace">替换</button>
-            </div>
-            <div class="wb-mac-top" hidden data-replace>
-              <input placeholder="替换为正文..." name="replacement">
-              <button type="button" class="wb-mac-btn pri" data-gp="apply">应用替换</button>
-            </div>`}
-            <div class="wb-mac-frame">
-              <div class="wb-mac-thead"><span>名称</span><span>触发 · 位置</span><span>顺序</span></div>
-              <div class="wb-mac-list"></div>
-              <div class="wb-mac-foot">
-                <span>${allEntries.length} 个项目 · 已启用 ${enabledCount} 项</span>
-                <span class="wb-mac-foot-r">${multi?'勾选要删除的条目':'点击条目编辑'}</span>
-              </div>
+            <div class="wb-mac-thead"><span>名称</span><span>触发 · 位置</span><span>顺序</span></div>
+            <div class="wb-mac-list"></div>
+            <div class="wb-mac-foot">
+              <span>${allEntries.length} 个项目 · 已启用 ${enabledCount} 项</span>
+              <span class="wb-mac-foot-r">${multi?'勾选要删除的条目':'点击条目编辑'}</span>
             </div>
           `:gpEmpty(!curBook?'请先新建或导入世界书':islUI.failedBook===curBook?'读取失败':'正在读取…')+(curBook&&islUI.failedBook===curBook?B('retry','重试'):'')}
         </div>
@@ -6664,7 +6780,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           blurTimer=0;
           if(dead) return;
           const activeEl=shadow.activeElement;
-          if(!activeEl?.matches?.('textarea,select,input:not([type=checkbox]):not([type=range]):not([type=color])')) {
+          if(!activeEl?.matches?.('textarea,input:not([type=checkbox]):not([type=hidden]):not([type=range]):not([type=color])')) {
             island.removeAttribute('data-kb');
             island.style.removeProperty('--isl-kb-vh');
             root.removeAttribute('data-grid-island-kb');
@@ -6676,7 +6792,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const el=e.target;
         if(!el?.matches) return;
         if(el.matches('.ed-textarea,.gp-editor textarea,.identity-page textarea,.char-note-box textarea')) enterKb(true, el);
-        else if(el.matches('.ed-shell :is(input:not([type=checkbox]):not([type=hidden]),select),.gp-editor :is(input:not([type=checkbox]),select),.identity-page :is(input:not([type=checkbox]),select)')) enterKb(false, el);
+        else if(el.matches('.ed-shell input:not([type=checkbox]):not([type=hidden]),.gp-editor input:not([type=checkbox]),.identity-page input:not([type=checkbox])')) enterKb(false, el);
       };
       $('#isl-kb-done').onclick=()=>{shadow.activeElement?.blur?.();leaveKb();};
       d.addEventListener('pointerdown',dismiss,true);
@@ -7107,17 +7223,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       refreshPanel();
     }
 
-    function syncDockDots(idx) {
-      const dots = $('#isl-dock-dots');
-      if (!dots) return;
-      let target = idx;
-      if (target == null) {
-        const modIdx = Math.max(0, MODULES.findIndex((m) => m.id === openMenu));
-        target = Math.min(3, Math.floor((modIdx * 4) / MODULES.length));
-      }
-      Array.from(dots.children).forEach((b, i) => b.classList.toggle('on', i === target));
-    }
-
     function renderDetachedDock() {
       const track = $('#isl-dock-track');
       const shortLabels = { preset:'预设', api:'API', char:'角色', persona:'人设', world:'世界书', regex:'正则', records:'记录', style:'外观', ext:'扩展', sys:'系统' };
@@ -7131,31 +7236,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             title="${escHtml(it.title)}"
           >${symbol(it.icon)}<span>${escHtml(shortLabels[it.id] || it.title)}</span></button>
         `).join('');
-        const dock = $('#isl-dock');
-        let dockRaf = 0;
-        dock?.addEventListener('scroll', () => {
-          if (dockRaf) return;
-          dockRaf = w.requestAnimationFrame(() => {
-            dockRaf = 0;
-            const max = Math.max(1, dock.scrollWidth - dock.clientWidth);
-            const ratio = clamp(dock.scrollLeft / max, 0, 1);
-            syncDockDots(Math.min(3, Math.round(ratio * 3)));
-          });
-        }, { passive: true });
-        $('#isl-dock-dots')?.addEventListener('click', (e) => {
-          const dot = e.target.closest('[data-dot]');
-          if (!dot || !dock) return;
-          const i = Number(dot.dataset.dot);
-          const max = Math.max(0, dock.scrollWidth - dock.clientWidth);
-          dock.scrollTo({ left: Math.round((i / 3) * max), behavior: 'smooth' });
-          syncDockDots(i);
-        });
       } else {
         for (const btn of track.children) {
           btn.classList.toggle('active', btn.dataset.islMod === openMenu);
         }
       }
-      syncDockDots();
     }
 
     /* =========================================================
@@ -7702,58 +7787,102 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
           </div>
         </div>`;
+      const tagList=[...tags];
+      const avThumb=prof.thumb?`<img src="${E(prof.thumb)}" alt="" onerror="this.remove()" />`:E(Array.from(prof.name)[0]||'·');
       const sub1Html=`
-        <div class="char-name-card">
-          <div class="char-name-card-head">
-            <span>角色名称</span>
+        <div class="cd-top-card">
+          <div class="cd-top-row">
+            <span class="cd-av">${avThumb}</span>
+            <div class="cd-name-col">
+              <span class="cd-name-lbl">角色名称</span>
+              <input class="cd-name-inp" name="name" required value="${E(prof.name)}" placeholder="输入角色名称" aria-label="角色名称">
+            </div>
           </div>
-          <input name="name" required value="${E(prof.name)}" placeholder="输入角色名称" aria-label="角色名称">
+          <div class="cd-tags-box">
+            <div class="cd-tags-list" data-cd-tags>
+              ${tagList.map(t=>`<span class="cd-tag-chip" data-tag-val="${E(t)}"><span>${E(t)}</span><button type="button" data-del-tag="${E(t)}" aria-label="删除标签">×</button></span>`).join('')}
+            </div>
+            <div class="cd-tag-addrow">
+              <input type="text" class="cd-tag-inp" data-new-tag-inp placeholder="添加新标签...">
+              <button type="button" class="cd-tag-btn" data-add-tag>＋ 添加</button>
+            </div>
+          </div>
         </div>
-        <div class="greet-head">
-          <div class="greet-head-l"><strong>开场白</strong><small data-greet-summary>共 ${prof.greetings.length} 条 · 左右滑动</small></div>
-          <button type="button" class="greet-add-link" data-add-greeting>＋ 新建开场白</button>
-        </div>
-        <div class="greet-carousel-wrap">
-          <button type="button" class="greet-nav prev" data-greet-nav="-1" aria-label="上一条开场白">${gpIcon('chevL')}</button>
-          <div class="greet-carousel"></div>
-          <button type="button" class="greet-nav next" data-greet-nav="1" aria-label="下一条开场白">${gpIcon('chevR')}</button>
+        <div class="cd-greet-card">
+          <div class="cd-greet-head">
+            <div class="cd-greet-head-l">
+              <span class="cd-av">${avThumb}</span>
+              <div class="cd-greet-ttl">
+                <strong data-greet-title>开场白</strong>
+                <span data-greet-sub>@主开场白</span>
+              </div>
+            </div>
+            <div class="cd-greet-head-r">
+              <span data-greet-idx>1 / ${prof.greetings.length}</span>
+              <span data-greet-chars>0 字</span>
+            </div>
+          </div>
+          <div class="cd-greet-carousel"></div>
+          <div class="cd-greet-foot">
+            <div class="cd-greet-pager">
+              <button type="button" class="cd-ico-act" data-greet-nav="-1" aria-label="上一条">${gpIcon('chevL')}</button>
+              <span data-greet-foot-idx>1 / ${prof.greetings.length}</span>
+              <button type="button" class="cd-ico-act" data-greet-nav="1" aria-label="下一条">${gpIcon('chevR')}</button>
+            </div>
+            <div class="cd-greet-acts">
+              <button type="button" class="cd-ico-act" data-copy-greeting title="复制当前开场白">${gpIcon('copy')}</button>
+              <button type="button" class="cd-ico-act" data-add-greeting title="新建备用开场白">${gpIcon('plus')}</button>
+              <button type="button" class="cd-ico-act danger" data-remove-greeting title="删除当前备用开场白">${gpIcon('bin')}</button>
+              <button type="submit" class="cd-save-pill">保存</button>
+            </div>
+          </div>
         </div>`;
       stage.innerHTML=`<form class="identity-page character-page" data-character="${E(prof.avatar)}">
         <div class="profile-scroll">${sub?sub1Html:details}</div>
-        ${sub?'<footer><button type="submit" class="solid">保存修改</button></footer>':''}
       </form>`;
       const page=stage.firstElementChild;
       stage.scrollTop=0;
-      const carousel=page.querySelector('.greet-carousel');
-      const prevBtn=page.querySelector('.greet-nav.prev');
-      const nextBtn=page.querySelector('.greet-nav.next');
+      const carousel=page.querySelector('.cd-greet-carousel');
+      const prevBtn=page.querySelector('[data-greet-nav="-1"]');
+      const nextBtn=page.querySelector('[data-greet-nav="1"]');
+      const delGreetBtn=page.querySelector('[data-remove-greeting]');
       let curIdx=0;
+      const draftTags=tagList.slice();
+      const renderDraftTags=()=>{
+        const wrap=page.querySelector('[data-cd-tags]');
+        if(!wrap) return;
+        wrap.innerHTML=draftTags.length
+          ? draftTags.map(t=>`<span class="cd-tag-chip" data-tag-val="${E(t)}"><span>${E(t)}</span><button type="button" data-del-tag="${E(t)}" aria-label="删除标签">×</button></span>`).join('')
+          : '<span class="wb-st-empty">暂无标签</span>';
+      };
+      if(sub) renderDraftTags();
       const syncCarouselUI=()=>{
         if(!carousel) return;
-        const cards=Array.from(carousel.children);
-        const total=cards.length;
+        const slides=Array.from(carousel.children);
+        const total=slides.length;
         const wCard=carousel.clientWidth||1;
         curIdx=clamp(Math.round(carousel.scrollLeft/wCard),0,Math.max(0,total-1));
-        const sum=page.querySelector('[data-greet-summary]');
-        if(sum) sum.textContent=`共 ${total} 条 · 左右滑动`;
-        cards.forEach((el,i)=>{
-          el.querySelector('.greet-card-top strong').textContent=i?'备用开场白 '+i:'开场白';
-          const cnt=el.querySelector('textarea').value.length;
-          el.querySelector('.greet-card-top small').textContent=`${i+1}/${total} · ${cnt} 字`;
-          el.querySelector('[data-remove-greeting]').hidden=!i;
-          const dots=el.querySelector('.greet-dots');
-          if(dots) dots.innerHTML=cards.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('');
-        });
+        const curTa=slides[curIdx]?.querySelector('textarea');
+        const cnt=curTa ? curTa.value.length : 0;
+        const ttl=page.querySelector('[data-greet-title]');
+        const subEl=page.querySelector('[data-greet-sub]');
+        const idxEl=page.querySelector('[data-greet-idx]');
+        const fIdxEl=page.querySelector('[data-greet-foot-idx]');
+        const chEl=page.querySelector('[data-greet-chars]');
+        if(ttl) ttl.textContent=curIdx ? `备用开场白 #${curIdx}` : '主开场白';
+        if(subEl) subEl.textContent=`@${prof.name}`;
+        if(idxEl) idxEl.textContent=`${curIdx+1} / ${total}`;
+        if(fIdxEl) fIdxEl.textContent=`${curIdx+1} / ${total}`;
+        if(chEl) chEl.textContent=`${cnt} 字`;
         if(prevBtn) prevBtn.disabled=total<=1 || curIdx<=0;
         if(nextBtn) nextBtn.disabled=total<=1 || curIdx>=total-1;
+        if(delGreetBtn) delGreetBtn.disabled=curIdx===0;
       };
       function addGreeting(value) {
-        const card=d.createElement('div');
-        card.className='greet-card';
-        card.innerHTML=`<div class="greet-card-top">${gpIcon('chat')}<strong></strong><small></small></div>
-          <textarea name="greeting" placeholder="输入开场白内容…" aria-label="开场白">${E(value)}</textarea>
-          <div class="greet-card-foot"><span class="greet-dots"></span><button type="button" class="greet-del-btn" data-remove-greeting>${gpIcon('bin')} 删除</button></div>`;
-        carousel.append(card);
+        const slide=d.createElement('div');
+        slide.className='cd-greet-slide';
+        slide.innerHTML=`<textarea name="greeting" placeholder="输入开场白内容…" aria-label="开场白">${E(value)}</textarea>`;
+        carousel.append(slide);
       }
       function openNoteModal() {
         $('#isl-card').querySelector('.char-note-modal')?.remove();
@@ -7786,11 +7915,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         syncCarouselUI();
         carousel.addEventListener('scroll',()=>{w.requestAnimationFrame(syncCarouselUI);},{passive:true});
       }
-      page.oninput=()=>{
+      page.oninput=e=>{
+        if(e.target.hasAttribute('data-new-tag-inp')) return;
         page.setAttribute('data-dirty','');
         if(sub) syncCarouselUI();
       };
-      page.onclick=e=>{
+      page.onkeydown=e=>{
+        if(e.key==='Enter' && e.target.hasAttribute('data-new-tag-inp')) {
+          e.preventDefault();
+          page.querySelector('[data-add-tag]')?.click();
+        }
+      };
+      page.onclick=async e=>{
         if(e.target.closest('[data-clear-banner]')) {
           e.stopPropagation();
           saveCharBanner(x,prof,'').then(()=>refreshPanel());
@@ -7810,6 +7946,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           openNoteModal();
           return;
         }
+        const delTag=e.target.closest('[data-del-tag]');
+        if(delTag) {
+          const val=delTag.dataset.delTag;
+          const idx=draftTags.indexOf(val);
+          if(idx>=0) { draftTags.splice(idx,1); renderDraftTags(); page.setAttribute('data-dirty',''); }
+          return;
+        }
+        if(e.target.closest('[data-add-tag]')) {
+          const inp=page.querySelector('[data-new-tag-inp]');
+          const val=(inp?.value||'').trim();
+          if(val && !draftTags.includes(val)) {
+            draftTags.push(val);
+            if(inp) inp.value='';
+            renderDraftTags();
+            page.setAttribute('data-dirty','');
+          }
+          return;
+        }
         const button=e.target.closest('button');
         if(!button || readCharProfile(current()).avatar!==prof.avatar) return;
         if(button.hasAttribute('data-photo')) return chooseAvatar(button);
@@ -7818,6 +7972,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const cards=Array.from(carousel.children);
           const next=clamp(curIdx+dir,0,Math.max(0,cards.length-1));
           cards[next]?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+          return;
+        }
+        if(button.hasAttribute('data-copy-greeting') && carousel) {
+          const ta=carousel.children[curIdx]?.querySelector('textarea');
+          try { await w.navigator.clipboard.writeText(ta?.value||''); pushIslandToast('mint','已复制开场白',1300); }
+          catch(_) { showError('复制失败'); }
           return;
         }
         if(button.hasAttribute('data-add-greeting') && carousel) {
@@ -7829,8 +7989,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           last.querySelector('textarea').focus();
           return;
         }
-        if(button.hasAttribute('data-remove-greeting') && w.confirm('移除这条备用开场白？保存修改后生效。')) {
-          button.closest('.greet-card').remove();
+        if(button.hasAttribute('data-remove-greeting') && carousel && curIdx>0 && w.confirm('移除这条备用开场白？保存修改后生效。')) {
+          carousel.children[curIdx]?.remove();
           syncCarouselUI();
           page.setAttribute('data-dirty','');
           return;
@@ -7847,7 +8007,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if(!sub) return;
         if(readCharProfile(current()).avatar!==prof.avatar) return showError('角色已切换，请重新打开');
         const values=new FormData(page), lines=values.getAll('greeting');
-        const patch={name:values.get('name'),first_mes:lines[0],alternate_greetings:lines.slice(1)};
+        const patch={name:values.get('name'),first_mes:lines[0],alternate_greetings:lines.slice(1),tags:draftTags};
         page.inert=true;
         try {
           if(await saveCharacterEdits(patch)) page.removeAttribute('data-dirty');
@@ -7860,10 +8020,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const prof = readCharProfile(x);
       const libData = readCharacterLibrary(x);
 
-
       if (sub === 2) {
         const q = islUI.charQuery.trim().toLowerCase();
-        const filtered = libData.items.filter((it) => {
+        const filtered = libData.recent.filter((it) => {
           if (islUI.charFilter === 'fav' && !it.fav) return false;
           if (islUI.charFilter.startsWith('folder:') && it.folderId !== islUI.charFilter) return false;
           if (q && !it.name.toLowerCase().includes(q)) return false;
@@ -7871,31 +8030,56 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         });
 
         stage.innerHTML = `
-          <div class="isl-combo-bar">
-            <input id="isl-char-q" class="isl-input pill" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色..." />
-            <button type="button" class="isl-pill-btn primary" data-act="import-char-file">导入卡</button>
-          </div>
-          <div style="display:flex;gap:5px;overflow-x:auto;scrollbar-width:none">
-            <button type="button" class="isl-pill-btn ${islUI.charFilter === 'all' ? 'primary' : ''}" style="height:27px" data-c-flt="all">全部 ${libData.items.length}</button>
-            <button type="button" class="isl-pill-btn ${islUI.charFilter === 'fav' ? 'primary' : ''}" style="height:27px" data-c-flt="fav">★ 收藏</button>
-            ${libData.folders.map((f) => `<button type="button" class="isl-pill-btn ${islUI.charFilter === f.id ? 'primary' : ''}" style="height:27px" data-c-flt="${escHtml(f.id)}">${escHtml(f.name)}</button>`).join('')}
-          </div>
-          <div class="isl-scroll" style="max-height:336px">
-            <div class="char-grid-3">
-              ${filtered.map((it) => `
-                <button type="button" class="char-tile" data-pick-chid="${it.chid}">
-                  <div class="char-tile-box ${it.active ? 'active' : ''}">
-                    <span>${escHtml(Array.from(it.name)[0] || '·')}</span>
-                    ${it.thumb ? `<img src="${escHtml(it.thumb)}" alt="" onerror="this.remove()" />` : ''}
-                    ${it.active ? `<span class="char-tile-check">${symbol('check')}</span>` : ''}
-                    <span class="char-tile-star ${it.fav ? 'on' : ''}" data-star-av="${escHtml(it.avatar)}" data-star-chid="${it.chid}">★</span>
-                  </div>
-                  <span class="char-tile-name">${escHtml(it.name)}</span>
-                </button>
-              `).join('') || '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--isl-sub)">暂无匹配角色</div>'}
+          <div class="char-lib-wrap">
+            <div class="char-lib-top">
+              <select class="char-lib-sel" data-char-flt-sel aria-label="筛选角色">
+                <option value="all" ${islUI.charFilter === 'all' ? 'selected' : ''}>全部角色 (${libData.items.length})</option>
+                <option value="fav" ${islUI.charFilter === 'fav' ? 'selected' : ''}>已收藏</option>
+                ${libData.folders.map((f) => `<option value="${escHtml(f.id)}" ${islUI.charFilter === f.id ? 'selected' : ''}>${escHtml(f.name)}</option>`).join('')}
+              </select>
+              <div class="char-lib-top-r">
+                <button type="button" class="char-lib-ico" data-char-search-tog title="搜索角色" aria-label="搜索角色">${gpIcon('search')}</button>
+                <button type="button" class="char-lib-ico" data-act="import-char-file" title="导入角色卡" aria-label="导入角色卡">${gpIcon('plus')}</button>
+              </div>
+            </div>
+            ${islUI.charSearchOpen || islUI.charQuery ? `<div class="char-lib-searchrow"><input id="isl-char-q" class="isl-input pill" style="height:30px;font-size:12px" type="search" value="${escHtml(islUI.charQuery)}" placeholder="搜索角色名称..." /></div>` : ''}
+            <div class="isl-scroll" style="max-height:min(52dvh,380px)">
+              <div class="char-gal-2">
+                ${filtered.map((it) => {
+                  const rawCh = x.c?.characters?.[it.chid];
+                  const firstTag = rawCh?.data?.tags?.[0] || rawCh?.tags?.[0] || rawCh?.data?.creator || '';
+                  const subText = it.active ? '当前对话' : (firstTag ? String(firstTag) : '角色卡');
+                  return `
+                    <div class="char-gal-card ${it.active ? 'active' : ''}" data-pick-chid="${it.chid}" role="button" tabindex="0">
+                      <button type="button" class="char-gal-heart ${it.fav ? 'on' : ''}" data-star-av="${escHtml(it.avatar)}" data-star-chid="${it.chid}" aria-label="收藏">${gpIcon('heart')}</button>
+                      <div class="char-gal-img">
+                        <span>${escHtml(Array.from(it.name)[0] || '·')}</span>
+                        ${it.thumb ? `<img src="${escHtml(it.thumb)}" alt="" onerror="this.remove()" />` : ''}
+                      </div>
+                      <span class="char-gal-name">${escHtml(it.name)}</span>
+                      <span class="char-gal-sub">${escHtml(subText)}</span>
+                    </div>
+                  `;
+                }).join('') || '<div style="grid-column:1/-1;padding:28px;text-align:center;color:var(--isl-sub);font-size:12px">暂无匹配角色</div>'}
+              </div>
             </div>
           </div>
         `;
+        const box = stage.firstElementChild;
+        box.onchange = (e) => {
+          if (e.target.hasAttribute('data-char-flt-sel')) {
+            islUI.charFilter = e.target.value;
+            refreshPanel();
+          }
+        };
+        box.onclick = (e) => {
+          if (e.target.closest('[data-char-search-tog]')) {
+            islUI.charSearchOpen = !islUI.charSearchOpen;
+            if (!islUI.charSearchOpen) islUI.charQuery = '';
+            refreshPanel();
+            if (islUI.charSearchOpen) w.requestAnimationFrame(() => $('#isl-char-q')?.focus());
+          }
+        };
         return;
       }
 
@@ -8048,74 +8232,76 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const activeVaultCount = vault.filter((v) => v.enabled).length;
         stage.innerHTML = `<div class="wb-shell">
           ${wbNavBar(2)}
-          <div class="wb-status-scroll">
-            <div class="wb-st-card">
-              <div class="wb-st-head"><span>当前生效状态</span><small>点击书名直达条目</small></div>
-              <div class="wb-st-row">
-                <span class="wb-st-lbl">全局世界书</span>
-                <div class="wb-st-chips">
-                  ${globalActives.length ? globalActives.map((b) => `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>`).join('') : '<span class="wb-st-empty">未开启</span>'}
+          <div class="wb-sheet">
+            <div class="wb-status-scroll">
+              <div class="wb-st-sec">
+                <div class="wb-st-head"><span>当前生效状态</span><small>点击书名直达条目</small></div>
+                <div class="wb-st-row">
+                  <span class="wb-st-lbl">全局世界书</span>
+                  <div class="wb-st-chips">
+                    ${globalActives.length ? globalActives.map((b) => `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>`).join('') : '<span class="wb-st-empty">未开启</span>'}
+                  </div>
+                </div>
+                <div class="wb-st-row">
+                  <span class="wb-st-lbl">角色世界书</span>
+                  <div class="wb-st-chips">
+                    ${prof.world ? `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(prof.world)}">${gpIcon('book')}<span>${E(prof.world)}</span></button>` : '<span class="wb-st-empty">未绑定</span>'}
+                    ${prof.valid ? `<button type="button" class="wb-st-chip" data-open-fm="char-world">更换</button>` : ''}
+                  </div>
+                </div>
+                <div class="wb-st-row">
+                  <span class="wb-st-lbl">人设世界书</span>
+                  <div class="wb-st-chips">
+                    ${personaWb ? `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(personaWb)}">${gpIcon('book')}<span>${E(personaWb)}</span></button>` : '<span class="wb-st-empty">未绑定</span>'}
+                  </div>
                 </div>
               </div>
-              <div class="wb-st-row">
-                <span class="wb-st-lbl">角色世界书</span>
-                <div class="wb-st-chips">
-                  ${prof.world ? `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(prof.world)}">${gpIcon('book')}<span>${E(prof.world)}</span></button>` : '<span class="wb-st-empty">未绑定</span>'}
-                  ${prof.valid ? `<button type="button" class="wb-st-chip" data-open-fm="char-world">更换</button>` : ''}
-                </div>
-              </div>
-              <div class="wb-st-row">
-                <span class="wb-st-lbl">人设世界书</span>
-                <div class="wb-st-chips">
-                  ${personaWb ? `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(personaWb)}">${gpIcon('book')}<span>${E(personaWb)}</span></button>` : '<span class="wb-st-empty">未绑定</span>'}
-                </div>
-              </div>
-            </div>
 
-            <div class="wb-st-card">
-              <div class="wb-st-head">
-                <span>世界书文件夹 <small>· ${folders.length}</small></span>
-                <button type="button" class="wb-mac-btn" data-wb-folder="new" style="height:23px;min-height:23px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建文件夹</button>
-              </div>
-              ${folders.length ? folders.map((f) => `
-                <div class="wb-folder-item" data-fid="${E(f.id)}">
-                  <div class="wb-folder-top">
-                    <span class="wb-folder-name">${gpIcon('folder')}<span>${E(f.name)}</span><small style="color:var(--isl-muted);font-weight:450">(${(f.books || []).length})</small></span>
-                    <div class="wb-folder-acts">
-                      <button type="button" class="wb-mini-ico" data-wb-folder="addbook" data-fid="${E(f.id)}" title="添加世界书到文件夹">${gpIcon('plus')}</button>
-                      <button type="button" class="wb-mini-ico" data-wb-folder="rename" data-fid="${E(f.id)}" title="重命名文件夹">${gpIcon('edit')}</button>
-                      <button type="button" class="wb-mini-ico danger" data-wb-folder="del" data-fid="${E(f.id)}" title="删除文件夹">${gpIcon('bin')}</button>
+              <div class="wb-st-sec">
+                <div class="wb-st-head">
+                  <span>世界书文件夹 <small>· ${folders.length}</small></span>
+                  <button type="button" class="wb-mac-btn" data-wb-folder="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.8px">${gpIcon('plus')}新建文件夹</button>
+                </div>
+                ${folders.length ? folders.map((f) => `
+                  <div class="wb-folder-item" data-fid="${E(f.id)}">
+                    <div class="wb-folder-top">
+                      <span class="wb-folder-name">${gpIcon('folder')}<span>${E(f.name)}</span><small style="color:var(--isl-muted);font-weight:450">(${(f.books || []).length})</small></span>
+                      <div class="wb-folder-acts">
+                        <button type="button" class="wb-mini-ico" data-wb-folder="addbook" data-fid="${E(f.id)}" title="添加世界书到文件夹">${gpIcon('plus')}</button>
+                        <button type="button" class="wb-mini-ico" data-wb-folder="rename" data-fid="${E(f.id)}" title="重命名文件夹">${gpIcon('edit')}</button>
+                        <button type="button" class="wb-mini-ico danger" data-wb-folder="del" data-fid="${E(f.id)}" title="删除文件夹">${gpIcon('bin')}</button>
+                      </div>
+                    </div>
+                    <div class="wb-st-chips" style="justify-content:flex-start">
+                      ${(f.books || []).length ? f.books.map((b) => `
+                        <span class="wb-st-chip" style="padding-right:4px">
+                          <button type="button" style="display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;background:none;border:none;padding:0;min-height:0" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>
+                          <button type="button" data-wb-folder="rmbook" data-fid="${E(f.id)}" data-bname="${E(b)}" title="移出文件夹" style="width:16px;height:16px;min-height:16px;border-radius:4px;color:var(--isl-muted);display:grid;place-items:center;margin-left:2px">×</button>
+                        </span>
+                      `).join('') : '<span class="wb-st-empty">暂无世界书，点右上角 + 添加</span>'}
                     </div>
                   </div>
-                  <div class="wb-st-chips" style="justify-content:flex-start">
-                    ${(f.books || []).length ? f.books.map((b) => `
-                      <span class="wb-st-chip" style="padding-right:4px">
-                        <button type="button" style="display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;background:none;border:none;padding:0;min-height:0" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>
-                        <button type="button" data-wb-folder="rmbook" data-fid="${E(f.id)}" data-bname="${E(b)}" title="移出文件夹" style="width:16px;height:16px;min-height:16px;border-radius:4px;color:var(--isl-muted);display:grid;place-items:center;margin-left:2px">×</button>
-                      </span>
-                    `).join('') : '<span class="wb-st-empty">暂无世界书，点右上角 + 添加</span>'}
-                  </div>
-                </div>
-              `).join('') : '<div class="wb-st-empty" style="padding:2px 0">可将常用世界书分类收纳进自定义文件夹</div>'}
-            </div>
-
-            <div class="wb-st-card">
-              <div class="wb-st-head">
-                <span>条目收藏库 <small>· 已开 ${activeVaultCount}/${vault.length}</small></span>
-                <button type="button" class="wb-mac-btn" data-wb-vault="new" style="height:23px;min-height:23px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建条目</button>
+                `).join('') : '<div class="wb-st-empty" style="padding:2px 0">可将常用世界书分类收纳进自定义文件夹</div>'}
               </div>
-              <div class="wb-vault-list">
-                ${vault.length ? vault.map((it) => `
-                  <div class="wb-vault-row ${it.enabled ? '' : 'off'}">
-                    <button type="button" class="wb-mac-chk ${it.enabled ? 'on' : ''}" data-wb-vault="tog" data-vid="${E(it.id)}" title="独立开关（无需开启原世界书）">${it.enabled ? gpIcon('check') : ''}</button>
-                    <div class="wb-vault-meta" data-wb-vault="edit" data-vid="${E(it.id)}" style="cursor:pointer">
-                      <span class="wb-vault-ttl">${E(it.comment || it.key?.[0] || '未命名条目')}</span>
-                      <span class="wb-vault-sub">${it.constant ? '蓝灯常驻' : '绿灯触发'}${it.sourceBook ? ' · 来自 ' + E(it.sourceBook) : ''}</span>
+
+              <div class="wb-st-sec">
+                <div class="wb-st-head">
+                  <span>条目收藏库 <small>· 已开 ${activeVaultCount}/${vault.length}</small></span>
+                  <button type="button" class="wb-mac-btn" data-wb-vault="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.8px">${gpIcon('plus')}新建条目</button>
+                </div>
+                <div class="wb-vault-list">
+                  ${vault.length ? vault.map((it) => `
+                    <div class="wb-vault-row ${it.enabled ? '' : 'off'}">
+                      <button type="button" class="wb-mac-chk ${it.enabled ? 'on' : ''}" data-wb-vault="tog" data-vid="${E(it.id)}" title="独立开关（无需开启原世界书）">${it.enabled ? gpIcon('check') : ''}</button>
+                      <div class="wb-vault-meta" data-wb-vault="edit" data-vid="${E(it.id)}" style="cursor:pointer">
+                        <span class="wb-vault-ttl">${E(it.comment || it.key?.[0] || '未命名条目')}</span>
+                        <span class="wb-vault-sub">${it.constant ? '蓝灯常驻' : '绿灯触发'}${it.sourceBook ? ' · 来自 ' + E(it.sourceBook) : ''}</span>
+                      </div>
+                      <button type="button" class="wb-mini-ico" data-wb-vault="edit" data-vid="${E(it.id)}" title="编辑">${gpIcon('edit')}</button>
+                      <button type="button" class="wb-mini-ico danger" data-wb-vault="del" data-vid="${E(it.id)}" title="移除">${gpIcon('bin')}</button>
                     </div>
-                    <button type="button" class="wb-mini-ico" data-wb-vault="edit" data-vid="${E(it.id)}" title="编辑">${gpIcon('edit')}</button>
-                    <button type="button" class="wb-mini-ico danger" data-wb-vault="del" data-vid="${E(it.id)}" title="移除">${gpIcon('bin')}</button>
-                  </div>
-                `).join('') : '<div class="wb-st-empty" style="padding:2px 0">在世界书条目编辑页点「存条目库」，即可在此独立开关单个条目，无需开启整本世界书</div>'}
+                  `).join('') : '<div class="wb-st-empty" style="padding:2px 0">在世界书条目编辑页点「存条目库」，即可在此独立开关单个条目，无需开启整本世界书</div>'}
+                </div>
               </div>
             </div>
           </div>
@@ -8212,57 +8398,57 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const selSet = new Set(islUI.wbLibSelected);
         stage.innerHTML = `<div class="wb-shell">
           ${wbNavBar(1)}
-          <div class="wb-body">
-            <div class="wb-mac-top">
-              <input id="isl-new-wb-name" type="text" placeholder="输入新世界书名称..." />
-              <button type="button" class="wb-mac-btn ico pri" data-act="create-wbook" title="新建世界书" aria-label="新建">${gpIcon('plus')}</button>
-              <button type="button" class="wb-mac-btn" data-act="import-wbook">导入</button>
-              <button type="button" class="wb-mac-btn ico ${multi ? 'active' : ''}" data-wb-lib="multi-toggle" title="多选删除世界书" aria-label="删除世界书">${gpIcon('bin')}</button>
+          <div class="wb-sheet">
+            <div class="wb-sheet-tools">
+              <div class="wb-mac-top">
+                <input id="isl-new-wb-name" type="text" placeholder="输入新世界书名称..." />
+                <button type="button" class="wb-mac-btn ico pri" data-act="create-wbook" title="新建世界书" aria-label="新建">${gpIcon('plus')}</button>
+                <button type="button" class="wb-mac-btn" data-act="import-wbook">导入</button>
+                <button type="button" class="wb-mac-btn ico ${multi ? 'active' : ''}" data-wb-lib="multi-toggle" title="多选删除世界书" aria-label="删除世界书">${gpIcon('bin')}</button>
+              </div>
+              ${multi ? `<div class="wb-multi-bar">
+                <span>已选 <b>${selSet.size}</b> 本</span>
+                <div class="wb-multi-acts">
+                  <button type="button" class="wb-mac-btn" data-wb-lib="multi-all">全选</button>
+                  <button type="button" class="wb-mac-btn danger" data-wb-lib="multi-del" ${selSet.size ? '' : 'disabled'}>删除所选</button>
+                  <button type="button" class="wb-mac-btn" data-wb-lib="multi-cancel">取消</button>
+                </div>
+              </div>` : ''}
             </div>
-            ${multi ? `<div class="wb-multi-bar">
-              <span>已选 <b>${selSet.size}</b> 本</span>
-              <div class="wb-multi-acts">
-                <button type="button" class="wb-mac-btn" data-wb-lib="multi-all">全选</button>
-                <button type="button" class="wb-mac-btn danger" data-wb-lib="multi-del" ${selSet.size ? '' : 'disabled'}>删除所选</button>
-                <button type="button" class="wb-mac-btn" data-wb-lib="multi-cancel">取消</button>
-              </div>
-            </div>` : ''}
-            <div class="wb-mac-frame">
-              <div class="wb-mac-thead lib"><span>世界书名称</span><span>状态</span><span>编辑</span></div>
-              <div class="wb-mac-list">
-                ${sections.map(([heading, names]) => `<div class="wb-mac-sec">${E(heading)}</div>` + names.map((b) => {
-                  const gOn = globalActives.includes(b);
-                  const isPrimary = prof.world === b;
-                  const isCur = b === curBook;
-                  const delSel = selSet.has(b);
-                  const statusHtml = isPrimary && gOn
-                    ? '<span class="wb-mac-tag on">全局·角</span>'
-                    : isPrimary
-                      ? '<span class="wb-mac-tag on">角色书</span>'
-                      : gOn
-                        ? '<span class="wb-mac-tag on">已开启</span>'
-                        : '—';
-                  return `
-                    <div class="wb-mac-row lib ${(multi ? delSel : isCur) ? 'selected' : ''}">
-                      <div class="wb-mac-namecell">
-                        ${multi
-                          ? `<button type="button" class="wb-mac-chk ${delSel ? 'del-on' : ''}" data-wb-lib="multi-pick" data-bname="${E(b)}" title="选择删除">${delSel ? gpIcon('check') : ''}</button>`
-                          : `<button type="button" class="wb-mac-chk ${gOn ? 'on' : ''}" data-tog-gbook="${E(b)}" title="${gOn ? '关闭全局启用' : '全局启用'}">${gOn ? gpIcon('check') : ''}</button>`
-                        }
-                        <button type="button" class="wb-mac-title" ${multi ? `data-wb-lib="multi-pick" data-bname="${E(b)}"` : `data-fm-act="pick-wbook" data-fm-val="${E(b)}"`}>${gpIcon('book')}<span>${E(b)}</span></button>
-                      </div>
-                      <div class="wb-mac-col">${statusHtml}</div>
-                      <div class="wb-mac-col">
-                        <button type="button" class="wb-mac-editbtn" data-fm-act="pick-wbook" data-fm-val="${E(b)}">编辑</button>
-                      </div>
+            <div class="wb-mac-thead lib"><span>世界书名称</span><span>状态</span><span>编辑</span></div>
+            <div class="wb-mac-list">
+              ${sections.map(([heading, names]) => `<div class="wb-mac-sec">${E(heading)}</div>` + names.map((b) => {
+                const gOn = globalActives.includes(b);
+                const isPrimary = prof.world === b;
+                const isCur = b === curBook;
+                const delSel = selSet.has(b);
+                const statusHtml = isPrimary && gOn
+                  ? '<span class="wb-mac-tag on">全局·角</span>'
+                  : isPrimary
+                    ? '<span class="wb-mac-tag on">角色书</span>'
+                    : gOn
+                      ? '<span class="wb-mac-tag on">已开启</span>'
+                      : '—';
+                return `
+                  <div class="wb-mac-row lib ${(multi ? delSel : isCur) ? 'selected' : ''}">
+                    <div class="wb-mac-namecell">
+                      ${multi
+                        ? `<button type="button" class="wb-mac-chk ${delSel ? 'del-on' : ''}" data-wb-lib="multi-pick" data-bname="${E(b)}" title="选择删除">${delSel ? gpIcon('check') : ''}</button>`
+                        : `<button type="button" class="wb-mac-chk ${gOn ? 'on' : ''}" data-tog-gbook="${E(b)}" title="${gOn ? '关闭全局启用' : '全局启用'}">${gOn ? gpIcon('check') : ''}</button>`
+                      }
+                      <button type="button" class="wb-mac-title" ${multi ? `data-wb-lib="multi-pick" data-bname="${E(b)}"` : `data-fm-act="pick-wbook" data-fm-val="${E(b)}"`}>${gpIcon('book')}<span>${E(b)}</span></button>
                     </div>
-                  `;
-                }).join('')).join('') || gpEmpty('暂无世界书')}
-              </div>
-              <div class="wb-mac-foot">
-                <span>${allBooks.length} 本世界书 · 全局已开 ${globalActives.length} 本</span>
-                <span>${multi ? '勾选要删除的世界书' : '左勾切换全局启用'}</span>
-              </div>
+                    <div class="wb-mac-col">${statusHtml}</div>
+                    <div class="wb-mac-col">
+                      <button type="button" class="wb-mac-editbtn" data-fm-act="pick-wbook" data-fm-val="${E(b)}">编辑</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')).join('') || gpEmpty('暂无世界书')}
+            </div>
+            <div class="wb-mac-foot">
+              <span>${allBooks.length} 本世界书 · 全局已开 ${globalActives.length} 本</span>
+              <span>${multi ? '勾选要删除的世界书' : '左勾切换全局启用'}</span>
             </div>
           </div>
         </div>`;
@@ -10705,8 +10891,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const effMode = resolveMode();
       root.setAttribute('data-grid-mode', effMode);
       root.setAttribute('data-grid-avatar', cfg.avatarStyle);
+      root.setAttribute('data-grid-chat', cfg.chatStyle === 'snow' ? 'snow' : 'bubble');
       root.setAttribute('data-grid-input', cfg.inputStyle);
-      island.dataset.pill = cfg.islandStyle === 'compact' ? 'compact' : 'classic';
+      island.dataset.pill = ['classic', 'compact', 'snow'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
       lastSlotSig = '';
       renderIslandState(false);
       root.dataset.gridWallpaper = cfg.wallpaper;
@@ -10882,7 +11069,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.removeAttribute('data-grid-wallpaper');
       root.removeAttribute('data-grid-library');
       backdropModule?.then((mod) => mod?.applyWindowBackdrop?.());
-      ['data-grid-mode', 'data-grid-avatar', 'data-grid-input'].forEach((a) => root.removeAttribute(a));
+      ['data-grid-mode', 'data-grid-avatar', 'data-grid-chat', 'data-grid-input'].forEach((a) => root.removeAttribute(a));
       d.removeEventListener('pointerdown', onDocDown, true);
       sysLightMq.removeEventListener?.('change', onSysScheme);
       w.removeEventListener('resize', onResize);
