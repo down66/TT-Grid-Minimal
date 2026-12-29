@@ -3120,6 +3120,9 @@ html[data-grid-mode] body #sheld #chat > .mes {
   align-self: center !important;
   margin-inline: auto !important;
   box-sizing: border-box !important;
+  contain: none !important;
+  content-visibility: visible !important;
+  contain-intrinsic-size: auto !important;
 }
 #chat
   > .mes
@@ -6360,12 +6363,25 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop
   color: transparent !important;
   z-index: 4 !important;
 }
-html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_but:not(.displayNone):not([style*='display: none']):not([style*='display:none']),
-html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop:not(.displayNone):not([style*='display: none']):not([style*='display:none']) {
-  display: flex !important;
+/* 严格屏蔽按钮内部原生 FontAwesome 子图标，杜绝双图标重叠怪形状! */
+html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form :is(#send_but, #mes_stop) > * {
+  display: none !important;
 }
-html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop {
+/* 常态：仅显示播放三角形发送钮，隐藏停止钮 */
+html[data-grid-mode][data-grid-input='podcast']:not([data-grid-generating]) body #sheld #send_form #send_but {
+  display: flex !important;
   z-index: 5 !important;
+}
+html[data-grid-mode][data-grid-input='podcast']:not([data-grid-generating]) body #sheld #send_form #mes_stop {
+  display: none !important;
+}
+/* 生成中：隐藏播放钮，显示纯方块停止钮，生成结束自动切回播放钮 */
+html[data-grid-mode][data-grid-input='podcast'][data-grid-generating] body #sheld #send_form #send_but {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-input='podcast'][data-grid-generating] body #sheld #send_form #mes_stop {
+  display: flex !important;
+  z-index: 6 !important;
 }
 html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_but::before {
   content: '' !important;
@@ -6377,8 +6393,6 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_but
   -webkit-mask: var(--pod-ic-play) center / contain no-repeat !important;
   mask: var(--pod-ic-play) center / contain no-repeat !important;
 }
-/* 生成中：发送/播放按钮切换为方块停止图标，结束后自动变回播放图标 (Fixes 图1底部红框!) */
-html[data-grid-mode][data-grid-input='podcast'][data-grid-generating] body #sheld #send_form #send_but::before,
 html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop::before {
   content: '' !important;
   width: 11px !important;

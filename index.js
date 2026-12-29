@@ -508,7 +508,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   text-size-adjust:100%;
   transition:
     width .34s cubic-bezier(.22,1,.36,1),
-    height .32s cubic-bezier(.22,1,.36,1);
+    height .34s cubic-bezier(.22,1,.36,1),
+    top .32s cubic-bezier(.22,1,.36,1);
 }
 
 :host([light]) #island{
@@ -756,30 +757,33 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:grid!important;
 }
 
-/* Podcast Minimal Top Bar Style (Exact 图2/图5 Top Red Box + Rich Deep Top Gradient + Side Inset!) */
+/* Podcast Minimal Top Bar Style (Centered for Smooth Downward Expand + True 20px Side Inset on #mini!) */
 #island[data-pill="podcast"]:not([data-open]){
-  left:0;
+  left:50%;
   top:0;
-  transform:none;
+  transform:translateX(-50%);
   width:100vw;
-  max-width:none;
+  max-width:100vw;
   height:66px;
-  padding:8px 22px 24px;
-  align-items:flex-start;
+  padding:0;
   background:linear-gradient(180deg,rgba(13,13,15,.99) 0%,rgba(13,13,15,.92) 46%,rgba(13,13,15,.54) 76%,rgba(13,13,15,0) 100%);
 }
 :host([light]) #island[data-pill="podcast"]:not([data-open]){
   background:linear-gradient(180deg,rgba(245,245,247,.99) 0%,rgba(245,245,247,.94) 48%,rgba(245,245,247,.58) 76%,rgba(245,245,247,0) 100%);
 }
 #island[data-pill="podcast"] #mini{
-  padding:0 4px;
+  padding:8px 20px 24px;
   gap:8px;
+  align-items:flex-start;
+  box-sizing:border-box;
   border-radius:0;
   background:transparent;
   border:none;
   box-shadow:none;
 }
 #island[data-pill="podcast"] #mini-core{
+  height:32px;
+  align-items:center;
   justify-content:space-between;
   gap:10px;
 }
@@ -907,11 +911,11 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 #surface[aria-hidden="true"] #isl-card{
   opacity:0;
-  transform:translateY(-10px) scale(.94);
+  transform:translateY(-22px) scaleY(.86) scaleX(.96);
 }
 #surface[aria-hidden="true"] #isl-dock{
   opacity:0;
-  transform:translateY(-14px) scale(.88);
+  transform:translateY(-16px) scale(.9);
 }
 
 /* Unified Gray-Shell Frame (图1 + 图2: Soft Gray Outer Shell -> Pure White Content Card -> Extended Gray Dock Tray) */
@@ -926,11 +930,12 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:flex;
   flex-direction:column;
   overflow:hidden;
+  transform-origin:top center;
   opacity:1;
-  transform:none;
+  transform:translateY(0) scale(1);
   transition:
-    opacity .22s ease,
-    transform .32s cubic-bezier(.22,1,.36,1);
+    opacity .24s ease,
+    transform .36s cubic-bezier(.22,1,.36,1);
 }
 
 /* Exact Browser-Tab Header Bar (图3: 3 Fading Micro-Dots + Concave-Fillet White Active Tab + Borderless Pill Inactive Tabs) */
@@ -10939,128 +10944,53 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       }
 
-      // 2) 上滑加载历史消息防乱跳锚定（兼容 iOS WKWebView & TauriTavern bounded 虚拟窗口）
+      // 2) 历史消息前方插入防跳动保护（仅在顶部显式插入更早楼层时补偿，绝不干扰正常手动滑动！）
       const chat = d.getElementById('chat');
-      let upAnchor = null;
-      let upAnchorId = '';
-      let upAnchorOffset = 0;
-      let upLastScrollTop = chat ? chat.scrollTop : 0;
-      let upAdjusting = false;
-      let upUserTouching = false;
-      let upRaf = 0;
-      let upMutObs = null;
-      let upResizeObs = null;
+      let prepMutObs = null;
+      let prevFirstMesId = null;
+      let prevScrollH = 0;
 
-      function captureAnchor() {
-        if (!chat || !chat.clientHeight || upAdjusting) return;
-        if (chat.querySelector(':scope > .welcomePanel')) { upAnchor = null; return; }
-        const distFromBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight;
-        // 在底部附近时不锁定，避免影响正常流式输出自动滚底
-        if (distFromBottom <= 72) {
-          upAnchor = null;
-          upAnchorId = '';
-          return;
-        }
-        const bounds = chat.getBoundingClientRect();
-        const targetY = bounds.top + Math.min(120, bounds.height * 0.25);
-        const rows = chat.querySelectorAll(':scope > .mes[mesid]');
-        let picked = null, pickedOffset = 0, bestDist = Infinity;
-        for (let i = 0; i < rows.length; i++) {
-          const r = rows[i].getBoundingClientRect();
-          if (!r.height || r.bottom <= bounds.top + 8) continue;
-          if (r.top >= bounds.bottom) break;
-          const dVal = Math.abs(r.top - targetY);
-          if (dVal < bestDist) {
-            bestDist = dVal;
-            picked = rows[i];
-            pickedOffset = r.top - bounds.top;
-          }
-        }
-        if (picked) {
-          upAnchor = picked;
-          upAnchorId = picked.getAttribute('mesid') || '';
-          upAnchorOffset = pickedOffset;
-        }
+      function readFirstMesId() {
+        const first = chat?.querySelector(':scope > .mes[mesid]');
+        if (!first) return null;
+        const n = Number(first.getAttribute('mesid'));
+        return Number.isFinite(n) ? n : null;
       }
 
-      function compensateScrollJump() {
-        if (!chat || !upAnchor || !chat.contains(upAnchor)) { upAnchor = null; return; }
-        if (upAnchor.getAttribute('mesid') !== upAnchorId) { upAnchor = null; return; }
-        const bounds = chat.getBoundingClientRect();
-        const curOffset = upAnchor.getBoundingClientRect().top - bounds.top;
-        const delta = curOffset - upAnchorOffset;
-        if (Math.abs(delta) > 2 && Math.abs(delta) < chat.scrollHeight) {
-          upAdjusting = true;
-          chat.scrollTop += delta;
-          upLastScrollTop = chat.scrollTop;
-          w.requestAnimationFrame(() => {
-            if (upAnchor && chat.contains(upAnchor) && !upUserTouching) {
-              const d2 = (upAnchor.getBoundingClientRect().top - chat.getBoundingClientRect().top) - upAnchorOffset;
-              if (Math.abs(d2) > 2 && Math.abs(d2) < 2400) chat.scrollTop += d2;
-            }
-            upAdjusting = false;
-            upLastScrollTop = chat.scrollTop;
-          });
-        }
+      function onPrependScroll() {
+        if (!chat) return;
+        prevScrollH = chat.scrollHeight;
+        prevFirstMesId = readFirstMesId();
       }
-
-      function onChatScroll() {
-        if (!chat || upAdjusting) return;
-        upLastScrollTop = chat.scrollTop;
-        if (!upRaf) {
-          upRaf = w.requestAnimationFrame(() => {
-            upRaf = 0;
-            captureAnchor();
-          });
-        }
-      }
-      function onTouchStart() { upUserTouching = true; captureAnchor(); }
-      function onTouchEnd() { upUserTouching = false; captureAnchor(); }
 
       if (chat) {
-        chat.addEventListener('scroll', onChatScroll, { passive: true });
-        chat.addEventListener('touchstart', onTouchStart, { passive: true });
-        chat.addEventListener('touchend', onTouchEnd, { passive: true });
-        chat.addEventListener('touchcancel', onTouchEnd, { passive: true });
-
-        upMutObs = new w.MutationObserver((muts) => {
-          if (!upAnchor || !chat.contains(upAnchor)) { captureAnchor(); return; }
-          let addedAbove = false;
+        prevScrollH = chat.scrollHeight;
+        prevFirstMesId = readFirstMesId();
+        chat.addEventListener('scroll', onPrependScroll, { passive: true });
+        prepMutObs = new w.MutationObserver((muts) => {
+          let hasChildAdd = false;
           for (const m of muts) {
-            if (m.type === 'childList' && (m.addedNodes.length || m.removedNodes.length)) {
-              for (const n of m.addedNodes) {
-                if (n instanceof w.HTMLElement && (n.matches('.mes[mesid]') || n.tagName === 'TT-CHAT-SPACER')) {
-                  if (upResizeObs) upResizeObs.observe(n);
-                  if (n.compareDocumentPosition(upAnchor) & w.Node.DOCUMENT_POSITION_FOLLOWING) addedAbove = true;
-                }
-              }
-              for (const n of m.removedNodes) {
-                if (n instanceof w.HTMLElement && (n.matches('.mes[mesid]') || n.tagName === 'TT-CHAT-SPACER')) {
-                  addedAbove = true;
-                }
-              }
-            } else if (m.type === 'attributes' && m.target?.tagName === 'TT-CHAT-SPACER') {
-              if (m.target.compareDocumentPosition(upAnchor) & w.Node.DOCUMENT_POSITION_FOLLOWING) addedAbove = true;
-            }
+            if (m.type === 'childList' && m.addedNodes.length) { hasChildAdd = true; break; }
           }
-          if (addedAbove) compensateScrollJump();
+          if (!hasChildAdd) return;
+          const nextFirst = readFirstMesId();
+          const nextH = chat.scrollHeight;
+          // 仅当顶部插入了更小楼层号（即点击「载入更多」或向上加载早期消息）且用户不在底部时做单次差值补偿
+          if (
+            prevFirstMesId !== null &&
+            nextFirst !== null &&
+            nextFirst < prevFirstMesId &&
+            nextH > prevScrollH + 20 &&
+            (nextH - chat.scrollTop - chat.clientHeight) > 120 &&
+            chat.scrollTop < 180
+          ) {
+            const diff = nextH - prevScrollH;
+            if (diff > 0 && diff < 12000) chat.scrollTop += diff;
+          }
+          prevFirstMesId = nextFirst;
+          prevScrollH = chat.scrollHeight;
         });
-        upMutObs.observe(chat, { childList: true, attributes: true, attributeFilter: ['style'], subtree: false });
-
-        if (typeof w.ResizeObserver === 'function') {
-          upResizeObs = new w.ResizeObserver((entries) => {
-            if (!upAnchor || !chat.contains(upAnchor) || upAdjusting) return;
-            for (const ent of entries) {
-              const el = ent.target;
-              if (el !== upAnchor && (el.compareDocumentPosition(upAnchor) & w.Node.DOCUMENT_POSITION_FOLLOWING)) {
-                compensateScrollJump();
-                break;
-              }
-            }
-          });
-          chat.querySelectorAll(':scope > .mes[mesid], :scope > tt-chat-spacer').forEach((n) => upResizeObs.observe(n));
-        }
-        captureAnchor();
+        prepMutObs.observe(chat, { childList: true, subtree: false });
       }
 
       w.addEventListener('click', onDeleteMenu, true);
@@ -11068,15 +10998,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       disposeScrollGuardFn = () => {
         stopDel?.();
         w.removeEventListener('click', onDeleteMenu, true);
-        w.cancelAnimationFrame(upRaf);
-        upMutObs?.disconnect();
-        upResizeObs?.disconnect();
-        if (chat) {
-          chat.removeEventListener('scroll', onChatScroll);
-          chat.removeEventListener('touchstart', onTouchStart);
-          chat.removeEventListener('touchend', onTouchEnd);
-          chat.removeEventListener('touchcancel', onTouchEnd);
-        }
+        prepMutObs?.disconnect();
+        if (chat) chat.removeEventListener('scroll', onPrependScroll);
       };
     }
 
