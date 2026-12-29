@@ -2493,10 +2493,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .api-kv-lbl{display:inline-flex;align-items:center;gap:6px;flex:0 0 86px;min-width:0;font-size:11.8px;font-weight:450;color:var(--isl-sub);white-space:nowrap}
 .api-kv-lbl svg{width:13.5px;height:13.5px;color:var(--isl-muted);stroke-width:1.6;flex:none}
 .api-kv-val{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0}
-/* Compact pill-styled native system <select> (图1 & 图2) */
-.api-pill-sel{appearance:none;-webkit-appearance:none;height:26px;max-width:100%;min-width:0;flex:0 1 auto;padding:0 20px 0 10px;border-radius:999px;background:var(--isl-in) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%238c8c96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center/11px 11px no-repeat;border:1px solid var(--isl-edge);color:var(--isl-ink);font:500 11.8px/1 inherit;text-overflow:ellipsis;cursor:pointer;transition:border-color .14s,background-color .14s}
-.api-pill-sel:hover{background-color:var(--isl-well)}
-.api-pill-sel:focus{outline:none;border-color:var(--isl-muted)}
+/* Custom flyout pill trigger & option list (图7 API连接页自研下拉列表) */
+.api-pill-sel{display:inline-flex;align-items:center;justify-content:space-between;gap:5px;height:26px;max-width:170px;min-width:64px;flex:0 1 auto;padding:0 8px 0 10px;border-radius:999px;background:var(--isl-in);border:1px solid var(--isl-edge);color:var(--isl-ink);font:500 11.6px/1 inherit;cursor:pointer;text-align:left;transition:border-color .14s,background-color .14s}
+.api-pill-sel:active{background-color:var(--isl-well)}
+.api-pill-sel-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-pill-sel-chev{flex:none;width:11px;height:11px;color:var(--isl-sub)}
+.api-pop-list{display:flex;flex-direction:column;gap:2px}
+.api-pop-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:30px;padding:5px 8px;border:none;border-radius:7px;background:transparent;color:var(--isl-ink);font:460 12px/1.3 inherit;text-align:left;cursor:pointer}
+.api-pop-opt:active,.api-pop-opt.on{background:var(--isl-well)}
+.api-pop-opt.on{font-weight:580}
+.api-pop-opt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.api-pop-opt svg{width:13px;height:13px;color:var(--isl-ink);flex:none}
+.api-pop-q{width:100%;height:28px;margin-bottom:5px;padding:0 9px;border-radius:7px;border:1px solid var(--isl-line);background:var(--isl-well);color:var(--isl-ink);font-size:11.6px;box-sizing:border-box}
 .api-pill-inp{height:26px;min-width:0;flex:1;padding:0 10px;border-radius:999px;background:var(--isl-in);border:1px solid var(--isl-edge);color:var(--isl-ink);font:450 11.8px/1 inherit;outline:none}
 .api-pill-inp:focus{border-color:var(--isl-muted)}
 .api-mini-btn{height:26px;padding:0 9px;border-radius:999px;background:var(--isl-btn-soft);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.2px;font-weight:520;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;flex:none;transition:background-color .14s,transform .12s}
@@ -2559,21 +2567,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-stage>#profile .sq{width:28px;height:28px}
 .rec-page{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
 .rec-scroll{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;border-radius:10px;overflow-x:hidden}
-.rec-row{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:none;border-radius:0;background:var(--isl-bg);text-align:left;cursor:pointer;box-sizing:border-box;transition:background .14s ease}
+.rec-row{position:relative;display:flex;align-items:center;gap:11px;width:100%;padding:10px 10px;border:none;border-radius:0;background:var(--isl-bg);text-align:left;cursor:pointer;box-sizing:border-box;transition:background .14s ease}
 .rec-row.pinned{background:color-mix(in srgb,var(--isl-well) 74%,var(--isl-bg))}
 .rec-row.cur{background:color-mix(in srgb,var(--isl-well) 94%,var(--isl-bg))}
 .rec-row:active{background:var(--isl-well)}
 .rec-row + .rec-row::before{content:"";position:absolute;left:64px;right:10px;top:0;height:1px;background:var(--isl-line);pointer-events:none}
 .rec-row.pinned + .rec-row:not(.pinned)::before{left:0;right:0}
-.rec-av{position:relative;flex:none;width:44px;height:44px;border-radius:14px;overflow:hidden;background:var(--isl-well);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--isl-sub)}
-.rec-row.pinned .rec-av{padding:2px;border:1.5px solid color-mix(in srgb,var(--isl-ink) 55%,var(--isl-edge));box-sizing:border-box}
-.rec-row.pinned .rec-av img{border-radius:11px}
-.rec-av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
-.rec-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rec-av{position:relative;flex:none;width:44px;height:44px;border-radius:13px;overflow:hidden;background:var(--isl-well);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--isl-sub);box-sizing:border-box}
+.rec-row.pinned .rec-av{box-shadow:0 0 0 1.5px var(--isl-bg),0 0 0 3px color-mix(in srgb,var(--isl-ink) 56%,var(--isl-edge))}
+.rec-av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;border-radius:inherit}
+.rec-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-bottom:8px}
 .rec-title-line{display:flex;align-items:center;gap:5px;min-width:0}
-.rec-name{font-size:13.2px;font-weight:620;color:var(--isl-ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-name{font-size:13.4px;font-weight:620;color:var(--isl-ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rec-cur-dot{width:6px;height:6px;border-radius:50%;background:var(--isl-ink);flex:none}
-.rec-preview{font-size:11.6px;line-height:1.36;color:var(--isl-sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.rec-preview{font-size:11.6px;line-height:1.35;color:var(--isl-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:82%;display:block}
 .rec-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch;padding:1px 0;gap:6px;min-width:44px}
 .rec-time-row{display:inline-flex;align-items:center;gap:3px;font-size:10.6px;font-weight:460;color:var(--isl-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rec-chk{width:13px;height:13px;color:var(--isl-ink);opacity:.82;flex:none}
@@ -3240,7 +3247,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         id,
         key,
         token: JSON.stringify([key, id]),
-        name: subject?.name || 'Grid Minimal',
+        name: subject?.name || 'Winter Lover',
         user: c.name1 || '我',
       };
     };
@@ -4351,7 +4358,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (dead || !cfg.header) return;
       const x = current(),
         page = getOpenPageLabel(),
-        name = x.key ? x.name + ' · ' + x.user : 'Grid Minimal',
+        name = x.key ? x.name + ' · ' + x.user : 'Winter Lover',
         clock = cfg.lowPower ? '' : new Date().toTimeString().slice(0, 5),
         st = computeChatStats(x);
 
@@ -6784,14 +6791,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       pop.innerHTML=content;
       pop.anchor=anchor;
       anchor.setAttribute('aria-expanded','true');
-      (anchor.closest('.gp,.identity-page,.wb-shell')||stage).append(pop);
+      (anchor.closest('.gp,.identity-page,.wb-shell,.api-page')||stage).append(pop);
       const bounds=stage.getBoundingClientRect(), rect=anchor.getBoundingClientRect();
       const above=rect.top-bounds.top, below=bounds.bottom-rect.bottom;
-      const top=wide?rect.bottom-bounds.top+14:rect.top-bounds.top;
-      const h=Math.max(90,bounds.height-(wide?top+6:14));
-      pop.style.maxHeight=h+'px';
+      const openUp=wide && below<140 && above>below;
+      const top=wide?(openUp?Math.max(8,rect.top-bounds.top-Math.min(pop.offsetHeight||220,above-12)-6):rect.bottom-bounds.top+8):rect.top-bounds.top;
+      const h=Math.max(96,openUp?(above-14):bounds.height-(wide?top+8:14));
+      pop.style.maxHeight=Math.min(280,h)+'px';
       pop.style.left=(wide?(bounds.width-pop.offsetWidth)/2:Math.max(6,rect.left-bounds.left-pop.offsetWidth-4))+'px';
-      pop.style.top=(wide?top:Math.max(6,Math.min(bounds.height-pop.offsetHeight-6,above>below?top+rect.height-pop.offsetHeight:top)))+'px';
+      pop.style.top=(wide?Math.max(6,top):Math.max(6,Math.min(bounds.height-pop.offsetHeight-6,above>below?top+rect.height-pop.offsetHeight:top)))+'px';
     }
     function initFloatingUI(){
       const dismiss=e=>{
@@ -7467,34 +7475,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const availModels = Array.from(new Set([st.model, ...readAvailableModelsForSource(st)].filter(Boolean)));
       const secText = st.activeSec ? (st.activeSec.label || '已保存') : '未配置';
       const curSrcVal = `${st.spec.id}|${st.spec.fmt || ''}`;
+      const chevSvg = `<svg class="api-pill-sel-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>`;
+      const popBtn = (kind, label, aria) => `<button type="button" class="api-pill-sel" data-api-pop="${kind}" aria-label="${aria}" aria-expanded="false"><span class="api-pill-sel-txt">${escHtml(label)}</span>${chevSvg}</button>`;
 
-      const profileSel = `<select class="api-pill-sel" data-api-sel="profile" aria-label="连接配置">
-        <option value="" ${!st.activeProfile ? 'selected' : ''}>&lt;None&gt; 手动</option>
-        ${st.profiles.map((p) => `<option value="${escHtml(p.selectVal)}" ${st.activeProfile === p ? 'selected' : ''}>${escHtml(p.name)}</option>`).join('')}
-      </select>`;
-
-      const sourceSel = `<select class="api-pill-sel" data-api-sel="source" aria-label="补全来源">
-        ${API_SOURCES.map((s) => {
-          const v = `${s.id}|${s.fmt || ''}`;
-          return `<option value="${escHtml(v)}" ${v === curSrcVal ? 'selected' : ''}>${escHtml(s.label)}</option>`;
-        }).join('')}
-      </select>`;
-
-      const modelSel = `<select class="api-pill-sel" data-api-sel="model" aria-label="模型">
-        ${!availModels.length ? '<option value="">选择或输入模型</option>' : ''}
-        ${availModels.map((m) => `<option value="${escHtml(m)}" ${m === st.model ? 'selected' : ''}>${escHtml(m)}</option>`).join('')}
-      </select>`;
-
+      const profileSel = popBtn('profile', st.activeProfile ? st.activeProfile.name : '<None> 手动', '连接配置');
+      const sourceSel = popBtn('source', st.spec.label || st.source, '补全来源');
+      const modelSel = popBtn('model', st.model || '选择或输入模型', '当前模型');
       const secretSel = st.secList.length > 1
-        ? `<select class="api-pill-sel" data-api-sel="secret" aria-label="密钥">${st.secList.map((s) => `<option value="${escHtml(s.id)}" ${st.activeSec?.id === s.id ? 'selected' : ''}>${escHtml(s.label || s.value || '密钥')}</option>`).join('')}</select>`
+        ? popBtn('secret', st.activeSec?.label || st.activeSec?.value || '选择密钥', '密钥')
         : `<span style="font-size:11.2px;color:var(--isl-sub);max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(secText)}</span>`;
 
       let sourceSpecificRows = '';
       if (st.source === 'vertexai') {
         const isSA = st.vertexAuthMode === 'full';
-        const regionSel = `<select class="api-pill-sel" data-api-sel="vregion" aria-label="地区">${VERTEX_REGIONS.map((r) => `<option value="${escHtml(r)}" ${r === st.vertexRegion ? 'selected' : ''}>${escHtml(r)}</option>`).join('')}</select>`;
+        const regionSel = popBtn('vregion', st.vertexRegion || 'global', '地区');
         sourceSpecificRows = `
-          ${kv('filter', '验证模式', `<select class="api-pill-sel" data-api-sel="vtx-mode" aria-label="验证模式"><option value="full" ${isSA ? 'selected' : ''}>服务账号 JSON</option><option value="express" ${!isSA ? 'selected' : ''}>Express 密钥</option></select>`)}
+          ${kv('filter', '验证模式', popBtn('vtx-mode', isSA ? '服务账号 JSON' : 'Express 密钥', '验证模式'))}
           ${kv('key', isSA ? '服务账号' : 'Express 密钥', `${secretSel}<button type="button" class="api-mini-btn" data-act="tog-key-edit">${islUI.editingKeyOpen ? '收起' : (isSA ? '配置' : '新密钥')}</button>`)}
           ${islUI.editingKeyOpen ? (isSA ? `
             <div class="api-subbox">
@@ -7575,7 +7571,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         `;
       }
 
-      const ppSel = `<select class="api-pill-sel" data-api-sel="postproc" aria-label="后处理">${ppOpts.map((p) => `<option value="${escHtml(p.id)}" ${p.id === st.postProc ? 'selected' : ''}>${escHtml(p.label)}</option>`).join('')}</select>`;
+      const curPpLabel = ppOpts.find((p) => p.id === st.postProc)?.label || st.postProc || '无';
+      const ppSel = popBtn('postproc', curPpLabel, '后处理');
 
       stage.innerHTML = `
         <div class="api-page">
@@ -7596,6 +7593,77 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           </div>
         </div>
       `;
+
+      const apiPageEl = stage.querySelector('.api-page');
+      if (apiPageEl) {
+        apiPageEl.addEventListener('click', async (ev) => {
+          const optBtn = ev.target.closest('[data-api-opt-kind]');
+          if (optBtn) {
+            const kind = optBtn.dataset.apiOptKind, val = optBtn.dataset.apiOptVal ?? '';
+            closeFlyout();
+            if (kind === 'profile') await applyNativeConnectionProfile(val);
+            else if (kind === 'source') {
+              const [src, fmt] = val.split('|');
+              islUI.editingKeyOpen = false;
+              await writeLiveApiFields({ source: src, fmt });
+              refreshPanel();
+            } else if (kind === 'model') {
+              await writeLiveApiFields({ model: val });
+              refreshPanel();
+            } else if (kind === 'vregion') {
+              await writeLiveApiFields({ vertexRegion: val });
+              refreshPanel();
+            } else if (kind === 'vtx-mode') {
+              islUI.editingKeyOpen = false;
+              await writeLiveApiFields({ vertexAuthMode: val });
+              refreshPanel();
+            } else if (kind === 'postproc') {
+              await writeLiveApiFields({ postProc: val });
+              refreshPanel();
+            } else if (kind === 'secret') {
+              await writeLiveApiFields({ secretId: val });
+              refreshPanel();
+            }
+            return;
+          }
+          const trig = ev.target.closest('[data-api-pop]');
+          if (!trig) return;
+          ev.stopPropagation();
+          const kind = trig.dataset.apiPop;
+          let opts = [];
+          if (kind === 'profile') {
+            opts = [{ v: '', l: '<None> 手动', on: !st.activeProfile }, ...st.profiles.map((p) => ({ v: p.selectVal, l: p.name, on: st.activeProfile === p }))];
+          } else if (kind === 'source') {
+            opts = API_SOURCES.map((s) => { const v = `${s.id}|${s.fmt || ''}`; return { v, l: s.label, on: v === curSrcVal }; });
+          } else if (kind === 'model') {
+            opts = availModels.map((m) => ({ v: m, l: m, on: m === st.model }));
+            if (!opts.length) opts = [{ v: '', l: '暂无可用模型，请点击右侧铅笔手动输入', on: false }];
+          } else if (kind === 'secret') {
+            opts = st.secList.map((s) => ({ v: s.id, l: s.label || s.value || '密钥', on: st.activeSec?.id === s.id }));
+          } else if (kind === 'vtx-mode') {
+            opts = [{ v: 'full', l: '服务账号 JSON', on: st.vertexAuthMode === 'full' }, { v: 'express', l: 'Express 密钥', on: st.vertexAuthMode !== 'full' }];
+          } else if (kind === 'vregion') {
+            opts = VERTEX_REGIONS.map((r) => ({ v: r, l: r, on: r === st.vertexRegion }));
+          } else if (kind === 'postproc') {
+            opts = ppOpts.map((p) => ({ v: p.id, l: p.label, on: p.id === st.postProc }));
+          }
+          const needSearch = opts.length > 7;
+          const renderOpts = (qStr = '') => {
+            const ql = qStr.trim().toLowerCase();
+            const list = ql ? opts.filter((o) => o.l.toLowerCase().includes(ql)) : opts;
+            return list.map((o) => `<button type="button" class="api-pop-opt ${o.on ? 'on' : ''}" data-api-opt-kind="${escHtml(kind)}" data-api-opt-val="${escHtml(o.v)}"><span>${escHtml(o.l)}</span>${o.on ? gpIcon('check') : ''}</button>`).join('') || '<div style="padding:10px;text-align:center;font-size:11.5px;color:var(--isl-muted)">无匹配项</div>';
+          };
+          showFlyout(trig, `${needSearch ? '<input type="search" class="api-pop-q" placeholder="搜索选项..." />' : ''}<div class="api-pop-list">${renderOpts()}</div>`, true);
+          const pop = $('.island-pop');
+          const qInp = pop?.querySelector('.api-pop-q');
+          if (qInp) {
+            qInp.addEventListener('input', () => {
+              const listEl = pop.querySelector('.api-pop-list');
+              if (listEl) listEl.innerHTML = renderOpts(qInp.value);
+            });
+          }
+        });
+      }
     }
 
     /* --- MODULE 3: 角色 (Bindings Unified on Quick View + Complete V2 Card Editor + Gallery) --- */
@@ -8779,7 +8847,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
           islUI.chatSessions = arr.map((it) => ({
             id: strip(it?.file_name || it?.file_id || ''),
-            mes: String(it?.mes || '').replace(/\s+/g, ' ').slice(0, 90),
+            mes: String(it?.mes || '').replace(/<[^>]*>/g, '').replace(/^#+\s*/g, '').replace(/\s+/g, ' ').trim().slice(0, 48),
             items: it?.chat_items ?? '',
             time: formatRecTime(it?.last_mes || it?.file_name || ''),
           })).filter((r) => r.id);
@@ -8825,15 +8893,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               const isTopTwo = idx < 2;
               const timeStr = r.time || formatRecTime(r.id) || (isCur ? '刚刚' : '');
               const countStr = r.items ? String(r.items) : '1';
+              const cleanName = r.id.replace(/\s*[-–—]\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}.*$/, '').trim() || x.name || r.id;
+              const cleanPreview = String(r.mes || '').replace(/<[^>]*>/g, '').replace(/^#+\s*/g, '').replace(/\s+/g, ' ').trim();
               return `
                 <button type="button" class="rec-row ${isTopTwo ? 'pinned' : ''} ${isCur ? 'cur' : ''}" data-open-chat="${escHtml(r.id)}">
                   <span class="rec-av">${charAv ? `<img src="${escHtml(charAv)}" alt="" onerror="this.remove()" />` : escHtml(charIni)}</span>
                   <span class="rec-mid">
                     <span class="rec-title-line">
-                      <span class="rec-name">${escHtml(r.id)}</span>
+                      <span class="rec-name">${escHtml(cleanName)}</span>
                       ${isCur ? '<span class="rec-cur-dot" title="当前对话"></span>' : ''}
                     </span>
-                    <span class="rec-preview">${escHtml(r.mes || '点击进入该段对话记录')}</span>
+                    <span class="rec-preview">${escHtml(cleanPreview || '点击进入该段对话...')}</span>
                   </span>
                   <span class="rec-right">
                     <span class="rec-time-row">${isTopTwo ? svgDoubleCheck : ''}<span>${escHtml(timeStr)}</span></span>
@@ -8869,7 +8939,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       syncBoundPresetForActiveChat(x);
       syncLoreVaultPrompts(x);
       upgradeChatAvatarsHD();
-      const name = x.key ? `${x.name} · ${x.user}` : 'Grid Minimal';
+      const name = x.key ? `${x.name} · ${x.user}` : 'Winter Lover';
       put('who', name);
       setAvatarStyleAttr();
       let charSrc = '', userSrc = '';
@@ -10378,8 +10448,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const preview = (msgEl?.textContent || '').replace(/\s+/g, ' ').trim();
         const dateText = (dateEl?.textContent || '').trim();
         const isNativePinned = el.classList.contains('pinned') || !!el.querySelector('.pinChat.pinned, .fa-thumbtack.pinned, [data-pinned="true"]');
-        const countMatch = (countEl?.textContent || el.textContent || '').match(/\b(\d+)\b/);
-        const count = countEl ? (countEl.textContent || '').trim() : (countMatch ? countMatch[1] : '');
+        let count = '';
+        if (countEl) {
+          const m = (countEl.textContent || '').match(/\d+/);
+          if (m) count = m[0];
+        } else {
+          const commentIco = el.querySelector('.fa-comments, .fa-comment, .fa-message');
+          const nextTxt = commentIco?.parentElement?.textContent || '';
+          const m = nextTxt.match(/\d+/);
+          if (m && Number(m[0]) < 1900) count = m[0];
+        }
         const key = `${avatarFile || charName}::${fileAttr || chatTitle || idx}`;
         return {
           key,

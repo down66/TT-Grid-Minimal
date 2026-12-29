@@ -4687,28 +4687,68 @@ html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important
   100% { opacity: 1; }
 }
 html body #options:not([style*='display: none']):not([style*='display:none']) {
+  position: fixed !important;
+  top: auto !important;
+  left: 12px !important;
+  right: auto !important;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  min-width: 168px !important;
+  max-width: min(224px, 64vw) !important;
+  max-height: min(54dvh, 396px) !important;
+  overflow-y: auto !important;
+  padding: 5px !important;
+  border-radius: 15px !important;
   transform-origin: bottom left !important;
   animation: gmMenuPopUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 html body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+  position: fixed !important;
+  top: auto !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  min-width: 168px !important;
+  max-width: min(224px, 64vw) !important;
+  max-height: min(54dvh, 396px) !important;
+  overflow-y: auto !important;
+  padding: 5px !important;
+  border-radius: 15px !important;
   transform-origin: bottom right !important;
   animation: gmMenuPopUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
+html body :is(#options .options-content a, #extensionsMenu > .extension_container > div, #extensionsMenu > div:not(.extension_container), #extensionsMenu .list-group-item):not(.displayNone, [hidden], [style*='display: none'], [style*='display:none']) {
+  min-height: 30px !important;
+  padding: 5px 9px !important;
+  font-size: 12.2px !important;
+  column-gap: 8px !important;
+  border-radius: 9px !important;
+}
+html body :is(#options .options-content a > i, #options .options-content a > div:first-child, #extensionsMenu .extensionsMenuExtensionButton, #extensionsMenu .list-group-item > :is(i, div[class*='fa-']):first-child, #extensionsMenu > div:not(.extension_container) > :is(i, div[class*='fa-']):first-child) {
+  width: 16px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  font-size: 13px !important;
+}
 
-/* 首页 Welcome Panel 完全重构为图1 Messages 风格 */
+/* 首页 Welcome Panel 完全重构为图4 Messages 风格（彻底屏蔽原首页元素） */
 #chat:has(> .welcomePanel) {
+  padding-top: 52px !important;
   padding-inline: 0 !important;
   gap: 0 !important;
+}
+#chat:has(> .welcomePanel) > :not(.welcomePanel) {
+  display: none !important;
 }
 #chat > .welcomePanel {
   width: 100% !important;
   max-width: 100% !important;
-  min-height: calc(100dvh - 110px) !important;
+  min-height: calc(100dvh - 56px) !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
+  flex: none !important;
 }
 #chat > .welcomePanel > :not(.gm-home-messages) {
   display: none !important;
@@ -4758,10 +4798,11 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   --gmh-sheet-shadow: 0 10px 32px rgba(24, 34, 58, 0.14);
 }
 .gmh-topbar {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 38px;
+  height: 40px;
   margin-bottom: 10px;
 }
 .gmh-spacer {
@@ -4789,6 +4830,7 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   height: 21px;
 }
 .gmh-search-wrap {
+  flex: none;
   margin-bottom: 12px;
 }
 .gmh-search-inp {
@@ -4804,12 +4846,13 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   box-sizing: border-box;
 }
 .gmh-stories {
+  flex: none;
   display: flex;
   align-items: flex-start;
   gap: 14px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 2px 0 6px;
+  padding: 2px 0 8px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -4818,11 +4861,11 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
 }
 .gmh-story {
   flex: none;
-  width: 60px;
+  width: 66px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   border: none;
   background: transparent;
   padding: 0;
@@ -4833,29 +4876,29 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   transform: scale(0.95);
 }
 .gmh-story-ring {
-  width: 56px;
-  height: 56px;
+  width: 62px;
+  height: 62px;
   border-radius: 50%;
-  padding: 2px;
+  padding: 2.5px;
   border: 1.6px solid var(--gmh-ring);
   box-sizing: border-box;
   display: grid;
   place-items: center;
   overflow: hidden;
   background: var(--gmh-pill);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   color: var(--gmh-sub);
 }
 .gmh-story-ring.dashed {
-  border: 1.4px dashed var(--gmh-dash);
+  border: 1.5px dashed var(--gmh-dash);
   background: transparent;
   color: var(--gmh-ink);
   padding: 0;
 }
 .gmh-story-ring.dashed svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 .gmh-story-ring img {
   width: 100%;
@@ -4867,7 +4910,7 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
 }
 .gmh-story-name {
   width: 100%;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 480;
   line-height: 1.25;
   color: var(--gmh-ink);
@@ -4877,18 +4920,20 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   white-space: nowrap;
 }
 .gmh-sec-title {
+  flex: none;
   margin: 14px 0 10px;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 640;
   letter-spacing: -0.01em;
   color: var(--gmh-ink);
 }
 .gmh-pills {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 8px;
   overflow-x: auto;
-  padding: 0 0 12px;
+  padding: 0 0 14px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -4897,15 +4942,15 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
 }
 .gmh-pill {
   flex: none;
-  height: 28px;
-  padding: 0 13px;
+  height: 30px;
+  padding: 0 14px;
   border-radius: 999px;
   border: none;
   background: var(--gmh-pill);
   color: var(--gmh-sub);
-  font-size: 12px;
+  font-size: 12.2px;
   font-weight: 500;
-  line-height: 28px;
+  line-height: 30px;
   white-space: nowrap;
   cursor: pointer;
   transition: background 140ms ease, color 140ms ease;
@@ -4916,14 +4961,16 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   font-weight: 560;
 }
 .gmh-list {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  padding-bottom: 80px;
 }
 .gmh-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   padding: 9px 2px;
   border-radius: 14px;
   transition: background 140ms ease;
@@ -4933,8 +4980,8 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
 }
 .gmh-av {
   flex: none;
-  width: 50px;
-  height: 50px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   border: none;
   padding: 0;
@@ -4944,7 +4991,7 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   color: var(--gmh-sub);
   display: grid;
   place-items: center;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   cursor: pointer;
   transition: transform 140ms ease;
@@ -5186,7 +5233,7 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   --sf-ic-read: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.85' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.4l2 2 4.3-4.6'/%3E%3Cpath d='M5.2 7.2l.2.2 4.3-4.6'/%3E%3C/g%3E%3C/svg%3E");
   --sf-ic-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%23d6d6d4' d='M6.3.8l2.9 2.9-1 .4-1.6 1.6.3 2.2-.8.8L4.3 6.9 1.7 9.5 1 9.6l.1-.7 2.6-2.6L1.9 4.5l.8-.8 2.2.3 1.6-1.6z'/%3E%3C/svg%3E");
   --sf-ic-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%235c5c5a' d='M2.3 3.4V2.5a1.7 1.7 0 0 1 3.4 0v.9h.3c.4 0 .7.3.7.7v2.6c0 .4-.3.7-.7.7H2c-.4 0-.7-.3-.7-.7V4.1c0-.4.3-.7.7-.7zm.9 0h1.6v-.9a.8.8 0 0 0-1.6 0z'/%3E%3C/svg%3E");
-  --sf-ic-knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 17'%3E%3Crect width='86' height='17' rx='6' fill='%23f2f2f0'/%3E%3C/svg%3E");
+  --sf-ic-knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 18'%3E%3Crect width='90' height='18' rx='6' fill='%23f2f2f0'/%3E%3C/svg%3E");
   --gray-900: var(--sf-paper);
   --bubble-bg: transparent;
   --bubble-border: transparent;
@@ -5221,7 +5268,7 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   --sf-ic-verified: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%231c1d24' d='M5 .4l1.2.9 1.5-.1.5 1.4 1.3.8-.4 1.5.4 1.5-1.3.8-.5 1.4-1.5-.1L5 9.6l-1.2-.9-1.5.1-.5-1.4-1.3-.8.4-1.5L.5 3.6l1.3-.8.5-1.4 1.5.1z'/%3E%3Cpath d='M3.2 5.1l1.2 1.2 2.4-2.5' fill='none' stroke='%23ffffff' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --sf-ic-read: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 10'%3E%3Cg fill='none' stroke='%231c1d24' stroke-opacity='.72' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5.4l2 2 4.3-4.6'/%3E%3Cpath d='M5.2 7.2l.2.2 4.3-4.6'/%3E%3C/g%3E%3C/svg%3E");
   --sf-ic-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%23464852' d='M6.3.8l2.9 2.9-1 .4-1.6 1.6.3 2.2-.8.8L4.3 6.9 1.7 9.5 1 9.6l.1-.7 2.6-2.6L1.9 4.5l.8-.8 2.2.3 1.6-1.6z'/%3E%3C/svg%3E");
-  --sf-ic-knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 17'%3E%3Crect width='86' height='17' rx='6' fill='%231c1d24'/%3E%3C/svg%3E");
+  --sf-ic-knob: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 18'%3E%3Crect width='90' height='18' rx='6' fill='%231c1d24'/%3E%3C/svg%3E");
 }
 
 /* 1. 统一无缝画布 — 真全宽零边距 */
@@ -5485,41 +5532,50 @@ html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='fa
   white-space: nowrap !important;
   pointer-events: none !important;
 }
-/* 居中头像 + 精致细环 + 右下在线小点 (图8核心特征!) */
+/* 居中头像 + 严格 1:1 正圆 + 精致细环 + 小巧右下在线点 (Fixes 图7!) */
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .avatar {
   position: absolute !important;
   left: 50% !important;
-  top: 140px !important;
-  margin: 0 0 0 -18px !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 0 !important;
+  top: 142px !important;
+  margin: 0 0 0 -17px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  aspect-ratio: 1 / 1 !important;
   padding: 0 !important;
   border: none !important;
   border-radius: 50% !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--sf-banner-ink) 88%, transparent) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--sf-banner-ink) 88%, transparent) !important;
+  background: transparent !important;
   overflow: visible !important;
   z-index: 4 !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .avatar img {
-  width: 100% !important;
-  height: 100% !important;
+  width: 34px !important;
+  height: 34px !important;
   border-radius: 50% !important;
   object-fit: cover !important;
   border: none !important;
   box-shadow: none !important;
+  display: block !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .avatar::after {
   content: '' !important;
   display: block !important;
   position: absolute !important;
-  right: -1px !important;
+  right: 0 !important;
   bottom: 0 !important;
-  width: 9px !important;
-  height: 9px !important;
+  width: 7px !important;
+  height: 7px !important;
+  border: none !important;
   border-radius: 50% !important;
   background: var(--sf-banner-ink) !important;
-  box-shadow: 0 0 0 2px var(--sf-paper) !important;
+  background-image: none !important;
+  box-shadow: 0 0 0 1.5px var(--sf-paper) !important;
+  box-sizing: border-box !important;
 }
 /* 居中名字 + 顶部「トーク詳細」+ 认证小标 + 下方「共通の友達 · 2人」 */
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .name_text {
@@ -5632,40 +5688,41 @@ html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='fa
   background: var(--sf-ic-read) center / contain no-repeat !important;
   pointer-events: none !important;
 }
-/* 居中「本文 | 思考の記録」分段胶囊 */
+/* 居中「本文 | 思考の記録」分段胶囊 (Fixes 图7精确居中无重叠!) */
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .mes_block::before {
   content: '' !important;
   position: absolute !important;
   left: 50% !important;
   top: 246px !important;
-  width: 176px !important;
-  height: 21px !important;
-  margin-left: -88px !important;
+  width: 184px !important;
+  height: 22px !important;
+  margin-left: -92px !important;
   z-index: 3 !important;
   border-radius: 8px !important;
-  background: var(--sf-ic-knob) 2px 2px / 86px 17px no-repeat, var(--sf-seg-track) !important;
+  background: var(--sf-ic-knob) 1px 1px / 90px 18px no-repeat, var(--sf-seg-track) !important;
   border: 1px solid var(--sf-pill-ring) !important;
   box-sizing: border-box !important;
   transition: background-position 360ms cubic-bezier(0.32, 0.72, 0, 1) !important;
   pointer-events: none !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes):has(.mes_reasoning_details[open]) .mes_block::before {
-  background-position: 86px 2px, 0 0 !important;
+  background-position: 91px 1px, 0 0 !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .mes_block::after {
-  content: '本文          思考の記録' !important;
+  content: '本文 思考の記録' !important;
   position: absolute !important;
   left: 50% !important;
   top: 246px !important;
-  width: 176px !important;
-  height: 21px !important;
-  margin-left: -88px !important;
+  width: 184px !important;
+  height: 22px !important;
+  margin-left: -92px !important;
   z-index: 4 !important;
   box-sizing: border-box !important;
-  padding-left: 34px !important;
+  padding-left: 36px !important;
+  word-spacing: 56px !important;
   text-align: left !important;
   white-space: pre !important;
-  font: 500 8.5px/21px -apple-system, 'Hiragino Sans', 'PingFang SC', sans-serif !important;
+  font: 500 8.5px/22px -apple-system, 'Hiragino Sans', 'PingFang SC', sans-serif !important;
   letter-spacing: 0.04em !important;
   background: linear-gradient(90deg, var(--sf-seg-on) 50%, var(--sf-seg-off) 50%) !important;
   -webkit-background-clip: text !important;
@@ -5689,8 +5746,8 @@ html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='fa
   position: absolute !important;
   left: 50% !important;
   top: 246px !important;
-  width: 88px !important;
-  height: 21px !important;
+  width: 92px !important;
+  height: 22px !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -5701,7 +5758,7 @@ html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='fa
   z-index: 5 !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes):has(.mes_reasoning_details[open]) .mes_reasoning_summary {
-  left: calc(50% - 88px) !important;
+  left: calc(50% - 92px) !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .mes_reasoning_summary > * {
   opacity: 0 !important;
@@ -5926,19 +5983,27 @@ html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='tr
   top: 222px !important;
   width: 34px !important;
   height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
   border-radius: 50% !important;
   border: none !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--sf-banner-ink) 88%, transparent) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--sf-banner-ink) 88%, transparent) !important;
+  background: transparent !important;
   z-index: 4 !important;
   margin: 0 !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .avatar img {
-  width: 100% !important;
-  height: 100% !important;
+  width: 34px !important;
+  height: 34px !important;
   border-radius: 50% !important;
   object-fit: cover !important;
   border: none !important;
   box-shadow: none !important;
+  display: block !important;
 }
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .avatar::before,
 html[data-grid-mode][data-grid-chat='snow'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .avatar::after {
@@ -6193,6 +6258,22 @@ html[data-grid-mode][data-grid-input='podcast'] body #leftSendForm #extensionsMe
   -webkit-mask: var(--pod-ic-lib) center / contain no-repeat !important;
   mask: var(--pod-ic-lib) center / contain no-repeat !important;
 }
+/* 胶囊独立外壳层 ::after (彻底解决 WebKit <textarea> 顶部缺口/遮罩裁切问题 — Fixes 图6!) */
+html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #nonQRFormItems::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 46px !important;
+  right: 46px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  border-radius: 999px !important;
+  background: var(--pod-bg) !important;
+  border: 1px solid var(--pod-ring) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12) !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
 /* 胶囊左侧 28px 圆形 User 头像 (精确对齐 38px 胶囊内部：38 + 8 + 5 = 51px) */
 html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #nonQRFormItems::before {
   content: '' !important;
@@ -6209,7 +6290,7 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #nonQRFor
   background-size: cover !important;
   background-repeat: no-repeat !important;
   pointer-events: none !important;
-  z-index: 4 !important;
+  z-index: 3 !important;
 }
 html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_textarea {
   order: 2 !important;
@@ -6221,15 +6302,22 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_tex
   max-height: 112px !important;
   padding: 9px 40px 9px 40px !important;
   margin: 0 !important;
-  border-radius: 22px !important;
-  background: var(--pod-bg) !important;
-  border: 1px solid var(--pod-ring) !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  clip-path: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
   color: var(--text-primary) !important;
   font-size: 13px !important;
   line-height: 20px !important;
   outline: none !important;
   overflow-y: auto !important;
+  position: relative !important;
+  z-index: 2 !important;
 }
 html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #send_textarea::placeholder {
   font-size: 12.2px !important;
