@@ -446,31 +446,31 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 #island{
-  /* Soft Retro-Modern Graphite Palette (图5 + 图6: Gentle Gradients & Softer Ink Hierarchy) */
-  --isl-bg:#1f1f23;
-  --isl-shell-bg:linear-gradient(180deg,#17171a 0%,#141417 100%);
+  /* Pure Neutral iOS Dark Grayscale (Zero Blue Tint! Exact iOS Dark HIG Grays) */
+  --isl-bg:#242426;
+  --isl-shell-bg:#1c1c1e;
   --isl-head-bg:transparent;
-  --isl-well:#27272c;
-  --isl-well-hv:#313138;
-  --isl-in:#19191d;
-  --isl-pill:#2c2c32;
+  --isl-well:#2c2c2e;
+  --isl-well-hv:#3a3a3c;
+  --isl-in:#1c1c1e;
+  --isl-pill:#2c2c2e;
   --isl-pill-edge:rgba(255,255,255,.11);
-  --isl-ink:#e8e8ee;
-  --isl-sub:#9c9ca6;
-  --isl-muted:#72727c;
+  --isl-ink:#f5f5f5;
+  --isl-sub:#9a9a9a;
+  --isl-muted:#6e6e6e;
   --isl-line:rgba(255,255,255,.08);
-  --isl-edge:rgba(255,255,255,.11);
-  --isl-btn:linear-gradient(180deg,#52525c 0%,#3e3e46 100%);
-  --isl-btn-fg:#f8f8fa;
-  --isl-btn-soft:linear-gradient(180deg,#2d2d33 0%,#242429 100%);
+  --isl-edge:rgba(255,255,255,.12);
+  --isl-btn:linear-gradient(180deg,#48484a 0%,#3a3a3c 100%);
+  --isl-btn-fg:#ffffff;
+  --isl-btn-soft:linear-gradient(180deg,#303032 0%,#262628 100%);
   --isl-dock-bg:transparent;
   --isl-dock-edge:transparent;
-  --isl-dock-btn:#222329;
-  --isl-dock-btn-hv:#2c2d35;
-  --isl-dock-fg:#9c9eab;
-  --isl-dock-act:#343640;
+  --isl-dock-btn:#2c2c2e;
+  --isl-dock-btn-hv:#3a3a3c;
+  --isl-dock-fg:#a1a1a1;
+  --isl-dock-act:#3e3e40;
   --isl-dock-ring:rgba(255,255,255,.14);
-  --isl-dock-act-fg:#f2f2f7;
+  --isl-dock-act-fg:#f5f5f5;
   --isl-ok:#34c759;
   --isl-ok-bg:rgba(52,199,89,.16);
   --isl-ok-fg:#86efac;
@@ -478,15 +478,15 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   --isl-mint-fg:#86efac;
   --isl-amber-bg:rgba(245,158,11,.14);
   --isl-amber-fg:#e9d5a1;
-  --isl-blue:#93a8c8;
-  --isl-blue-bg:rgba(147,168,200,.16);
+  --isl-blue:#a1a1a1;
+  --isl-blue-bg:rgba(255,255,255,.08);
   --isl-rose-bg:rgba(220,160,175,.16);
   --isl-rose-fg:#e6b8c4;
   --isl-warn:#d8c49a;
-  --isl-danger:#e08c96;
-  --isl-danger-bg:rgba(224,140,150,.15);
-  --isl-tab-active:#1e1e22;
-  --isl-wave:#e8e8ee;
+  --isl-danger:#ff6961;
+  --isl-danger-bg:rgba(255,105,97,.16);
+  --isl-tab-active:#242426;
+  --isl-wave:#f5f5f5;
   --isl-drag:#8ea89c;
   --isl-sh:0 8px 24px -6px rgba(0,0,0,.42),0 1px 4px rgba(0,0,0,.22);
   --isl-open-sh:0 20px 48px -12px rgba(0,0,0,.56),0 4px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);
@@ -755,15 +755,22 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:grid!important;
 }
 
-/* Podcast Minimal Top Bar Style (Exact 图2 Top Red Box — Borderless Full-Width Bar Over Snow Sky!) */
+/* Podcast Minimal Top Bar Style (Exact 图2 Top Red Box + Legible Dark/Light Top Gradient!) */
 #island[data-pill="podcast"]:not([data-open]){
-  width:calc(100vw - 20px);
-  max-width:740px;
-  height:38px;
-  top:6px;
+  left:0;
+  top:0;
+  transform:none;
+  width:100vw;
+  max-width:none;
+  height:44px;
+  padding:4px 12px 8px;
+  background:linear-gradient(180deg,rgba(10,10,12,.92) 0%,rgba(10,10,12,.68) 62%,rgba(10,10,12,0) 100%);
+}
+:host([light]) #island[data-pill="podcast"]:not([data-open]){
+  background:linear-gradient(180deg,rgba(245,245,247,.95) 0%,rgba(245,245,247,.72) 65%,rgba(245,245,247,0) 100%);
 }
 #island[data-pill="podcast"] #mini{
-  padding:0 10px;
+  padding:0 6px;
   gap:8px;
   border-radius:0;
   background:transparent;
@@ -2102,43 +2109,43 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp button,.gp select,.gp input:not([type=checkbox]),.gp textarea{border:1px solid var(--isl-edge);background:var(--isl-bg);border-radius:12px;padding:7px 10px}
 .gp button{display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:600;min-height:34px;cursor:pointer;border-radius:20px;gap:5px}
 .gp svg{width:16px;height:16px;flex:none}
-.gp button:has(>svg):not(:has(span)){padding:0;width:33px;border:0;background:transparent;color:var(--isl-sub)}
+.gp button:has(>svg):not(:has(span)){padding:0;width:27px;min-height:27px;border:0;background:transparent;color:var(--isl-sub)}
 .gp button:active,.gp .soft,.gp button.active{color:var(--isl-ink);background:var(--isl-well)}
 @media(hover:hover) and (pointer:fine){
   .gp button:hover,.fm-item:hover{color:var(--isl-ink);background:var(--isl-well)}
 }
 .gp button.active svg{fill:currentColor}
 .gp button.active[data-gp=only]{background:var(--isl-ink);color:var(--isl-bg)}
-.gp button.primary,.gp button.add{background:var(--isl-ink);color:var(--isl-bg);border:0;padding:0 16px;min-height:36px}
-.gp button.add{padding:0;border-radius:11px;min-height:31px;width:31px}
-.gp button.add svg{width:19px;height:19px}
-.gp-bar,.gp-row,.gp footer,.gw-meta,.gp-member{display:flex;align-items:center;gap:7px;flex:none;min-width:0}
-.gp-bar>:is(select,input){flex:1;width:0;height:34px;font-size:13px;border-radius:10px}
-.gp-bar select{background:var(--isl-well);font-weight:600;text-overflow:ellipsis}
-.gp-bar.gp-search{gap:2px;border-bottom:1px solid var(--isl-edge);padding-bottom:9px}
-.gp-bar.gp-search input{font-size:12px;border-radius:9px;background:var(--isl-well);height:30px;border-color:transparent;margin-right:3px}
+.gp button.primary,.gp button.add{background:var(--isl-ink);color:var(--isl-bg);border:0;padding:0 12px;min-height:29px;font-size:11.8px}
+.gp button.add{padding:0;border-radius:8px;min-height:26px;width:26px}
+.gp button.add svg{width:15px;height:15px}
+.gp-bar,.gp-row,.gp footer,.gw-meta,.gp-member{display:flex;align-items:center;gap:6px;flex:none;min-width:0}
+.gp-bar>:is(select,input){flex:1;width:0;height:29px;font-size:12px;border-radius:8px;padding:0 9px}
+.gp-bar select{background:var(--isl-well);font-weight:580;text-overflow:ellipsis}
+.gp-bar.gp-search{gap:2px;border-bottom:1px solid var(--isl-line);padding-bottom:6px}
+.gp-bar.gp-search input{font-size:11.5px;border-radius:8px;background:var(--isl-well);height:27px;border-color:transparent;margin-right:3px}
 .gp-list,.gp-form{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:var(--isl-edge) transparent;overflow-anchor:none}
 .gp-list{max-height:min(48dvh,394px);padding:0 1px 5px}
 .gp.deep .gp-list,.gw .gp-list{max-height:min(65dvh,570px)}
-.gp-row{min-height:43px;gap:5px;position:relative}
+.gp-row{min-height:33px;gap:4px;position:relative}
 .gp-row[data-drop]{user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;cursor:grab}
 .gp-row.lifting{background:var(--isl-well);border-radius:9px;cursor:grabbing}
 .gp-row.before{box-shadow:inset 0 2px var(--isl-drag)}
 .gp-row.after{box-shadow:inset 0 -2px var(--isl-drag)}
 .gp-row.muted .gp-name{color:var(--isl-sub);font-weight:400}
 .gp-name,.gp-tag b,.gp-member small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;min-width:0}
-.gp-name{flex:1;font-size:13px;font-weight:540;text-align:left}
-.gp-row small,.gp-tag{font-size:11px;color:#10734b;background:#def7eb;border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.gp-name{flex:1;font-size:12px;font-weight:520;text-align:left}
+.gp-row small,.gp-tag{font-size:10.2px;color:#10734b;background:#def7eb;border-radius:5px;padding:1.5px 5px;font-variant-numeric:tabular-nums}
 .gp-row.muted small,.gp-tag.off{background:var(--isl-well);color:var(--isl-sub)}
-.gp-anchor,.gp-row button.tick,.gp-row button[data-gp=collapse]{width:28px;min-height:36px;display:grid;place-items:center;color:var(--isl-sub);padding:0;background:none;border:0;font-size:0}
-.gp-row button.tick:before,.gp-row button.round:before{content:"";grid-area:1/1;border:1px solid var(--isl-edge);border-radius:50%;width:17px;height:17px}
+.gp-anchor,.gp-row button.tick,.gp-row button[data-gp=collapse]{width:24px;min-height:28px;display:grid;place-items:center;color:var(--isl-sub);padding:0;background:none;border:0;font-size:0}
+.gp-row button.tick:before,.gp-row button.round:before{content:"";grid-area:1/1;border:1px solid var(--isl-edge);border-radius:50%;width:15px;height:15px}
 .gp-row button.tick:before{border-color:var(--isl-muted)}
 .gp-row button.tick.on:before{background:var(--isl-ink);border-color:var(--isl-ink)}
-.gp-row button.tick svg,.gp-row button.round svg{grid-area:1/1;width:14px;height:14px}
+.gp-row button.tick svg,.gp-row button.round svg{grid-area:1/1;width:12px;height:12px}
 .gp-row button.tick.on svg{color:var(--isl-bg)}
 .gp-row button.round{display:grid;place-items:center}
-.gp-row button.round:before{width:26px;height:26px}
-.gp-row.gp-heading{margin:9px 0 3px;min-height:36px}
+.gp-row button.round:before{width:22px;height:22px}
+.gp-row.gp-heading{margin:7px 0 3px;min-height:38px}
 .gp-heading:first-child{margin-top:0}
 
 .gp-tag{display:flex;align-items:center;min-width:0;gap:5px;font-size:12px;padding:4px 8px}
@@ -2184,8 +2191,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .ed-multi-pop{margin-top:3px;padding:5px 7px;border-radius:9px;background:var(--isl-bg);border:1px solid var(--isl-edge);box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:4px}
 #island .ed-chk-opt{display:flex!important;align-items:center;gap:6px;min-height:24px;font-size:11.2px!important;font-weight:460!important;color:var(--isl-ink);cursor:pointer;margin:0}
 #island .ed-chk-opt input[type=checkbox]{width:14px;height:14px;margin:0;accent-color:var(--isl-ink);flex:none}
-/* 图5 Centerpiece: Clean Floating Shadow Card + Slim Linear Toolbar + Soft Inset Writing Canvas */
-.ed-body-card{display:flex;flex-direction:column;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:11px;box-shadow:0 2px 10px rgba(0,0,0,.04);overflow:hidden;flex:1 1 auto;min-height:0}
+/* 图5 Centerpiece: Borderless Clean Inset Writing Canvas (Zero Outline / Zero Focus Ring!) */
+.ed-body-card{display:flex;flex-direction:column;background:var(--isl-well);border:none;border-radius:10px;box-shadow:none;overflow:hidden;flex:1 1 auto;min-height:0}
 .ed-body-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;background:var(--isl-bg);border-bottom:1px solid var(--isl-line);flex:none}
 .ed-body-ttl{font-size:11.2px;font-weight:600;color:var(--isl-ink);white-space:nowrap}
 .ed-body-tools{display:inline-flex;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap}
@@ -2235,12 +2242,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
  #isl-dock-track,#isl-stage{animation:none!important}
 }
 
-#island .gp svg{width:16px;height:16px}
+#island .gp svg{width:13.5px;height:13.5px}
 #island .gp button:is([data-gp=tools],[data-gp=menu]) svg{stroke-width:4}
-#island .gp .gp-tag svg{width:13px;height:13px}
+#island .gp .gp-tag svg{width:14px;height:14px}
 #island .gp button[data-gp=stars].active svg{fill:currentColor}
 #island:has(.gp) #isl-card{max-height:calc(min(90dvh,760px) - 113px)}
-#island .gp-row button.tick svg{width:14px;height:14px}
+#island .gp-row button.tick svg{width:11.5px;height:11.5px}
 #island .gp-row button.tick:not(.on){color:transparent}
 #island .gp .gp-member small:empty{display:none}
 #island .gp label textarea,#island .gp input[type=search],#island .gp label input:not([type=checkbox]){font-size:13.5px}
@@ -2319,8 +2326,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .wb-book-pop button .wb-pop-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Worldbook Status / Folders / Favorite Entries Vault Page (Directly inside 2-layer .wb-sheet) */
 .wb-status-scroll{display:flex;flex-direction:column;gap:0;overflow-y:auto;max-height:min(54dvh,400px);padding:0;scrollbar-width:thin}
-.wb-st-sec{padding:9px 11px;display:flex;flex-direction:column;gap:7px}
+.wb-st-sec{padding:9px 10px;display:flex;flex-direction:column;gap:7px}
 .wb-st-sec+.wb-st-sec{border-top:1px solid var(--isl-line)}
+.wb-st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wb-st-tile{display:flex;flex-direction:column;gap:2px;padding:7px 8px;border-radius:9px;background:var(--isl-well);border:1px solid var(--isl-line);min-width:0;text-align:left}
+.wb-st-tile small{font-size:9.8px;color:var(--isl-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-st-tile strong{font-size:11.6px;font-weight:620;color:var(--isl-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-st-quickbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.wb-vault-dot{width:6px;height:6px;border-radius:50%;flex:none;display:inline-block;margin-right:4px}
+.wb-vault-dot.blue{background:#3b82f6}
+.wb-vault-dot.green{background:#22c55e}
 .wb-st-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:620;color:var(--isl-ink)}
 .wb-st-head small{font-size:10.6px;font-weight:450;color:var(--isl-muted)}
 .wb-st-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;font-size:12px}
@@ -2350,14 +2365,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 
 /* Compact action menus and typing viewport */
-#island .gp-total{flex:1;color:var(--isl-sub);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#island .gp-row.in-group{padding-left:6px}
-#island .gp-heading .gp-tag{display:inline-flex;justify-content:flex-start;min-height:28px;width:auto;min-width:0;flex:0 1 auto;font-size:12.5px;line-height:1.4;font-weight:400;background:#def7eb;color:#10734b;border-radius:7px;padding:4px 8px;gap:6px}
+#island .gp-total{flex:1;color:var(--isl-sub);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#island .gp-row.in-group{padding-left:8px}
+#island .gp-heading .gp-tag{display:inline-flex;justify-content:flex-start;min-height:30px;width:auto;min-width:0;flex:0 1 auto;font-size:13px;line-height:1.4;font-weight:580;background:#def7eb;color:#10734b;border-radius:8px;padding:4px 10px;gap:6px}
 #island .gp-heading .gp-tag.off{background:var(--isl-well);color:var(--isl-sub)}
 #island .gp-heading .gp-tag svg{transform:none;fill:none;stroke:currentColor;stroke-width:1.8}
 #island .gp-heading{padding-left:2px;gap:7px}
-#island .gp-count{flex:none;padding:2px 7px;border-radius:6px;background:var(--isl-well);color:var(--isl-sub);font-weight:400;line-height:1.4}
-#island .gp-heading .gp-tag b{font-size:12.5px;font-weight:400}
+#island .gp-count{flex:none;padding:2px 7px;border-radius:6px;background:var(--isl-well);color:var(--isl-sub);font-size:10.8px;font-weight:480;line-height:1.4}
+#island .gp-heading .gp-tag b{font-size:13px;font-weight:580}
 #island .island-pop{z-index:20;position:absolute;width:min(182px,70%);padding:5px;border:1px solid var(--isl-edge);border-radius:16px;box-shadow:0 9px 28px #10102020,0 1px 4px #10102012;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--isl-bg);color:var(--isl-ink);pointer-events:auto}
 #island .island-pop :is(button,label){display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:none;border-radius:10px;background:none;color:inherit;font-size:13px;font-weight:500;min-height:37px;padding:5px 10px}
 #island .island-pop button.chosen{background:var(--isl-well)}
@@ -2855,7 +2870,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 #island[data-typing]{top:var(--writing-top,8px)}
 #isl-feedback{position:absolute;top:51px;left:50%;transform:translateX(-50%);max-width:92%;width:max-content;pointer-events:none;border-radius:13px;padding:8px 14px;font-size:12px;background:var(--isl-ink);color:var(--isl-bg);z-index:40;box-shadow:0 4px 10px #0001}
-#island .identity-page :is(input,textarea):focus,#island .gp-editor :is(input,textarea):focus{outline:1px solid var(--isl-muted);outline-offset:-1px}
+/* Eliminate ALL focus outlines & browser blue rings across island inputs/editors (Fixes 图4!) */
+#island :is(input,textarea,select,button):focus,
+#island :is(input,textarea,select,button):focus-visible{outline:none!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent!important}
 @media(max-width:360px){
  #island .character-actions{flex-wrap:nowrap;gap:3px}
  #island .character-actions button:not(:has(svg)){padding-inline:4px;font-size:10.5px}
@@ -4442,7 +4459,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       wbLibMulti: false,
       wbLibSelected: [],
       // Regex & QR
-      regexScope: 'global',
+      regexScope: 'preset',
       editingRegexId: '',
       // Records
       chatSessions: [],
@@ -5672,7 +5689,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if(!list) return;
         const q=islUI.worldQuery.trim().toLowerCase();
         const rows=allEntries.filter(([,v])=>!q || [v.comment,v.key,v.keysecondary,v.content].join(' ').toLowerCase().includes(q))
-          .sort(([,a],[,b])=>(a.displayIndex??a.uid)-(b.displayIndex??b.uid));
+          .sort(([,a],[,b])=>(Number(Boolean(a.disable))-Number(Boolean(b.disable))) || ((a.displayIndex??a.uid)-(b.displayIndex??b.uid)));
         filteredIds=rows.map(([id])=>id);
         list.innerHTML=rows.slice(0,wiLimit).map(([id,v])=>{
           const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
@@ -7384,6 +7401,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     function renderApiContent(stage,st,sub) {
       if (sub === 1) {
+        const sortedProfiles = st.profiles.slice().sort((a, b) => Number(b === st.activeProfile) - Number(a === st.activeProfile));
         stage.innerHTML = `
           <div class="api-page">
             <div class="api-lib-bar">
@@ -7391,7 +7409,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <button type="button" class="api-btn-pri" data-act="create-cm-profile">新建</button>
             </div>
             <div class="api-lib-list">
-              ${st.profiles.map((p) => {
+              ${sortedProfiles.map((p) => {
                 const isCur = st.activeProfile===p;
                 const endpoint = [p.model, p.url].filter(Boolean).join(' · ') || '未指定模型/端点';
                 return `
@@ -8242,32 +8260,35 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <div class="wb-sheet">
             <div class="wb-status-scroll">
               <div class="wb-st-sec">
-                <div class="wb-st-head"><span>当前生效状态</span><small>点击书名直达条目</small></div>
-                <div class="wb-st-row">
-                  <span class="wb-st-lbl">全局世界书</span>
-                  <div class="wb-st-chips">
-                    ${globalActives.length ? globalActives.map((b) => `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>`).join('') : '<span class="wb-st-empty">未开启</span>'}
-                  </div>
+                <div class="wb-st-grid">
+                  <button type="button" class="wb-st-tile" data-isl-sub="1" title="查看全局开启的世界书">
+                    <small>全局开启</small>
+                    <strong>${globalActives.length} / ${allBooks.length} 本</strong>
+                  </button>
+                  <button type="button" class="wb-st-tile" ${prof.world ? `data-fm-act="pick-wbook" data-fm-val="${E(prof.world)}"` : 'data-open-fm="char-world"'} title="${E(prof.world || '绑定角色主书')}">
+                    <small>角色世界书</small>
+                    <strong>${E(prof.world || '未绑定')}</strong>
+                  </button>
+                  <button type="button" class="wb-st-tile" ${personaWb ? `data-fm-act="pick-wbook" data-fm-val="${E(personaWb)}"` : ''} title="${E(personaWb || '未绑定人设书')}">
+                    <small>人设世界书</small>
+                    <strong>${E(personaWb || '未绑定')}</strong>
+                  </button>
                 </div>
-                <div class="wb-st-row">
-                  <span class="wb-st-lbl">角色世界书</span>
-                  <div class="wb-st-chips">
-                    ${prof.world ? `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(prof.world)}">${gpIcon('book')}<span>${E(prof.world)}</span></button>` : '<span class="wb-st-empty">未绑定</span>'}
-                    ${prof.valid ? `<button type="button" class="wb-st-chip" data-open-fm="char-world">更换</button>` : ''}
+                ${globalActives.length ? `<div class="wb-st-quickbar">
+                  <div class="wb-st-chips" style="justify-content:flex-start">
+                    ${globalActives.map((b) => `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>`).join('')}
                   </div>
-                </div>
-                <div class="wb-st-row">
-                  <span class="wb-st-lbl">人设世界书</span>
-                  <div class="wb-st-chips">
-                    ${personaWb ? `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(personaWb)}">${gpIcon('book')}<span>${E(personaWb)}</span></button>` : '<span class="wb-st-empty">未绑定</span>'}
-                  </div>
-                </div>
+                  <button type="button" class="wb-mac-btn danger" data-wb-clear-global style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">全部关闭</button>
+                </div>` : ''}
               </div>
 
               <div class="wb-st-sec">
                 <div class="wb-st-head">
-                  <span>世界书文件夹 <small>· ${folders.length}</small></span>
-                  <button type="button" class="wb-mac-btn" data-wb-folder="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.8px">${gpIcon('plus')}新建文件夹</button>
+                  <span>世界书文件夹 <small>· ${folders.length} 个</small></span>
+                  <div class="wb-folder-acts">
+                    ${prof.valid ? `<button type="button" class="wb-mac-btn" data-open-fm="char-world" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">绑角色书</button>` : ''}
+                    <button type="button" class="wb-mac-btn" data-wb-folder="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建文件夹</button>
+                  </div>
                 </div>
                 ${folders.length ? folders.map((f) => `
                   <div class="wb-folder-item" data-fid="${E(f.id)}">
@@ -8288,26 +8309,29 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                       `).join('') : '<span class="wb-st-empty">暂无世界书，点右上角 + 添加</span>'}
                     </div>
                   </div>
-                `).join('') : '<div class="wb-st-empty" style="padding:2px 0">可将常用世界书分类收纳进自定义文件夹</div>'}
+                `).join('') : '<div class="wb-st-empty" style="padding:2px 0">可将常用世界书按题材、角色或规则分类收纳</div>'}
               </div>
 
               <div class="wb-st-sec">
                 <div class="wb-st-head">
                   <span>条目收藏库 <small>· 已开 ${activeVaultCount}/${vault.length}</small></span>
-                  <button type="button" class="wb-mac-btn" data-wb-vault="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.8px">${gpIcon('plus')}新建条目</button>
+                  <div class="wb-folder-acts">
+                    ${vault.length ? `<button type="button" class="wb-mac-btn" data-wb-vault="togall" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">${activeVaultCount ? '全部停用' : '全部启用'}</button>` : ''}
+                    <button type="button" class="wb-mac-btn" data-wb-vault="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建条目</button>
+                  </div>
                 </div>
                 <div class="wb-vault-list">
-                  ${vault.length ? vault.map((it) => `
+                  ${vault.length ? vault.slice().sort((a, b) => Number(Boolean(b.enabled)) - Number(Boolean(a.enabled))).map((it) => `
                     <div class="wb-vault-row ${it.enabled ? '' : 'off'}">
                       <button type="button" class="wb-mac-chk ${it.enabled ? 'on' : ''}" data-wb-vault="tog" data-vid="${E(it.id)}" title="独立开关（无需开启原世界书）">${it.enabled ? gpIcon('check') : ''}</button>
                       <div class="wb-vault-meta" data-wb-vault="edit" data-vid="${E(it.id)}" style="cursor:pointer">
-                        <span class="wb-vault-ttl">${E(it.comment || it.key?.[0] || '未命名条目')}</span>
-                        <span class="wb-vault-sub">${it.constant ? '蓝灯常驻' : '绿灯触发'}${it.sourceBook ? ' · 来自 ' + E(it.sourceBook) : ''}</span>
+                        <span class="wb-vault-ttl"><i class="wb-vault-dot ${it.constant ? 'blue' : 'green'}"></i>${E(it.comment || it.key?.[0] || '未命名条目')}</span>
+                        <span class="wb-vault-sub">${it.constant ? '蓝灯常驻' : '绿灯触发'}${it.sourceBook ? ' · ' + E(it.sourceBook) : ''} · ${String(it.content || '').length} 字</span>
                       </div>
                       <button type="button" class="wb-mini-ico" data-wb-vault="edit" data-vid="${E(it.id)}" title="编辑">${gpIcon('edit')}</button>
                       <button type="button" class="wb-mini-ico danger" data-wb-vault="del" data-vid="${E(it.id)}" title="移除">${gpIcon('bin')}</button>
                     </div>
-                  `).join('') : '<div class="wb-st-empty" style="padding:2px 0">在世界书条目编辑页点「存条目库」，即可在此独立开关单个条目，无需开启整本世界书</div>'}
+                  `).join('') : '<div class="wb-st-empty" style="padding:2px 0">在条目编辑页点「存库」，即可在此独立开关单条设定，无需开启整本世界书</div>'}
                 </div>
               </div>
             </div>
@@ -8316,6 +8340,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         const box = stage.firstElementChild;
         box.onclick = (e) => {
+          if (e.target.closest('[data-wb-clear-global]')) {
+            if (!w.confirm('关闭全部已开启的全局世界书？')) return;
+            const sel = native('world_info');
+            const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
+            if (sel?.options?.length) {
+              for (const o of Array.from(sel.options)) o.selected = false;
+              sel.dataset.gridSynced = '1';
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+              try { w.jQuery?.(sel)?.trigger?.('change'); } catch (_) {}
+            }
+            if (Array.isArray(mod?.selected_world_info)) mod.selected_world_info.splice(0, mod.selected_world_info.length);
+            current().c?.saveSettingsDebounced?.();
+            pushIslandToast('mint', '已关闭全部全局世界书', 1500);
+            refreshPanel();
+            return;
+          }
           const fBtn = e.target.closest('[data-wb-folder]');
           if (fBtn) {
             const op = fBtn.dataset.wbFolder, fid = fBtn.dataset.fid;
@@ -8377,6 +8417,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               list.unshift(item);
               saveLoreVault(x, list);
               islUI.editingVaultId = item.id;
+              refreshPanel();
+            } else if (op === 'togall') {
+              const turnOn = !list.some((v) => v.enabled);
+              for (const it of list) it.enabled = turnOn;
+              saveLoreVault(x, list);
               refreshPanel();
             } else if (op === 'tog') {
               const it = list.find((v) => v.id === vid);
@@ -8621,9 +8666,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       stage.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div class="isl-seg" data-regex-key="${escHtml(preset.key)}">
+            <button type="button" class="${isPreset ? 'active' : ''}" data-rx-scope="preset">预设 (${preset.list.length})</button>
             <button type="button" class="${!isScoped && !isPreset ? 'active' : ''}" data-rx-scope="global">全局 (${globalList.length})</button>
             <button type="button" class="${isScoped ? 'active' : ''}" data-rx-scope="scoped">角色 (${scopedList.length})</button>
-            <button type="button" class="${isPreset?'active':''}" data-rx-scope="preset">预设 (${preset.list.length})</button>
           </div>
           <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="add-regex" ${isPreset&&!preset.writable?'disabled':''}>＋ 新建</button>
         </div>
@@ -8770,13 +8815,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
         const file = personaApi?.user_avatar || c.user_avatar || c.userAvatar || w.user_avatar;
         userSrc =
-          d.querySelector('#user_avatar_block .selected img')?.src ||
           (file && resolvePersonaThumbUrl(c, file)) ||
           d.querySelector('#chat .mes[is_user="true"] .avatar img')?.src ||
+          d.querySelector('#user_avatar_block .selected img')?.src ||
           '';
       } catch (_) {}
       avatar('char', x.name, charSrc);
       avatar('user', x.user, userSrc);
+      if (userSrc) root.style.setProperty('--grid-user-av', `url("${userSrc.replace(/"/g, '%22')}")`);
+      else root.style.removeProperty('--grid-user-av');
       clockTick(false);
       renderIslandState(animate);
       if (openMenu) schedulePanel();
