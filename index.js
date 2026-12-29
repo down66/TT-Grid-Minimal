@@ -165,8 +165,8 @@ export async function onGridMinimalDisable() {
           avatarStyle: ['threads', 'ins', 'circle', 'square'].includes(r.avatarStyle) ? r.avatarStyle : 'threads',
           avatarSize: clamp(r.avatarSize ?? 40, 34, 48),
           chatStyle: r.chatStyle === 'snow' ? 'snow' : 'bubble',
-          inputStyle: ['float', 'dock', 'snow'].includes(r.inputStyle) ? r.inputStyle : 'float',
-          islandStyle: ['classic', 'compact', 'snow'].includes(r.islandStyle) ? r.islandStyle : 'classic',
+          inputStyle: ['float', 'dock', 'podcast'].includes(r.inputStyle) ? r.inputStyle : (r.inputStyle === 'snow' ? 'podcast' : 'float'),
+          islandStyle: ['classic', 'compact', 'podcast'].includes(r.islandStyle) ? r.islandStyle : (r.islandStyle === 'snow' ? 'podcast' : 'classic'),
           wallpaper: r.wallpaper === 'tt' ? 'tt' : 'grid',
           material: r.material === 'glass' ? 'glass' : 'solid',
           glassOpacity: clamp(r.glassOpacity ?? 78, 40, 96),
@@ -567,9 +567,18 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 #island[data-open]{
   width:min(calc(100vw - 20px),432px);
-  height:var(--isl-open-h,440px);
-  max-height:min(90dvh,760px);
+  height:min(68dvh,520px);
+  max-height:min(88dvh,680px);
 }
+#island[data-open]:not([data-kb]) #surface{height:100%}
+#island[data-open]:not([data-kb]) #isl-card{flex:1 1 auto;min-height:0;max-height:100%!important}
+#island[data-open]:not([data-kb]) #isl-stage{flex:1 1 auto;min-height:0}
+#island[data-open]:not([data-kb]) :is(.wb-shell,.wb-sheet,.wb-mac-list,.wb-status-scroll,.p-card,.p-finder,.p-finder-body,.api-page,.api-scroll,.api-lib-list,.gp,.gp-list,.identity-page,.profile-scroll,.char-lib-wrap,.char-lib-wrap .isl-scroll,#isl-stage>#appearance,.rec-page,.rec-scroll){
+  flex:1 1 auto;min-height:0;max-height:none!important;
+}
+#island[data-open]:not([data-kb]) .p-card{height:100%}
+#island[data-open]:not([data-kb]) .p-body{flex:1 1 auto;min-height:0}
+#island[data-open]:not([data-kb]) .p-right-desc{max-height:none!important;flex:1 1 auto;min-height:0}
 
 #island svg{
   width:16px;
@@ -746,82 +755,78 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   display:grid!important;
 }
 
-/* First Snow Fade Top Bar Style (图9 Poetic Snow Notification Pill — Night & Day) */
-#island[data-pill="snow"]:not([data-open]){
-  width:min(90vw,374px);
-  height:42px;
+/* Podcast Minimal Top Bar Style (Exact 图2 Top Red Box — Borderless Full-Width Bar Over Snow Sky!) */
+#island[data-pill="podcast"]:not([data-open]){
+  width:calc(100vw - 20px);
+  max-width:740px;
+  height:38px;
+  top:6px;
 }
-#island[data-pill="snow"] #mini{
-  padding:0 6px 0 8px;
+#island[data-pill="podcast"] #mini{
+  padding:0 10px;
   gap:8px;
-  border-radius:999px;
-  background:rgba(18,18,22,.92);
-  border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 8px 24px -6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+  border-radius:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
 }
-:host([light]) #island[data-pill="snow"] #mini{
-  background:rgba(252,252,254,.94);
-  border-color:rgba(24,24,32,.1);
-  box-shadow:0 6px 20px -5px rgba(24,24,36,.12),inset 0 1px 0 rgba(255,255,255,.9);
+#island[data-pill="podcast"] #mini-core{
+  justify-content:space-between;
+  gap:10px;
 }
-#island[data-pill="snow"] #mini-core{
-  justify-content:flex-start;
-  gap:9px;
-}
-#island[data-pill="snow"] #mini-char{
-  width:28px;
-  height:28px;
-}
-#island[data-pill="snow"] #mini-char .face{
-  width:28px;
-  height:28px;
-}
-#island[data-pill="snow"] #mini-user{
+#island[data-pill="podcast"] #mini-char,
+#island[data-pill="podcast"] #mini-user{
   display:none!important;
 }
-#island[data-pill="snow"] #slot-stage{
+#island[data-pill="podcast"] #slot-stage{
   flex:1;
   max-width:none;
-  align-items:flex-start;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
   text-align:left;
+  gap:12px;
+  padding-right:34px;
   position:relative;
-  padding-right:48px;
 }
-#island[data-pill="snow"] #slot-stage::after{
-  content:"展开";
+#island[data-pill="podcast"] #slot-stage::after{
+  content:"";
   position:absolute;
   right:0;
   top:50%;
   transform:translateY(-50%);
-  height:22px;
-  padding:0 10px;
-  border-radius:999px;
-  background:#ededeb;
-  color:#161618;
-  font-size:10.5px;
-  font-weight:620;
-  line-height:22px;
-  letter-spacing:.03em;
+  width:22px;
+  height:14px;
+  background:currentColor;
+  color:#f4f2f4;
+  opacity:.9;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h16M4 15h16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9h16M4 15h16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;
 }
-:host([light]) #island[data-pill="snow"] #slot-stage::after{
-  background:#282932;
-  color:#ffffff;
-}
-#island[data-pill="snow"] #now-title{
-  font-size:12.4px;
-  font-weight:580;
-  color:#f2f2f4;
-}
-:host([light]) #island[data-pill="snow"] #now-title{
+:host([light]) #island[data-pill="podcast"] #slot-stage::after{
   color:#1c1d24;
 }
-#island[data-pill="snow"] #now-detail{
-  font-size:10.2px;
-  color:rgba(230,226,232,.56);
-  letter-spacing:.04em;
+#island[data-pill="podcast"] #now-title{
+  font:520 11.5px/1.2 ui-monospace,"SF Mono",Menlo,"PingFang SC",sans-serif;
+  letter-spacing:.1em;
+  color:#f6f4f6;
+  text-shadow:0 1px 10px rgba(0,0,0,.65);
 }
-:host([light]) #island[data-pill="snow"] #now-detail{
-  color:rgba(60,62,72,.62);
+:host([light]) #island[data-pill="podcast"] #now-title{
+  color:#1c1d24;
+  text-shadow:0 0 8px rgba(255,255,255,.95);
+}
+#island[data-pill="podcast"] #now-detail{
+  margin-top:0;
+  font:450 11px/1.2 ui-monospace,"SF Mono",Menlo,"PingFang SC",sans-serif;
+  letter-spacing:.06em;
+  color:rgba(244,240,244,.82);
+  text-shadow:0 1px 10px rgba(0,0,0,.65);
+  flex:none;
+}
+:host([light]) #island[data-pill="podcast"] #now-detail{
+  color:rgba(36,38,48,.78);
+  text-shadow:0 0 8px rgba(255,255,255,.95);
 }
 
 #status-mark{
@@ -1768,7 +1773,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 .char-lib-searchrow{display:flex;align-items:center;gap:6px}
 .char-gal-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .char-gal-card{position:relative;display:flex;flex-direction:column;align-items:center;background:var(--isl-well);border:1px solid transparent;border-radius:9px;padding:7px 7px 10px;text-align:center;min-width:0;cursor:pointer}
-.char-gal-card.active{border-color:var(--isl-ink);background:var(--isl-bg)}
+.char-gal-card.active{border-color:var(--isl-edge);background:var(--isl-bg);box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .char-gal-img{position:relative;width:100%;aspect-ratio:1/1.05;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--isl-edge) 35%,var(--isl-bg));display:grid;place-items:center;font-size:22px;font-weight:600;color:var(--isl-muted)}
 .char-gal-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
 .char-gal-heart{position:absolute;top:11px;right:11px;z-index:3;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--isl-bg) 78%,transparent);color:var(--isl-ink);display:grid;place-items:center}
@@ -2086,6 +2091,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-detail-back{display:none}
 #island[data-detail] #isl-head{padding-left:6px!important}
 #island[data-detail] #isl-stage{border-top-left-radius:0!important}
+#island[data-detail] .isl-head-title{cursor:pointer}
 #island[data-detail] #isl-detail-back{display:grid;place-items:center;width:26px;height:26px;border:none;border-radius:8px;background:transparent;color:var(--isl-ink);margin-left:-4px}
 #island[data-detail] #isl-detail-back:hover{background:var(--isl-well)}
 #isl-detail-back svg{width:16px;height:16px;stroke-width:1.75}
@@ -2096,7 +2102,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .gp button,.gp select,.gp input:not([type=checkbox]),.gp textarea{border:1px solid var(--isl-edge);background:var(--isl-bg);border-radius:12px;padding:7px 10px}
 .gp button{display:inline-flex;align-items:center;justify-content:center;flex:none;font-weight:600;min-height:34px;cursor:pointer;border-radius:20px;gap:5px}
 .gp svg{width:16px;height:16px;flex:none}
-.gp button:has(svg){padding:0;width:33px;border:0;background:transparent;color:var(--isl-sub)}
+.gp button:has(>svg):not(:has(span)){padding:0;width:33px;border:0;background:transparent;color:var(--isl-sub)}
 .gp button:active,.gp .soft,.gp button.active{color:var(--isl-ink);background:var(--isl-well)}
 @media(hover:hover) and (pointer:fine){
   .gp button:hover,.fm-item:hover{color:var(--isl-ink);background:var(--isl-well)}
@@ -2186,7 +2192,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .ed-char-cnt{font-size:10.4px;color:var(--isl-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #island .ed-tool-pill{width:auto!important;height:22px!important;min-height:22px!important;padding:0 7px!important;border-radius:6px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;color:var(--isl-sub)!important;font-size:10.5px!important;font-weight:500!important;display:inline-flex!important;align-items:center;justify-content:center;gap:3.5px;white-space:nowrap;flex:none;box-shadow:none!important}
 #island .ed-tool-pill svg{width:11px;height:11px;stroke-width:1.7;flex:none}
-#island .ed-textarea{display:block;width:100%;margin:0!important;padding:9px 10px!important;border:none!important;border-radius:0!important;background:var(--isl-well)!important;color:var(--isl-ink)!important;font-size:12.8px!important;line-height:1.62!important;height:clamp(165px,32dvh,290px);min-height:130px;resize:vertical;white-space:pre-wrap;outline:none}
+#island .ed-textarea{display:block;width:100%;margin:0!important;padding:10px 11px!important;border:none!important;border-radius:0!important;background:var(--isl-well)!important;color:var(--isl-ink)!important;font-size:12.8px!important;line-height:1.64!important;height:clamp(200px,36dvh,325px);min-height:150px;resize:vertical;white-space:pre-wrap;outline:none}
 .ed-shell.ed-full .ed-scroll>:not(.ed-body-card){display:none!important}
 .ed-shell.ed-full .ed-textarea{height:clamp(260px,54dvh,460px)!important}
 /* Compact Low-Height Bottom Action Bar (图5 + 图6 — Fixed Widths!) */
@@ -2249,7 +2255,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .wb-shell{display:flex;flex-direction:column;gap:6px;width:100%;min-height:0;min-width:0;background:transparent;color:var(--isl-ink)}
 .wb-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px;background:transparent;border:none;flex:none}
 .wb-nav-pills{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:1}
-#island .wb-nav-pills button{height:28px;min-height:28px;padding:0 11px;border-radius:9px;background:transparent;border:1px solid transparent;color:var(--isl-sub);font-size:12px;font-weight:520;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;box-shadow:none;transition:background-color .14s,color .14s,border-color .14s}
+#island .wb-nav-pills button{width:auto!important;height:29px;min-height:29px;padding:0 11px!important;border-radius:9px;background:transparent;border:1px solid transparent;color:var(--isl-sub);font-size:12px;font-weight:520;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;white-space:nowrap;box-shadow:none;transition:background-color .14s,color .14s,border-color .14s}
 #island .wb-nav-pills button svg{width:13px;height:13px;stroke-width:1.65;flex:none;color:var(--isl-muted)}
 #island .wb-nav-pills button.on{background:var(--isl-bg);border-color:var(--isl-edge);color:var(--isl-ink);font-weight:620;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 #island .wb-nav-pills button.on svg{color:var(--isl-ink)}
@@ -2523,6 +2529,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .api-profile-editor .isl-input{width:100%;min-width:0}
 .api-profile-editor .api-footer{padding-top:4px;border:0}
 /* Compact 2-Layer Appearance Shell (Matches 图2/图5 Worldbook Pill Nav, Zero Black!) */
+#isl-stage>#profile{flex:1 1 auto;min-height:0;min-width:0;padding:0 1px 6px;overflow-y:auto;color:var(--isl-ink);font-size:12.5px}
+#isl-stage>#profile .group{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:11px;padding:9px 10px;margin-bottom:8px;gap:8px}
+#isl-stage>#profile .stats{border-radius:10px}
+#isl-stage>#profile .stats b{font-size:14.5px}
+#isl-stage>#profile .tools-row>button{height:31px;font-size:12px;border-radius:9px}
+#isl-stage>#profile .identity{padding:2px 0;font-size:13px}
+#isl-stage>#profile #days span{height:24px;width:24px;font-size:11.2px}
+#isl-stage>#profile #month{font-size:12.8px}
+#isl-stage>#profile .sq{width:28px;height:28px}
+.rec-page{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.rec-scroll{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
 #island[data-open=style] #isl-head{display:none!important}
 #island[data-open=style] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
 #isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,454px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
@@ -2968,19 +2985,26 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         <div class="body">
           <div class="pane active" data-pane="ui">
             <div class="group">
+              <div class="lbl">主题系列（一键套用）</div>
+              <div class="seg" id="seg-series">
+                <button type="button" data-series="default">默认系列</button>
+                <button type="button" data-series="snow">初雪渐隐系列</button>
+              </div>
+              <div class="sub">一键切换整套正文、顶栏与底栏组合，下方也可自由单独混搭。</div>
+            </div>
+            <div class="group">
               <div class="lbl">正文样式</div>
               <div class="seg" data-bind="chatStyle">
                 <button type="button" data-val="bubble">气泡卡片</button>
                 <button type="button" data-val="snow">初雪渐隐</button>
               </div>
-              <div class="sub">气泡卡片保留经典圆角卡片；初雪渐隐为无框雪景渐隐风（适配日夜）。</div>
             </div>
             <div class="group">
               <div class="lbl">顶栏样式</div>
               <div class="seg" data-bind="islandStyle">
                 <button type="button" data-val="classic">经典双行</button>
                 <button type="button" data-val="compact">极简双头像</button>
-                <button type="button" data-val="snow">初雪渐隐</button>
+                <button type="button" data-val="podcast">播客极简</button>
               </div>
             </div>
             <div class="group">
@@ -2988,7 +3012,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <div class="seg" data-bind="inputStyle">
                 <button type="button" data-val="float">悬浮胶囊</button>
                 <button type="button" data-val="dock">底部贴合</button>
-                <button type="button" data-val="snow">初雪渐隐</button>
+                <button type="button" data-val="podcast">播客胶囊</button>
               </div>
             </div>
             <div class="group">
@@ -3111,6 +3135,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       lib = $('#library'),
       fab = $('#fab');
     const appearancePanel=$('#appearance'), appearanceHome=appearancePanel.parentElement;
+    const profilePanel=$('#profile'), profileHome=profilePanel.parentElement;
     const holder = d.getElementById('top-settings-holder');
     const preset = d.getElementById('left-nav-panel');
     const apiPane = d.getElementById('rm_api_block');
@@ -4246,21 +4271,32 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function resolveCharThumbUrl(c, avatarFile) {
       if (!avatarFile || avatarFile === 'none') return '';
       if (/^(?:https?:|data:|blob:|\/)/i.test(avatarFile)) return avatarFile;
-      try {
-        if (typeof c?.getThumbnailUrl === 'function') return c.getThumbnailUrl('avatar', avatarFile);
-      } catch (_) {}
       return '/characters/' + encodeURIComponent(avatarFile);
     }
 
     function resolvePersonaThumbUrl(c, personaId) {
       if (!personaId) return '';
       if (/^(?:https?:|data:|blob:|\/)/i.test(personaId)) return personaId;
-      const domImg = d.querySelector(`#user_avatar_block .avatar-container[data-avatar-id="${CSS.escape(personaId)}"] img`);
-      if (domImg?.getAttribute('src')) return domImg.getAttribute('src');
-      try {
-        if (typeof c?.getThumbnailUrl === 'function') return c.getThumbnailUrl('persona', personaId);
-      } catch (_) {}
       return '/User Avatars/' + encodeURIComponent(personaId);
+    }
+
+    function upgradeChatAvatarsHD() {
+      const imgs = d.querySelectorAll('#chat .mes .avatar img[src*="thumbnail"]');
+      for (const img of imgs) {
+        if (img.dataset.gridHdTried) continue;
+        const orig = img.getAttribute('src') || '';
+        const m = orig.match(/[?&]type=(avatar|persona)&file=([^&]+)/i);
+        if (!m) continue;
+        img.dataset.gridHdTried = '1';
+        const file = decodeURIComponent(m[2]);
+        const hd = m[1].toLowerCase() === 'persona'
+          ? '/User Avatars/' + encodeURIComponent(file)
+          : '/characters/' + encodeURIComponent(file);
+        img.addEventListener('error', () => {
+          if (img.getAttribute('src') !== orig) img.setAttribute('src', orig);
+        }, { once: true });
+        img.setAttribute('src', hd);
+      }
     }
 
     let typing = false,
@@ -4355,7 +4391,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'persona', title: '人设', icon: 'idCard', page: 0, tabs: ['当前', '人设库'] },
       { id: 'world', title: '世界书', icon: 'book', page: 0, tabs: ['条目', '书库', '状态'] },
       { id: 'regex', title: '正则 · 快回', icon: 'code', page: 1, tabs: ['正则', '快回'] },
-      { id: 'records', title: '聊天记录', icon: 'history', page: 1, tabs: [] },
+      { id: 'records', title: '聊天记录', icon: 'history', page: 1, tabs: ['记录', '档案'] },
       { id: 'style', title: 'Grid 外观与排版', icon: 'palette', page: 1, tabs: [] },
       { id: 'ext', title: '扩展中心', icon: 'puzzle', page: 1, tabs: ['设置', '工具'] },
       { id: 'sys', title: '系统与格式', icon: 'gear', page: 1, tabs: ['通用', '格式', '背景'] },
@@ -4670,21 +4706,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         stage.innerHTML=`<form class="identity-page person-page ed-shell" data-person="${E(id)}" data-desc-editor="1">
           <div class="ed-scroll">
             <div class="ed-body-card">
-              <div class="ed-body-head">
-                <span class="ed-body-ttl">人设描述</span>
-                <div class="ed-body-tools">
-                  <span class="ed-char-cnt bio-count">正文 ${person.description.length} 字</span>
-                  <button type="button" class="ed-tool-pill" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
-                  <button type="button" class="ed-tool-pill" data-ed-full>${gpIcon('max')}<span>全屏</span></button>
-                </div>
-              </div>
               <textarea name="description" class="ed-textarea" aria-label="人设描述" placeholder="填写人物背景、性格等…">${E(person.description)}</textarea>
             </div>
           </div>
           <footer class="ed-foot">
-            <span class="ed-foot-uid">${person.active?'当前人设':'未应用'}</span>
+            <span class="ed-foot-uid bio-count">${person.description.length} 字</span>
             <div class="ed-foot-acts">
-              ${!person.active?`<button type="button" class="ed-btn" data-p-apply-cur>应用到当前</button>`:''}
+              <button type="button" class="ed-btn" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
+              ${!person.active?`<button type="button" class="ed-btn" data-p-apply-cur>设为当前</button>`:''}
               <button type="button" class="ed-btn" data-p-desc-cancel>取消</button>
               <button type="submit" class="ed-btn pri">保存</button>
             </div>
@@ -4695,18 +4724,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         page.oninput=e=>{
           page.setAttribute('data-dirty','');
           const cnt=page.querySelector('.bio-count');
-          if(cnt) cnt.textContent='正文 '+e.target.value.length+' 字';
+          if(cnt) cnt.textContent=e.target.value.length+' 字';
         };
         page.onclick=async e=>{
           if(e.target.closest('[data-ed-copy]')) {
             try { await w.navigator.clipboard.writeText(page.elements.description?.value||''); pushIslandToast('mint','已复制人设描述',1300); }
             catch(_) { showError('复制失败'); }
-            return;
-          }
-          const fullBtn=e.target.closest('[data-ed-full]');
-          if(fullBtn) {
-            const on=page.classList.toggle('ed-full');
-            fullBtn.innerHTML=`${gpIcon(on?'min':'max')}<span>${on?'退出':'全屏'}</span>`;
             return;
           }
           if(e.target.closest('[data-p-desc-cancel]')) leaveDesc();
@@ -5396,22 +5419,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           </details>
 
           <div class="ed-body-card">
-            <div class="ed-body-head">
-              <span class="ed-body-ttl">正文设定</span>
-              <div class="ed-body-tools">
-                <span class="ed-char-cnt" data-cnt>${String(entry.content || '').length} 字</span>
-                <button type="button" class="ed-tool-pill" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
-                <button type="button" class="ed-tool-pill" data-ed-full>${gpIcon('max')}<span>全屏</span></button>
-              </div>
-            </div>
             <textarea class="ed-textarea" name="content" placeholder="输入世界书条目正文设定…">${E(entry.content || '')}</textarea>
           </div>
         </div>
         <footer class="ed-foot">
-          <span class="ed-foot-uid">${E(uidLabel)}</span>
+          <span class="ed-foot-uid" data-cnt>${String(entry.content || '').length} 字</span>
           <div class="ed-foot-acts">
-            ${!isVault && onVaultSave ? `<button type="button" class="ed-btn" data-wb-ed="vault">${gpIcon('star')}<span>存条目库</span></button>` : ''}
-            ${onClone ? `<button type="button" class="ed-btn" data-wb-ed="duplicate">${gpIcon('copy')}<span>克隆</span></button>` : ''}
+            <button type="button" class="ed-btn" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
+            ${!isVault && onVaultSave ? `<button type="button" class="ed-btn" data-wb-ed="vault">${gpIcon('star')}<span>存库</span></button>` : ''}
+            ${onClone ? `<button type="button" class="ed-btn" data-wb-ed="duplicate"><span>克隆</span></button>` : ''}
             ${onDelete ? `<button type="button" class="ed-btn danger" data-wb-ed="remove">${gpIcon('bin')}<span>删除</span></button>` : ''}
             <button type="submit" class="ed-btn pri">保存</button>
           </div>
@@ -5450,7 +5466,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         form.setAttribute('data-unsaved', '');
         if (e.target.name === 'content') {
           const cnt = form.querySelector('[data-cnt]');
-          if (cnt) cnt.textContent = '正文 ' + e.target.value.length + ' 字';
+          if (cnt) cnt.textContent = e.target.value.length + ' 字';
         }
       };
       form.onchange = (e) => {
@@ -6288,20 +6304,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
           </div>
           <div class="ed-body-card">
-            <div class="ed-body-head">
-              <span class="ed-body-ttl">提示词正文</span>
-              <div class="ed-body-tools">
-                <span class="ed-char-cnt" data-cnt>正文 ${contentLen} 字</span>
-                <button type="button" class="ed-tool-pill" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
-                <button type="button" class="ed-tool-pill" data-ed-full>${gpIcon('max')}<span>全屏</span></button>
-              </div>
-            </div>
             <textarea class="ed-textarea" name="content" placeholder="输入提示词正文…" ${p.marker?'readonly':''}>${escHtml(p.content)}</textarea>
           </div>
         </div>
         <footer class="ed-foot">
-          <span class="ed-foot-uid">${p.marker?'系统占位符（只读）':'预设条目'}</span>
+          <span class="ed-foot-uid" data-cnt>${contentLen} 字</span>
           <div class="ed-foot-acts">
+            <button type="button" class="ed-btn" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
             <button type="button" class="ed-btn" data-gp="back">取消</button>
             <button class="ed-btn pri" type="submit">保存</button>
           </div>
@@ -6534,7 +6543,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           gp.dirty=true;
           if(e.target.name==='content') {
             const cnt=box.querySelector('[data-cnt]');
-            if(cnt) cnt.textContent='正文 '+e.target.value.length+' 字';
+            if(cnt) cnt.textContent=e.target.value.length+' 字';
           }
         }
       };
@@ -7060,6 +7069,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       cardSize.observe($('#isl-card'));
       unsub.push(()=>cardSize.disconnect());
       $('#isl-detail-back').innerHTML=gpIcon('back');
+      $('.isl-head-title')?.addEventListener('click',(e)=>{
+        if(!island.hasAttribute('data-detail')) return;
+        if(e.target.closest('#isl-detail-back')) return;
+        $('#isl-detail-back')?.click();
+      });
       initFloatingUI();
       loadPeople();
       unsub.push(releaseDraft);
@@ -7169,6 +7183,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         offsets[activeTab]=apScroller.scrollTop;
         appearancePanel.hidden=true;
         appearanceHome.append(appearancePanel);
+      }
+      if(openMenu==='records' && next!=='records'){
+        if(profilePanel.parentElement===$('#isl-stage')) {
+          profilePanel.hidden=true;
+          profileHome.append(profilePanel);
+        }
       }
       if(next==='style' && libOpen) closeBookImmediate();
       if(next!==openMenu) {
@@ -7317,7 +7337,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       else if (openMenu === 'persona') renderPersonaPage(stage, x, sub, isDeep);
       else if (openMenu === 'world') renderWorldPage(stage, x, sub);
       else if (openMenu === 'regex') renderRegexQrPage(stage, x, sub);
-      else if (openMenu === 'records') renderRecordsOnlyPage(stage, x);
+      else if (openMenu === 'records') renderRecordsOnlyPage(stage, x, sub);
       else if (openMenu === 'style') renderStyleOnlyPage(stage);
       if(slide && !quiet() && !w.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const el=useNative ? live?.panel?.querySelector('.scrollableInner') || live?.panel : stage;
@@ -7675,20 +7695,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         stage.innerHTML=`<form class="identity-page character-page ed-shell" data-character="${E(prof.avatar)}" data-desc-editor="1">
           <div class="ed-scroll">
             <div class="ed-body-card">
-              <div class="ed-body-head">
-                <span class="ed-body-ttl">角色设定正文</span>
-                <div class="ed-body-tools">
-                  <span class="ed-char-cnt bio-count">正文 ${prof.description.length} 字</span>
-                  <button type="button" class="ed-tool-pill" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
-                  <button type="button" class="ed-tool-pill" data-ed-full>${gpIcon('max')}<span>全屏</span></button>
-                </div>
-              </div>
               <textarea name="description" class="ed-textarea" aria-label="角色设定" placeholder="填写角色设定…">${E(prof.description)}</textarea>
             </div>
           </div>
           <footer class="ed-foot">
-            <span class="ed-foot-uid">${E(prof.name)}</span>
+            <span class="ed-foot-uid bio-count">${prof.description.length} 字</span>
             <div class="ed-foot-acts">
+              <button type="button" class="ed-btn" data-ed-copy>${gpIcon('copy')}<span>复制</span></button>
               <button type="button" class="ed-btn" data-char-desc-cancel>取消</button>
               <button type="submit" class="ed-btn pri">保存</button>
             </div>
@@ -7699,18 +7712,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         page.oninput=e=>{
           page.setAttribute('data-dirty','');
           const cnt=page.querySelector('.bio-count');
-          if(cnt) cnt.textContent='正文 '+e.target.value.length+' 字';
+          if(cnt) cnt.textContent=e.target.value.length+' 字';
         };
         page.onclick=async e=>{
           if(e.target.closest('[data-ed-copy]')) {
             try { await w.navigator.clipboard.writeText(page.elements.description?.value||''); pushIslandToast('mint','已复制角色设定',1300); }
             catch(_) { showError('复制失败'); }
-            return;
-          }
-          const fullBtn=e.target.closest('[data-ed-full]');
-          if(fullBtn) {
-            const on=page.classList.toggle('ed-full');
-            fullBtn.innerHTML=`${gpIcon(on?'min':'max')}<span>${on?'退出':'全屏'}</span>`;
             return;
           }
           if(e.target.closest('[data-char-desc-cancel]')) leaveDesc();
@@ -8685,35 +8692,49 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       } catch (_) {}
     }
 
-    function renderRecordsOnlyPage(stage, x) {
+    function renderRecordsOnlyPage(stage, x, sub = 0) {
+      if (sub === 1) {
+        if (profilePanel.parentElement !== stage) {
+          stage.replaceChildren(profilePanel);
+          profilePanel.hidden = false;
+          stage.scrollTop = 0;
+        }
+        if (!model || model.token !== x.token) loadBook();
+        return;
+      }
+      if (profilePanel.parentElement === stage) {
+        profilePanel.hidden = true;
+        profileHome.append(profilePanel);
+      }
       loadIslandChatSessions();
       const curChatId = x.id;
       const q = islUI.chatQuery.trim().toLowerCase();
       const rows = islUI.chatSessions.filter((r) => !q || `${r.id} ${r.mes}`.toLowerCase().includes(q));
 
       stage.innerHTML = `
-        <div class="isl-combo-bar">
-          <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色聊天记录..." />
-          <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
+        <div class="rec-page">
+          <div class="isl-combo-bar">
+            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色聊天记录..." />
+            <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
+          </div>
+          <div class="rec-scroll">
+            ${rows.map((r) => {
+              const isCur = r.id === curChatId;
+              return `
+                <div class="dir-row">
+                  <button type="button" class="dir-left" data-open-chat="${escHtml(r.id)}">
+                    <span class="chk-circle ${isCur ? 'on' : ''}">${symbol('check')}</span>
+                    <span class="dir-txt">
+                      <span class="dir-name">${escHtml(r.id)}</span>
+                      ${r.mes ? `<span class="dir-sub">${escHtml(r.mes)}</span>` : ''}
+                    </span>
+                  </button>
+                  ${r.items ? `<span class="entry-badge">${r.items}</span>` : ''}
+                </div>
+              `;
+            }).join('') || `<div style="padding:24px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '暂无聊天记录'}</div>`}
+          </div>
         </div>
-        <div class="isl-scroll" style="max-height:280px">
-          ${rows.map((r) => {
-            const isCur = r.id === curChatId;
-            return `
-              <div class="dir-row">
-                <button type="button" class="dir-left" data-open-chat="${escHtml(r.id)}">
-                  <span class="chk-circle ${isCur ? 'on' : ''}">${symbol('check')}</span>
-                  <span class="dir-txt">
-                    <span class="dir-name">${escHtml(r.id)}</span>
-                    ${r.mes ? `<span class="dir-sub">${escHtml(r.mes)}</span>` : ''}
-                  </span>
-                </button>
-                ${r.items ? `<span class="entry-badge">${r.items}</span>` : ''}
-              </div>
-            `;
-          }).join('') || `<div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '暂无聊天记录'}</div>`}
-        </div>
-        <button type="button" class="isl-pill-btn white" style="width:100%" data-act="open-calendar-book">打开相伴日历与完整归档</button>
       `;
     }
 
@@ -8738,6 +8759,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const x = current(), c = x.c;
       syncBoundPresetForActiveChat(x);
       syncLoreVaultPrompts(x);
+      upgradeChatAvatarsHD();
       const name = x.key ? `${x.name} · ${x.user}` : 'Grid Minimal';
       put('who', name);
       setAvatarStyleAttr();
@@ -10433,7 +10455,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (!data || data.error) throw Error('TT data');
       return data;
     }
-    const fresh = (version, x) => !dead && libOpen && pending === version && current().token === x.token;
+    const fresh = (version, x) => !dead && (libOpen || openMenu === 'records') && pending === version && current().token === x.token;
     function formatRow(raw, x) {
       const id = strip(raw.file_name || raw.file_id),
         active = id === x.id;
@@ -10454,7 +10476,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
     }
     async function loadBook(all = false) {
-      if (!cfg.archive || d.hidden || !libOpen) return;
+      if (!cfg.archive || d.hidden || (!libOpen && openMenu !== 'records')) return;
       if (model && model.key === current().key) rememberPage();
       $('#groupMore').hidden = true;
       stopRead();
@@ -10836,6 +10858,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const val = String(cfg[seg.dataset.bind]);
         seg.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.val === val));
       });
+      const seriesSeg = $('#seg-series');
+      if (seriesSeg) {
+        const isSnowSeries = cfg.chatStyle === 'snow' && cfg.islandStyle === 'podcast' && cfg.inputStyle === 'podcast';
+        const isDefSeries = cfg.chatStyle === 'bubble' && cfg.islandStyle === 'classic' && cfg.inputStyle === 'float';
+        seriesSeg.querySelectorAll('button').forEach((b) => {
+          b.classList.toggle('active', (b.dataset.series === 'snow' && isSnowSeries) || (b.dataset.series === 'default' && isDefSeries));
+        });
+      }
       $('#val-avatarSize').textContent = cfg.avatarSize + 'px';
       $('#rng-avatarSize').value = cfg.avatarSize;
       $('#val-chatSize').textContent = cfg.chatSize + 'px';
@@ -10893,7 +10923,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.setAttribute('data-grid-avatar', cfg.avatarStyle);
       root.setAttribute('data-grid-chat', cfg.chatStyle === 'snow' ? 'snow' : 'bubble');
       root.setAttribute('data-grid-input', cfg.inputStyle);
-      island.dataset.pill = ['classic', 'compact', 'snow'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
+      island.dataset.pill = ['classic', 'compact', 'podcast'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
       lastSlotSig = '';
       renderIslandState(false);
       root.dataset.gridWallpaper = cfg.wallpaper;
@@ -10942,6 +10972,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     });
     $('#reset-all').addEventListener('click', () => {
       cfg = { ...DEFAULTS, entryMode: cfg.entryMode };
+      saveCfg();
+      applyTheme();
+    });
+    $('#seg-series')?.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-series]');
+      if (!b) return;
+      if (b.dataset.series === 'snow') {
+        cfg.chatStyle = 'snow';
+        cfg.islandStyle = 'podcast';
+        cfg.inputStyle = 'podcast';
+        cfg.mode = 'night';
+      } else {
+        cfg.chatStyle = 'bubble';
+        cfg.islandStyle = 'classic';
+        cfg.inputStyle = 'float';
+      }
       saveCfg();
       applyTheme();
     });

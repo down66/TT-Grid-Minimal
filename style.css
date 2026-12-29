@@ -4660,24 +4660,28 @@ html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important
 
 
 /* =====================================================================
-   Grid Minimal v3.11.0 · 「初雪渐隐」独立正文与底栏输入样式
-   (Inspired by EP.02｜初雪那天，我们见面吧 & 平安夜 · 日夜双模式适配)
+   Grid Minimal v3.11.0 · 「初雪渐隐」无边距正文（图3）&「播客胶囊」底栏（图2）
+   (Authentic EP.02 & 平安夜 Aesthetic · Edge-to-Edge · Zero Hidden-Button Leaks)
    ===================================================================== */
 :root[data-grid-chat='snow'] {
-  --sf-paper: #0e0e11;
-  --sf-wash: #1a1a20;
-  --sf-ink: #f2f0f2;
-  --sf-soft: #bcb8c0;
-  --sf-muted: #78747e;
+  --sf-paper: #0d0d0f;
+  --sf-wash: #18181d;
+  --sf-raise: #1a1a1e;
+  --sf-ink: #ededeb;
+  --sf-soft: #b6b4bc;
+  --sf-muted: #6c6a72;
   --sf-rose: #f0bfd0;
-  --sf-hair: rgba(255, 255, 255, 0.075);
-  --sf-top-photo: url('https://cdn.jsdelivr.net/gh/sureeyee/st-archive@f631476/img/seoul/night-photo.webp');
+  --sf-hair: rgba(255, 255, 255, 0.08);
   --sf-char-banner: url('https://i.postimg.cc/YSdRkdQp/IMG-1439.jpg');
   --sf-user-banner: url('https://i.postimg.cc/dVvKp0qk/IMG-1443.jpg');
   --sf-still: url('https://cdn.jsdelivr.net/gh/sureeyee/st-archive@f631476/img/seoul/night-still.webp');
-  --sf-ic-edit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 19.5l.9-3.9L16.6 4.4a1.4 1.4 0 0 1 2 0l1 1a1.4 1.4 0 0 1 0 2L8.4 18.6zM14.8 6.2l3 3' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --sf-ic-more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='5.5' cy='12' r='1.5'/%3E%3Ccircle cx='12' cy='12' r='1.5'/%3E%3Ccircle cx='18.5' cy='12' r='1.5'/%3E%3C/svg%3E");
-  --sf-ic-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='11' width='14' height='9' rx='2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M8 11V8a4 4 0 1 1 8 0v3' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+  --sf-banner-ink: #f0f0ee;
+  --sf-banner-sub: rgba(240, 240, 238, 0.72);
+  --sf-pill-bg: rgba(18, 18, 22, 0.56);
+  --sf-pill-ring: rgba(255, 255, 255, 0.16);
+  --sf-ic-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='1.5' y='3' width='9' height='1.1' rx='.55'/%3E%3Crect x='1.5' y='5.6' width='6' height='1.1' rx='.55'/%3E%3Crect x='1.5' y='8.2' width='3.4' height='1.1' rx='.55'/%3E%3Ccircle cx='9.2' cy='8.75' r='1.15'/%3E%3C/svg%3E");
+  --sf-ic-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='2.6' cy='6' r='.95'/%3E%3Ccircle cx='6' cy='6' r='.95'/%3E%3Ccircle cx='9.4' cy='6' r='.95'/%3E%3C/svg%3E");
+  --sf-ic-reply: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1.5v3.2c0 1 .8 1.8 1.8 1.8H8.2M6.4 4.6l1.9 1.9-1.9 1.9' fill='none' stroke='%23888890' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --gray-900: var(--sf-paper);
   --bubble-bg: transparent;
   --bubble-border: transparent;
@@ -4687,148 +4691,440 @@ html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important
   --text-muted: var(--sf-muted);
 }
 :root[data-grid-chat='snow'][data-grid-mode='day'] {
-  --sf-paper: #f4f4f6;
-  --sf-wash: #e8e8ee;
+  --sf-paper: #f5f5f7;
+  --sf-wash: #eaeaf0;
+  --sf-raise: #ededf2;
   --sf-ink: #1b1b20;
   --sf-soft: #565660;
   --sf-muted: #8a8b96;
   --sf-rose: #b85278;
   --sf-hair: rgba(20, 22, 30, 0.08);
-  --sf-top-photo: url('https://cdn.jsdelivr.net/gh/sureeyee/st-archive@f631476/img/seoul/day-photo.webp');
   --sf-char-banner: url('https://cdn.jsdelivr.net/gh/sureeyee/st-archive@f631476/img/seoul/day-still.webp');
   --sf-user-banner: url('https://cdn.jsdelivr.net/gh/sureeyee/st-archive@f631476/img/seoul/day-hello.webp');
   --sf-still: url('https://cdn.jsdelivr.net/gh/sureeyee/st-archive@f631476/img/seoul/day-still.webp');
+  --sf-banner-ink: #1c1d24;
+  --sf-banner-sub: rgba(28, 29, 36, 0.72);
+  --sf-pill-bg: rgba(255, 255, 255, 0.76);
+  --sf-pill-ring: rgba(24, 24, 34, 0.14);
 }
 
-/* 1. 初雪渐隐顶部雾雪渐变底图 */
+/* 1. 统一无缝画布背景 (覆盖酒馆背景冲突，彻底零边距) */
+:root[data-grid-chat='snow'],
+:root[data-grid-chat='snow'] body,
+:root[data-grid-chat='snow'] #bg1,
+:root[data-grid-chat='snow'] #bg_custom,
 :root[data-grid-chat='snow'] #sheld {
   background: var(--sf-paper) !important;
+  background-image: none !important;
 }
 :root[data-grid-chat='snow'] #sheld::before {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 0 auto !important;
-  height: min(44dvh, 320px) !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-  background:
-    linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--sf-paper) 55%, transparent) 66%, var(--sf-paper) 100%),
-    var(--sf-top-photo) center top / cover no-repeat !important;
-  opacity: 0.56 !important;
+  display: none !important;
 }
 :root[data-grid-chat='snow'] #chat {
   position: relative !important;
-  z-index: 1 !important;
-  background: transparent !important;
+  background: var(--sf-paper) !important;
   gap: 0 !important;
-  padding-top: 56px !important;
-  padding-inline: 0 !important;
+  padding: 46px 0 calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  align-items: stretch !important;
 }
 
-/* 2. 初雪渐隐无框流式消息排版 (Char & User 独立渐隐雪景头图) */
+/* 2. 无边距流式消息基底 (图3) */
 :root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) {
   position: relative !important;
-  width: var(--chat-mes-width, 100%) !important;
-  max-width: 780px !important;
-  margin: 0 auto !important;
-  padding: 132px clamp(16px, 4.8vw, 28px) 34px !important;
-  background: transparent !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  background: var(--sf-paper) !important;
   border: none !important;
   border-bottom: 1px solid var(--sf-hair) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  overflow: hidden !important;
+  overflow: visible !important;
 }
-:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) {
-  padding-top: 102px !important;
+:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) :is(.mesAvatarWrapper, .ch_name, .ch_name > .flex1, .ch_name > .flex1 > div) {
+  display: contents !important;
 }
-/* 角色消息：渐隐雪夜路灯头图 (图9) */
+:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_block {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+/* 去掉 Threads 头像加号角标，保持纯净圆头像 */
+:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .avatar::after {
+  display: none !important;
+}
+/* 通用右上角 26px 圆形线性操作按钮 (图3) */
+:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_buttons {
+  position: absolute !important;
+  right: 14px !important;
+  top: 10px !important;
+  left: auto !important;
+  bottom: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  border: none !important;
+  z-index: 6 !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_buttons > :is(.mes_edit, .extraMesButtonsHint) {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: var(--sf-pill-bg) !important;
+  border: 1px solid var(--sf-pill-ring) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  opacity: 1 !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_buttons > .mes_edit::before {
+  content: '' !important;
+  width: 12px !important;
+  height: 12px !important;
+  display: block !important;
+  background: var(--sf-banner-ink) !important;
+  -webkit-mask: var(--sf-ic-pen) center / contain no-repeat !important;
+  mask: var(--sf-ic-pen) center / contain no-repeat !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_buttons > .extraMesButtonsHint::before {
+  content: '' !important;
+  width: 12px !important;
+  height: 12px !important;
+  display: block !important;
+  background: var(--sf-banner-ink) !important;
+  -webkit-mask: var(--sf-ic-dots) center / contain no-repeat !important;
+  mask: var(--sf-ic-dots) center / contain no-repeat !important;
+}
+
+/* 3. Char 消息框：全宽渐隐雪夜路灯头图 + 左对齐头像身份 + 底部干净信息条 */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) {
+  padding: 204px 0 42px !important;
+}
 :root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes)::before {
   content: '' !important;
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
   top: 0 !important;
-  height: 152px !important;
+  height: 220px !important;
   pointer-events: none !important;
   z-index: 0 !important;
-  background:
-    linear-gradient(180deg, rgba(14, 14, 17, 0.08) 0%, color-mix(in srgb, var(--sf-paper) 62%, transparent) 68%, var(--sf-paper) 100%),
-    var(--sf-char-banner) center 42% / cover no-repeat !important;
-  opacity: 0.85 !important;
+  background: var(--sf-char-banner) center 42% / cover no-repeat !important;
+  -webkit-mask-image: linear-gradient(
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 7%,
+    #000 18%,
+    #000 50%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.25) 85%,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    transparent 0%,
+    rgba(0, 0, 0, 0.4) 7%,
+    #000 18%,
+    #000 50%,
+    rgba(0, 0, 0, 0.72) 68%,
+    rgba(0, 0, 0, 0.25) 85%,
+    transparent 100%
+  ) !important;
 }
-/* 用户消息：渐隐雪夜窗景头图 (图9) */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .mesIDDisplay {
+  position: absolute !important;
+  left: 16px !important;
+  top: 12px !important;
+  z-index: 4 !important;
+  font: 500 10px/22px ui-monospace, 'SF Mono', Menlo, monospace !important;
+  letter-spacing: 0.08em !important;
+  color: var(--sf-banner-ink) !important;
+  padding: 0 9px !important;
+  border-radius: 999px !important;
+  background: var(--sf-pill-bg) !important;
+  border: 1px solid var(--sf-pill-ring) !important;
+  opacity: 0.92 !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .avatar {
+  position: absolute !important;
+  left: 16px !important;
+  top: 152px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35) !important;
+  z-index: 4 !important;
+  margin: 0 !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .name_text {
+  position: absolute !important;
+  left: 60px !important;
+  top: 152px !important;
+  z-index: 4 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  color: var(--sf-ink) !important;
+  max-width: calc(100% - 90px) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .timestamp {
+  position: absolute !important;
+  left: 60px !important;
+  top: 172px !important;
+  z-index: 4 !important;
+  font-size: 10px !important;
+  line-height: 14px !important;
+  color: var(--sf-muted) !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .mes_text {
+  position: relative !important;
+  z-index: 3 !important;
+  display: block !important;
+  width: 100% !important;
+  padding: 6px 18px 16px !important;
+  color: var(--sf-ink) !important;
+  line-height: var(--chat-line-height, 1.84) !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .mes_text:not(:has(#curEditTextarea))::before {
+  content: 'あなたへの返信' !important;
+  display: block !important;
+  margin: 0 0 8px !important;
+  padding-left: 13px !important;
+  font: 500 10px/12px -apple-system, 'PingFang SC', sans-serif !important;
+  letter-spacing: 0.06em !important;
+  color: var(--sf-muted) !important;
+  background: var(--sf-ic-reply) 0 50% / 9px 9px no-repeat !important;
+}
+/* 底部整洁单行状态栏 (绝对不重叠、不竖排换行) */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes)::after {
+  content: '送信済み · 既読' !important;
+  position: absolute !important;
+  left: 18px !important;
+  bottom: 13px !important;
+  z-index: 3 !important;
+  font: 450 9.5px/14px -apple-system, 'PingFang SC', sans-serif !important;
+  letter-spacing: 0.06em !important;
+  color: var(--sf-muted) !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) :is(.mes_timer, .tokenCounterDisplay) {
+  display: none !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .swipe_left {
+  position: absolute !important;
+  left: auto !important;
+  right: 64px !important;
+  bottom: 11px !important;
+  z-index: 5 !important;
+  color: var(--sf-muted) !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .swipeRightBlock {
+  position: absolute !important;
+  right: 18px !important;
+  bottom: 11px !important;
+  z-index: 5 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  color: var(--sf-muted) !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes) .swipeRightBlock::before {
+  content: none !important;
+}
+
+/* 4. User 消息框：完全对照图3（顶部标题条 + 全宽雪夜窗景渐隐 + 右对齐自己头像 + 左宛先胶囊 + 底部发送行） */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) {
+  padding: 238px 0 44px !important;
+}
 :root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes)::before {
   content: '' !important;
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
   top: 0 !important;
-  height: 118px !important;
+  height: 224px !important;
   pointer-events: none !important;
   z-index: 0 !important;
-  background:
-    linear-gradient(180deg, rgba(14, 14, 17, 0.1) 0%, color-mix(in srgb, var(--sf-paper) 68%, transparent) 66%, var(--sf-paper) 100%),
-    var(--sf-user-banner) center / cover no-repeat !important;
-  opacity: 0.78 !important;
+  background: var(--sf-user-banner) center 56% / cover no-repeat !important;
+  -webkit-mask-image: linear-gradient(
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 6%,
+    #000 18%,
+    #000 52%,
+    rgba(0, 0, 0, 0.7) 70%,
+    rgba(0, 0, 0, 0.22) 86%,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 6%,
+    #000 18%,
+    #000 52%,
+    rgba(0, 0, 0, 0.7) 70%,
+    rgba(0, 0, 0, 0.22) 86%,
+    transparent 100%
+  ) !important;
 }
-:root[data-grid-chat='snow'][data-grid-mode='day'] #chat > .mes:not(.smallSysMes)::before {
-  opacity: 0.62 !important;
-}
-/* 诗意顶部细小单色标语 (图8/图9) */
-:root[data-grid-chat='snow'] #chat > .mes[is_user='false']:not(.smallSysMes)::after {
-  content: '겨울 편지  ·  あなたへの返信' !important;
+/* 顶部左「閉じる」与居中「新規メッセージ」 */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .mes_block::before {
+  content: '閉じる ⌄' !important;
   position: absolute !important;
-  left: clamp(16px, 4.8vw, 28px) !important;
-  top: 108px !important;
-  z-index: 2 !important;
-  font: 500 10px/1 ui-monospace, 'SF Mono', Menlo, monospace !important;
-  letter-spacing: 0.1em !important;
-  color: var(--sf-rose) !important;
+  left: 14px !important;
+  top: 10px !important;
+  z-index: 4 !important;
+  height: 24px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  background: var(--sf-pill-bg) !important;
+  border: 1px solid var(--sf-pill-ring) !important;
+  font: 500 9.5px/24px -apple-system, 'PingFang SC', sans-serif !important;
+  letter-spacing: 0.05em !important;
+  color: var(--sf-banner-ink) !important;
+  pointer-events: none !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .mes_block::after {
+  content: '新規メッセージ\A下書きから送信' !important;
+  position: absolute !important;
+  left: 84px !important;
+  right: 84px !important;
+  top: 9px !important;
+  z-index: 4 !important;
+  text-align: center !important;
+  white-space: pre !important;
+  font: 550 10px/13.5px -apple-system, 'PingFang SC', sans-serif !important;
+  letter-spacing: 0.06em !important;
+  color: var(--sf-banner-ink) !important;
   opacity: 0.88 !important;
   pointer-events: none !important;
 }
-:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes)::after {
-  content: '답장  ·  Re' !important;
+/* 左下「宛先 | いつもの人」小胶囊 */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .mesAvatarWrapper::before {
+  content: '宛先  |  いつもの人' !important;
   position: absolute !important;
-  left: clamp(16px, 4.8vw, 28px) !important;
-  top: 78px !important;
-  z-index: 2 !important;
-  font: 500 10px/1 ui-monospace, 'SF Mono', Menlo, monospace !important;
-  letter-spacing: 0.12em !important;
-  color: var(--sf-muted) !important;
+  left: 16px !important;
+  top: 170px !important;
+  z-index: 4 !important;
+  height: 21px !important;
+  padding: 0 9px !important;
+  border-radius: 7px !important;
+  background: var(--sf-pill-bg) !important;
+  border: 1px solid var(--sf-pill-ring) !important;
+  font: 500 9.5px/21px -apple-system, 'PingFang SC', sans-serif !important;
+  letter-spacing: 0.04em !important;
+  color: var(--sf-banner-ink) !important;
+  white-space: nowrap !important;
   pointer-events: none !important;
 }
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) > * {
-  position: relative !important;
-  z-index: 2 !important;
-}
-/* 头像与名字排版 */
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .avatar {
-  width: 34px !important;
-  height: 34px !important;
+/* 右对齐用户头像 + [自分] 用户名 + 差出人·时间 (完全对照图3) */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .avatar {
+  position: absolute !important;
+  right: 16px !important;
+  left: auto !important;
+  top: 162px !important;
+  width: 36px !important;
+  height: 36px !important;
   border-radius: 50% !important;
+  border: 2px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35) !important;
+  z-index: 4 !important;
+  margin: 0 !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .name_text {
+  position: absolute !important;
+  right: 60px !important;
+  left: auto !important;
+  top: 162px !important;
+  z-index: 4 !important;
+  font-size: 13px !important;
+  font-weight: 560 !important;
+  line-height: 18px !important;
+  color: var(--sf-banner-ink) !important;
+  white-space: nowrap !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .name_text::before {
+  content: '自分' !important;
+  display: inline-block !important;
+  margin-right: 5px !important;
+  padding: 0 5px !important;
+  border-radius: 4px !important;
+  border: 1px solid var(--sf-pill-ring) !important;
+  font-size: 8.5px !important;
+  line-height: 13px !important;
+  vertical-align: 1px !important;
+  color: var(--sf-banner-sub) !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .timestamp {
+  position: absolute !important;
+  right: 60px !important;
+  left: auto !important;
+  top: 182px !important;
+  z-index: 4 !important;
+  font-size: 9.5px !important;
+  line-height: 14px !important;
+  color: var(--sf-banner-sub) !important;
+  white-space: nowrap !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .timestamp::before {
+  content: '差出人 · ' !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay, .swipe_left, .swipeRightBlock) {
+  display: none !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .mes_text {
+  position: relative !important;
+  z-index: 3 !important;
+  display: block !important;
+  width: 100% !important;
+  padding: 6px 18px 16px !important;
+  color: var(--sf-ink) !important;
+  line-height: var(--chat-line-height, 1.82) !important;
+}
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes) .mes_text:not(:has(#curEditTextarea))::before {
+  content: 'Re  今夜のこと' !important;
+  display: inline-block !important;
+  margin: 0 0 10px !important;
+  padding: 2px 8px !important;
+  border-radius: 5px !important;
   border: 1px solid var(--sf-hair) !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22) !important;
+  font: 550 9.5px/15px -apple-system, 'PingFang SC', sans-serif !important;
+  letter-spacing: 0.05em !important;
+  color: var(--sf-soft) !important;
 }
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .name_text {
-  font-size: 13.5px !important;
-  font-weight: 580 !important;
-  color: var(--sf-ink) !important;
-  letter-spacing: 0.01em !important;
-}
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .timestamp,
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mesIDDisplay {
-  font-size: 10.5px !important;
+/* User 最底单行状态 */
+:root[data-grid-chat='snow'] #chat > .mes[is_user='true']:not(.smallSysMes)::after {
+  content: 'iPhoneから送信   ·   送信済み · 既読 ✓✓' !important;
+  position: absolute !important;
+  left: 18px !important;
+  right: 18px !important;
+  bottom: 13px !important;
+  z-index: 3 !important;
+  font: 450 9.5px/14px -apple-system, 'PingFang SC', sans-serif !important;
+  letter-spacing: 0.05em !important;
   color: var(--sf-muted) !important;
-  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  pointer-events: none !important;
 }
-/* 极简线性编辑/更多按钮 */
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_text {
-  padding: 12px 0 18px !important;
-  color: var(--sf-ink) !important;
-  line-height: var(--chat-line-height, 1.84) !important;
-}
+/* 初雪渐隐引用与思维链细节 */
 :root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_text q {
   background: transparent !important;
   padding: 0 !important;
@@ -4837,6 +5133,7 @@ html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important
   color: color-mix(in srgb, var(--sf-ink) 74%, var(--sf-rose)) !important;
 }
 :root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_reasoning_details {
+  margin: 0 18px 10px !important;
   background: var(--sf-wash) !important;
   border: 1px solid var(--sf-hair) !important;
   border-radius: 10px !important;
@@ -4844,94 +5141,84 @@ html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important
 :root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .mes_reasoning_header::before {
   content: '' !important;
   display: inline-block !important;
-  width: 28px !important;
-  height: 28px !important;
+  width: 26px !important;
+  height: 26px !important;
   margin-right: 8px !important;
   border-radius: 5px !important;
   background: var(--sf-still) center / cover no-repeat var(--sf-paper) !important;
   vertical-align: middle !important;
 }
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .swipe_left,
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .swipeRightBlock {
-  bottom: 10px !important;
-  color: var(--sf-muted) !important;
-}
-:root[data-grid-chat='snow'] #chat > .mes:not(.smallSysMes) .swipeRightBlock::before {
-  content: '送信済み · 既読' !important;
-  font-size: 9.5px !important;
-  letter-spacing: 0.04em !important;
-  color: var(--sf-muted) !important;
-  margin-right: 8px !important;
-  opacity: 0.72 !important;
-}
 
-/* 3. 「初雪渐隐」独立底栏输入栏 (图9: 双圆钮 + 胶囊输入框 + 高对比白/黑圆发送钮) */
-:root[data-grid-input='snow'] {
-  --sn-in-bg: rgba(20, 20, 24, 0.84);
-  --sn-in-ring: rgba(255, 255, 255, 0.14);
-  --sn-in-ico: #c2c2c8;
-  --sn-in-send-bg: #ededeb;
-  --sn-in-send-fg: #141416;
-  --sn-fog: 14, 14, 17;
-  --sn-ic-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
-  --sn-ic-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.5' y='4.5' width='6' height='6' rx='2' fill='%23000'/%3E%3Crect x='13.5' y='4.5' width='6' height='6' rx='2' fill='%23000'/%3E%3Crect x='4.5' y='13.5' width='6' height='6' rx='2' fill='%23000'/%3E%3Ccircle cx='16.5' cy='16.5' r='3' fill='%23000'/%3E%3C/svg%3E");
-  --sn-ic-send: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 18.5V6M6.5 11.5L12 6l5.5 5.5' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --sn-ic-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='7' width='10' height='10' rx='2.5' fill='%23000'/%3E%3C/svg%3E");
+/* 5. 「播客胶囊」底栏输入样式 (严格复刻图2底栏：[🏠] [ (封面) 胶囊输入框 (▶) ] [||\])
+      绝不强行显示隐藏按钮，彻底根除图1/图4输入栏爆出多余按钮的 Bug！ */
+:root[data-grid-input='podcast'] {
+  --pod-bg: rgba(32, 31, 37, 0.94);
+  --pod-ring: rgba(255, 255, 255, 0.13);
+  --pod-ico: #dbd8df;
+  --pod-send-bg: #fdf9f7;
+  --pod-send-fg: #161519;
+  --pod-fog: 13, 13, 15;
+  --pod-art: url('https://cdn.jsdelivr.net/gh/sureeyee/st-archive@f631476/img/seoul/art.webp');
+  --pod-ic-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.2 11 12 4.4l7.8 6.6v7.8a1 1 0 0 1-1 1h-4.3v-5.4h-5v5.4H5.2a1 1 0 0 1-1-1z' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --pod-ic-lib: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 4.8v14.4M9.4 4.8v14.4M13.8 6.4l2.7-.8 3.6 12.8-2.7.8z' fill='none' stroke='%23000' stroke-width='1.55' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --pod-ic-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M2.4 1.6v12.8a.9.9 0 0 0 1.4.8l9.4-6.4a.9.9 0 0 0 0-1.6L3.8.8a.9.9 0 0 0-1.4.8z' fill='%23000'/%3E%3C/svg%3E");
+  --pod-ic-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='7' width='10' height='10' rx='2' fill='%23000'/%3E%3C/svg%3E");
 }
-:root[data-grid-input='snow'][data-grid-mode='day'] {
-  --sn-in-bg: rgba(255, 255, 255, 0.92);
-  --sn-in-ring: rgba(24, 24, 34, 0.13);
-  --sn-in-ico: #525460;
-  --sn-in-send-bg: #22232a;
-  --sn-in-send-fg: #ffffff;
-  --sn-fog: 244, 244, 246;
+:root[data-grid-input='podcast'][data-grid-mode='day'] {
+  --pod-bg: rgba(255, 255, 255, 0.95);
+  --pod-ring: rgba(24, 24, 34, 0.12);
+  --pod-ico: #464854;
+  --pod-send-bg: #1e1f26;
+  --pod-send-fg: #ffffff;
+  --pod-fog: 245, 245, 247;
 }
-:root[data-grid-input='snow'] #sheld::after {
+:root[data-grid-input='podcast'] #sheld::after {
   height: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
   background: linear-gradient(
     to bottom,
-    rgba(var(--sn-fog), 0) 0%,
-    rgba(var(--sn-fog), 0.72) 48%,
-    rgba(var(--sn-fog), 0.96) 100%
+    rgba(var(--pod-fog), 0) 0%,
+    rgba(var(--pod-fog), 0.75) 50%,
+    rgba(var(--pod-fog), 0.98) 100%
   ) !important;
 }
-:root[data-grid-input='snow'] #form_sheld {
-  padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+:root[data-grid-input='podcast'] #form_sheld {
+  padding: 0 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
-:root[data-grid-input='snow'] #send_form {
+:root[data-grid-input='podcast'] #send_form {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
   border-radius: 0 !important;
 }
-:root[data-grid-input='snow'] #nonQRFormItems {
-  display: flex !important;
-  align-items: flex-end !important;
-  gap: 6px !important;
-  background: transparent !important;
-  padding: 0 !important;
-}
-:root[data-grid-input='snow'] #leftSendForm,
-:root[data-grid-input='snow'] #rightSendForm {
+:root[data-grid-input='podcast'] #nonQRFormItems {
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
-  padding: 0 0 2px !important;
+  gap: 8px !important;
   background: transparent !important;
+  padding: 0 !important;
+  position: relative !important;
 }
-:root[data-grid-input='snow'] #leftSendForm > :is(#options_button, #extensionsMenuButton),
-:root[data-grid-input='snow'] #rightSendForm > div:not(#send_but):not(#mes_stop) {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
+/* 拆开左区，让 Home 置最左、Library 置最右，隐藏所有其余扩展按钮 */
+:root[data-grid-input='podcast'] #leftSendForm {
+  display: contents !important;
+}
+:root[data-grid-input='podcast'] #leftSendForm > :not(#options_button):not(#extensionsMenuButton) {
+  display: none !important;
+}
+:root[data-grid-input='podcast'] #options_button,
+:root[data-grid-input='podcast'] #extensionsMenuButton {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  flex: none !important;
   border-radius: 50% !important;
-  background: var(--sn-in-bg) !important;
-  border: 1px solid var(--sn-in-ring) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+  background: var(--pod-bg) !important;
+  border: 1px solid var(--pod-ring) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -4940,65 +5227,115 @@ html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important
   font-size: 0 !important;
   color: transparent !important;
 }
-:root[data-grid-input='snow'] #leftSendForm > #options_button::before {
-  content: '' !important;
-  width: 15px !important;
-  height: 15px !important;
-  display: block !important;
-  background: var(--sn-in-ico) !important;
-  -webkit-mask: var(--sn-ic-plus) center / contain no-repeat !important;
-  mask: var(--sn-ic-plus) center / contain no-repeat !important;
+:root[data-grid-input='podcast'] #options_button {
+  order: 1 !important;
 }
-:root[data-grid-input='snow'] #leftSendForm > #extensionsMenuButton::before {
-  content: '' !important;
-  width: 14px !important;
-  height: 14px !important;
-  display: block !important;
-  background: var(--sn-in-ico) !important;
-  -webkit-mask: var(--sn-ic-grid) center / contain no-repeat !important;
-  mask: var(--sn-ic-grid) center / contain no-repeat !important;
+:root[data-grid-input='podcast'] #extensionsMenuButton {
+  order: 9 !important;
 }
-:root[data-grid-input='snow'] #send_textarea {
-  min-height: 38px !important;
-  padding: 9px 14px !important;
-  border-radius: 19px !important;
-  background: var(--sn-in-bg) !important;
-  border: 1px solid var(--sn-in-ring) !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14) !important;
+:root[data-grid-input='podcast'] #options_button::before {
+  content: '' !important;
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  background: var(--pod-ico) !important;
+  -webkit-mask: var(--pod-ic-home) center / contain no-repeat !important;
+  mask: var(--pod-ic-home) center / contain no-repeat !important;
+}
+:root[data-grid-input='podcast'] #extensionsMenuButton::before {
+  content: '' !important;
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  background: var(--pod-ico) !important;
+  -webkit-mask: var(--pod-ic-lib) center / contain no-repeat !important;
+  mask: var(--pod-ic-lib) center / contain no-repeat !important;
+}
+:root[data-grid-input='podcast'] #nonQRFormItems::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 54px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: var(--pod-art) center / cover no-repeat !important;
+  border: 1px solid var(--pod-ring) !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+/* 居中播客胶囊输入框（左内嵌圆形小封面 + 中间输入 + 右内嵌播放/发送圆钮） */
+:root[data-grid-input='podcast'] #send_textarea {
+  order: 2 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  max-height: 120px !important;
+  padding: 10px 44px 10px 44px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: var(--pod-bg) !important;
+  border: 1px solid var(--pod-ring) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18) !important;
   color: var(--text-primary) !important;
   font-size: 13.5px !important;
-  line-height: 1.48 !important;
+  line-height: 1.5 !important;
 }
-:root[data-grid-input='snow'] #send_but,
-:root[data-grid-input='snow'] #mes_stop {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
+/* 右侧发送区：严格只保留 send_but / mes_stop，绝对不强改 hidden 按钮的 display！ */
+:root[data-grid-input='podcast'] #rightSendForm {
+  order: 3 !important;
+  position: relative !important;
+  width: 0 !important;
+  height: 42px !important;
+  margin: 0 0 0 -8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  flex: none !important;
+}
+:root[data-grid-input='podcast'] #rightSendForm > :not(#send_but):not(#mes_stop) {
+  display: none !important;
+}
+:root[data-grid-input='podcast'] #send_but,
+:root[data-grid-input='podcast'] #mes_stop {
+  position: absolute !important;
+  right: 6px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
   border-radius: 50% !important;
-  background: var(--sn-in-send-bg) !important;
+  background: var(--pod-send-bg) !important;
   border: none !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-  display: flex !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22) !important;
   align-items: center !important;
   justify-content: center !important;
   font-size: 0 !important;
   color: transparent !important;
+  z-index: 4 !important;
 }
-:root[data-grid-input='snow'] #send_but::before {
-  content: '' !important;
-  width: 15px !important;
-  height: 15px !important;
-  display: block !important;
-  background: var(--sn-in-send-fg) !important;
-  -webkit-mask: var(--sn-ic-send) center / contain no-repeat !important;
-  mask: var(--sn-ic-send) center / contain no-repeat !important;
+:root[data-grid-input='podcast'] #send_but:not(.displayNone):not([style*='display: none']),
+:root[data-grid-input='podcast'] #mes_stop:not(.displayNone):not([style*='display: none']) {
+  display: flex !important;
 }
-:root[data-grid-input='snow'] #mes_stop::before {
+:root[data-grid-input='podcast'] #send_but::before {
   content: '' !important;
-  width: 13px !important;
-  height: 13px !important;
+  width: 11px !important;
+  height: 12px !important;
+  margin-left: 1.5px !important;
   display: block !important;
-  background: var(--sn-in-send-fg) !important;
-  -webkit-mask: var(--sn-ic-stop) center / contain no-repeat !important;
-  mask: var(--sn-ic-stop) center / contain no-repeat !important;
+  background: var(--pod-send-fg) !important;
+  -webkit-mask: var(--pod-ic-play) center / contain no-repeat !important;
+  mask: var(--pod-ic-play) center / contain no-repeat !important;
+}
+:root[data-grid-input='podcast'] #mes_stop::before {
+  content: '' !important;
+  width: 12px !important;
+  height: 12px !important;
+  display: block !important;
+  background: var(--pod-send-fg) !important;
+  -webkit-mask: var(--pod-ic-stop) center / contain no-repeat !important;
+  mask: var(--pod-ic-stop) center / contain no-repeat !important;
 }
