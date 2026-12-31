@@ -6428,39 +6428,64 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop
    Grid Minimal v3.11.0 · 悬浮胶囊 & 底部贴合重构（图3样式：左回形针圆钮 + 胶囊内竖条声纹 | 纸飞机发送）
    ===================================================================== */
 :root:is([data-grid-input='float'], [data-grid-input='dock']) {
-  --g3-tray: #141416;
+  --g3-tray: #18181b;
   --g3-tray-bd: rgba(255, 255, 255, 0.08);
-  --g3-pill: #1e1e22;
-  --g3-pill-bd: rgba(255, 255, 255, 0.09);
+  --g3-pill: #0e0e11;
+  --g3-pill-bd: rgba(255, 255, 255, 0.075);
   --g3-ico: #9a9aa2;
   --g3-send: #f5f5f7;
-  --g3-div: rgba(255, 255, 255, 0.13);
-  --g3-ic-clip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 7.5v8.8a4.5 4.5 0 0 1-9 0V6.8a3 3 0 0 1 6 0v8.6a1.5 1.5 0 0 1-3 0V8.2' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --g3-ic-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 10.5v3M8 7.2v9.6M12 4.5v15M16 7.8v8.4M20 10.2v3.6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --g3-div: rgba(255, 255, 255, 0.14);
+  --g3-ic-clip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 7.5v8.8a4.5 4.5 0 0 1-9 0V6.8a3 3 0 0 1 6 0v8.6a1.5 1.5 0 0 1-3 0V8.2' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --g3-ic-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 10.5v3M8 7.2v9.6M12 4.5v15M16 7.8v8.4M20 10.2v3.6' fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round'/%3E%3C/svg%3E");
   --g3-ic-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.4 3.2 2.9 10.4c-.7.3-.7 1.3.1 1.5l6.8 2.2 2.2 6.8c.2.8 1.2.8 1.5.1l7.2-18.5c.3-.7-.4-1.4-1.1-1.1z' fill='%23000'/%3E%3C/svg%3E");
   --g3-ic-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='2.4' fill='%23000'/%3E%3C/svg%3E");
 }
-:root:is([data-grid-input='float'], [data-grid-input='dock'])[data-grid-mode='day'] {
+:root[data-grid-input='dock'][data-grid-mode='day'] {
   --g3-tray: #ffffff;
-  --g3-tray-bd: rgba(20, 22, 32, 0.08);
-  --g3-pill: #f2f3f6;
-  --g3-pill-bd: rgba(20, 22, 32, 0.08);
+  --g3-tray-bd: rgba(20, 22, 32, 0.07);
+  --g3-pill: #f2f3f7;
+  --g3-pill-bd: rgba(20, 22, 32, 0.065);
   --g3-ico: #646772;
   --g3-send: #18181b;
   --g3-div: rgba(20, 22, 32, 0.12);
 }
-/* 底部贴合：图3上方左右带圆弧的贴底托盘 */
+:root[data-grid-input='float'] {
+  --g3-pill: #1e1f24;
+  --g3-pill-bd: rgba(255, 255, 255, 0.1);
+}
+:root[data-grid-input='float'][data-grid-mode='day'] {
+  --g3-pill: #ffffff;
+  --g3-pill-bd: rgba(20, 22, 32, 0.085);
+  --g3-ico: #646772;
+  --g3-send: #18181b;
+  --g3-div: rgba(20, 22, 32, 0.12);
+}
+/* 底部贴合：完全对齐图7 — 无投影、无底部雾层断层、圆弧托盘+内凹药丸 */
+html[data-grid-mode][data-grid-input='dock'] body #sheld::after {
+  display: none !important;
+}
 html[data-grid-mode][data-grid-input='dock'] body #sheld #form_sheld {
   position: relative !important;
   bottom: auto !important;
-  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
   background: var(--g3-tray) !important;
   border-top: 1px solid var(--g3-tray-bd) !important;
   border-radius: 22px 22px 0 0 !important;
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12) !important;
+  box-shadow: none !important;
+}
+/* 悬浮胶囊：纯白胶囊 + 完整实底渐变防露字 */
+html[data-grid-mode][data-grid-input='float'] body #sheld::after {
+  height: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--gray-900) 76%, transparent) 28%,
+    var(--gray-900) 50%,
+    var(--gray-900) 100%
+  ) !important;
 }
 html[data-grid-mode][data-grid-input='float'] body #sheld #form_sheld {
-  padding: 0 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -6479,7 +6504,7 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   align-items: center !important;
   gap: 10px !important;
   height: auto !important;
-  min-height: 44px !important;
+  min-height: 46px !important;
   padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
@@ -6491,17 +6516,25 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #nonQRFormItems::after {
   content: '' !important;
   position: absolute !important;
-  left: 54px !important;
+  left: 56px !important;
   right: 0 !important;
   top: 0 !important;
   bottom: 0 !important;
   border-radius: 999px !important;
   background: var(--g3-pill) !important;
   border: 1px solid var(--g3-pill-bd) !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+  box-shadow: none !important;
   box-sizing: border-box !important;
   pointer-events: none !important;
   z-index: 0 !important;
+}
+html[data-grid-mode][data-grid-input='float'] body #sheld #send_form #nonQRFormItems::after,
+html[data-grid-mode][data-grid-input='float'] body #leftSendForm #options_button {
+  box-shadow: 0 3px 14px rgba(18, 20, 30, 0.07) !important;
+}
+html[data-grid-mode='night'][data-grid-input='float'] body #sheld #send_form #nonQRFormItems::after,
+html[data-grid-mode='night'][data-grid-input='float'] body #leftSendForm #options_button {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
 }
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm {
   display: contents !important;
@@ -6509,18 +6542,18 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm > :not(#options_button):not(#extensionsMenuButton) {
   display: none !important;
 }
-/* 左侧 44px 圆形回形针按钮 */
+/* 左侧 46px 圆形回形针按钮 */
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #options_button {
   order: 1 !important;
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  max-width: 44px !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  max-width: 46px !important;
   flex: none !important;
   border-radius: 50% !important;
   background: var(--g3-pill) !important;
   border: 1px solid var(--g3-pill-bd) !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  box-shadow: none !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -6530,23 +6563,23 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 }
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #options_button::before {
   content: '' !important;
-  width: 18px !important;
-  height: 18px !important;
+  width: 19px !important;
+  height: 19px !important;
   display: block !important;
   background: var(--g3-ico) !important;
   -webkit-mask: var(--g3-ic-clip) center / contain no-repeat !important;
   mask: var(--g3-ic-clip) center / contain no-repeat !important;
 }
-/* 中间透明输入框 */
+/* 中间透明输入框（强制左对齐，修正酒馆原生居中） */
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #send_textarea {
   order: 2 !important;
   flex: 1 1 auto !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
-  height: 44px;
-  min-height: 44px !important;
+  height: 46px;
+  min-height: 46px !important;
   max-height: 120px !important;
-  padding: 11px 86px 11px 16px !important;
+  padding: 12px 90px 12px 18px !important;
   margin: 0 !important;
   background: transparent !important;
   border: none !important;
@@ -6556,27 +6589,31 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   mask-image: none !important;
   -webkit-appearance: none !important;
   appearance: none !important;
+  text-align: left !important;
+  text-indent: 0 !important;
   color: var(--text-primary) !important;
-  font-size: 14px !important;
+  font-size: 14.5px !important;
   line-height: 22px !important;
   position: relative !important;
   z-index: 2 !important;
 }
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #send_textarea::placeholder {
-  font-size: 13.5px !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+  font-size: 14px !important;
   color: var(--g3-ico) !important;
   opacity: 0.85 !important;
 }
 /* 胶囊内部右侧：竖条声纹按钮 + 细竖分割线 */
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #extensionsMenuButton {
   position: absolute !important;
-  right: 44px !important;
+  right: 46px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  width: 32px !important;
-  height: 32px !important;
-  min-width: 32px !important;
-  max-width: 32px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
   border-radius: 50% !important;
   background: transparent !important;
   border: none !important;
@@ -6590,8 +6627,8 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 }
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #extensionsMenuButton::before {
   content: '' !important;
-  width: 17px !important;
-  height: 17px !important;
+  width: 18px !important;
+  height: 18px !important;
   display: block !important;
   background: var(--g3-ico) !important;
   -webkit-mask: var(--g3-ic-wave) center / contain no-repeat !important;
@@ -6604,7 +6641,7 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   top: 50% !important;
   transform: translateY(-50%) !important;
   width: 1px !important;
-  height: 16px !important;
+  height: 18px !important;
   background: var(--g3-div) !important;
   pointer-events: none !important;
 }
@@ -6613,7 +6650,7 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   order: 3 !important;
   position: relative !important;
   width: 0 !important;
-  height: 44px !important;
+  height: 46px !important;
   margin: 0 0 0 -10px !important;
   padding: 0 !important;
   background: transparent !important;
@@ -6627,13 +6664,13 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 }
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form :is(#send_but, #mes_stop) {
   position: absolute !important;
-  right: 7px !important;
+  right: 8px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  width: 32px !important;
-  height: 32px !important;
-  min-width: 32px !important;
-  max-width: 32px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
   border-radius: 50% !important;
   background: transparent !important;
   border: none !important;
@@ -6659,8 +6696,8 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock'])[dat
 }
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #send_but::before {
   content: '' !important;
-  width: 17px !important;
-  height: 17px !important;
+  width: 18px !important;
+  height: 18px !important;
   display: block !important;
   background: var(--g3-send) !important;
   -webkit-mask: var(--g3-ic-plane) center / contain no-repeat !important;
@@ -6677,31 +6714,37 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 }
 
 /* =====================================================================
-   Grid Minimal v3.11.0 · 新增系列「极简系」(图4: 无头像大气气泡 + 隐性点击功能 + 极简底栏)
+   Grid Minimal v3.11.0 · 系列「极简系」(完全对齐图2底栏比例 + 图4气泡外元信息与宽大气泡)
    ===================================================================== */
 :root[data-grid-input='minimal'] {
-  --min-pill: rgba(255, 255, 255, 0.085);
-  --min-ring: rgba(255, 255, 255, 0.14);
-  --min-ico: #d6d6dc;
-  --min-send-bg: rgba(255, 255, 255, 0.1);
+  --min-pill: rgba(255, 255, 255, 0.09);
+  --min-ring: rgba(255, 255, 255, 0.13);
+  --min-ico: #d4d4dc;
+  --min-send-bg: rgba(255, 255, 255, 0.11);
   --min-send-fg: #f5f5f7;
-  --min-fog: 9, 9, 10;
+  --min-fog: 9, 9, 11;
   --min-ic-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h16M4 12h12M4 17h14' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
   --min-ic-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='3.25' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3C/svg%3E");
   --min-ic-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.4 3.2 2.9 10.4c-.7.3-.7 1.3.1 1.5l6.8 2.2 2.2 6.8c.2.8 1.2.8 1.5.1l7.2-18.5c.3-.7-.4-1.4-1.1-1.1z' fill='%23000'/%3E%3C/svg%3E");
   --min-ic-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6.5' y='6.5' width='11' height='11' rx='2.2' fill='%23000'/%3E%3C/svg%3E");
 }
 :root[data-grid-input='minimal'][data-grid-mode='day'] {
-  --min-pill: rgba(255, 255, 255, 0.96);
-  --min-ring: rgba(20, 22, 32, 0.1);
-  --min-ico: #525460;
-  --min-send-bg: #18181b;
-  --min-send-fg: #ffffff;
-  --min-fog: 244, 244, 246;
+  --min-pill: #ffffff;
+  --min-ring: rgba(20, 22, 32, 0.085);
+  --min-ico: #565864;
+  --min-send-bg: #ffffff;
+  --min-send-fg: #18191e;
+  --min-fog: 246, 247, 249;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #sheld::after {
-  height: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
-  background: linear-gradient(to bottom, rgba(var(--min-fog), 0) 0%, rgba(var(--min-fog), 0.78) 52%, rgba(var(--min-fog), 0.98) 100%) !important;
+  height: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(var(--min-fog), 0) 0%,
+    rgba(var(--min-fog), 0.78) 32%,
+    rgba(var(--min-fog), 1) 54%,
+    rgba(var(--min-fog), 1) 100%
+  ) !important;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #form_sheld {
   padding: 0 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
@@ -6723,7 +6766,7 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFor
   align-items: center !important;
   gap: 10px !important;
   height: auto !important;
-  min-height: 44px !important;
+  min-height: 48px !important;
   padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
@@ -6735,12 +6778,13 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFor
   content: '' !important;
   position: absolute !important;
   left: 0 !important;
-  right: 54px !important;
+  right: 58px !important;
   top: 0 !important;
   bottom: 0 !important;
   border-radius: 999px !important;
   background: var(--min-pill) !important;
   border: 1px solid var(--min-ring) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
   box-sizing: border-box !important;
   pointer-events: none !important;
   z-index: 0 !important;
@@ -6756,10 +6800,10 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_tex
   flex: 1 1 auto !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
-  height: 44px;
-  min-height: 44px !important;
-  max-height: 118px !important;
-  padding: 11px 74px 11px 18px !important;
+  height: 48px;
+  min-height: 48px !important;
+  max-height: 120px !important;
+  padding: 13px 80px 13px 18px !important;
   margin: 0 !important;
   background: transparent !important;
   border: none !important;
@@ -6769,27 +6813,31 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_tex
   mask-image: none !important;
   -webkit-appearance: none !important;
   appearance: none !important;
+  text-align: left !important;
+  text-indent: 0 !important;
   color: var(--text-primary) !important;
-  font-size: 14px !important;
+  font-size: 14.5px !important;
   line-height: 22px !important;
   position: relative !important;
   z-index: 2 !important;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_textarea::placeholder {
-  font-size: 13.5px !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+  font-size: 14px !important;
   color: var(--min-ico) !important;
-  opacity: 0.65 !important;
+  opacity: 0.68 !important;
 }
-/* 胶囊右侧两个功能按钮（取代相机位置） */
+/* 胶囊内部右侧两个功能按钮 */
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_button,
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMenuButton {
   position: absolute !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  width: 30px !important;
-  height: 30px !important;
-  min-width: 30px !important;
-  max-width: 30px !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
   border-radius: 50% !important;
   background: transparent !important;
   border: none !important;
@@ -6802,15 +6850,15 @@ html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMe
   z-index: 3 !important;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_button {
-  right: 92px !important;
+  right: 98px !important;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMenuButton {
-  right: 60px !important;
+  right: 66px !important;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_button::before {
   content: '' !important;
-  width: 16px !important;
-  height: 16px !important;
+  width: 17px !important;
+  height: 17px !important;
   display: block !important;
   background: var(--min-ico) !important;
   -webkit-mask: var(--min-ic-menu) center / contain no-repeat !important;
@@ -6818,18 +6866,18 @@ html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_butt
 }
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMenuButton::before {
   content: '' !important;
-  width: 16px !important;
-  height: 16px !important;
+  width: 17px !important;
+  height: 17px !important;
   display: block !important;
   background: var(--min-ico) !important;
   -webkit-mask: var(--min-ic-ext) center / contain no-repeat !important;
   mask: var(--min-ic-ext) center / contain no-repeat !important;
 }
-/* 最右侧独立 44px 圆形发送钮 */
+/* 最右侧独立 48px 圆形发送钮（对齐图2比例与协调配色） */
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #rightSendForm {
   order: 2 !important;
-  width: 44px !important;
-  height: 44px !important;
+  width: 48px !important;
+  height: 48px !important;
   flex: none !important;
   position: relative !important;
   margin: 0 !important;
@@ -6842,14 +6890,14 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form :is(#send
   display: none !important;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form :is(#send_but, #mes_stop) {
-  width: 44px !important;
-  height: 44px !important;
-  min-width: 44px !important;
-  max-width: 44px !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
   border-radius: 50% !important;
   background: var(--min-send-bg) !important;
   border: 1px solid var(--min-ring) !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
   align-items: center !important;
   justify-content: center !important;
   font-size: 0 !important;
@@ -6869,8 +6917,8 @@ html[data-grid-mode][data-grid-input='minimal'][data-grid-generating] body #shel
 }
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_but::before {
   content: '' !important;
-  width: 17px !important;
-  height: 17px !important;
+  width: 18px !important;
+  height: 18px !important;
   display: block !important;
   background: var(--min-send-fg) !important;
   -webkit-mask: var(--min-ic-plane) center / contain no-repeat !important;
@@ -6886,30 +6934,32 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #mes_stop
   mask: var(--min-ic-stop) center / contain no-repeat !important;
 }
 
-/* 极简系正文（图4：深邃渐变氛围底色 + 无头像柔光气泡 + 柔绿时间戳 + 点击隐性展开操作条） */
+/* 极简系正文（图4元信息外置居中 + 宽大舒适气泡 + 柔和气泡色 + 彻底防黑底黑字） */
 :root[data-grid-chat='minimal'] {
-  --mc-bg: radial-gradient(circle at 18% 8%, #2e3034 0%, #151618 34%, #09090b 78%);
-  --mc-char-bg: rgba(255, 255, 255, 0.072);
+  --mc-bg: radial-gradient(circle at 20% 6%, #2b2d31 0%, #141517 34%, #09090b 80%);
+  --mc-char-bg: rgba(255, 255, 255, 0.075);
   --mc-char-bd: rgba(255, 255, 255, 0.07);
-  --mc-user-bg: rgba(255, 255, 255, 0.125);
+  --mc-user-bg: rgba(255, 255, 255, 0.14);
   --mc-user-bd: rgba(255, 255, 255, 0.1);
   --mc-ink: #f0f0f2;
-  --mc-user-ink: #f5f5f7;
-  --mc-name: #9e9ea6;
-  --mc-time: #82ca7a;
-  --mc-muted: #72727a;
+  --mc-user-ink: #f7f7fa;
+  --mc-name: #e2e2e8;
+  --mc-time: #8e9099;
+  --mc-muted: #72747d;
+  --mc-btn-bg: #1e1f23;
 }
 :root[data-grid-chat='minimal'][data-grid-mode='day'] {
-  --mc-bg: linear-gradient(180deg, #f3f4f7 0%, #ebedf2 100%);
+  --mc-bg: #f6f7f9;
   --mc-char-bg: #ffffff;
   --mc-char-bd: rgba(20, 22, 32, 0.06);
-  --mc-user-bg: #1c1d22;
-  --mc-user-bd: transparent;
-  --mc-ink: #1b1c22;
-  --mc-user-ink: #ffffff;
-  --mc-name: #787b86;
-  --mc-time: #259c57;
+  --mc-user-bg: #e9eaef;
+  --mc-user-bd: rgba(20, 22, 32, 0.04);
+  --mc-ink: #1a1b20;
+  --mc-user-ink: #18191e;
+  --mc-name: #1d1e24;
+  --mc-time: #8c8e98;
   --mc-muted: #8a8d98;
+  --mc-btn-bg: #ffffff;
 }
 html[data-grid-mode][data-grid-chat='minimal'],
 html[data-grid-mode][data-grid-chat='minimal'] body,
@@ -6918,32 +6968,37 @@ html[data-grid-mode][data-grid-chat='minimal'] #sheld {
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat {
   background: transparent !important;
-  padding: 68px 14px calc(86px + env(safe-area-inset-bottom, 0px)) !important;
-  gap: 12px !important;
+  padding: 78px 12px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+  gap: 14px !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) {
   position: relative !important;
   display: flex !important;
   flex-direction: column !important;
-  width: auto !important;
-  max-width: 90% !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
+  overflow: visible !important;
 }
+/* Char 气泡全宽舒展，上方留出 44px 独立外置元信息区 */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) {
-  align-self: flex-start !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
   margin-inline: 0 !important;
-  padding-top: 20px !important;
+  padding-top: 44px !important;
 }
+/* User 气泡右对齐、宽松易读、绝不压窄 */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) {
   align-self: flex-end !important;
+  width: fit-content !important;
+  max-width: 86% !important;
+  min-width: 72px !important;
   margin-left: auto !important;
   margin-right: 0 !important;
-  max-width: 82% !important;
 }
 /* 无双方头像 */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .avatar {
@@ -6957,56 +7012,78 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.sma
   display: flex !important;
   flex-direction: column !important;
   width: 100% !important;
-  padding: 12px 16px !important;
-  border-radius: 22px 22px 22px 6px !important;
+  padding: 15px 17px !important;
+  border-radius: 22px 22px 22px 8px !important;
   background: var(--mc-char-bg) !important;
   border: 1px solid var(--mc-char-bd) !important;
   box-sizing: border-box !important;
+  overflow: visible !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_block {
-  border-radius: 22px 22px 6px 22px !important;
+  border-radius: 20px 20px 6px 20px !important;
   background: var(--mc-user-bg) !important;
   border: 1px solid var(--mc-user-bd) !important;
   padding: 11px 16px !important;
 }
-/* Char 气泡上方柔绿色时间（图4 8:16PM 样式） */
+/* 图4 外置居中头信息：角色名 + 时间（严密位于气泡外上方，零重叠） */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .name_text {
+  position: absolute !important;
+  top: -40px !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: block !important;
+  text-align: center !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  height: 18px !important;
+  color: var(--mc-name) !important;
+  margin: 0 !important;
+  padding: 0 36px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .timestamp {
   position: absolute !important;
-  left: 4px !important;
-  top: 0 !important;
-  font-size: 11px !important;
-  font-weight: 520 !important;
-  line-height: 16px !important;
+  top: -21px !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: block !important;
+  text-align: center !important;
+  font-size: 11.2px !important;
+  font-weight: 450 !important;
+  line-height: 15px !important;
+  height: 15px !important;
   color: var(--mc-time) !important;
   opacity: 1 !important;
+  margin: 0 !important;
+  padding: 0 36px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
   white-space: nowrap !important;
+  pointer-events: none !important;
 }
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .timestamp {
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) :is(.name_text, .timestamp) {
   display: none !important;
 }
-/* Char 气泡内部顶部灰名 */
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .name_text {
-  display: block !important;
-  font-size: 11.6px !important;
-  font-weight: 520 !important;
-  line-height: 1.3 !important;
-  color: var(--mc-name) !important;
-  margin: 0 0 4px !important;
-  padding: 0 !important;
-}
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .name_text {
-  display: none !important;
-}
+/* 气泡内纯正文，彻底强制 User 气泡内所有引号与文字可读 */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_text {
   padding: 0 !important;
   margin: 0 !important;
   color: var(--mc-ink) !important;
   line-height: var(--chat-line-height, 1.72) !important;
 }
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_text {
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) :is(.mes_text, .mes_text p, .mes_text q, .mes_text em, .mes_text strong) {
   color: var(--mc-user-ink) !important;
 }
-/* 隐性交互：常态隐藏操作按钮与元信息，轻点该消息气泡后平滑显现！ */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_text q {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+/* 隐性交互：常态隐藏操作按钮与元信息，轻点气泡后平滑浮现 */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mes_buttons, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, .swipe_left, .swipeRightBlock) {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -7019,22 +7096,71 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.sma
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_buttons {
   position: absolute !important;
   right: 4px !important;
-  top: -2px !important;
-  background: var(--mc-char-bg) !important;
+  top: -36px !important;
+  background: var(--mc-btn-bg) !important;
   border: 1px solid var(--mc-char-bd) !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14) !important;
   border-radius: 999px !important;
-  padding: 2px 6px !important;
-  z-index: 8 !important;
+  padding: 3px 8px !important;
+  z-index: 12 !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_buttons {
-  top: -28px !important;
+  top: -32px !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
-  font-size: 10px !important;
+  font-size: 10.5px !important;
   color: var(--mc-muted) !important;
-  margin-top: 4px !important;
+  margin-top: 6px !important;
   padding: 0 4px !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):has(#curEditTextarea) .mes_buttons {
   display: none !important;
+}
+
+/* =====================================================================
+   Grid Minimal v3.11.0 · 首页 Messages 独立美化隔离（绝不受任何系列主题/底栏影响）
+   ===================================================================== */
+html[data-grid-mode][data-grid-home],
+html[data-grid-mode][data-grid-home] body,
+html[data-grid-mode][data-grid-home] body #sheld,
+html[data-grid-mode]:has(#chat > .welcomePanel),
+html[data-grid-mode]:has(#chat > .welcomePanel) body,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld {
+  background: #0d0d0f !important;
+}
+html[data-grid-mode='day'][data-grid-home],
+html[data-grid-mode='day'][data-grid-home] body,
+html[data-grid-mode='day'][data-grid-home] body #sheld,
+html[data-grid-mode='day']:has(#chat > .welcomePanel),
+html[data-grid-mode='day']:has(#chat > .welcomePanel) body,
+html[data-grid-mode='day']:has(#chat > .welcomePanel) body #sheld {
+  background: #ffffff !important;
+}
+html[data-grid-mode][data-grid-home] body #sheld #chat,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  gap: 0 !important;
+}
+html[data-grid-mode][data-grid-home] body #sheld::before,
+html[data-grid-mode][data-grid-home] body #sheld::after,
+html[data-grid-mode][data-grid-home] body #sheld #form_sheld,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld::before,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld::after,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #form_sheld {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-home] body #sheld #chat > .welcomePanel,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat > .welcomePanel {
+  min-height: 100dvh !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html[data-grid-mode][data-grid-home] .gm-home-messages,
+html[data-grid-mode]:has(#chat > .welcomePanel) .gm-home-messages {
+  min-height: 100dvh !important;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
 }

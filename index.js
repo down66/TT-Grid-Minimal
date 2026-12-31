@@ -167,9 +167,9 @@ export async function onGridMinimalDisable() {
           bubble: true,
           avatarStyle: ['threads', 'ins', 'circle', 'square'].includes(r.avatarStyle) ? r.avatarStyle : 'threads',
           avatarSize: clamp(r.avatarSize ?? 40, 34, 48),
-          chatStyle: r.chatStyle === 'snow' ? 'snow' : 'bubble',
-          inputStyle: ['float', 'dock', 'podcast'].includes(r.inputStyle) ? r.inputStyle : (r.inputStyle === 'snow' ? 'podcast' : 'float'),
-          islandStyle: ['classic', 'compact', 'podcast'].includes(r.islandStyle) ? r.islandStyle : (r.islandStyle === 'snow' ? 'podcast' : 'classic'),
+          chatStyle: ['bubble', 'snow', 'minimal'].includes(r.chatStyle) ? r.chatStyle : 'bubble',
+          inputStyle: ['float', 'dock', 'podcast', 'minimal'].includes(r.inputStyle) ? r.inputStyle : (r.inputStyle === 'snow' ? 'podcast' : 'float'),
+          islandStyle: ['classic', 'compact', 'podcast', 'minimal', 'duoglass'].includes(r.islandStyle) ? r.islandStyle : (r.islandStyle === 'snow' ? 'podcast' : 'classic'),
           wallpaper: r.wallpaper === 'tt' ? 'tt' : 'grid',
           material: r.material === 'glass' ? 'glass' : 'solid',
           glassOpacity: clamp(r.glassOpacity ?? 78, 40, 96),
@@ -847,22 +847,25 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   text-shadow:0 0 8px rgba(255,255,255,.95);
 }
 
-/* Minimal Series Top Bar Style (Exact 图4: Left Char Avatar + Green Online Dot + Name/Online + 3 Right Glass Circle Shortcuts) */
-#min-acts{display:none;align-items:center;gap:8px;flex:none}
+/* Minimal Series Top Bar Style (Exact 图2: 44px Char Avatar without + badge + Green Dot + 15.5px Name/Online + 3x 42px Glass Circles) */
+#min-acts{display:none;align-items:center;gap:9px;flex:none}
 #min-acts button{
-  width:34px;height:34px;border-radius:50%;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.16);
-  color:#f2f2f5;
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.11);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:#f5f5f7;
   display:grid;place-items:center;
   transition:transform .14s ease,background-color .14s ease;
 }
-#min-acts button:active{transform:scale(.9);background:rgba(255,255,255,.16)}
-#min-acts button svg{width:15.5px;height:15.5px;stroke-width:1.65}
+#min-acts button:active{transform:scale(.92);background:rgba(255,255,255,.2)}
+#min-acts button svg{width:19px;height:19px;stroke-width:1.55}
 :host([light]) #min-acts button{
-  background:rgba(24,24,32,.05);
-  border-color:rgba(24,24,32,.11);
-  color:#1c1d24;
+  background:rgba(255,255,255,.82);
+  border-color:rgba(20,22,32,.1);
+  box-shadow:0 2px 8px rgba(20,22,32,.05);
+  color:#1a1b22;
 }
 #island[data-pill="minimal"]:not([data-open]){
   left:50%;
@@ -870,16 +873,16 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transform:translateX(-50%);
   width:100vw;
   max-width:100vw;
-  height:66px;
+  height:76px;
   padding:0;
-  background:linear-gradient(180deg,rgba(12,12,14,.94) 0%,rgba(12,12,14,.74) 58%,rgba(12,12,14,0) 100%);
+  background:linear-gradient(180deg,rgba(14,15,17,.96) 0%,rgba(14,15,17,.84) 56%,rgba(14,15,17,0) 100%);
 }
 :host([light]) #island[data-pill="minimal"]:not([data-open]){
-  background:linear-gradient(180deg,rgba(244,244,246,.96) 0%,rgba(244,244,246,.78) 60%,rgba(244,244,246,0) 100%);
+  background:linear-gradient(180deg,rgba(246,247,249,.98) 0%,rgba(246,247,249,.88) 58%,rgba(246,247,249,0) 100%);
 }
 #island[data-pill="minimal"] #mini{
-  padding:10px 16px 14px;
-  gap:10px;
+  padding:12px 16px 16px;
+  gap:12px;
   align-items:center;
   box-sizing:border-box;
   border-radius:0;
@@ -889,29 +892,30 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 #island[data-pill="minimal"] #mini-core{
   justify-content:flex-start;
-  gap:10px;
+  gap:12px;
 }
 #island[data-pill="minimal"] #mini-char{
   position:relative;
   display:grid!important;
-  width:38px;height:38px;
+  width:44px;height:44px;
 }
-#island[data-pill="minimal"] #mini-char .face{width:38px;height:38px}
+#island[data-pill="minimal"] #mini-char .face{width:44px;height:44px}
+#island[data-pill="minimal"] #mini-char .face::after{display:none!important}
 #island[data-pill="minimal"] #mini-char .face-clip{border-width:0}
 #island[data-pill="minimal"] #mini-char::after{
   content:"";
   position:absolute;
-  top:0;right:0;
-  width:10px;height:10px;
+  top:0;right:-1px;
+  width:11px;height:11px;
   border-radius:50%;
-  background:#86efac;
-  box-shadow:0 0 0 2px #161618;
+  background:#7fe376;
+  box-shadow:0 0 0 2.5px #18191c;
   pointer-events:none;
   z-index:2;
 }
 :host([light]) #island[data-pill="minimal"] #mini-char::after{
   background:#22c55e;
-  box-shadow:0 0 0 2px #f4f4f6;
+  box-shadow:0 0 0 2.5px #f6f7f9;
 }
 #island[data-pill="minimal"] #mini-user,
 #island[data-pill="minimal"] #typing-wave,
@@ -924,24 +928,70 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   max-width:none;
   align-items:flex-start;
   text-align:left;
-  gap:1px;
+  gap:2px;
 }
 #island[data-pill="minimal"] #now-title{
-  font-size:14.2px;
+  font-size:15.5px;
   font-weight:620;
   line-height:1.25;
-  color:#f5f5f7;
+  color:#f7f7f9;
 }
-:host([light]) #island[data-pill="minimal"] #now-title{color:#18181b}
+:host([light]) #island[data-pill="minimal"] #now-title{color:#16171c}
 #island[data-pill="minimal"] #now-detail{
   margin-top:0;
-  font-size:11.2px;
+  font-size:12px;
   font-weight:500;
   line-height:1.2;
-  color:#86d17a;
+  color:#80c975;
 }
 :host([light]) #island[data-pill="minimal"] #now-detail{color:#229855}
 #island[data-pill="minimal"]:not([data-open]) #min-acts{display:inline-flex}
+
+/* Dual Frosted-Glass Top Bar Style (图9: Left Back + Right More 42px Glass Circles) */
+#duo-acts{display:none;align-items:center;justify-content:space-between;width:100%;flex:1}
+#duo-acts button{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 16px rgba(0,0,0,.2);
+  backdrop-filter:blur(20px) saturate(145%);
+  -webkit-backdrop-filter:blur(20px) saturate(145%);
+  color:#ffffff;
+  display:grid;place-items:center;
+  transition:transform .14s ease,background-color .14s ease;
+}
+#duo-acts button:active{transform:scale(.92);background:rgba(255,255,255,.22)}
+#duo-acts button svg{width:19px;height:19px;stroke-width:1.9}
+:host([light]) #duo-acts button{
+  background:rgba(255,255,255,.64);
+  border-color:rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 4px 14px rgba(18,20,32,.09);
+  color:#1a1b22;
+}
+#island[data-pill="duoglass"]:not([data-open]){
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:100vw;
+  max-width:100vw;
+  height:64px;
+  padding:0;
+  background:transparent;
+}
+#island[data-pill="duoglass"]:not([data-open]) #mini{
+  padding:10px 16px;
+  border-radius:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+#island[data-pill="duoglass"]:not([data-open]) #mini-core,
+#island[data-pill="duoglass"]:not([data-open]) #min-acts,
+#island[data-pill="duoglass"]:not([data-open]) #stop-pill,
+#island[data-pill="duoglass"]:not([data-open]) #back-chip{
+  display:none!important;
+}
+#island[data-pill="duoglass"]:not([data-open]) #duo-acts{display:flex}
 
 #status-mark{
   width:28px;
@@ -2780,103 +2830,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   --sub:var(--isl-sub);--muted:var(--isl-muted);
   --line:var(--isl-line);
 }
-:host(:not([light])) /* Minimal Series Top Bar Style (Exact 图4: Left Char Avatar + Green Online Dot + Name/Online + 3 Right Glass Circle Shortcuts) */
-#min-acts{display:none;align-items:center;gap:8px;flex:none}
-#min-acts button{
-  width:34px;height:34px;border-radius:50%;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.16);
-  color:#f2f2f5;
-  display:grid;place-items:center;
-  transition:transform .14s ease,background-color .14s ease;
-}
-#min-acts button:active{transform:scale(.9);background:rgba(255,255,255,.16)}
-#min-acts button svg{width:15.5px;height:15.5px;stroke-width:1.65}
-:host([light]) #min-acts button{
-  background:rgba(24,24,32,.05);
-  border-color:rgba(24,24,32,.11);
-  color:#1c1d24;
-}
-#island[data-pill="minimal"]:not([data-open]){
-  left:50%;
-  top:0;
-  transform:translateX(-50%);
-  width:100vw;
-  max-width:100vw;
-  height:66px;
-  padding:0;
-  background:linear-gradient(180deg,rgba(12,12,14,.94) 0%,rgba(12,12,14,.74) 58%,rgba(12,12,14,0) 100%);
-}
-:host([light]) #island[data-pill="minimal"]:not([data-open]){
-  background:linear-gradient(180deg,rgba(244,244,246,.96) 0%,rgba(244,244,246,.78) 60%,rgba(244,244,246,0) 100%);
-}
-#island[data-pill="minimal"] #mini{
-  padding:10px 16px 14px;
-  gap:10px;
-  align-items:center;
-  box-sizing:border-box;
-  border-radius:0;
-  background:transparent;
-  border:none;
-  box-shadow:none;
-}
-#island[data-pill="minimal"] #mini-core{
-  justify-content:flex-start;
-  gap:10px;
-}
-#island[data-pill="minimal"] #mini-char{
-  position:relative;
-  display:grid!important;
-  width:38px;height:38px;
-}
-#island[data-pill="minimal"] #mini-char .face{width:38px;height:38px}
-#island[data-pill="minimal"] #mini-char .face-clip{border-width:0}
-#island[data-pill="minimal"] #mini-char::after{
-  content:"";
-  position:absolute;
-  top:0;right:0;
-  width:10px;height:10px;
-  border-radius:50%;
-  background:#86efac;
-  box-shadow:0 0 0 2px #161618;
-  pointer-events:none;
-  z-index:2;
-}
-:host([light]) #island[data-pill="minimal"] #mini-char::after{
-  background:#22c55e;
-  box-shadow:0 0 0 2px #f4f4f6;
-}
-#island[data-pill="minimal"] #mini-user,
-#island[data-pill="minimal"] #typing-wave,
-#island[data-pill="minimal"] #stop-pill,
-#island[data-pill="minimal"] #status-mark{
-  display:none!important;
-}
-#island[data-pill="minimal"] #slot-stage{
-  flex:1;
-  max-width:none;
-  align-items:flex-start;
-  text-align:left;
-  gap:1px;
-}
-#island[data-pill="minimal"] #now-title{
-  font-size:14.2px;
-  font-weight:620;
-  line-height:1.25;
-  color:#f5f5f7;
-}
-:host([light]) #island[data-pill="minimal"] #now-title{color:#18181b}
-#island[data-pill="minimal"] #now-detail{
-  margin-top:0;
-  font-size:11.2px;
-  font-weight:500;
-  line-height:1.2;
-  color:#86d17a;
-}
-:host([light]) #island[data-pill="minimal"] #now-detail{color:#229855}
-#island[data-pill="minimal"]:not([data-open]) #min-acts{display:inline-flex}
-
-#status-mark{color:var(--isl-ink)}
+:host(:not([light])) #status-mark{color:var(--isl-ink)}
 :host(:not([light])) #isl-ear-dot[data-connected]{background:var(--isl-ink)}
 :host(:not([light])) #island .profile-photo.char:after{background:#555}
 :host(:not([light])) #island .char-tile-check{color:#181818}
@@ -3174,6 +3128,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       <button type="button" data-min-mod="api" aria-label="API" title="API"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13.5" height="11" rx="2.2"/><path d="m16 10.2 5.5-2.7v9L16 13.8"/></svg></button>
       <button type="button" data-min-mod="persona" aria-label="人设" title="人设"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
     </div>
+    <div id="duo-acts">
+      <button type="button" data-duo="back" aria-label="返回首页" title="返回首页"><svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+      <button type="button" data-duo="menu" aria-label="展开菜单" title="展开菜单"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>
+    </div>
     <button id="stop-pill" type="button" aria-label="停止生成" hidden><span></span></button>
   </div>
 
@@ -3303,6 +3261,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 <button type="button" data-val="compact">极简双头像</button>
                 <button type="button" data-val="podcast">播客极简</button>
                 <button type="button" data-val="minimal">极简联络</button>
+                <button type="button" data-val="duoglass">双钮浮璃</button>
               </div>
             </div>
             <div class="group">
@@ -10039,6 +9998,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         e.stopPropagation();
         setOpenMenu(b.dataset.minMod, 0);
       });
+      $('#duo-acts')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-duo]');
+        if (!b) return;
+        e.stopPropagation();
+        if (b.dataset.duo === 'back') {
+          const closeBtn = native('option_close_chat');
+          if (current().key && closeBtn) closeBtn.click();
+          else setOpenMenu('records', 0);
+        } else {
+          setOpenMenu(lastOpenMenu || 'preset');
+        }
+      });
       $('#slot-stage').onclick = () => {
         if (toastInfo) { toastInfo = null; renderIslandState(true); return; }
         setOpenMenu(lastOpenMenu || 'preset');
@@ -12279,7 +12250,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         else if (cfg.inputStyle === 'minimal') sendTa.setAttribute('placeholder', 'Type here');
         else sendTa.setAttribute('placeholder', 'Send a message...');
       }
-      island.dataset.pill = ['classic', 'compact', 'podcast', 'minimal'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
+      island.dataset.pill = ['classic', 'compact', 'podcast', 'minimal', 'duoglass'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
       const islH = clamp(Number(cfg.islandHeight) || 68, 46, 92);
       island.style.setProperty('--isl-open-dvh', islH + 'dvh');
       island.style.setProperty('--isl-open-maxpx', islH >= 84 ? 'calc(100dvh - 16px)' : '720px');
@@ -12348,6 +12319,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         cfg.chatStyle = 'minimal';
         cfg.islandStyle = 'minimal';
         cfg.inputStyle = 'minimal';
+        cfg.qtPreset = 'pure';
+        cfg.chatWidth = 100;
+        cfg.material = 'solid';
         cfg.mode = 'night';
       } else {
         cfg.chatStyle = 'bubble';
