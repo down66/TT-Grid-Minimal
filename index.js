@@ -102,6 +102,8 @@ export async function onGridMinimalDisable() {
     lowPower: false,
     reduceMotion: false,
     scrollGuard: true,
+    inputGesture: false,
+    islandHeight: 68,
     avatarStyle: 'threads',
     avatarSize: 40,
     chatStyle: 'bubble',
@@ -570,8 +572,8 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 
 #island[data-open]{
   width:min(calc(100vw - 20px),432px);
-  height:min(68dvh,520px);
-  max-height:min(88dvh,680px);
+  height:min(var(--isl-open-dvh,68dvh),var(--isl-open-maxpx,720px));
+  max-height:calc(100dvh - 16px);
 }
 #island[data-open]:not([data-kb]) #surface{height:100%}
 #island[data-open]:not([data-kb]) #isl-card{flex:1 1 auto;min-height:0;max-height:100%!important}
@@ -844,6 +846,102 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   color:rgba(36,38,48,.78);
   text-shadow:0 0 8px rgba(255,255,255,.95);
 }
+
+/* Minimal Series Top Bar Style (Exact 图4: Left Char Avatar + Green Online Dot + Name/Online + 3 Right Glass Circle Shortcuts) */
+#min-acts{display:none;align-items:center;gap:8px;flex:none}
+#min-acts button{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  color:#f2f2f5;
+  display:grid;place-items:center;
+  transition:transform .14s ease,background-color .14s ease;
+}
+#min-acts button:active{transform:scale(.9);background:rgba(255,255,255,.16)}
+#min-acts button svg{width:15.5px;height:15.5px;stroke-width:1.65}
+:host([light]) #min-acts button{
+  background:rgba(24,24,32,.05);
+  border-color:rgba(24,24,32,.11);
+  color:#1c1d24;
+}
+#island[data-pill="minimal"]:not([data-open]){
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:100vw;
+  max-width:100vw;
+  height:66px;
+  padding:0;
+  background:linear-gradient(180deg,rgba(12,12,14,.94) 0%,rgba(12,12,14,.74) 58%,rgba(12,12,14,0) 100%);
+}
+:host([light]) #island[data-pill="minimal"]:not([data-open]){
+  background:linear-gradient(180deg,rgba(244,244,246,.96) 0%,rgba(244,244,246,.78) 60%,rgba(244,244,246,0) 100%);
+}
+#island[data-pill="minimal"] #mini{
+  padding:10px 16px 14px;
+  gap:10px;
+  align-items:center;
+  box-sizing:border-box;
+  border-radius:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+#island[data-pill="minimal"] #mini-core{
+  justify-content:flex-start;
+  gap:10px;
+}
+#island[data-pill="minimal"] #mini-char{
+  position:relative;
+  display:grid!important;
+  width:38px;height:38px;
+}
+#island[data-pill="minimal"] #mini-char .face{width:38px;height:38px}
+#island[data-pill="minimal"] #mini-char .face-clip{border-width:0}
+#island[data-pill="minimal"] #mini-char::after{
+  content:"";
+  position:absolute;
+  top:0;right:0;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:#86efac;
+  box-shadow:0 0 0 2px #161618;
+  pointer-events:none;
+  z-index:2;
+}
+:host([light]) #island[data-pill="minimal"] #mini-char::after{
+  background:#22c55e;
+  box-shadow:0 0 0 2px #f4f4f6;
+}
+#island[data-pill="minimal"] #mini-user,
+#island[data-pill="minimal"] #typing-wave,
+#island[data-pill="minimal"] #stop-pill,
+#island[data-pill="minimal"] #status-mark{
+  display:none!important;
+}
+#island[data-pill="minimal"] #slot-stage{
+  flex:1;
+  max-width:none;
+  align-items:flex-start;
+  text-align:left;
+  gap:1px;
+}
+#island[data-pill="minimal"] #now-title{
+  font-size:14.2px;
+  font-weight:620;
+  line-height:1.25;
+  color:#f5f5f7;
+}
+:host([light]) #island[data-pill="minimal"] #now-title{color:#18181b}
+#island[data-pill="minimal"] #now-detail{
+  margin-top:0;
+  font-size:11.2px;
+  font-weight:500;
+  line-height:1.2;
+  color:#86d17a;
+}
+:host([light]) #island[data-pill="minimal"] #now-detail{color:#229855}
+#island[data-pill="minimal"]:not([data-open]) #min-acts{display:inline-flex}
 
 #status-mark{
   width:28px;
@@ -2578,27 +2676,59 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-stage>#profile #days span{height:24px;width:24px;font-size:11.2px}
 #isl-stage>#profile #month{font-size:12.8px}
 #isl-stage>#profile .sq{width:28px;height:28px}
-.rec-page{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
-.rec-scroll{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;border-radius:10px;overflow-x:hidden}
-.rec-row{position:relative;display:flex;align-items:center;gap:11px;width:100%;padding:10px 10px;border:none;border-radius:0;background:var(--isl-bg);text-align:left;cursor:pointer;box-sizing:border-box;transition:background .14s ease}
-.rec-row.pinned{background:color-mix(in srgb,var(--isl-well) 74%,var(--isl-bg))}
-.rec-row.cur{background:color-mix(in srgb,var(--isl-well) 94%,var(--isl-bg))}
-.rec-row:active{background:var(--isl-well)}
-.rec-row + .rec-row::before{content:"";position:absolute;left:64px;right:10px;top:0;height:1px;background:var(--isl-line);pointer-events:none}
-.rec-row.pinned + .rec-row:not(.pinned)::before{left:0;right:0}
-.rec-av{position:relative;flex:none;width:44px;height:44px;border-radius:13px;overflow:hidden;background:var(--isl-well);display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--isl-sub);box-sizing:border-box}
-.rec-row.pinned .rec-av{box-shadow:0 0 0 1.5px var(--isl-bg),0 0 0 3px color-mix(in srgb,var(--isl-ink) 56%,var(--isl-edge))}
-.rec-av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;border-radius:inherit}
-.rec-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-bottom:8px}
-.rec-title-line{display:flex;align-items:center;gap:5px;min-width:0}
-.rec-name{font-size:13.4px;font-weight:620;color:var(--isl-ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rec-cur-dot{width:6px;height:6px;border-radius:50%;background:var(--isl-ink);flex:none}
-.rec-preview{font-size:11.6px;line-height:1.35;color:var(--isl-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:82%;display:block}
-.rec-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch;padding:1px 0;gap:6px;min-width:44px}
-.rec-time-row{display:inline-flex;align-items:center;gap:3px;font-size:10.6px;font-weight:460;color:var(--isl-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.rec-chk{width:13px;height:13px;color:var(--isl-ink);opacity:.82;flex:none}
-.rec-pin-ic{width:14px;height:14px;color:var(--isl-muted);flex:none}
-.rec-badge{min-width:20px;height:20px;padding:0 6px;border-radius:7px;background:var(--isl-ink);color:var(--isl-bg);font-size:10.5px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+/* Unified Bento + Timeline Records Page (图1 Widgets + 图2 Timeline Session Cards, No Top Tabs!) */
+#island[data-open=records] #isl-head{display:none!important}
+#island[data-open=records] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
+.rec-page{display:flex;flex-direction:column;gap:7px;min-height:0;min-width:0;height:100%}
+.rec-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 3px 0;flex:none}
+.rec-top-l{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.rec-top-ttl{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--isl-ink);line-height:1.15}
+.rec-top-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge);font-size:11px;font-weight:520;color:var(--isl-sub);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-top-r{display:inline-flex;align-items:center;gap:6px;flex:none}
+.rec-new-orb{width:29px;height:29px;border-radius:50%;background:var(--isl-ink);color:var(--isl-bg);display:grid;place-items:center;transition:transform .14s ease}
+.rec-new-orb:active{transform:scale(.9)}
+.rec-new-orb svg{width:14px;height:14px;stroke-width:2}
+.rec-scroll{display:flex;flex-direction:column;gap:10px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;min-height:0;padding:1px 1px 6px}
+.rec-bento-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:7px;flex:none}
+.rec-wcard{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:16px;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.rec-wcard-hd{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;font-weight:600;color:var(--isl-sub)}
+.rec-wcard-hd small{font-size:10.4px;font-weight:500;color:var(--isl-muted);font-variant-numeric:tabular-nums}
+.rec-cal-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:3.5px}
+.rec-cal-dots i{display:block;aspect-ratio:1/1;border-radius:3.5px;background:var(--isl-well)}
+.rec-cal-dots i.past{background:color-mix(in srgb,var(--isl-ink) 78%,var(--isl-bg))}
+.rec-cal-dots i.act{background:var(--isl-ink)}
+.rec-cal-dots i.today{background:#4a90f7}
+.rec-big-num{font-size:26px;font-weight:720;line-height:1.05;letter-spacing:-.03em;color:var(--isl-ink);font-variant-numeric:tabular-nums}
+.rec-big-sub{font-size:10.8px;color:var(--isl-sub);line-height:1.35}
+.rec-bento-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;flex:none}
+.rec-mini-tile{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:13px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;text-align:center}
+.rec-mini-tile svg{width:13px;height:13px;color:var(--isl-sub);stroke-width:1.65}
+.rec-mini-tile b{font-size:11.6px;font-weight:640;color:var(--isl-ink);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rec-mini-tile small{font-size:9.6px;color:var(--isl-muted)}
+.rec-sec-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0;flex:none}
+.rec-sec-ttl{font-size:12px;font-weight:640;color:var(--isl-sub);white-space:nowrap}
+.rec-sec-q{flex:1;max-width:170px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--isl-edge);background:var(--isl-bg);color:var(--isl-ink);font-size:11.4px;box-sizing:border-box}
+.rec-tl-list{display:flex;flex-direction:column;gap:8px}
+.rec-tl-row{display:grid;grid-template-columns:42px minmax(0,1fr);gap:8px;align-items:start}
+.rec-tl-time{display:flex;flex-direction:column;align-items:flex-start;padding-top:8px;font-size:11px;font-weight:600;color:var(--isl-ink);line-height:1.25;font-variant-numeric:tabular-nums}
+.rec-tl-time small{font-size:9.5px;font-weight:480;color:var(--isl-muted);margin-top:1px}
+.rec-tl-card{width:100%;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:15px;padding:9px 11px;display:flex;flex-direction:column;gap:7px;text-align:left;cursor:pointer;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.03);transition:transform .14s ease,background-color .14s ease}
+.rec-tl-card:active{transform:scale(.985);background:var(--isl-well)}
+.rec-tl-top{display:flex;align-items:center;gap:9px;min-width:0}
+.rec-tl-av{width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--isl-well);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--isl-sub);flex:none}
+.rec-tl-av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.rec-tl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rec-tl-name{font-size:12.8px;font-weight:620;color:var(--isl-ink);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-tl-sub{font-size:11px;color:var(--isl-sub);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-tl-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rec-tl-tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:999px;font-size:10.2px;font-weight:560;background:var(--isl-well);color:var(--isl-sub)}
+.rec-tl-tag.cur{background:var(--isl-ink);color:var(--isl-bg)}
+.rec-tl-tag.pin{background:#c97352;color:#ffffff}
+.rec-tl-tag i{width:5px;height:5px;border-radius:50%;background:#34c759;display:inline-block}
+.rec-tl-meta{display:inline-flex;align-items:center;gap:3px;font-size:10.4px;color:var(--isl-muted);font-variant-numeric:tabular-nums}
+.rec-tl-meta svg{width:11.5px;height:11.5px;stroke-width:1.6}
+.rec-tl-slot{width:100%;height:38px;border-radius:14px;border:1.3px dashed var(--isl-edge);background:transparent;color:var(--isl-sub);font-size:11.8px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.rec-tl-slot:active{background:var(--isl-well)}
 #island[data-open=style] #isl-head{display:none!important}
 #island[data-open=style] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
 #isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,454px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
@@ -2650,7 +2780,103 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   --sub:var(--isl-sub);--muted:var(--isl-muted);
   --line:var(--isl-line);
 }
-:host(:not([light])) #status-mark{color:var(--isl-ink)}
+:host(:not([light])) /* Minimal Series Top Bar Style (Exact 图4: Left Char Avatar + Green Online Dot + Name/Online + 3 Right Glass Circle Shortcuts) */
+#min-acts{display:none;align-items:center;gap:8px;flex:none}
+#min-acts button{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  color:#f2f2f5;
+  display:grid;place-items:center;
+  transition:transform .14s ease,background-color .14s ease;
+}
+#min-acts button:active{transform:scale(.9);background:rgba(255,255,255,.16)}
+#min-acts button svg{width:15.5px;height:15.5px;stroke-width:1.65}
+:host([light]) #min-acts button{
+  background:rgba(24,24,32,.05);
+  border-color:rgba(24,24,32,.11);
+  color:#1c1d24;
+}
+#island[data-pill="minimal"]:not([data-open]){
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:100vw;
+  max-width:100vw;
+  height:66px;
+  padding:0;
+  background:linear-gradient(180deg,rgba(12,12,14,.94) 0%,rgba(12,12,14,.74) 58%,rgba(12,12,14,0) 100%);
+}
+:host([light]) #island[data-pill="minimal"]:not([data-open]){
+  background:linear-gradient(180deg,rgba(244,244,246,.96) 0%,rgba(244,244,246,.78) 60%,rgba(244,244,246,0) 100%);
+}
+#island[data-pill="minimal"] #mini{
+  padding:10px 16px 14px;
+  gap:10px;
+  align-items:center;
+  box-sizing:border-box;
+  border-radius:0;
+  background:transparent;
+  border:none;
+  box-shadow:none;
+}
+#island[data-pill="minimal"] #mini-core{
+  justify-content:flex-start;
+  gap:10px;
+}
+#island[data-pill="minimal"] #mini-char{
+  position:relative;
+  display:grid!important;
+  width:38px;height:38px;
+}
+#island[data-pill="minimal"] #mini-char .face{width:38px;height:38px}
+#island[data-pill="minimal"] #mini-char .face-clip{border-width:0}
+#island[data-pill="minimal"] #mini-char::after{
+  content:"";
+  position:absolute;
+  top:0;right:0;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:#86efac;
+  box-shadow:0 0 0 2px #161618;
+  pointer-events:none;
+  z-index:2;
+}
+:host([light]) #island[data-pill="minimal"] #mini-char::after{
+  background:#22c55e;
+  box-shadow:0 0 0 2px #f4f4f6;
+}
+#island[data-pill="minimal"] #mini-user,
+#island[data-pill="minimal"] #typing-wave,
+#island[data-pill="minimal"] #stop-pill,
+#island[data-pill="minimal"] #status-mark{
+  display:none!important;
+}
+#island[data-pill="minimal"] #slot-stage{
+  flex:1;
+  max-width:none;
+  align-items:flex-start;
+  text-align:left;
+  gap:1px;
+}
+#island[data-pill="minimal"] #now-title{
+  font-size:14.2px;
+  font-weight:620;
+  line-height:1.25;
+  color:#f5f5f7;
+}
+:host([light]) #island[data-pill="minimal"] #now-title{color:#18181b}
+#island[data-pill="minimal"] #now-detail{
+  margin-top:0;
+  font-size:11.2px;
+  font-weight:500;
+  line-height:1.2;
+  color:#86d17a;
+}
+:host([light]) #island[data-pill="minimal"] #now-detail{color:#229855}
+#island[data-pill="minimal"]:not([data-open]) #min-acts{display:inline-flex}
+
+#status-mark{color:var(--isl-ink)}
 :host(:not([light])) #isl-ear-dot[data-connected]{background:var(--isl-ink)}
 :host(:not([light])) #island .profile-photo.char:after{background:#555}
 :host(:not([light])) #island .char-tile-check{color:#181818}
@@ -2943,6 +3169,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       </div>
       <button id="mini-user" type="button" aria-label="人设"><span class="face user"><span class="face-clip"></span></span></button>
     </div>
+    <div id="min-acts">
+      <button type="button" data-min-mod="preset" aria-label="预设" title="预设"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+      <button type="button" data-min-mod="api" aria-label="API" title="API"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="13.5" height="11" rx="2.2"/><path d="m16 10.2 5.5-2.7v9L16 13.8"/></svg></button>
+      <button type="button" data-min-mod="persona" aria-label="人设" title="人设"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+    </div>
     <button id="stop-pill" type="button" aria-label="停止生成" hidden><span></span></button>
   </div>
 
@@ -3052,7 +3283,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <div class="lbl">主题系列（一键套用）</div>
               <div class="seg" id="seg-series">
                 <button type="button" data-series="default">默认系列</button>
-                <button type="button" data-series="snow">初雪渐隐系列</button>
+                <button type="button" data-series="snow">初雪渐隐</button>
+                <button type="button" data-series="minimal">极简系</button>
               </div>
               <div class="sub">一键切换整套正文、顶栏与底栏组合，下方也可自由单独混搭。</div>
             </div>
@@ -3061,6 +3293,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <div class="seg" data-bind="chatStyle">
                 <button type="button" data-val="bubble">气泡卡片</button>
                 <button type="button" data-val="snow">初雪渐隐</button>
+                <button type="button" data-val="minimal">极简气泡</button>
               </div>
             </div>
             <div class="group">
@@ -3069,6 +3302,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 <button type="button" data-val="classic">经典双行</button>
                 <button type="button" data-val="compact">极简双头像</button>
                 <button type="button" data-val="podcast">播客极简</button>
+                <button type="button" data-val="minimal">极简联络</button>
               </div>
             </div>
             <div class="group">
@@ -3077,6 +3311,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 <button type="button" data-val="float">悬浮胶囊</button>
                 <button type="button" data-val="dock">底部贴合</button>
                 <button type="button" data-val="podcast">播客胶囊</button>
+                <button type="button" data-val="minimal">极简输入</button>
+              </div>
+            </div>
+            <div class="group">
+              <div class="row">
+                <span class="lbl">灵动岛展开高度</span>
+                <div class="stepper">
+                  <button type="button" class="step-btn" data-step="islandHeight:-4">−</button>
+                  <span class="val" id="val-islandHeight">68%</span>
+                  <button type="button" class="step-btn" data-step="islandHeight:4">+</button>
+                </div>
+              </div>
+              <input type="range" id="rng-islandHeight" min="46" max="92" step="2"/>
+              <div class="row" style="justify-content:flex-start;gap:6px">
+                <button type="button" class="chip" data-isl-h="52">紧凑</button>
+                <button type="button" class="chip" data-isl-h="68">标准</button>
+                <button type="button" class="chip" data-isl-h="90">占满页面</button>
               </div>
             </div>
             <div class="group">
@@ -3165,6 +3416,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <div class="pane" data-pane="sys">
             <div class="group controls">
               <div class="row"><span>灵动岛顶栏</span><button role="switch" type="button" class="switch" aria-label="灵动岛顶栏" data-option="header"></button></div>
+              <div class="row"><span>底栏上滑呼出 / 下滑隐藏</span><button role="switch" type="button" class="switch" aria-label="底栏手势" data-option="inputGesture"></button></div>
+              <span class="sub">开启后在底栏下滑即可隐藏输入框，在屏幕底部边缘上滑即可重新呼出。</span>
               <div class="row"><span>阅读位置保护</span><button role="switch" type="button" class="switch" aria-label="阅读位置保护" data-option="scrollGuard"></button></div>
               <span class="sub">修复上滑加载历史聊天及点「删除消息」时的页面乱跳，手动滑动立即释放。</span>
               <div class="row"><span>减少动效</span><button role="switch" type="button" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div>
@@ -4399,6 +4652,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (cfg.islandStyle === 'podcast') {
           title = '对方正在输入中..';
           detail = '';
+        } else if (cfg.islandStyle === 'minimal') {
+          title = x.key ? x.name : 'Winter Lover';
+          detail = 'Typing...';
         } else {
           title = cfg.islandStyle === 'compact' ? '正在输入...' : x.name;
           detail = '对方正在输入中';
@@ -4407,11 +4663,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         stateName = 'done';
         tone = 'mint';
         glyph = 'check';
-        title = cfg.islandStyle === 'podcast' ? 'Winter Lover' : '回复完成';
-        detail = cfg.islandStyle === 'podcast' ? clock : (doneInfo.floor + ' 楼  ·  ' + fmtNum(doneInfo.chars) + ' 字');
+        if (cfg.islandStyle === 'podcast') {
+          title = 'Winter Lover';
+          detail = clock;
+        } else if (cfg.islandStyle === 'minimal') {
+          title = x.key ? x.name : 'Winter Lover';
+          detail = 'Online';
+        } else {
+          title = '回复完成';
+          detail = doneInfo.floor + ' 楼  ·  ' + fmtNum(doneInfo.chars) + ' 字';
+        }
       } else if (cfg.islandStyle === 'podcast') {
         title = 'Winter Lover';
         detail = clock;
+      } else if (cfg.islandStyle === 'minimal') {
+        title = x.key ? x.name : 'Winter Lover';
+        detail = 'Online';
       } else if (idleAltSlot && x.key) {
         sizeMode = 'wide';
         title = [st.floors + ' 楼', st.tokenText || st.wordsText].filter(Boolean).join(' · ');
@@ -4466,7 +4733,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'persona', title: '人设', icon: 'idCard', page: 0, tabs: ['当前', '人设库'] },
       { id: 'world', title: '世界书', icon: 'book', page: 0, tabs: ['条目', '书库', '状态'] },
       { id: 'regex', title: '正则 · 快回', icon: 'code', page: 1, tabs: ['正则', '快回'] },
-      { id: 'records', title: '聊天记录', icon: 'history', page: 1, tabs: ['记录', '档案'] },
+      { id: 'records', title: '记录', icon: 'history', page: 1, tabs: [] },
       { id: 'style', title: 'Grid 外观与排版', icon: 'palette', page: 1, tabs: [] },
       { id: 'ext', title: '扩展中心', icon: 'puzzle', page: 1, tabs: ['设置', '工具'] },
       { id: 'sys', title: '系统与格式', icon: 'gear', page: 1, tabs: ['通用', '格式', '背景'] },
@@ -8962,25 +9229,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
           islUI.chatSessions = arr.map((it) => ({
             id: strip(it?.file_name || it?.file_id || ''),
-            mes: String(it?.mes || '').replace(/<[^>]*>/g, '').replace(/^#+\s*/g, '').replace(/\s+/g, ' ').trim().slice(0, 48),
+            mes: String(it?.mes || '').replace(/<[^>]*>/g, '').replace(/^#+\s*/g, '').replace(/\s+/g, ' ').trim().slice(0, 56),
             items: it?.chat_items ?? '',
             time: formatRecTime(it?.last_mes || it?.file_name || ''),
+            rawDate: String(it?.last_mes || it?.file_name || ''),
           })).filter((r) => r.id);
           schedulePanel();
         }
       } catch (_) {}
     }
 
-    function renderRecordsOnlyPage(stage, x, sub = 0) {
-      if (sub === 1) {
-        if (profilePanel.parentElement !== stage) {
-          stage.replaceChildren(profilePanel);
-          profilePanel.hidden = false;
-          stage.scrollTop = 0;
-        }
-        if (!model || model.token !== x.token) loadBook();
-        return;
-      }
+    function renderRecordsOnlyPage(stage, x) {
       if (profilePanel.parentElement === stage) {
         profilePanel.hidden = true;
         profileHome.append(profilePanel);
@@ -8988,45 +9247,109 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       loadIslandChatSessions();
       const curChatId = x.id;
       const q = islUI.chatQuery.trim().toLowerCase();
-      const rows = islUI.chatSessions.filter((r) => !q || `${r.id} ${r.mes}`.toLowerCase().includes(q));
+      const allRows = islUI.chatSessions;
+      const rows = allRows.filter((r) => !q || `${r.id} ${r.mes}`.toLowerCase().includes(q));
       const charAv = (x.key && !x.group && x.subject?.avatar && x.subject.avatar !== 'none')
         ? resolveCharThumbUrl(x.c, x.subject.avatar)
         : '';
       const charIni = Array.from(x.name || '·')[0] || '·';
-      const svgDoubleCheck = `<svg class="rec-chk" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7.5 5 11l6.5-7"/><path d="M7 11l1.2 1.2L16 4"/></svg>`;
-      const svgPin = `<svg class="rec-pin-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.2 3.4 16.6 7.8l-1.5 1.5-2.6.4-2.5 2.5.4 2.5-1.2 1.2-3.2-3.2-3.2 3.2-.5-.5 3.2-3.2-3.2-3.2 1.2-1.2 2.5.4 2.5-2.5.4-2.6z"/></svg>`;
+      const stats = computeChatStats(x);
+
+      // Build current-month calendar activity dot matrix (图1 Calendar Widget)
+      const now = new Date();
+      const yr = now.getFullYear(), mo = now.getMonth(), today = now.getDate();
+      const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const activeDays = new Set([today]);
+      for (const r of allRows) {
+        const m = String(r.rawDate || r.id).match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        if (m && Number(m[1]) === yr && Number(m[2]) === mo + 1) activeDays.add(Number(m[3]));
+      }
+      let calDotsHtml = '';
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cls = day === today ? 'today' : activeDays.has(day) ? 'act' : day < today ? 'past' : '';
+        calDotsHtml += `<i class="${cls}" title="${mo + 1}/${day}"></i>`;
+      }
+
+      const plusSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`;
+      const chatIco = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+      const totalItems = allRows.reduce((acc, r) => acc + (Number(r.items) || 0), 0);
 
       stage.innerHTML = `
         <div class="rec-page">
-          <div class="isl-combo-bar">
-            <input id="isl-chat-q" class="isl-input pill" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索当前角色对话..." />
-            <button type="button" class="isl-pill-btn primary" data-act="start-new-chat">＋ 新对话</button>
+          <div class="rec-top">
+            <div class="rec-top-l">
+              <span class="rec-top-ttl">记录</span>
+              <span class="rec-top-chip">${escHtml(x.name || '当前对话')}</span>
+            </div>
+            <div class="rec-top-r">
+              <button type="button" class="rec-new-orb" data-act="start-new-chat" title="开启新对话" aria-label="开启新对话">${plusSvg}</button>
+              <button type="button" class="p-bar-ico" data-act="close-island" title="收起">${symbol('close')}</button>
+            </div>
           </div>
+
           <div class="rec-scroll">
-            ${rows.map((r, idx) => {
-              const isCur = r.id === curChatId;
-              const isTopTwo = idx < 2;
-              const timeStr = r.time || formatRecTime(r.id) || (isCur ? '刚刚' : '');
-              const countStr = r.items ? String(r.items) : '1';
-              const cleanName = r.id.replace(/\s*[-–—]\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}.*$/, '').trim() || x.name || r.id;
-              const cleanPreview = String(r.mes || '').replace(/<[^>]*>/g, '').replace(/^#+\s*/g, '').replace(/\s+/g, ' ').trim();
-              return `
-                <button type="button" class="rec-row ${isTopTwo ? 'pinned' : ''} ${isCur ? 'cur' : ''}" data-open-chat="${escHtml(r.id)}">
-                  <span class="rec-av">${charAv ? `<img src="${escHtml(charAv)}" alt="" onerror="this.remove()" />` : escHtml(charIni)}</span>
-                  <span class="rec-mid">
-                    <span class="rec-title-line">
-                      <span class="rec-name">${escHtml(cleanName)}</span>
-                      ${isCur ? '<span class="rec-cur-dot" title="当前对话"></span>' : ''}
-                    </span>
-                    <span class="rec-preview">${escHtml(cleanPreview || '点击进入该段对话...')}</span>
-                  </span>
-                  <span class="rec-right">
-                    <span class="rec-time-row">${isTopTwo ? svgDoubleCheck : ''}<span>${escHtml(timeStr)}</span></span>
-                    ${isTopTwo ? svgPin : `<span class="rec-badge">${escHtml(countStr)}</span>`}
-                  </span>
-                </button>
-              `;
-            }).join('') || `<div style="padding:26px;text-align:center;color:var(--isl-sub);font-size:12.5px">${curChatId ? '当前对话：' + escHtml(curChatId) : '当前角色暂无对话记录'}</div>`}
+            <div class="rec-bento-grid">
+              <div class="rec-wcard">
+                <div class="rec-wcard-hd"><span>${monthNames[mo]}</span><small>${today}/${daysInMonth}</small></div>
+                <div class="rec-cal-dots">${calDotsHtml}</div>
+              </div>
+              <div class="rec-wcard">
+                <div class="rec-wcard-hd"><span>当前进度</span><small>${now.toTimeString().slice(0, 5)}</small></div>
+                <div>
+                  <div class="rec-big-num">${stats.floors || 0}<span style="font-size:12px;font-weight:520;margin-left:3px;color:var(--isl-sub)">楼</span></div>
+                  <div class="rec-big-sub">${escHtml(stats.wordsText || '0 字')}${stats.tokenText ? ' · ' + escHtml(stats.tokenText) : ''}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rec-bento-4">
+              <div class="rec-mini-tile">${gpIcon('chat')}<b>${allRows.length}</b><small>会话</small></div>
+              <div class="rec-mini-tile">${gpIcon('book')}<b>${totalItems || stats.floors || 0}</b><small>总消息</small></div>
+              <div class="rec-mini-tile">${gpIcon('sparkle')}<b>${activeDays.size}天</b><small>本月活跃</small></div>
+              <div class="rec-mini-tile">${gpIcon('clock')}<b>${now.getMonth() + 1}/${today}</b><small>日期</small></div>
+            </div>
+
+            <div class="rec-sec-bar">
+              <span class="rec-sec-ttl">会话记录 (${rows.length})</span>
+              <input id="isl-chat-q" class="rec-sec-q" type="search" value="${escHtml(islUI.chatQuery)}" placeholder="搜索会话..." />
+            </div>
+
+            <div class="rec-tl-list">
+              ${rows.map((r, idx) => {
+                const isCur = r.id === curChatId;
+                const isPin = !isCur && idx === 0;
+                const timeMain = r.time || formatRecTime(r.id) || (isCur ? '刚刚' : '—');
+                const timeSub = isCur ? '进行中' : (timeMain.includes(':') ? '今天' : '历史');
+                const countStr = r.items ? `${r.items} 条` : '已存档';
+                const cleanName = r.id.replace(/\s*[-–—]\s*\d{4}[-/]\d{1,2}[-/]\d{1,2}.*$/, '').trim() || x.name || r.id;
+                const cleanPreview = String(r.mes || '').replace(/<[^>]*>/g, '').replace(/^#+\s*/g, '').replace(/\s+/g, ' ').trim();
+                const pillHtml = isCur
+                  ? `<span class="rec-tl-tag cur">当前对话</span>`
+                  : isPin
+                    ? `<span class="rec-tl-tag pin">最近活跃</span>`
+                    : `<span class="rec-tl-tag"><i></i>已保存</span>`;
+                return `
+                  <div class="rec-tl-row">
+                    <div class="rec-tl-time"><span>${escHtml(timeMain)}</span><small>${escHtml(timeSub)}</small></div>
+                    <button type="button" class="rec-tl-card" data-open-chat="${escHtml(r.id)}">
+                      <div class="rec-tl-top">
+                        <span class="rec-tl-av">${charAv ? `<img src="${escHtml(charAv)}" alt="" onerror="this.remove()" />` : escHtml(charIni)}</span>
+                        <div class="rec-tl-info">
+                          <span class="rec-tl-name">${escHtml(cleanName)}</span>
+                          <span class="rec-tl-sub">${escHtml(cleanPreview || '点击切换进入该段会话')}</span>
+                        </div>
+                      </div>
+                      <div class="rec-tl-foot">
+                        ${pillHtml}
+                        <span class="rec-tl-meta">${chatIco}<span>${escHtml(countStr)}</span></span>
+                      </div>
+                    </button>
+                  </div>
+                `;
+              }).join('') || `<div style="padding:20px;text-align:center;color:var(--isl-muted);font-size:12px">当前角色暂无历史会话</div>`}
+              <button type="button" class="rec-tl-slot" data-act="start-new-chat">＋ 开启一段新对话</button>
+            </div>
           </div>
         </div>
       `;
@@ -9710,6 +10033,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       $('#back-chip').onclick = returnToChat;
       $('#mini-char').onclick = (e) => { e.stopPropagation(); setOpenMenu('char', 0); };
       $('#mini-user').onclick = (e) => { e.stopPropagation(); setOpenMenu('persona', 0); };
+      $('#min-acts')?.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-min-mod]');
+        if (!b) return;
+        e.stopPropagation();
+        setOpenMenu(b.dataset.minMod, 0);
+      });
       $('#slot-stage').onclick = () => {
         if (toastInfo) { toastInfo = null; renderIslandState(true); return; }
         setOpenMenu(lastOpenMenu || 'preset');
@@ -11152,6 +11481,66 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
     }
 
+    /* --- MODULE 11: 底栏手势隐藏/呼出 & 极简系正文点击显隐控制 --- */
+    let disposeInputGestureFn = null;
+    function syncInputGesture() {
+      if (disposeInputGestureFn) {
+        disposeInputGestureFn();
+        disposeInputGestureFn = null;
+      }
+      if (dead || !cfg.inputGesture) {
+        root.removeAttribute('data-grid-input-hidden');
+        return;
+      }
+      let sy = 0, sx = 0, mode = '';
+      const onStart = (e) => {
+        const t = e.touches?.[0];
+        if (!t) return;
+        const vh = w.visualViewport?.height || w.innerHeight;
+        const inForm = Boolean(e.target?.closest?.('#form_sheld'));
+        const nearBottom = t.clientY >= vh - 78;
+        if (inForm && !root.hasAttribute('data-grid-input-hidden')) {
+          mode = 'hide'; sy = t.clientY; sx = t.clientX;
+        } else if (nearBottom && root.hasAttribute('data-grid-input-hidden')) {
+          mode = 'show'; sy = t.clientY; sx = t.clientX;
+        } else {
+          mode = '';
+        }
+      };
+      const onEnd = (e) => {
+        if (!mode) return;
+        const t = e.changedTouches?.[0];
+        if (!t) { mode = ''; return; }
+        const dy = t.clientY - sy, dx = t.clientX - sx;
+        if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+          if (mode === 'hide' && dy > 26) {
+            root.setAttribute('data-grid-input-hidden', '1');
+            d.getElementById('send_textarea')?.blur?.();
+          } else if (mode === 'show' && dy < -22) {
+            root.removeAttribute('data-grid-input-hidden');
+          }
+        }
+        mode = '';
+      };
+      d.addEventListener('touchstart', onStart, { passive: true });
+      d.addEventListener('touchend', onEnd, { passive: true });
+      d.addEventListener('touchcancel', () => { mode = ''; }, { passive: true });
+      disposeInputGestureFn = () => {
+        d.removeEventListener('touchstart', onStart);
+        d.removeEventListener('touchend', onEnd);
+      };
+    }
+
+    function onMinimalMesTap(e) {
+      if (dead || root.getAttribute('data-grid-chat') !== 'minimal') return;
+      if (e.target?.closest?.('button, a, input, textarea, select, .mes_buttons, .mes_edit_buttons, .swipe_left, .swipe_right')) return;
+      const mes = e.target?.closest?.('#chat > .mes:not(.smallSysMes)');
+      if (!mes) return;
+      const wasOpen = mes.classList.contains('gm-min-reveal');
+      d.querySelectorAll('#chat > .mes.gm-min-reveal').forEach((n) => n.classList.remove('gm-min-reveal'));
+      if (!wasOpen) mes.classList.add('gm-min-reveal');
+    }
+
     function initTT() {
       initRail();
       initIslandAndCC();
@@ -11161,6 +11550,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       watchDrawers();
       watchWelcomeHome();
       syncScrollGuard();
+      syncInputGesture();
+      d.addEventListener('click', onMinimalMesTap, false);
       refreshBar(false);
       clearance();
       const meta = d.querySelector('meta[name="theme-color"]'),
@@ -11172,7 +11563,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       unsub.push(() => {
         freePrevious();
         if (disposeScrollGuardFn) { disposeScrollGuardFn(); disposeScrollGuardFn = null; }
+        if (disposeInputGestureFn) { disposeInputGestureFn(); disposeInputGestureFn = null; }
+        d.removeEventListener('click', onMinimalMesTap, false);
         root.removeAttribute('data-grid-generating');
+        root.removeAttribute('data-grid-input-hidden');
         root.removeAttribute('data-grid-home');
         host.removeAttribute('home-screen');
         if (chatHomeObs) { chatHomeObs.disconnect(); chatHomeObs = null; }
@@ -11808,11 +12202,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const seriesSeg = $('#seg-series');
       if (seriesSeg) {
         const isSnowSeries = cfg.chatStyle === 'snow' && cfg.islandStyle === 'podcast' && cfg.inputStyle === 'podcast';
+        const isMinSeries = cfg.chatStyle === 'minimal' && cfg.islandStyle === 'minimal' && cfg.inputStyle === 'minimal';
         const isDefSeries = cfg.chatStyle === 'bubble' && cfg.islandStyle === 'classic' && cfg.inputStyle === 'float';
         seriesSeg.querySelectorAll('button').forEach((b) => {
-          b.classList.toggle('active', (b.dataset.series === 'snow' && isSnowSeries) || (b.dataset.series === 'default' && isDefSeries));
+          b.classList.toggle('active',
+            (b.dataset.series === 'snow' && isSnowSeries) ||
+            (b.dataset.series === 'minimal' && isMinSeries) ||
+            (b.dataset.series === 'default' && isDefSeries)
+          );
         });
       }
+      if ($('#val-islandHeight')) $('#val-islandHeight').textContent = Math.round(cfg.islandHeight || 68) + '%';
+      if ($('#rng-islandHeight')) $('#rng-islandHeight').value = cfg.islandHeight || 68;
+      shadow.querySelectorAll('[data-isl-h]').forEach((b) => b.classList.toggle('active', Number(b.dataset.islH) === Math.round(cfg.islandHeight || 68)));
       $('#val-avatarSize').textContent = cfg.avatarSize + 'px';
       $('#rng-avatarSize').value = cfg.avatarSize;
       $('#val-chatSize').textContent = cfg.chatSize + 'px';
@@ -11868,15 +12270,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const effMode = resolveMode();
       root.setAttribute('data-grid-mode', effMode);
       root.setAttribute('data-grid-avatar', cfg.avatarStyle);
-      root.setAttribute('data-grid-chat', cfg.chatStyle === 'snow' ? 'snow' : 'bubble');
+      root.setAttribute('data-grid-chat', ['snow', 'minimal'].includes(cfg.chatStyle) ? cfg.chatStyle : 'bubble');
       root.setAttribute('data-grid-input', cfg.inputStyle);
       const sendTa = d.getElementById('send_textarea');
       if (sendTa) {
         if (!sendTa.dataset.gmOrigPh) sendTa.dataset.gmOrigPh = sendTa.getAttribute('placeholder') || '';
         if (cfg.inputStyle === 'podcast') sendTa.setAttribute('placeholder', '첫 눈 My lover');
-        else sendTa.setAttribute('placeholder', sendTa.dataset.gmOrigPh);
+        else if (cfg.inputStyle === 'minimal') sendTa.setAttribute('placeholder', 'Type here');
+        else sendTa.setAttribute('placeholder', 'Send a message...');
       }
-      island.dataset.pill = ['classic', 'compact', 'podcast'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
+      island.dataset.pill = ['classic', 'compact', 'podcast', 'minimal'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
+      const islH = clamp(Number(cfg.islandHeight) || 68, 46, 92);
+      island.style.setProperty('--isl-open-dvh', islH + 'dvh');
+      island.style.setProperty('--isl-open-maxpx', islH >= 84 ? 'calc(100dvh - 16px)' : '720px');
       lastSlotSig = '';
       renderIslandState(false);
       root.dataset.gridWallpaper = cfg.wallpaper;
@@ -11893,6 +12299,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       syncNativeThemeBridge(effMode);
       updateOptions();
       syncScrollGuard();
+      syncInputGesture();
       syncEntryMode();
       syncSheetUI();
       renderIslandState(false);
@@ -11937,6 +12344,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         cfg.islandStyle = 'podcast';
         cfg.inputStyle = 'podcast';
         cfg.mode = 'night';
+      } else if (b.dataset.series === 'minimal') {
+        cfg.chatStyle = 'minimal';
+        cfg.islandStyle = 'minimal';
+        cfg.inputStyle = 'minimal';
+        cfg.mode = 'night';
       } else {
         cfg.chatStyle = 'bubble';
         cfg.islandStyle = 'classic';
@@ -11945,6 +12357,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       saveCfg();
       applyTheme();
     });
+    shadow.querySelectorAll('[data-isl-h]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        cfg.islandHeight = Number(btn.dataset.islH) || 68;
+        saveCfg();
+        applyTheme();
+      }),
+    );
     shadow.querySelectorAll('.seg[data-bind]').forEach((seg) =>
       seg.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-val]');
@@ -11964,6 +12383,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       glassOpacity: [40, 96],
       glassBlur: [0, 24],
       avatarSize: [34, 48],
+      islandHeight: [46, 92],
       chatSize: [12, 22],
       chatLh: [1.4, 2.2],
       chatWidth: [70, 100],

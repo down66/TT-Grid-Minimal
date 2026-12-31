@@ -4689,26 +4689,24 @@ html[data-grid-writing] :is(#form_sheld,#send_form) {visibility:hidden!important
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
-html body #options:not([style*='display: none']):not([style*='display:none']) {
-  position: fixed !important;
-  top: auto !important;
-  left: 12px !important;
-  right: auto !important;
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-  min-width: 168px !important;
-  max-width: min(224px, 64vw) !important;
-  max-height: min(54dvh, 396px) !important;
-  overflow-y: auto !important;
-  padding: 5px !important;
-  border-radius: 15px !important;
-  transform-origin: bottom left !important;
-  animation: gmMenuPopUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+/* 底栏滑动手势隐藏/呼出过渡 */
+html[data-grid-mode] body #sheld #form_sheld {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease !important;
 }
+html[data-grid-input-hidden] body #sheld #form_sheld {
+  transform: translateY(calc(100% + 28px)) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html[data-grid-input-hidden] body #sheld::after {
+  opacity: 0 !important;
+}
+
+/* 下拉菜单：基础精巧尺寸 + 按各自底栏样式精准对齐按钮位置 */
+html body #options:not([style*='display: none']):not([style*='display:none']),
 html body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
   position: fixed !important;
   top: auto !important;
-  right: 12px !important;
-  left: auto !important;
   bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
   min-width: 168px !important;
   max-width: min(224px, 64vw) !important;
@@ -4716,8 +4714,44 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   overflow-y: auto !important;
   padding: 5px !important;
   border-radius: 15px !important;
-  transform-origin: bottom right !important;
   animation: gmMenuPopUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+/* 1) 播客底栏：左按钮在最左，右按钮在最右 */
+html[data-grid-input='podcast'] body #options:not([style*='display: none']):not([style*='display:none']) {
+  left: 12px !important;
+  right: auto !important;
+  transform-origin: bottom left !important;
+}
+html[data-grid-input='podcast'] body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+  right: 12px !important;
+  left: auto !important;
+  transform-origin: bottom right !important;
+}
+/* 2) 悬浮胶囊 / 底部贴合（图3样式）：左按钮在最左圆钮，右按钮在输入框右侧声纹处 */
+html:is([data-grid-input='float'], [data-grid-input='dock']) body #options:not([style*='display: none']):not([style*='display:none']) {
+  left: 12px !important;
+  right: auto !important;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  transform-origin: bottom left !important;
+}
+html:is([data-grid-input='float'], [data-grid-input='dock']) body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+  right: 46px !important;
+  left: auto !important;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  transform-origin: bottom right !important;
+}
+/* 3) 极简系底栏（图4样式）：两个功能按钮均位于输入框内部靠右 */
+html[data-grid-input='minimal'] body #options:not([style*='display: none']):not([style*='display:none']) {
+  right: 84px !important;
+  left: auto !important;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  transform-origin: bottom right !important;
+}
+html[data-grid-input='minimal'] body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+  right: 52px !important;
+  left: auto !important;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  transform-origin: bottom right !important;
 }
 html body :is(#options .options-content a, #extensionsMenu > .extension_container > div, #extensionsMenu > div:not(.extension_container), #extensionsMenu .list-group-item):not(.displayNone, [hidden], [style*='display: none'], [style*='display:none']) {
   min-height: 30px !important;
@@ -6388,4 +6422,619 @@ html[data-grid-mode][data-grid-input='podcast'] body #sheld #send_form #mes_stop
   background: var(--pod-send-fg) !important;
   -webkit-mask: var(--pod-ic-stop) center / contain no-repeat !important;
   mask: var(--pod-ic-stop) center / contain no-repeat !important;
+}
+
+/* =====================================================================
+   Grid Minimal v3.11.0 · 悬浮胶囊 & 底部贴合重构（图3样式：左回形针圆钮 + 胶囊内竖条声纹 | 纸飞机发送）
+   ===================================================================== */
+:root:is([data-grid-input='float'], [data-grid-input='dock']) {
+  --g3-tray: #141416;
+  --g3-tray-bd: rgba(255, 255, 255, 0.08);
+  --g3-pill: #1e1e22;
+  --g3-pill-bd: rgba(255, 255, 255, 0.09);
+  --g3-ico: #9a9aa2;
+  --g3-send: #f5f5f7;
+  --g3-div: rgba(255, 255, 255, 0.13);
+  --g3-ic-clip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16.5 7.5v8.8a4.5 4.5 0 0 1-9 0V6.8a3 3 0 0 1 6 0v8.6a1.5 1.5 0 0 1-3 0V8.2' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --g3-ic-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 10.5v3M8 7.2v9.6M12 4.5v15M16 7.8v8.4M20 10.2v3.6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --g3-ic-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.4 3.2 2.9 10.4c-.7.3-.7 1.3.1 1.5l6.8 2.2 2.2 6.8c.2.8 1.2.8 1.5.1l7.2-18.5c.3-.7-.4-1.4-1.1-1.1z' fill='%23000'/%3E%3C/svg%3E");
+  --g3-ic-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='2.4' fill='%23000'/%3E%3C/svg%3E");
+}
+:root:is([data-grid-input='float'], [data-grid-input='dock'])[data-grid-mode='day'] {
+  --g3-tray: #ffffff;
+  --g3-tray-bd: rgba(20, 22, 32, 0.08);
+  --g3-pill: #f2f3f6;
+  --g3-pill-bd: rgba(20, 22, 32, 0.08);
+  --g3-ico: #646772;
+  --g3-send: #18181b;
+  --g3-div: rgba(20, 22, 32, 0.12);
+}
+/* 底部贴合：图3上方左右带圆弧的贴底托盘 */
+html[data-grid-mode][data-grid-input='dock'] body #sheld #form_sheld {
+  position: relative !important;
+  bottom: auto !important;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--g3-tray) !important;
+  border-top: 1px solid var(--g3-tray-bd) !important;
+  border-radius: 22px 22px 0 0 !important;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.12) !important;
+}
+html[data-grid-mode][data-grid-input='float'] body #sheld #form_sheld {
+  padding: 0 12px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #nonQRFormItems {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* 独立胶囊外壳层（杜绝 WebKit <textarea> 裁切缺口） */
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #nonQRFormItems::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 54px !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  border-radius: 999px !important;
+  background: var(--g3-pill) !important;
+  border: 1px solid var(--g3-pill-bd) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm {
+  display: contents !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm > :not(#options_button):not(#extensionsMenuButton) {
+  display: none !important;
+}
+/* 左侧 44px 圆形回形针按钮 */
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #options_button {
+  order: 1 !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  flex: none !important;
+  border-radius: 50% !important;
+  background: var(--g3-pill) !important;
+  border: 1px solid var(--g3-pill-bd) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  z-index: 2 !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #options_button::before {
+  content: '' !important;
+  width: 18px !important;
+  height: 18px !important;
+  display: block !important;
+  background: var(--g3-ico) !important;
+  -webkit-mask: var(--g3-ic-clip) center / contain no-repeat !important;
+  mask: var(--g3-ic-clip) center / contain no-repeat !important;
+}
+/* 中间透明输入框 */
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #send_textarea {
+  order: 2 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  height: 44px;
+  min-height: 44px !important;
+  max-height: 120px !important;
+  padding: 11px 86px 11px 16px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  color: var(--text-primary) !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #send_textarea::placeholder {
+  font-size: 13.5px !important;
+  color: var(--g3-ico) !important;
+  opacity: 0.85 !important;
+}
+/* 胶囊内部右侧：竖条声纹按钮 + 细竖分割线 */
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #extensionsMenuButton {
+  position: absolute !important;
+  right: 44px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  z-index: 3 !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #extensionsMenuButton::before {
+  content: '' !important;
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  background: var(--g3-ico) !important;
+  -webkit-mask: var(--g3-ic-wave) center / contain no-repeat !important;
+  mask: var(--g3-ic-wave) center / contain no-repeat !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #extensionsMenuButton::after {
+  content: '' !important;
+  position: absolute !important;
+  right: -3px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 1px !important;
+  height: 16px !important;
+  background: var(--g3-div) !important;
+  pointer-events: none !important;
+}
+/* 胶囊最右侧：斜向实心纸飞机发送钮 / 生成中切换方块 */
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #rightSendForm {
+  order: 3 !important;
+  position: relative !important;
+  width: 0 !important;
+  height: 44px !important;
+  margin: 0 0 0 -10px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+  flex: none !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #rightSendForm > :not(#send_but):not(#mes_stop),
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form :is(#send_but, #mes_stop) > * {
+  display: none !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form :is(#send_but, #mes_stop) {
+  position: absolute !important;
+  right: 7px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  z-index: 4 !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']):not([data-grid-generating]) body #sheld #send_form #send_but {
+  display: flex !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']):not([data-grid-generating]) body #sheld #send_form #mes_stop {
+  display: none !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock'])[data-grid-generating] body #sheld #send_form #send_but {
+  display: none !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock'])[data-grid-generating] body #sheld #send_form #mes_stop {
+  display: flex !important;
+  z-index: 6 !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #send_but::before {
+  content: '' !important;
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  background: var(--g3-send) !important;
+  -webkit-mask: var(--g3-ic-plane) center / contain no-repeat !important;
+  mask: var(--g3-ic-plane) center / contain no-repeat !important;
+}
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #mes_stop::before {
+  content: '' !important;
+  width: 14px !important;
+  height: 14px !important;
+  display: block !important;
+  background: var(--g3-send) !important;
+  -webkit-mask: var(--g3-ic-stop) center / contain no-repeat !important;
+  mask: var(--g3-ic-stop) center / contain no-repeat !important;
+}
+
+/* =====================================================================
+   Grid Minimal v3.11.0 · 新增系列「极简系」(图4: 无头像大气气泡 + 隐性点击功能 + 极简底栏)
+   ===================================================================== */
+:root[data-grid-input='minimal'] {
+  --min-pill: rgba(255, 255, 255, 0.085);
+  --min-ring: rgba(255, 255, 255, 0.14);
+  --min-ico: #d6d6dc;
+  --min-send-bg: rgba(255, 255, 255, 0.1);
+  --min-send-fg: #f5f5f7;
+  --min-fog: 9, 9, 10;
+  --min-ic-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h16M4 12h12M4 17h14' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  --min-ic-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='3.25' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3C/svg%3E");
+  --min-ic-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.4 3.2 2.9 10.4c-.7.3-.7 1.3.1 1.5l6.8 2.2 2.2 6.8c.2.8 1.2.8 1.5.1l7.2-18.5c.3-.7-.4-1.4-1.1-1.1z' fill='%23000'/%3E%3C/svg%3E");
+  --min-ic-stop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6.5' y='6.5' width='11' height='11' rx='2.2' fill='%23000'/%3E%3C/svg%3E");
+}
+:root[data-grid-input='minimal'][data-grid-mode='day'] {
+  --min-pill: rgba(255, 255, 255, 0.96);
+  --min-ring: rgba(20, 22, 32, 0.1);
+  --min-ico: #525460;
+  --min-send-bg: #18181b;
+  --min-send-fg: #ffffff;
+  --min-fog: 244, 244, 246;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld::after {
+  height: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  background: linear-gradient(to bottom, rgba(var(--min-fog), 0) 0%, rgba(var(--min-fog), 0.78) 52%, rgba(var(--min-fog), 0.98) 100%) !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #form_sheld {
+  padding: 0 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form {
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFormItems {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFormItems::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 54px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  border-radius: 999px !important;
+  background: var(--min-pill) !important;
+  border: 1px solid var(--min-ring) !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm {
+  display: contents !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm > :not(#options_button):not(#extensionsMenuButton) {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_textarea {
+  order: 1 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  height: 44px;
+  min-height: 44px !important;
+  max-height: 118px !important;
+  padding: 11px 74px 11px 18px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  color: var(--text-primary) !important;
+  font-size: 14px !important;
+  line-height: 22px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_textarea::placeholder {
+  font-size: 13.5px !important;
+  color: var(--min-ico) !important;
+  opacity: 0.65 !important;
+}
+/* 胶囊右侧两个功能按钮（取代相机位置） */
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_button,
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMenuButton {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  max-width: 30px !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+  z-index: 3 !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_button {
+  right: 92px !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMenuButton {
+  right: 60px !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_button::before {
+  content: '' !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+  background: var(--min-ico) !important;
+  -webkit-mask: var(--min-ic-menu) center / contain no-repeat !important;
+  mask: var(--min-ic-menu) center / contain no-repeat !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMenuButton::before {
+  content: '' !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+  background: var(--min-ico) !important;
+  -webkit-mask: var(--min-ic-ext) center / contain no-repeat !important;
+  mask: var(--min-ic-ext) center / contain no-repeat !important;
+}
+/* 最右侧独立 44px 圆形发送钮 */
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #rightSendForm {
+  order: 2 !important;
+  width: 44px !important;
+  height: 44px !important;
+  flex: none !important;
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #rightSendForm > :not(#send_but):not(#mes_stop),
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form :is(#send_but, #mes_stop) > * {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form :is(#send_but, #mes_stop) {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  border-radius: 50% !important;
+  background: var(--min-send-bg) !important;
+  border: 1px solid var(--min-ring) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.14) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important;
+  color: transparent !important;
+}
+html[data-grid-mode][data-grid-input='minimal']:not([data-grid-generating]) body #sheld #send_form #send_but {
+  display: flex !important;
+}
+html[data-grid-mode][data-grid-input='minimal']:not([data-grid-generating]) body #sheld #send_form #mes_stop {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-input='minimal'][data-grid-generating] body #sheld #send_form #send_but {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-input='minimal'][data-grid-generating] body #sheld #send_form #mes_stop {
+  display: flex !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_but::before {
+  content: '' !important;
+  width: 17px !important;
+  height: 17px !important;
+  display: block !important;
+  background: var(--min-send-fg) !important;
+  -webkit-mask: var(--min-ic-plane) center / contain no-repeat !important;
+  mask: var(--min-ic-plane) center / contain no-repeat !important;
+}
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #mes_stop::before {
+  content: '' !important;
+  width: 14px !important;
+  height: 14px !important;
+  display: block !important;
+  background: var(--min-send-fg) !important;
+  -webkit-mask: var(--min-ic-stop) center / contain no-repeat !important;
+  mask: var(--min-ic-stop) center / contain no-repeat !important;
+}
+
+/* 极简系正文（图4：深邃渐变氛围底色 + 无头像柔光气泡 + 柔绿时间戳 + 点击隐性展开操作条） */
+:root[data-grid-chat='minimal'] {
+  --mc-bg: radial-gradient(circle at 18% 8%, #2e3034 0%, #151618 34%, #09090b 78%);
+  --mc-char-bg: rgba(255, 255, 255, 0.072);
+  --mc-char-bd: rgba(255, 255, 255, 0.07);
+  --mc-user-bg: rgba(255, 255, 255, 0.125);
+  --mc-user-bd: rgba(255, 255, 255, 0.1);
+  --mc-ink: #f0f0f2;
+  --mc-user-ink: #f5f5f7;
+  --mc-name: #9e9ea6;
+  --mc-time: #82ca7a;
+  --mc-muted: #72727a;
+}
+:root[data-grid-chat='minimal'][data-grid-mode='day'] {
+  --mc-bg: linear-gradient(180deg, #f3f4f7 0%, #ebedf2 100%);
+  --mc-char-bg: #ffffff;
+  --mc-char-bd: rgba(20, 22, 32, 0.06);
+  --mc-user-bg: #1c1d22;
+  --mc-user-bd: transparent;
+  --mc-ink: #1b1c22;
+  --mc-user-ink: #ffffff;
+  --mc-name: #787b86;
+  --mc-time: #259c57;
+  --mc-muted: #8a8d98;
+}
+html[data-grid-mode][data-grid-chat='minimal'],
+html[data-grid-mode][data-grid-chat='minimal'] body,
+html[data-grid-mode][data-grid-chat='minimal'] #sheld {
+  background: var(--mc-bg) !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat {
+  background: transparent !important;
+  padding: 68px 14px calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  gap: 12px !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: auto !important;
+  max-width: 90% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) {
+  align-self: flex-start !important;
+  margin-inline: 0 !important;
+  padding-top: 20px !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) {
+  align-self: flex-end !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  max-width: 82% !important;
+}
+/* 无双方头像 */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .avatar {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesAvatarWrapper, .ch_name, .ch_name > div:not(.mes_buttons):not(.mes_edit_buttons)) {
+  display: contents !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_block {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  padding: 12px 16px !important;
+  border-radius: 22px 22px 22px 6px !important;
+  background: var(--mc-char-bg) !important;
+  border: 1px solid var(--mc-char-bd) !important;
+  box-sizing: border-box !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_block {
+  border-radius: 22px 22px 6px 22px !important;
+  background: var(--mc-user-bg) !important;
+  border: 1px solid var(--mc-user-bd) !important;
+  padding: 11px 16px !important;
+}
+/* Char 气泡上方柔绿色时间（图4 8:16PM 样式） */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .timestamp {
+  position: absolute !important;
+  left: 4px !important;
+  top: 0 !important;
+  font-size: 11px !important;
+  font-weight: 520 !important;
+  line-height: 16px !important;
+  color: var(--mc-time) !important;
+  opacity: 1 !important;
+  white-space: nowrap !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .timestamp {
+  display: none !important;
+}
+/* Char 气泡内部顶部灰名 */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .name_text {
+  display: block !important;
+  font-size: 11.6px !important;
+  font-weight: 520 !important;
+  line-height: 1.3 !important;
+  color: var(--mc-name) !important;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .name_text {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_text {
+  padding: 0 !important;
+  margin: 0 !important;
+  color: var(--mc-ink) !important;
+  line-height: var(--chat-line-height, 1.72) !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_text {
+  color: var(--mc-user-ink) !important;
+}
+/* 隐性交互：常态隐藏操作按钮与元信息，轻点该消息气泡后平滑显现！ */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mes_buttons, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, .swipe_left, .swipeRightBlock) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 160ms ease !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):is(.gm-min-reveal, :has(#curEditTextarea), :has(.extraMesButtons.visible)) :is(.mes_buttons, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, .swipe_left, .swipeRightBlock) {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_buttons {
+  position: absolute !important;
+  right: 4px !important;
+  top: -2px !important;
+  background: var(--mc-char-bg) !important;
+  border: 1px solid var(--mc-char-bd) !important;
+  border-radius: 999px !important;
+  padding: 2px 6px !important;
+  z-index: 8 !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_buttons {
+  top: -28px !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
+  font-size: 10px !important;
+  color: var(--mc-muted) !important;
+  margin-top: 4px !important;
+  padding: 0 4px !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):has(#curEditTextarea) .mes_buttons {
+  display: none !important;
 }
