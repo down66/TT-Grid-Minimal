@@ -878,7 +878,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   background:linear-gradient(180deg,rgba(14,15,17,.96) 0%,rgba(14,15,17,.84) 56%,rgba(14,15,17,0) 100%);
 }
 :host([light]) #island[data-pill="minimal"]:not([data-open]){
-  background:linear-gradient(180deg,rgba(246,247,249,.98) 0%,rgba(246,247,249,.88) 58%,rgba(246,247,249,0) 100%);
+  height:68px;
+  background:#f6f7f9;
+  border-bottom:1px solid rgba(20,22,32,.06);
 }
 #island[data-pill="minimal"] #mini{
   padding:12px 16px 16px;
@@ -889,6 +891,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   background:transparent;
   border:none;
   box-shadow:none;
+}
+:host([light]) #island[data-pill="minimal"] #mini{
+  padding:12px 16px;
 }
 #island[data-pill="minimal"] #mini-core{
   justify-content:flex-start;
@@ -947,13 +952,13 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 :host([light]) #island[data-pill="minimal"] #now-detail{color:#229855}
 #island[data-pill="minimal"]:not([data-open]) #min-acts{display:inline-flex}
 
-/* Dual Frosted-Glass Top Bar Style (图9: Left Back + Right More 42px Glass Circles) */
+/* Dual Frosted-Glass Top Bar Style (图9 Enlarged: 48px Glass Circles) */
 #duo-acts{display:none;align-items:center;justify-content:space-between;width:100%;flex:1}
 #duo-acts button{
-  width:42px;height:42px;border-radius:50%;
+  width:48px;height:48px;border-radius:50%;
   background:rgba(255,255,255,.12);
   border:1px solid rgba(255,255,255,.24);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 16px rgba(0,0,0,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 16px rgba(0,0,0,.22);
   backdrop-filter:blur(20px) saturate(145%);
   -webkit-backdrop-filter:blur(20px) saturate(145%);
   color:#ffffff;
@@ -961,11 +966,11 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transition:transform .14s ease,background-color .14s ease;
 }
 #duo-acts button:active{transform:scale(.92);background:rgba(255,255,255,.22)}
-#duo-acts button svg{width:19px;height:19px;stroke-width:1.9}
+#duo-acts button svg{width:22px;height:22px;stroke-width:1.95}
 :host([light]) #duo-acts button{
-  background:rgba(255,255,255,.64);
-  border-color:rgba(255,255,255,.88);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 4px 14px rgba(18,20,32,.09);
+  background:rgba(255,255,255,.68);
+  border-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 16px rgba(18,20,32,.1);
   color:#1a1b22;
 }
 #island[data-pill="duoglass"]:not([data-open]){
@@ -974,12 +979,12 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   transform:translateX(-50%);
   width:100vw;
   max-width:100vw;
-  height:64px;
+  height:70px;
   padding:0;
   background:transparent;
 }
 #island[data-pill="duoglass"]:not([data-open]) #mini{
-  padding:10px 16px;
+  padding:11px 16px;
   border-radius:0;
   background:transparent;
   border:none;
@@ -2790,35 +2795,148 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg)!important;border-color:var(--isl-edge)!important;color:var(--isl-ink)!important;font-weight:620!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
 #isl-stage>#appearance .ap-tabs .tab.active svg{color:var(--isl-ink)}
 #isl-stage>#appearance .ap-tabs .tab.active::after{display:none!important}
-#isl-stage>#appearance .ap-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 10px;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:12px;scrollbar-width:thin}
-#isl-stage>#appearance .group{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:10px;padding:8px 9px;margin-bottom:7px;gap:7px}
-#isl-stage>#appearance .lbl{font-size:11.6px;font-weight:600;color:var(--isl-ink)}
-#isl-stage>#appearance .sub{font-size:10.6px;color:var(--isl-sub);line-height:1.45}
-#isl-stage>#appearance .seg{min-width:0;max-width:100%;padding:2px;border-radius:8px;gap:2px;background:var(--isl-well)}
-#isl-stage>#appearance .seg button{height:25px;border-radius:6.5px;font-size:11px;font-weight:540;padding:0 4px;color:var(--isl-sub)}
-#isl-stage>#appearance .seg button.active{background:var(--ink);color:var(--ink-fg);font-weight:620}
-#isl-stage>#appearance .row{gap:5px}
+/* Bento Widget Canvas & Modular Cards (Zero-Heat Pure CSS, Inspired by 图1/图2) */
+#isl-stage>#appearance .ap-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:9px 8px 14px;background:var(--isl-well);border:1px solid var(--isl-line);border-radius:16px;scrollbar-width:thin}
+#isl-stage>#appearance .body{display:flex;flex-direction:column;gap:8px;padding:0}
+#isl-stage>#appearance .pane{gap:8px}
+#isl-stage>#appearance .group{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:16px;padding:10px 11px;margin:0;gap:8px;box-shadow:0 1px 4px rgba(0,0,0,.025)}
+#isl-stage>#appearance .ap-bento-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#isl-stage>#appearance .ap-bento-2>.group{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:10px}
+#isl-stage>#appearance .ap-kicker{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#isl-stage>#appearance .lbl{font-size:11.4px;font-weight:620;color:var(--isl-sub);letter-spacing:-.01em}
+#isl-stage>#appearance .ap-badge{font-size:9.8px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--isl-well);color:var(--isl-sub)}
+#isl-stage>#appearance .ap-hero-val{font-size:19px;font-weight:720;letter-spacing:-.025em;color:var(--isl-ink);font-variant-numeric:tabular-nums;line-height:1.15}
+#isl-stage>#appearance .sub{font-size:10.3px;color:var(--isl-muted);line-height:1.42}
+/* Zero-Heat Miniature Live Preview Card (Pure Flat CSS — 0% Idle CPU/GPU) */
+.ap-pv-card{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:18px;padding:10px 11px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.ap-pv-screen{position:relative;border-radius:13px;padding:8px 9px;display:flex;flex-direction:column;gap:7px;background:#121316;color:#f2f2f5;border:1px solid rgba(255,255,255,.07);overflow:hidden;min-height:112px;justify-content:space-between}
+.ap-pv-screen[data-pmode="day"]{background:#f4f5f8;color:#18191e;border-color:rgba(20,22,32,.07)}
+.ap-pv-screen[data-pchat="snow"]{background:#0d0e11;color:#edeef2}
+.ap-pv-screen[data-pchat="snow"][data-pmode="day"]{background:#f7f8fa;color:#18191e}
+.ap-pv-screen[data-pchat="minimal"]{background:#101114;color:#f0f0f3}
+.ap-pv-screen[data-pchat="minimal"][data-pmode="day"]{background:#f6f7f9;color:#18191e}
+/* Mini Top Bar Schematic */
+.ap-pv-top{display:flex;align-items:center;justify-content:center;height:18px;flex:none}
+.ap-pv-top-pill{height:15px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.11);display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:600;color:inherit}
+.ap-pv-screen[data-pmode="day"] .ap-pv-top-pill{background:#ffffff;border:1px solid rgba(20,22,32,.08)}
+.ap-pv-top-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45;display:block}
+.ap-pv-top-min{display:none;width:100%;align-items:center;justify-content:space-between}
+.ap-pv-top-min-l{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;font-weight:600}
+.ap-pv-top-min-l b{width:13px;height:13px;border-radius:50%;background:currentColor;opacity:.3;display:block;position:relative}
+.ap-pv-top-min-l b::after{content:'';position:absolute;top:-1px;right:-1px;width:4px;height:4px;border-radius:50%;background:#4ade80}
+.ap-pv-top-min-r{display:inline-flex;gap:3px}
+.ap-pv-top-min-r i{width:12px;height:12px;border-radius:50%;background:rgba(128,128,140,.22);display:block}
+.ap-pv-top-duo{display:none;width:100%;align-items:center;justify-content:space-between}
+.ap-pv-top-duo i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-style:normal;font-size:8px}
+.ap-pv-screen[data-pmode="day"] .ap-pv-top-duo i{background:rgba(255,255,255,.85);border-color:rgba(20,22,32,.12)}
+.ap-pv-top-pod{display:none;width:100%;align-items:center;justify-content:space-between;font-size:8.5px;font-weight:600;opacity:.82}
+.ap-pv-screen[data-ptop="minimal"] .ap-pv-top-pill{display:none}
+.ap-pv-screen[data-ptop="minimal"] .ap-pv-top-min{display:flex}
+.ap-pv-screen[data-ptop="duoglass"] .ap-pv-top-pill{display:none}
+.ap-pv-screen[data-ptop="duoglass"] .ap-pv-top-duo{display:flex}
+.ap-pv-screen[data-ptop="podcast"] .ap-pv-top-pill{display:none}
+.ap-pv-screen[data-ptop="podcast"] .ap-pv-top-pod{display:flex}
+/* Mini Chat Body Schematic */
+.ap-pv-chat{display:flex;flex-direction:column;gap:5px;padding:1px 0}
+.ap-pv-row{display:flex;align-items:flex-start;gap:5px}
+.ap-pv-row.u{justify-content:flex-end}
+.ap-pv-av{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.22;flex:none;margin-top:2px}
+.ap-pv-bub{border-radius:10px;padding:5px 8px;font-size:9px;line-height:1.35;background:rgba(255,255,255,.09);max-width:78%}
+.ap-pv-screen[data-pmode="day"] .ap-pv-bub{background:#ffffff;border:1px solid rgba(20,22,32,.06)}
+.ap-pv-row.u .ap-pv-bub{background:rgba(255,255,255,.16);border-radius:10px 10px 3px 10px}
+.ap-pv-screen[data-pmode="day"] .ap-pv-row.u .ap-pv-bub{background:#e7e9ef;border-color:transparent;color:#18191e}
+.ap-pv-screen[data-pchat="snow"] .ap-pv-bub{background:transparent;border:none;padding:2px 0;max-width:100%}
+.ap-pv-screen[data-pchat="minimal"] .ap-pv-av{display:none}
+.ap-pv-screen[data-pchat="minimal"] .ap-pv-bub{max-width:100%;width:100%;border-radius:11px 11px 11px 4px}
+.ap-pv-screen[data-pchat="minimal"] .ap-pv-row.u .ap-pv-bub{width:auto;max-width:70%}
+/* Mini Bottom Bar Schematic */
+.ap-pv-inp{display:flex;align-items:center;gap:5px;height:18px;flex:none}
+.ap-pv-inp-c{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.12);flex:none}
+.ap-pv-inp-p{flex:1;height:16px;border-radius:999px;background:rgba(255,255,255,.11);display:flex;align-items:center;justify-content:space-between;padding:0 7px;font-size:8px;opacity:.75}
+.ap-pv-screen[data-pmode="day"] .ap-pv-inp-c,.ap-pv-screen[data-pmode="day"] .ap-pv-inp-p{background:#ffffff;border:1px solid rgba(20,22,32,.08)}
+.ap-pv-screen[data-pinp="minimal"] .ap-pv-inp{flex-direction:row-reverse}
+.ap-pv-screen[data-pinp="dock"] .ap-pv-inp{margin:0 -9px -8px;padding:4px 9px;background:rgba(255,255,255,.06);border-radius:10px 10px 0 0;height:24px}
+.ap-pv-screen[data-pinp="dock"][data-pmode="day"] .ap-pv-inp{background:#ffffff;border-top:1px solid rgba(20,22,32,.06)}
+.ap-pv-screen[data-pinp="dock"][data-pmode="day"] .ap-pv-inp-c,.ap-pv-screen[data-pinp="dock"][data-pmode="day"] .ap-pv-inp-p{background:#f2f3f7}
+/* Series Visual Mini Cards (图1/图2 Card Picker Feel) */
+#isl-stage>#appearance #seg-series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:transparent;padding:0;border-radius:0}
+#isl-stage>#appearance #seg-series button{height:auto;min-height:74px;padding:7px 6px 6px;border-radius:14px;background:var(--isl-well);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;color:var(--isl-sub);font-size:11px;font-weight:580;position:relative;transition:border-color .14s,background-color .14s}
+#isl-stage>#appearance #seg-series button.active{background:var(--isl-bg);border-color:var(--isl-ink);color:var(--isl-ink);font-weight:660;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ap-s-thumb{width:100%;height:40px;border-radius:9px;padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;border:1px solid rgba(128,128,140,.14)}
+.ap-s-thumb.t-def{background:#f4f5f8}
+.ap-s-thumb.t-snow{background:#121318}
+.ap-s-thumb.t-min{background:#16171b}
+.ap-s-thumb i{display:block;height:4px;border-radius:99px;background:rgba(120,124,136,.32)}
+.ap-s-thumb.t-def .b1{width:76%;height:11px;border-radius:5px;background:#ffffff;border:1px solid rgba(20,22,32,.07)}
+.ap-s-thumb.t-def .b2{width:54%;height:8px;border-radius:5px;background:#e4e6ed;align-self:flex-end}
+.ap-s-thumb.t-snow .b1{width:88%;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+.ap-s-thumb.t-snow .b2{width:64%;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
+.ap-s-thumb.t-min .b1{width:86%;height:12px;border-radius:6px;background:rgba(255,255,255,.12)}
+.ap-s-thumb.t-min .b2{width:56%;height:9px;border-radius:6px;background:rgba(255,255,255,.22);align-self:flex-end}
+/* Bento Visual Option Tiles for Top/Body/Input/Avatar/Quotes */
+#isl-stage>#appearance .seg.ap-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:transparent;padding:0;border-radius:0}
+#isl-stage>#appearance .seg.ap-tiles.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#isl-stage>#appearance .seg.ap-tiles.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#isl-stage>#appearance .seg.ap-tiles button{height:auto;min-height:50px;padding:7px 5px 6px;border-radius:12px;background:var(--isl-well);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--isl-sub);font-size:10.6px;font-weight:540;line-height:1.15;transition:border-color .14s,background-color .14s}
+#isl-stage>#appearance .seg.ap-tiles button.active{background:var(--isl-bg);border-color:var(--isl-ink);color:var(--isl-ink);font-weight:640;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.ap-ico{width:38px;height:16px;display:flex;align-items:center;justify-content:center;gap:3px;opacity:.85}
+.ap-ico-pill{width:28px;height:9px;border-radius:99px;background:currentColor;opacity:.26;display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+.ap-ico-pill::before,.ap-ico-pill::after{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
+.ap-ico-duo{width:34px;display:flex;justify-content:space-between;align-items:center}
+.ap-ico-duo i{width:11px;height:11px;border-radius:50%;border:1.3px solid currentColor;opacity:.75;display:block}
+.ap-ico-min{width:36px;display:flex;align-items:center;justify-content:space-between}
+.ap-ico-min b{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35;display:block}
+.ap-ico-min span{display:inline-flex;gap:2px}
+.ap-ico-min i{width:6px;height:6px;border-radius:50%;border:1.1px solid currentColor;opacity:.7;display:block}
+.ap-ico-pod{width:34px;height:2px;border-radius:99px;background:currentColor;opacity:.35;position:relative}
+.ap-ico-pod::before{content:'';position:absolute;left:0;top:-4px;width:14px;height:3px;border-radius:99px;background:currentColor;opacity:.9}
+.ap-ico-pod::after{content:'';position:absolute;right:0;top:-4px;width:8px;height:3px;border-radius:99px;background:currentColor;opacity:.7}
+.ap-ico-bar{width:36px;height:12px;border-radius:99px;border:1.2px solid currentColor;opacity:.65;display:flex;align-items:center;justify-content:flex-end;padding:0 3px;gap:2px;box-sizing:border-box}
+.ap-ico-bar i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block}
+.ap-ico-dock{width:36px;height:13px;border-radius:6px 6px 2px 2px;background:currentColor;opacity:.16;border-top:1.3px solid currentColor;display:flex;align-items:center;justify-content:center}
+.ap-ico-dock i{width:24px;height:6px;border-radius:99px;background:currentColor;opacity:.85;display:block}
+.ap-ico-av{width:16px;height:16px;border:1.5px solid currentColor;opacity:.78;display:block;position:relative}
+.ap-ico-av.cir{border-radius:50%}
+.ap-ico-av.sq{border-radius:4px}
+.ap-ico-av.ring{border-radius:50%;box-shadow:0 0 0 2px var(--isl-bg),0 0 0 3.2px currentColor}
+.ap-ico-av.th{border-radius:50%}
+.ap-ico-av.th::after{content:'+';position:absolute;right:-3px;bottom:-3px;width:8px;height:8px;border-radius:50%;background:currentColor;color:var(--isl-bg);font-size:7px;line-height:8px;text-align:center;font-weight:800}
+/* Standard Compact Segmented Pills inside Bento Cards */
+#isl-stage>#appearance .seg:not(#seg-series):not(.ap-tiles){min-width:0;max-width:100%;padding:2.5px;border-radius:10px;gap:2px;background:var(--isl-well)}
+#isl-stage>#appearance .seg:not(#seg-series):not(.ap-tiles) button{height:26px;border-radius:8px;font-size:11px;font-weight:540;padding:0 5px;color:var(--isl-sub)}
+#isl-stage>#appearance .seg:not(#seg-series):not(.ap-tiles) button.active{background:var(--isl-bg);color:var(--isl-ink);font-weight:640;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#isl-stage>#appearance .row{gap:6px}
 #isl-stage>#appearance .row>*{max-width:100%}
-#isl-stage>#appearance .step-btn{width:23px;height:23px;border-radius:6px;font-size:12.5px}
-#isl-stage>#appearance .val{min-width:38px;font-size:11px}
-#isl-stage>#appearance .chip{height:23px;padding:0 8px;font-size:10.6px}
-#isl-stage>#appearance input[type="range"]{height:18px}
-#isl-stage>#appearance input[type="range"]::-webkit-slider-runnable-track{height:4px}
+#isl-stage>#appearance .step-btn{width:24px;height:24px;border-radius:8px;font-size:13px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink)}
+#isl-stage>#appearance .val{min-width:38px;font-size:11.2px;font-weight:620;color:var(--isl-ink)}
+#isl-stage>#appearance .chip{height:24px;padding:0 9px;border-radius:999px;font-size:10.5px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub)}
+#isl-stage>#appearance .chip.active{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink);font-weight:600}
+#isl-stage>#appearance input[type="range"]{height:18px;width:100%}
+#isl-stage>#appearance input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:99px}
 #isl-stage>#appearance input[type="range"]::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5px}
-#isl-stage>#appearance .swatches{flex-wrap:wrap;gap:5px}
-#isl-stage>#appearance .sw{width:20px;height:20px}
-#isl-stage>#appearance .color-pick{width:22px;height:22px;font-size:10px}
-#isl-stage>#appearance .controls .row{min-height:28px;font-size:11.6px}
-#isl-stage>#appearance .controls .row+.row{min-height:33px;padding-top:5px}
-#isl-stage>#appearance .switch{width:34px;height:20px;padding:2px}
-#isl-stage>#appearance .switch::after{width:16px;height:16px}
-#isl-stage>#appearance .switch[aria-checked="true"]::after{transform:translateX(14px)}
-#isl-stage>#appearance .footer-actions{margin:2px 0 2px;gap:6px}
-#isl-stage>#appearance .icon-btn{height:26px;padding:0 10px;font-size:11px;border-radius:8px;border:1px solid var(--isl-edge);background:var(--isl-well);color:var(--isl-ink)}
+/* Circular Color Swatches (图1/图2 Double-Ring Selection) */
+#isl-stage>#appearance .swatches{flex-wrap:wrap;gap:7px;align-items:center}
+#isl-stage>#appearance .sw{width:24px;height:24px;border-radius:50%;border:1px solid rgba(128,128,140,.22);transition:transform .12s}
+#isl-stage>#appearance .sw.active{box-shadow:0 0 0 2px var(--isl-bg),0 0 0 4px var(--isl-ink);transform:scale(1.04)}
+#isl-stage>#appearance .color-pick{width:24px;height:24px;border-radius:50%;font-size:12px;border:1px dashed var(--isl-muted)}
+/* Live Zero-Heat Typography Preview Box */
+.ap-txt-box{border-radius:13px;padding:10px 11px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);overflow:hidden}
+.ap-txt-box p{margin:0;text-align:left}
+.ap-txt-box p+p{margin-top:var(--pv-pgap,0.75em)}
+.ap-txt-box q{quotes:none;border-radius:5px;transition:none}
+/* Bento Toggle Rows in Settings Tab */
+#isl-stage>#appearance .controls .row{min-height:30px;font-size:12px;font-weight:540}
+#isl-stage>#appearance .controls .row+.row{min-height:34px;padding-top:6px;border-top:1px solid var(--isl-line)}
+#isl-stage>#appearance .switch{width:38px;height:22px;padding:2px}
+#isl-stage>#appearance .switch::after{width:18px;height:18px}
+#isl-stage>#appearance .switch[aria-checked="true"]::after{transform:translateX(16px)}
+#isl-stage>#appearance .footer-actions{margin:2px 0 0;gap:8px;display:grid;grid-template-columns:1fr 1fr}
+#isl-stage>#appearance .icon-btn{height:32px;padding:0 12px;font-size:11.4px;font-weight:580;border-radius:12px;border:1px solid var(--isl-line);background:var(--isl-bg);color:var(--isl-ink)}
 @media(max-width:365px){
  #island [data-rx-scope]{padding-inline:6px;font-size:11px}
  #island [data-act=add-regex]{padding-inline:8px}
- #isl-stage>#appearance .group{padding:7px 8px}
+ #isl-stage>#appearance .group{padding:9px}
+ #isl-stage>#appearance .ap-bento-2{gap:6px}
 }
 
 /* Shared widgets inside the island also use the host's generic color tokens. */
@@ -3130,7 +3248,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     </div>
     <div id="duo-acts">
       <button type="button" data-duo="back" aria-label="返回首页" title="返回首页"><svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
-      <button type="button" data-duo="menu" aria-label="展开菜单" title="展开菜单"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="17.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>
+      <button type="button" data-duo="menu" aria-label="展开菜单" title="展开菜单"><svg viewBox="0 0 24 24"><circle cx="6.2" cy="12" r="1.85" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.85" fill="currentColor" stroke="none"/><circle cx="17.8" cy="12" r="1.85" fill="currentColor" stroke="none"/></svg></button>
     </div>
     <button id="stop-pill" type="button" aria-label="停止生成" hidden><span></span></button>
   </div>
@@ -3237,136 +3355,208 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       <div class="ap-scroll">
         <div class="body">
           <div class="pane active" data-pane="ui">
+            <div class="ap-pv-card">
+              <div class="ap-kicker">
+                <span class="lbl">实时风格预览</span>
+                <span class="ap-badge" id="ap-pv-tag">默认系列</span>
+              </div>
+              <div class="ap-pv-screen" id="ap-ui-preview" data-pmode="day" data-ptop="classic" data-pchat="bubble" data-pinp="float">
+                <div class="ap-pv-top">
+                  <span class="ap-pv-top-pill"><i></i>Winter Lover<i></i></span>
+                  <div class="ap-pv-top-min"><span class="ap-pv-top-min-l"><b></b>Char · Online</span><span class="ap-pv-top-min-r"><i></i><i></i><i></i></span></div>
+                  <div class="ap-pv-top-duo"><i>←</i><i>⋯</i></div>
+                  <div class="ap-pv-top-pod"><span>Winter Lover</span><span>01:12</span></div>
+                </div>
+                <div class="ap-pv-chat">
+                  <div class="ap-pv-row"><span class="ap-pv-av"></span><div class="ap-pv-bub">夜色安静下来，窗外落了细雪。</div></div>
+                  <div class="ap-pv-row u"><div class="ap-pv-bub">今天聊到哪儿了？</div></div>
+                </div>
+                <div class="ap-pv-inp">
+                  <span class="ap-pv-inp-c"></span>
+                  <span class="ap-pv-inp-p"><span>Send a message...</span><span>↑</span></span>
+                </div>
+              </div>
+            </div>
+
             <div class="group">
-              <div class="lbl">主题系列（一键套用）</div>
+              <div class="ap-kicker"><span class="lbl">主题系列</span><span class="ap-badge">一键套用</span></div>
               <div class="seg" id="seg-series">
-                <button type="button" data-series="default">默认系列</button>
-                <button type="button" data-series="snow">初雪渐隐</button>
-                <button type="button" data-series="minimal">极简系</button>
-              </div>
-              <div class="sub">一键切换整套正文、顶栏与底栏组合，下方也可自由单独混搭。</div>
-            </div>
-            <div class="group">
-              <div class="lbl">正文样式</div>
-              <div class="seg" data-bind="chatStyle">
-                <button type="button" data-val="bubble">气泡卡片</button>
-                <button type="button" data-val="snow">初雪渐隐</button>
-                <button type="button" data-val="minimal">极简气泡</button>
+                <button type="button" data-series="default"><span class="ap-s-thumb t-def"><span class="b1"></span><span class="b2"></span></span><span>默认系列</span></button>
+                <button type="button" data-series="snow"><span class="ap-s-thumb t-snow"><span class="b1"></span><span class="b2"></span></span><span>初雪渐隐</span></button>
+                <button type="button" data-series="minimal"><span class="ap-s-thumb t-min"><span class="b1"></span><span class="b2"></span></span><span>极简系</span></button>
               </div>
             </div>
+
             <div class="group">
-              <div class="lbl">顶栏样式</div>
-              <div class="seg" data-bind="islandStyle">
-                <button type="button" data-val="classic">经典双行</button>
-                <button type="button" data-val="compact">极简双头像</button>
-                <button type="button" data-val="podcast">播客极简</button>
-                <button type="button" data-val="minimal">极简联络</button>
-                <button type="button" data-val="duoglass">双钮浮璃</button>
+              <div class="ap-kicker"><span class="lbl">顶栏样式</span><span class="ap-badge">5 种</span></div>
+              <div class="seg ap-tiles" data-bind="islandStyle">
+                <button type="button" data-val="classic"><span class="ap-ico"><span class="ap-ico-pill"></span></span><span>经典双行</span></button>
+                <button type="button" data-val="compact"><span class="ap-ico"><span class="ap-ico-pill" style="width:22px"></span></span><span>极简双头像</span></button>
+                <button type="button" data-val="podcast"><span class="ap-ico"><span class="ap-ico-pod"></span></span><span>播客极简</span></button>
+                <button type="button" data-val="minimal"><span class="ap-ico"><span class="ap-ico-min"><b></b><span><i></i><i></i><i></i></span></span></span><span>极简联络</span></button>
+                <button type="button" data-val="duoglass"><span class="ap-ico"><span class="ap-ico-duo"><i></i><i></i></span></span><span>双钮浮璃</span></button>
               </div>
             </div>
+
             <div class="group">
-              <div class="lbl">底栏输入框样式</div>
-              <div class="seg" data-bind="inputStyle">
-                <button type="button" data-val="float">悬浮胶囊</button>
-                <button type="button" data-val="dock">底部贴合</button>
-                <button type="button" data-val="podcast">播客胶囊</button>
-                <button type="button" data-val="minimal">极简输入</button>
+              <div class="ap-kicker"><span class="lbl">正文样式</span><span class="ap-badge">3 种</span></div>
+              <div class="seg ap-tiles" data-bind="chatStyle">
+                <button type="button" data-val="bubble"><span class="ap-ico"><span style="width:26px;height:13px;border-radius:6px;border:1.3px solid currentColor;opacity:.7;display:block"></span></span><span>气泡卡片</span></button>
+                <button type="button" data-val="snow"><span class="ap-ico"><span style="width:28px;height:10px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;opacity:.65;display:block"></span></span><span>初雪渐隐</span></button>
+                <button type="button" data-val="minimal"><span class="ap-ico"><span style="width:28px;height:13px;border-radius:7px 7px 7px 2px;background:currentColor;opacity:.26;display:block"></span></span><span>极简气泡</span></button>
               </div>
             </div>
+
             <div class="group">
-              <div class="row">
-                <span class="lbl">灵动岛展开高度</span>
-                <div class="stepper">
-                  <button type="button" class="step-btn" data-step="islandHeight:-4">−</button>
-                  <span class="val" id="val-islandHeight">68%</span>
-                  <button type="button" class="step-btn" data-step="islandHeight:4">+</button>
+              <div class="ap-kicker"><span class="lbl">底栏输入框样式</span><span class="ap-badge">4 种</span></div>
+              <div class="seg ap-tiles cols-2" data-bind="inputStyle">
+                <button type="button" data-val="float"><span class="ap-ico"><span class="ap-ico-bar"><i></i></span></span><span>悬浮胶囊</span></button>
+                <button type="button" data-val="dock"><span class="ap-ico"><span class="ap-ico-dock"><i></i></span></span><span>底部贴合</span></button>
+                <button type="button" data-val="podcast"><span class="ap-ico"><span class="ap-ico-bar" style="justify-content:space-between"><i></i><i></i></span></span><span>播客胶囊</span></button>
+                <button type="button" data-val="minimal"><span class="ap-ico"><span class="ap-ico-bar" style="width:24px"></span><span style="width:11px;height:11px;border-radius:50%;background:currentColor;opacity:.65;display:block"></span></span><span>极简输入</span></button>
+              </div>
+            </div>
+
+            <div class="ap-bento-2">
+              <div class="group">
+                <span class="lbl">日夜模式</span>
+                <div class="seg" data-bind="mode">
+                  <button type="button" data-val="night">夜</button>
+                  <button type="button" data-val="day">日</button>
+                  <button type="button" data-val="auto">自动</button>
+                </div>
+                <span class="sub">切换明暗氛围</span>
+              </div>
+              <div class="group">
+                <div class="row"><span class="lbl">灵动岛高度</span><span class="val" id="val-islandHeight" style="min-width:auto">68%</span></div>
+                <input type="range" id="rng-islandHeight" min="46" max="92" step="2"/>
+                <div class="row" style="justify-content:space-between;gap:3px">
+                  <button type="button" class="chip" data-isl-h="52">紧凑</button>
+                  <button type="button" class="chip" data-isl-h="68">标准</button>
+                  <button type="button" class="chip" data-isl-h="90">占满</button>
                 </div>
               </div>
-              <input type="range" id="rng-islandHeight" min="46" max="92" step="2"/>
-              <div class="row" style="justify-content:flex-start;gap:6px">
-                <button type="button" class="chip" data-isl-h="52">紧凑</button>
-                <button type="button" class="chip" data-isl-h="68">标准</button>
-                <button type="button" class="chip" data-isl-h="90">占满页面</button>
+            </div>
+
+            <div class="ap-bento-2">
+              <div class="group">
+                <span class="lbl">聊天背景</span>
+                <div class="seg" data-bind="wallpaper">
+                  <button type="button" data-val="grid">日夜</button>
+                  <button type="button" data-val="tt">壁纸</button>
+                </div>
+                <div class="sub" id="wallpaper-note"></div>
+              </div>
+              <div class="group">
+                <span class="lbl">卡片材质</span>
+                <div class="seg" data-bind="material">
+                  <button type="button" data-val="solid">纯色</button>
+                  <button type="button" data-val="glass">毛玻璃</button>
+                </div>
+                <span class="sub">纯色更省电不发热</span>
               </div>
             </div>
-            <div class="group">
-              <div class="lbl">主题日夜模式</div>
-              <div class="seg" data-bind="mode">
-                <button type="button" data-val="night">夜间</button>
-                <button type="button" data-val="day">日间</button>
-                <button type="button" data-val="auto">自动</button>
-              </div>
+
+            <div class="group" id="glass-controls">
+              <div id="material-demo"><div>薄雾散去，远处的灯塔亮了。</div></div>
+              <label class="row" for="rng-glassOpacity">底色浓度<output id="val-glassOpacity"></output></label>
+              <input id="rng-glassOpacity" type="range" min="40" max="96" step="1"/>
+              <label class="row" for="rng-glassBlur">模糊强度<output id="val-glassBlur"></output></label>
+              <input id="rng-glassBlur" type="range" min="0" max="24" step="1"/>
+              <div class="sub" id="glass-note"></div>
             </div>
+
             <div class="group">
-              <div class="lbl">聊天背景</div>
-              <div class="seg" data-bind="wallpaper">
-                <button type="button" data-val="grid">跟随日夜</button>
-                <button type="button" data-val="tt">酒馆壁纸</button>
-              </div>
-              <div class="sub" id="wallpaper-note"></div>
-            </div>
-            <div class="group">
-              <div class="lbl">消息卡片材质</div>
-              <div class="seg" data-bind="material">
-                <button type="button" data-val="solid">纯色</button>
-                <button type="button" data-val="glass">毛玻璃</button>
-              </div>
-              <div id="glass-controls">
-                <div id="material-demo"><div>薄雾散去，远处的灯塔亮了。</div></div>
-                <label class="row" for="rng-glassOpacity">底色浓度<output id="val-glassOpacity"></output></label>
-                <input id="rng-glassOpacity" type="range" min="40" max="96" step="1"/>
-                <label class="row" for="rng-glassBlur">模糊强度<output id="val-glassBlur"></output></label>
-                <input id="rng-glassBlur" type="range" min="0" max="24" step="1"/>
-                <div class="sub" id="glass-note"></div>
-              </div>
-            </div>
-            <div class="group">
-              <div class="lbl">头像样式与尺寸</div>
-              <div class="seg" data-bind="avatarStyle">
-                <button type="button" data-val="threads">Threads (+)</button>
-                <button type="button" data-val="ins">故事环</button>
-                <button type="button" data-val="circle">极简纯圆</button>
-                <button type="button" data-val="square">圆角方标</button>
+              <div class="ap-kicker"><span class="lbl">头像样式与尺寸</span><span class="val" id="val-avatarSize" style="min-width:auto">40px</span></div>
+              <div class="seg ap-tiles cols-4" data-bind="avatarStyle">
+                <button type="button" data-val="threads"><span class="ap-ico"><i class="ap-ico-av th"></i></span><span>Threads</span></button>
+                <button type="button" data-val="ins"><span class="ap-ico"><i class="ap-ico-av ring"></i></span><span>故事环</span></button>
+                <button type="button" data-val="circle"><span class="ap-ico"><i class="ap-ico-av cir"></i></span><span>纯圆</span></button>
+                <button type="button" data-val="square"><span class="ap-ico"><i class="ap-ico-av sq"></i></span><span>圆方</span></button>
               </div>
               <div class="row">
-                <span class="sub">头像尺寸</span>
-                <div class="stepper">
-                  <button type="button" class="step-btn" data-step="avatarSize:-1">−</button>
-                  <span class="val" id="val-avatarSize">40px</span>
-                  <button type="button" class="step-btn" data-step="avatarSize:1">+</button>
-                </div>
+                <button type="button" class="step-btn" data-step="avatarSize:-1">−</button>
+                <input type="range" id="rng-avatarSize" min="34" max="48" step="1" style="flex:1"/>
+                <button type="button" class="step-btn" data-step="avatarSize:1">+</button>
               </div>
-              <input type="range" id="rng-avatarSize" min="34" max="48" step="1"/>
             </div>
           </div>
 
           <div class="pane" data-pane="text">
-            <div class="group">
-              <div class="row"><span class="lbl">正文字号</span><div class="stepper"><button type="button" class="step-btn" data-step="chatSize:-0.5">−</button><span class="val" id="val-chatSize">16px</span><button type="button" class="step-btn" data-step="chatSize:0.5">+</button></div></div>
-              <input type="range" id="rng-chatSize" min="12" max="22" step="0.5"/>
-              <div class="row"><span class="lbl">正文行高</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLh:-0.02">−</button><span class="val" id="val-chatLh">1.72</span><button type="button" class="step-btn" data-step="chatLh:0.02">+</button></div></div>
-              <input type="range" id="rng-chatLh" min="1.4" max="2.2" step="0.02"/>
-              <div class="row"><span class="sub">正文字重</span><div class="seg" data-bind="chatWeight" style="width:168px"><button type="button" data-val="400">常规</button><button type="button" data-val="450">适中</button><button type="button" data-val="500">加粗</button></div></div>
-              <div class="row"><span class="sub">正文字色</span><div class="swatches" id="sw-chatColor"><button type="button" class="chip" data-auto="chatColor">默认</button><button type="button" class="sw" data-col="#f2f2f7" style="background:#f2f2f7"></button><button type="button" class="sw" data-col="#d1d1d6" style="background:#d1d1d6"></button><button type="button" class="sw" data-col="#ebe3d5" style="background:#ebe3d5"></button><button type="button" class="sw" data-col="#16161a" style="background:#16161a"></button><label class="color-pick" title="自定义颜色">+<input type="color" id="pick-chatColor"/></label></div></div>
+            <div class="ap-pv-card">
+              <div class="ap-kicker"><span class="lbl">正文实时排版预览</span><span class="ap-badge">零耗电静态渲染</span></div>
+              <div class="ap-txt-box" id="ap-txt-preview">
+                <p>窗外细雪无声落下，他停下脚步轻轻回头。</p>
+                <p><q id="ap-txt-q">“字号、行高与对话引号效果会同步呈现。”</q></p>
+              </div>
             </div>
-            <div class="group">
-              <div class="lbl">文本宽度与间距</div>
-              <div class="row"><span class="sub">文本宽度</span><div class="stepper"><button type="button" class="step-btn" data-step="chatWidth:-2">−</button><span class="val" id="val-chatWidth">96%</span><button type="button" class="step-btn" data-step="chatWidth:2">+</button></div></div>
-              <input type="range" id="rng-chatWidth" min="70" max="100" step="2"/>
-              <div class="row"><span class="sub">段落间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatParaGap:-0.05">−</button><span class="val" id="val-chatParaGap">0.75em</span><button type="button" class="step-btn" data-step="chatParaGap:0.05">+</button></div></div>
-              <input type="range" id="rng-chatParaGap" min="0.2" max="1.8" step="0.05"/>
-              <div class="row"><span class="sub">消息间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatMesGap:-2">−</button><span class="val" id="val-chatMesGap">14px</span><button type="button" class="step-btn" data-step="chatMesGap:2">+</button></div></div>
-              <input type="range" id="rng-chatMesGap" min="4" max="28" step="2"/>
-              <div class="row"><span class="sub">字间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLetterSpace:-0.01">−</button><span class="val" id="val-chatLetterSpace">0.00em</span><button type="button" class="step-btn" data-step="chatLetterSpace:0.01">+</button></div></div>
-              <input type="range" id="rng-chatLetterSpace" min="-0.02" max="0.12" step="0.01"/>
-              <div class="row"><span class="sub">首行缩进</span><div class="seg" data-bind="chatIndent" style="width:140px"><button type="button" data-val="0">关闭</button><button type="button" data-val="2">缩进 2 字</button></div></div>
+
+            <div class="ap-bento-2">
+              <div class="group">
+                <div class="row"><span class="lbl">正文字号</span><span class="val" id="val-chatSize" style="min-width:auto">16px</span></div>
+                <input type="range" id="rng-chatSize" min="12" max="22" step="0.5"/>
+                <div class="row" style="justify-content:flex-end;gap:4px"><button type="button" class="step-btn" data-step="chatSize:-0.5">−</button><button type="button" class="step-btn" data-step="chatSize:0.5">+</button></div>
+              </div>
+              <div class="group">
+                <div class="row"><span class="lbl">正文行高</span><span class="val" id="val-chatLh" style="min-width:auto">1.72</span></div>
+                <input type="range" id="rng-chatLh" min="1.4" max="2.2" step="0.02"/>
+                <div class="row" style="justify-content:flex-end;gap:4px"><button type="button" class="step-btn" data-step="chatLh:-0.02">−</button><button type="button" class="step-btn" data-step="chatLh:0.02">+</button></div>
+              </div>
             </div>
+
+            <div class="ap-bento-2">
+              <div class="group">
+                <span class="lbl">正文字重</span>
+                <div class="seg" data-bind="chatWeight"><button type="button" data-val="400">常规</button><button type="button" data-val="450">适中</button><button type="button" data-val="500">加粗</button></div>
+              </div>
+              <div class="group">
+                <span class="lbl">首行缩进</span>
+                <div class="seg" data-bind="chatIndent"><button type="button" data-val="0">关闭</button><button type="button" data-val="2">缩进 2 字</button></div>
+              </div>
+            </div>
+
             <div class="group">
-              <div class="lbl">“” 对话引号样式</div>
-              <div class="seg" data-bind="qtPreset"><button type="button" data-val="pill">胶囊底色</button><button type="button" data-val="threads">虚线着重</button><button type="button" data-val="pure">纯净高亮</button><button type="button" data-val="outline">细线描边</button></div>
+              <div class="ap-kicker"><span class="lbl">正文字色</span><span class="ap-badge">圆点取色</span></div>
+              <div class="swatches" id="sw-chatColor"><button type="button" class="chip" data-auto="chatColor">默认</button><button type="button" class="sw" data-col="#f2f2f7" style="background:#f2f2f7"></button><button type="button" class="sw" data-col="#d1d1d6" style="background:#d1d1d6"></button><button type="button" class="sw" data-col="#ebe3d5" style="background:#ebe3d5"></button><button type="button" class="sw" data-col="#16161a" style="background:#16161a"></button><label class="color-pick" title="自定义颜色">+<input type="color" id="pick-chatColor"/></label></div>
+            </div>
+
+            <div class="ap-bento-2">
+              <div class="group">
+                <div class="row"><span class="lbl">文本宽度</span><span class="val" id="val-chatWidth" style="min-width:auto">96%</span></div>
+                <input type="range" id="rng-chatWidth" min="70" max="100" step="2"/>
+                <div class="row" style="justify-content:flex-end;gap:4px"><button type="button" class="step-btn" data-step="chatWidth:-2">−</button><button type="button" class="step-btn" data-step="chatWidth:2">+</button></div>
+              </div>
+              <div class="group">
+                <div class="row"><span class="lbl">段落间距</span><span class="val" id="val-chatParaGap" style="min-width:auto">0.75em</span></div>
+                <input type="range" id="rng-chatParaGap" min="0.2" max="1.8" step="0.05"/>
+                <div class="row" style="justify-content:flex-end;gap:4px"><button type="button" class="step-btn" data-step="chatParaGap:-0.05">−</button><button type="button" class="step-btn" data-step="chatParaGap:0.05">+</button></div>
+              </div>
+            </div>
+
+            <div class="ap-bento-2">
+              <div class="group">
+                <div class="row"><span class="lbl">消息间距</span><span class="val" id="val-chatMesGap" style="min-width:auto">14px</span></div>
+                <input type="range" id="rng-chatMesGap" min="4" max="28" step="2"/>
+                <div class="row" style="justify-content:flex-end;gap:4px"><button type="button" class="step-btn" data-step="chatMesGap:-2">−</button><button type="button" class="step-btn" data-step="chatMesGap:2">+</button></div>
+              </div>
+              <div class="group">
+                <div class="row"><span class="lbl">字间距</span><span class="val" id="val-chatLetterSpace" style="min-width:auto">0.00em</span></div>
+                <input type="range" id="rng-chatLetterSpace" min="-0.02" max="0.12" step="0.01"/>
+                <div class="row" style="justify-content:flex-end;gap:4px"><button type="button" class="step-btn" data-step="chatLetterSpace:-0.01">−</button><button type="button" class="step-btn" data-step="chatLetterSpace:0.01">+</button></div>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="ap-kicker"><span class="lbl">“” 对话引号样式</span><span class="ap-badge">4 种</span></div>
+              <div class="seg ap-tiles cols-2" data-bind="qtPreset">
+                <button type="button" data-val="pill"><span style="padding:1px 7px;border-radius:99px;background:rgba(128,128,140,.2);font-size:10px">“对话”</span><span>胶囊底色</span></button>
+                <button type="button" data-val="threads"><span style="border-bottom:1.5px dashed currentColor;font-size:10px;font-weight:600">“对话”</span><span>虚线着重</span></button>
+                <button type="button" data-val="pure"><span style="font-size:10px;font-weight:600">“对话”</span><span>纯净高亮</span></button>
+                <button type="button" data-val="outline"><span style="padding:0 6px;border-radius:5px;border:1px solid currentColor;font-size:10px">“对话”</span><span>细线描边</span></button>
+              </div>
               <div class="row"><span class="sub">对话字号</span><div class="stepper"><button type="button" class="chip" id="btn-qtFollow">跟随正文</button><button type="button" class="step-btn" data-step="qtSize:-0.5">−</button><span class="val" id="val-qtSize">15.5px</span><button type="button" class="step-btn" data-step="qtSize:0.5">+</button></div></div>
               <input type="range" id="rng-qtSize" min="12" max="22" step="0.5"/>
-              <div class="row"><span class="sub">字重与斜体</span><div style="display:flex;gap:4px;align-items:center"><div class="seg" data-bind="qtWeight" style="width:152px"><button type="button" data-val="400">400</button><button type="button" data-val="500">500</button><button type="button" data-val="600">600</button><button type="button" data-val="700">粗</button></div><button type="button" class="chip" id="btn-qtItalic">斜体</button></div></div>
+              <div class="row"><span class="sub">字重与斜体</span><div style="display:flex;gap:4px;align-items:center"><div class="seg" data-bind="qtWeight" style="width:148px"><button type="button" data-val="400">400</button><button type="button" data-val="500">500</button><button type="button" data-val="600">600</button><button type="button" data-val="700">粗</button></div><button type="button" class="chip" id="btn-qtItalic">斜体</button></div></div>
               <div class="row"><span class="sub">对话字色</span><div class="swatches" id="sw-qtColor"><button type="button" class="chip" data-auto="qtColor">默认</button><button type="button" class="sw" data-col="#ffffff" style="background:#fff"></button><button type="button" class="sw" data-col="#b8b8c0" style="background:#b8b8c0"></button><button type="button" class="sw" data-col="#e6c89c" style="background:#e6c89c"></button><button type="button" class="sw" data-col="#a8c7fa" style="background:#a8c7fa"></button><button type="button" class="sw" data-col="#14161a" style="background:#14161a"></button><label class="color-pick" title="自定义对话字色">+<input type="color" id="pick-qtColor"/></label></div></div>
               <div class="row" id="row-qtBg"><span class="sub">胶囊底色</span><div class="swatches" id="sw-qtBg"><button type="button" class="chip" data-auto="qtBg">默认</button><button type="button" class="sw" data-col="#2c2c30" style="background:#2c2c30"></button><button type="button" class="sw" data-col="#34302c" style="background:#34302c"></button><button type="button" class="sw" data-col="#f1f2f6" style="background:#f1f2f6"></button><button type="button" class="sw" data-col="#ebe6dc" style="background:#ebe6dc"></button><label class="color-pick" title="自定义胶囊底色">+<input type="color" id="pick-qtBg"/></label></div></div>
             </div>
@@ -3374,17 +3564,21 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
           <div class="pane" data-pane="sys">
             <div class="group controls">
+              <span class="lbl">交互与防抖保护</span>
               <div class="row"><span>灵动岛顶栏</span><button role="switch" type="button" class="switch" aria-label="灵动岛顶栏" data-option="header"></button></div>
               <div class="row"><span>底栏上滑呼出 / 下滑隐藏</span><button role="switch" type="button" class="switch" aria-label="底栏手势" data-option="inputGesture"></button></div>
-              <span class="sub">开启后在底栏下滑即可隐藏输入框，在屏幕底部边缘上滑即可重新呼出。</span>
+              <span class="sub">开启后在底栏下滑隐藏输入框，屏幕底缘上滑即可呼出。</span>
               <div class="row"><span>阅读位置保护</span><button role="switch" type="button" class="switch" aria-label="阅读位置保护" data-option="scrollGuard"></button></div>
-              <span class="sub">修复上滑加载历史聊天及点「删除消息」时的页面乱跳，手动滑动立即释放。</span>
+              <span class="sub">修复上滑加载历史聊天及删除消息时的页面乱跳，手动滑动即时释放。</span>
+            </div>
+            <div class="group controls">
+              <span class="lbl">性能与省电</span>
               <div class="row"><span>减少动效</span><button role="switch" type="button" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div>
               <div class="row"><span>省电模式</span><button role="switch" type="button" class="switch" aria-label="省电模式" data-option="lowPower"></button></div>
-              <span class="sub">原生主题防冲突、档案与记录、发送气泡动画已内置默认开启。</span>
+              <span class="sub">原生主题防冲突、档案与记录、发送动画已默认内置开启。</span>
             </div>
             <div class="group">
-              <div class="lbl">设置面板入口</div>
+              <span class="lbl">设置面板入口</span>
               <div class="seg" data-bind="entryMode">
                 <button type="button" data-val="float">加贴边按钮</button>
                 <button type="button" data-val="menu">仅顶栏 + 菜单</button>
@@ -12211,6 +12405,45 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       syncColorGroup('chatColor', 'chatColorMode', 'chatColorDay', 'chatColorNight', isDay);
       syncColorGroup('qtColor', 'qtColorMode', 'qtColorDay', 'qtColorNight', isDay);
       syncColorGroup('qtBg', 'qtBgMode', 'qtBgDay', 'qtBgNight', isDay);
+      // Zero-heat synchronous static preview updates (no rAF, no timers, no blur)
+      const pvUi = $('#ap-ui-preview');
+      if (pvUi) {
+        pvUi.dataset.pmode = isDay ? 'day' : 'night';
+        pvUi.dataset.ptop = cfg.islandStyle || 'classic';
+        pvUi.dataset.pchat = cfg.chatStyle || 'bubble';
+        pvUi.dataset.pinp = cfg.inputStyle || 'float';
+        const pvTag = $('#ap-pv-tag');
+        if (pvTag) {
+          const isSnow = cfg.chatStyle === 'snow' && cfg.islandStyle === 'podcast' && cfg.inputStyle === 'podcast';
+          const isMin = cfg.chatStyle === 'minimal' && cfg.islandStyle === 'minimal' && cfg.inputStyle === 'minimal';
+          const isDef = cfg.chatStyle === 'bubble' && cfg.islandStyle === 'classic' && cfg.inputStyle === 'float';
+          pvTag.textContent = isSnow ? '初雪渐隐' : isMin ? '极简系' : isDef ? '默认系列' : '自定义混搭';
+        }
+      }
+      const pvTxt = $('#ap-txt-preview');
+      if (pvTxt) {
+        const s = pvTxt.style;
+        s.fontSize = Math.min(cfg.chatSize, 17) + 'px';
+        s.lineHeight = String(cfg.chatLh);
+        s.fontWeight = String(cfg.chatWeight);
+        s.letterSpacing = cfg.chatLetterSpace + 'em';
+        s.textIndent = cfg.chatIndent ? '2em' : '0';
+        s.setProperty('--pv-pgap', Math.min(cfg.chatParaGap, 1.1) + 'em');
+        s.color = cfg.chatColorMode === 'custom' ? (isDay ? cfg.chatColorDay : cfg.chatColorNight) : '';
+        const pvQ = $('#ap-txt-q');
+        if (pvQ) {
+          const qs = pvQ.style;
+          qs.fontSize = Math.min(cfg.qtSizeFollow ? cfg.chatSize : cfg.qtSize, 17) + 'px';
+          qs.fontWeight = String(cfg.qtWeight);
+          qs.fontStyle = cfg.qtItalic ? 'italic' : 'normal';
+          qs.color = cfg.qtColorMode === 'custom' ? (isDay ? cfg.qtColorDay : cfg.qtColorNight) : '';
+          qs.background = cfg.qtPreset === 'pill' ? (cfg.qtBgMode === 'custom' ? (isDay ? cfg.qtBgDay : cfg.qtBgNight) : (isDay ? 'rgba(20,22,32,.07)' : 'rgba(255,255,255,.11)')) : 'transparent';
+          qs.padding = cfg.qtPreset === 'pill' || cfg.qtPreset === 'outline' ? '1px 5px' : '0';
+          qs.borderBottom = cfg.qtPreset === 'threads' ? '1.5px dashed currentColor' : 'none';
+          qs.border = cfg.qtPreset === 'outline' ? '1px solid currentColor' : '';
+          if (cfg.qtPreset !== 'outline') qs.borderTop = qs.borderLeft = qs.borderRight = 'none';
+        }
+      }
     }
 
     function ensureExtMenuItem() {
