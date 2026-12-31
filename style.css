@@ -4733,9 +4733,10 @@ html body :is(#options .options-content a > i, #options .options-content a > div
   font-size: 13px !important;
 }
 
-/* 首页 Welcome Panel 完全重构为图4 Messages 风格（彻底屏蔽原首页元素） */
-#chat:has(> .welcomePanel) {
-  padding-top: 52px !important;
+/* 首页 Welcome Panel 完全重构为图4 Messages 风格（无顶栏直接顶起，彻底屏蔽原首页元素） */
+#chat:has(> .welcomePanel),
+html[data-grid-home] body #sheld #chat {
+  padding-top: 8px !important;
   padding-inline: 0 !important;
   gap: 0 !important;
 }
@@ -4745,7 +4746,7 @@ html body :is(#options .options-content a > i, #options .options-content a > div
 #chat > .welcomePanel {
   width: 100% !important;
   max-width: 100% !important;
-  min-height: calc(100dvh - 56px) !important;
+  min-height: calc(100dvh - 16px) !important;
   margin: 0 !important;
   padding: 0 !important;
   background: transparent !important;
@@ -4879,16 +4880,16 @@ html body :is(#options .options-content a > i, #options .options-content a > div
   transform: scale(0.95);
 }
 .gmh-story-ring {
+  position: relative;
   width: 62px;
   height: 62px;
   border-radius: 50%;
-  padding: 2.5px;
   border: 1.6px solid var(--gmh-ring);
   box-sizing: border-box;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--gmh-pill);
+  background: var(--gmh-bg);
   font-size: 19px;
   font-weight: 600;
   color: var(--gmh-sub);
@@ -4897,15 +4898,16 @@ html body :is(#options .options-content a > i, #options .options-content a > div
   border: 1.5px dashed var(--gmh-dash);
   background: transparent;
   color: var(--gmh-ink);
-  padding: 0;
 }
 .gmh-story-ring.dashed svg {
   width: 22px;
   height: 22px;
 }
 .gmh-story-ring img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 2.5px;
+  width: calc(100% - 5px);
+  height: calc(100% - 5px);
   border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
@@ -5095,38 +5097,22 @@ html body :is(#options .options-content a > i, #options .options-content a > div
   color: var(--gmh-muted);
 }
 
-/* 图1右侧点击头像弹出的底部悬浮操作卡 */
-.gmh-sheet-mask {
-  position: fixed;
-  inset: 0;
-  z-index: 9500;
-  background: rgba(0, 0, 0, 0.28);
+/* 图4样式：点击头像后直接在当前对话行正下方平滑展开卡片（无变暗无模糊） */
+.gmh-item-wrap {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 16px 16px calc(22px + env(safe-area-inset-bottom, 0px));
-  box-sizing: border-box;
-  animation: gmMaskFade 180ms ease both;
 }
-.gmh-sheet-wrap {
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  animation: gmSheetSlideUp 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.gmh-sheet-card {
-  width: 100%;
+.gmh-inline-menu {
+  margin: 4px 0 10px;
   background: var(--gmh-sheet-bg);
-  border-radius: 20px;
+  border-radius: 18px;
   box-shadow: var(--gmh-sheet-shadow);
   border: 1px solid var(--gmh-line);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transform-origin: top center;
+  animation: gmSheetSlideUp 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .gmh-sheet-item {
   width: 100%;

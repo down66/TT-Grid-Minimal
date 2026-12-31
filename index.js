@@ -562,6 +562,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   color-scheme:light;
 }
 
+:host([home-screen]) #island:not([data-open]){display:none!important}
 #island[data-size="wide"]{--isl-idle-w:min(92vw,392px)}
 #island[data-state="typing"]{width:min(92vw,394px);height:48px}
 #island[data-state="done"]{width:min(82vw,332px);height:48px}
@@ -2203,15 +2204,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .ed-multi-pop{margin-top:3px;padding:5px 7px;border-radius:9px;background:var(--isl-bg);border:1px solid var(--isl-edge);box-shadow:0 4px 14px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:4px}
 #island .ed-chk-opt{display:flex!important;align-items:center;gap:6px;min-height:24px;font-size:11.2px!important;font-weight:460!important;color:var(--isl-ink);cursor:pointer;margin:0}
 #island .ed-chk-opt input[type=checkbox]{width:14px;height:14px;margin:0;accent-color:var(--isl-ink);flex:none}
-/* 图5 Centerpiece: Borderless Clean Inset Writing Canvas (Zero Outline / Zero Focus Ring!) */
-.ed-body-card{display:flex;flex-direction:column;background:var(--isl-well);border:none;border-radius:10px;box-shadow:none;overflow:hidden;flex:1 1 auto;min-height:0}
+/* 图5 Centerpiece: Borderless Clean Inset Writing Canvas (Zero Outline / Zero Bottom Mask — Fixes 图1!) */
+.ed-scroll{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+.ed-body-card{display:flex;flex-direction:column;background:var(--isl-well);border:none;border-radius:10px;box-shadow:none;overflow:hidden;flex:1 1 auto;min-height:180px}
 .ed-body-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;background:var(--isl-bg);border-bottom:1px solid var(--isl-line);flex:none}
 .ed-body-ttl{font-size:11.2px;font-weight:600;color:var(--isl-ink);white-space:nowrap}
 .ed-body-tools{display:inline-flex;align-items:center;gap:5px;min-width:0;flex-wrap:nowrap}
 .ed-char-cnt{font-size:10.4px;color:var(--isl-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #island .ed-tool-pill{width:auto!important;height:22px!important;min-height:22px!important;padding:0 7px!important;border-radius:6px!important;background:var(--isl-well)!important;border:1px solid var(--isl-line)!important;color:var(--isl-sub)!important;font-size:10.5px!important;font-weight:500!important;display:inline-flex!important;align-items:center;justify-content:center;gap:3.5px;white-space:nowrap;flex:none;box-shadow:none!important}
 #island .ed-tool-pill svg{width:11px;height:11px;stroke-width:1.7;flex:none}
-#island .ed-textarea{display:block;width:100%;margin:0!important;padding:10px 11px!important;border:none!important;border-radius:0!important;background:var(--isl-well)!important;color:var(--isl-ink)!important;font-size:12.8px!important;line-height:1.64!important;height:clamp(200px,36dvh,325px);min-height:150px;resize:vertical;white-space:pre-wrap;outline:none}
+#island .ed-textarea{display:block;flex:1 1 auto;width:100%;height:100%;margin:0!important;padding:10px 11px!important;border:none!important;border-radius:0!important;background:var(--isl-well)!important;color:var(--isl-ink)!important;font-size:12.8px!important;line-height:1.64!important;min-height:180px;resize:none;white-space:pre-wrap;outline:none;box-sizing:border-box}
 .ed-shell.ed-full .ed-scroll>:not(.ed-body-card){display:none!important}
 .ed-shell.ed-full .ed-textarea{height:clamp(260px,54dvh,460px)!important}
 /* Compact Low-Height Bottom Action Bar (图5 + 图6 — Fixed Widths!) */
@@ -2379,12 +2381,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 /* Compact action menus and typing viewport */
 #island .gp-total{flex:1;color:var(--isl-sub);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #island .gp-row.in-group{padding-left:8px}
-#island .gp-heading .gp-tag{display:inline-flex;justify-content:flex-start;min-height:30px;width:auto;min-width:0;flex:0 1 auto;font-size:13px;line-height:1.4;font-weight:580;background:#def7eb;color:#10734b;border-radius:8px;padding:4px 10px;gap:6px}
+#island .gp-heading .gp-tag{display:inline-flex;justify-content:flex-start;min-height:25px;width:auto;min-width:0;flex:0 1 auto;font-size:11.6px;line-height:1.35;font-weight:560;background:#def7eb;color:#10734b;border-radius:7px;padding:2.5px 8px;gap:5px}
 #island .gp-heading .gp-tag.off{background:var(--isl-well);color:var(--isl-sub)}
-#island .gp-heading .gp-tag svg{transform:none;fill:none;stroke:currentColor;stroke-width:1.8}
-#island .gp-heading{padding-left:2px;gap:7px}
-#island .gp-count{flex:none;padding:2px 7px;border-radius:6px;background:var(--isl-well);color:var(--isl-sub);font-size:10.8px;font-weight:480;line-height:1.4}
-#island .gp-heading .gp-tag b{font-size:13px;font-weight:580}
+#island .gp-heading .gp-tag svg{width:12.5px;height:12.5px;transform:none;fill:none;stroke:currentColor;stroke-width:1.8}
+#island .gp-heading{padding-left:2px;gap:6px}
+#island .gp-count{flex:none;padding:1.5px 6px;border-radius:6px;background:var(--isl-well);color:var(--isl-sub);font-size:10.4px;font-weight:480;line-height:1.35}
+#island .gp-heading .gp-tag b{font-size:11.6px;font-weight:560}
 #island .island-pop{z-index:20;position:absolute;width:min(182px,70%);padding:5px;border:1px solid var(--isl-edge);border-radius:16px;box-shadow:0 9px 28px #10102020,0 1px 4px #10102012;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--isl-bg);color:var(--isl-ink);pointer-events:auto}
 #island .island-pop :is(button,label){display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;border:none;border-radius:10px;background:none;color:inherit;font-size:13px;font-weight:500;min-height:37px;padding:5px 10px}
 #island .island-pop button.chosen{background:var(--isl-well)}
@@ -2398,17 +2400,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-kb-done{display:none;height:24px;padding:0 9px;border-radius:999px;background:var(--isl-bg);color:var(--isl-ink);font-size:11.5px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 #island[data-kb]{
   top:6px!important;
-  height:auto!important;
+  height:min(var(--isl-kb-vh,calc(100dvh - 12px)),520px)!important;
   max-height:var(--isl-kb-vh,calc(100dvh - 12px))!important;
   transition:none!important;
 }
+#island[data-kb] #surface{height:100%}
 #island[data-kb] #isl-ear,
 #island[data-kb] .isl-dock-dots,
 #island[data-kb] #isl-dock{
   display:none!important;
 }
 #island[data-kb] #isl-card{
-  max-height:var(--isl-kb-vh,calc(100dvh - 12px))!important;
+  flex:1 1 auto;
+  min-height:0;
+  max-height:100%!important;
   transition:none!important;
 }
 #island[data-kb] #isl-kb-done{display:inline-flex;align-items:center;justify-content:center}
@@ -2416,20 +2421,20 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island[data-kb] #isl-stage{
   flex:1 1 auto;
   min-height:0;
-  max-height:calc(var(--isl-kb-vh,calc(100dvh - 12px)) - 48px);
+  max-height:none!important;
   padding:7px 9px 7px!important;
   margin:0 6px 6px!important;
   border-radius:12px;
   overflow-y:auto!important;
   -webkit-overflow-scrolling:touch;
 }
-#island[data-kb] :is(.gp,.gp-editor,.gp-form,.ed-shell,.ed-scroll,.identity-page,.profile-form,.profile-scroll){
+#island[data-kb] :is(.gp,.gp-list,.gp-editor,.gp-form,.ed-shell,.ed-scroll,.identity-page,.profile-form,.profile-scroll,.wb-shell,.wb-sheet,.wb-mac-list,.api-page,.api-scroll,.p-card,.p-finder,.p-finder-body,.rec-page,.rec-scroll){
   flex:1 1 auto;
   min-height:0;
+  max-height:none!important;
 }
 #island[data-kb="input"] :is(.gp-form,.ed-scroll,.profile-scroll){
   overflow-y:auto!important;
-  max-height:calc(var(--isl-kb-vh,calc(100dvh - 12px)) - 96px);
   padding-bottom:8px;
 }
 #island[data-kb="note"] .ed-scroll>:not(.ed-body-card),
@@ -2598,13 +2603,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island[data-open=style] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
 #isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,454px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
 #isl-stage>#appearance .ap-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px;background:transparent;border:none;flex:none}
-#isl-stage>#appearance .ap-tabs{display:inline-flex;align-items:center;gap:5px;min-width:0;flex:1;padding:0;background:transparent;border:none;margin:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#isl-stage>#appearance .ap-tabs{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;min-width:0;flex:1;padding:0!important;background:transparent!important;border:none!important;margin:0!important;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #isl-stage>#appearance .ap-tabs::-webkit-scrollbar{display:none}
-#isl-stage>#appearance .ap-tabs .tab{flex:0 0 auto;width:auto;height:29px;min-height:29px;border-radius:9px;font-size:12px;font-weight:520;color:var(--isl-sub);padding:0 11px;border:1px solid transparent;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background-color .14s,color .14s,border-color .14s}
+#isl-stage>#appearance .ap-tabs .tab{flex:0 0 auto!important;width:auto!important;height:29px!important;min-height:29px!important;border-radius:9px!important;font-size:12px!important;font-weight:520!important;color:var(--isl-sub)!important;padding:0 11px!important;border:1px solid transparent!important;background:transparent!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap;box-shadow:none!important;transition:background-color .14s,color .14s,border-color .14s}
 #isl-stage>#appearance .ap-tabs .tab svg{width:13px;height:13px;stroke-width:1.65;flex:none;color:var(--isl-muted)}
-#isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg);border-color:var(--isl-edge);color:var(--isl-ink);font-weight:620;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg)!important;border-color:var(--isl-edge)!important;color:var(--isl-ink)!important;font-weight:620!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
 #isl-stage>#appearance .ap-tabs .tab.active svg{color:var(--isl-ink)}
-#isl-stage>#appearance .ap-tabs .tab.active::after{display:none}
+#isl-stage>#appearance .ap-tabs .tab.active::after{display:none!important}
 #isl-stage>#appearance .ap-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 9px 10px;background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:12px;scrollbar-width:thin}
 #isl-stage>#appearance .group{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:10px;padding:8px 9px;margin-bottom:7px;gap:7px}
 #isl-stage>#appearance .lbl{font-size:11.6px;font-weight:600;color:var(--isl-ink)}
@@ -2880,14 +2885,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .p-finder-foot-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:540;color:var(--isl-ink);padding:3px 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge)}
 .p-finder-foot-btn:hover{background:var(--isl-well-hv)}
 .p-finder-foot-btn svg{width:12px;height:12px;stroke-width:1.7}
-#island:has(.people-pop) .person-page{min-height:min(300px,42dvh)}
-#island .people-pop{width:calc(100% - 20px);background:var(--isl-bg);border-radius:15px;padding:4px}
-#island .people-pop button{border-radius:10px;min-height:38px;padding:5px 8px;gap:8px;font-size:12px}
-#island .people-pop .portrait{width:28px;height:28px;font-size:12px}
-#island .people-pop .profile-name{gap:1px}
-#island .people-pop .profile-name strong{font-size:12.2px;font-weight:600;line-height:1.25}
-#island .people-pop .profile-name small{font-size:10.2px;line-height:1.25}
-#island .people-pop svg{width:13px;height:13px}
+#island:has(.people-pop) .person-page{min-height:min(340px,48dvh)}
+#island .people-pop{width:min(74%,262px)!important;background:var(--isl-bg);border-radius:16px;padding:6px}
+#island .people-pop button{border-radius:11px;min-height:46px;padding:7px 10px;gap:10px;font-size:13.2px}
+#island .people-pop .portrait{width:34px;height:34px;font-size:13.5px}
+#island .people-pop .profile-name{gap:2px}
+#island .people-pop .profile-name strong{font-size:13.5px;font-weight:620;line-height:1.25}
+#island .people-pop .profile-name small{font-size:11.4px;line-height:1.3}
+#island .people-pop svg{width:14px;height:14px}
 .people-library .dir-row{border-radius:12px;min-height:44px;padding:6px 8px}
 .people-library .dir-av{width:32px;height:32px}
 .people-library .dir-row.chosen{background:var(--isl-well)}
@@ -3034,7 +3039,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     <section id="appearance" class="scroller" hidden>
       <div class="ap-bar">
         <div class="tabs ap-tabs" role="tablist">
-          <button type="button" class="tab active" data-tab="ui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>美化</span></button>
+          <button type="button" class="tab active" data-tab="ui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".7" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".7" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".7" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20 1.8 1.8 0 0 0 1.8-1.8c0-.5-.2-.9-.5-1.2a1.7 1.7 0 0 1 1.3-2.8H16a6 6 0 0 0 6-6c0-4.4-4.5-8-10-8z"/></svg><span>美化</span></button>
           <button type="button" class="tab" data-tab="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h12M4 18h14"/></svg><span>正文</span></button>
           <button type="button" class="tab" data-tab="sys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg><span>设置</span></button>
         </div>
@@ -4507,6 +4512,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       editingLoreUid: '',
       editingVaultId: '',
       worldQuery: '',
+      worldSortBook: '',
+      worldSortOrder: [],
       wbEntryMulti: false,
       wbEntrySelected: [],
       wbLibMulti: false,
@@ -5072,6 +5079,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         alts,
         greetings,
         world: String(data.extensions?.world || '').trim(),
+        mutedWorld: String(data.extensions?.gridMinimalMutedWorld || '').trim(),
       };
     }
 
@@ -5089,7 +5097,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const nextFirst = patch.first_mes !== undefined ? String(patch.first_mes) : prof.firstMes;
       const nextAlts = patch.alternate_greetings !== undefined ? patch.alternate_greetings : prof.alts;
       const nextWorld = patch.world !== undefined ? String(patch.world).trim() : prof.world;
+      const nextMutedWorld = patch.mutedWorld !== undefined ? String(patch.mutedWorld).trim() : prof.mutedWorld;
       const nextTags = Array.isArray(patch.tags) ? patch.tags.map((t) => String(t).trim()).filter(Boolean) : (Array.isArray(data.tags) ? data.tags : Array.isArray(ch.tags) ? ch.tags : []);
+
+      const nextExt = { ...(data.extensions || {}), world: nextWorld };
+      if (nextMutedWorld) nextExt.gridMinimalMutedWorld = nextMutedWorld;
+      else delete nextExt.gridMinimalMutedWorld;
 
       const payload = {
         avatar: prof.avatar,
@@ -5112,7 +5125,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           first_mes: nextFirst,
           alternate_greetings: nextAlts,
           tags: nextTags,
-          extensions: { ...(data.extensions || {}), world: nextWorld },
+          extensions: nextExt,
         },
       };
 
@@ -5392,9 +5405,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const folders=getWbFolders(x);
       const folderBooks=folders.flatMap(f=>Array.isArray(f.books)?f.books:[]);
       const used=new Set();
+      const boundCharWb = prof.world || prof.mutedWorld;
       return [
         ['当前开启的全局世界书', sortZh(globals)],
-        ['角色主书', [prof.world, ...extra, chatWb, personaWb].filter(Boolean)],
+        ['角色主书', [boundCharWb, ...extra, chatWb, personaWb].filter(Boolean)],
         ['已加入文件夹', sortZh(folderBooks)],
         ['其他世界书', sortZh(books)],
       ]
@@ -5706,24 +5720,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 <button type="button" class="wb-mac-btn ico ${multi?'active':''}" data-gp="multi-toggle" title="多选删除条目" aria-label="多选删除">${gpIcon('bin')}</button>
               `:''}
             </div>
-            ${data?`
-              ${multi?`<div class="wb-multi-bar">
+            ${data && multi ? `
+              <div class="wb-multi-bar">
                 <span>已选 <b>${selSet.size}</b> 项</span>
                 <div class="wb-multi-acts">
                   <button type="button" class="wb-mac-btn" data-gp="multi-all">全选</button>
                   <button type="button" class="wb-mac-btn danger" data-gp="multi-del" ${selSet.size?'':'disabled'}>删除所选</button>
                   <button type="button" class="wb-mac-btn" data-gp="multi-cancel">取消</button>
                 </div>
-              </div>`:`
-              <div class="wb-mac-top">
-                <input type="search" aria-label="搜索世界书" placeholder="搜索标题、关键词、正文..." value="${E(islUI.worldQuery)}">
-                <button type="button" class="wb-mac-btn" data-gp="replace">替换</button>
               </div>
-              <div class="wb-mac-top" hidden data-replace>
-                <input placeholder="替换为正文..." name="replacement">
-                <button type="button" class="wb-mac-btn pri" data-gp="apply">应用替换</button>
-              </div>`}
-            `:''}
+            ` : ''}
           </div>
           ${data?`
             <div class="wb-mac-thead"><span>名称</span><span>触发 · 位置</span><span>顺序</span></div>
@@ -5740,9 +5746,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       let filteredIds=[];
       function renderRows() {
         if(!list) return;
+        const entryMap=new Map(allEntries);
+        // 仅在首次打开或切换/刷新该世界书时计算“已开启在前 + 顺序从大到小”的排序快照；当前页内开关条目不跳位！
+        if(islUI.worldSortBook!==curBook || !islUI.worldSortOrder.length) {
+          islUI.worldSortBook=curBook;
+          islUI.worldSortOrder=allEntries
+            .slice()
+            .sort(([,a],[,b])=>(Number(Boolean(a.disable))-Number(Boolean(b.disable))) || (Number(b.order??100)-Number(a.order??100)) || (Number(b.uid??0)-Number(a.uid??0)))
+            .map(([id])=>id);
+        }
+        const rankMap=new Map(islUI.worldSortOrder.map((id,idx)=>[id,idx]));
         const q=islUI.worldQuery.trim().toLowerCase();
         const rows=allEntries.filter(([,v])=>!q || [v.comment,v.key,v.keysecondary,v.content].join(' ').toLowerCase().includes(q))
-          .sort(([,a],[,b])=>(Number(Boolean(a.disable))-Number(Boolean(b.disable))) || ((a.displayIndex??a.uid)-(b.displayIndex??b.uid)));
+          .sort(([idA,a],[idB,b])=>{
+            const ra=rankMap.has(idA)?rankMap.get(idA):-1;
+            const rb=rankMap.has(idB)?rankMap.get(idB):-1;
+            if(ra!==rb) return ra-rb;
+            return (Number(b.order??100)-Number(a.order??100)) || (Number(b.uid??0)-Number(a.uid??0));
+          });
         filteredIds=rows.map(([id])=>id);
         list.innerHTML=rows.slice(0,wiLimit).map(([id,v])=>{
           const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
@@ -5806,6 +5827,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               closeFlyout();
               islUI.activeBookName=nextBook;
               islUI.worldQuery=islUI.editingLoreUid='';
+              islUI.worldSortBook=''; islUI.worldSortOrder=[];
               islUI.wbEntryMulti=false; islUI.wbEntrySelected=[];
               wiLimit=40; wiScroll=0;
               const p=ensureWorldBookLoaded(nextBook);
@@ -6150,7 +6172,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 
     function notifyControl(control) {
+      if (!control) return;
       for (const type of ['input','change']) control.dispatchEvent(new w.Event(type, { bubbles:true }));
+      const jq = w.jQuery || w.$;
+      if (typeof jq === 'function') {
+        try { jq(control).trigger('input').trigger('change'); } catch (_) {}
+      }
     }
 
 
@@ -6816,11 +6843,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       (anchor.closest('.gp,.identity-page,.wb-shell,.api-page')||stage).append(pop);
       const bounds=stage.getBoundingClientRect(), rect=anchor.getBoundingClientRect();
       const above=rect.top-bounds.top, below=bounds.bottom-rect.bottom;
-      const openUp=wide && below<140 && above>below;
+      const isPeoplePop = wide && Boolean(anchor.closest('.person-page'));
+      const openUp=wide && !isPeoplePop && below<140 && above>below;
       const top=wide?(openUp?Math.max(8,rect.top-bounds.top-Math.min(pop.offsetHeight||220,above-12)-6):rect.bottom-bounds.top+8):rect.top-bounds.top;
-      const h=Math.max(96,openUp?(above-14):bounds.height-(wide?top+8:14));
-      pop.style.maxHeight=Math.min(280,h)+'px';
-      pop.style.left=(wide?(bounds.width-pop.offsetWidth)/2:Math.max(6,rect.left-bounds.left-pop.offsetWidth-4))+'px';
+      const h=isPeoplePop?Math.max(180,bounds.height-top-8):Math.max(96,openUp?(above-14):bounds.height-(wide?top+8:14));
+      pop.style.maxHeight=(isPeoplePop?Math.min(360,h):Math.min(280,h))+'px';
+      pop.style.left=(isPeoplePop?12:(wide?(bounds.width-pop.offsetWidth)/2:Math.max(6,rect.left-bounds.left-pop.offsetWidth-4)))+'px';
       pop.style.top=(wide?Math.max(6,top):Math.max(6,Math.min(bounds.height-pop.offsetHeight-6,above>below?top+rect.height-pop.offsetHeight:top)))+'px';
     }
     function initFloatingUI(){
@@ -6981,27 +7009,76 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           b.classList.toggle('active',Boolean(el && Number(el.value)===Number(b.dataset.step)));
         });
       };
+      const OAI_FIELD_MAP={
+        temp_openai:['temp','num'],
+        top_p_openai:['top_p','num'],
+        freq_pen_openai:['frequency_penalty','num'],
+        pres_pen_openai:['presence_penalty','num'],
+        openai_max_context:['openai_max_context','num'],
+        openai_max_tokens:['openai_max_tokens','num'],
+        openai_reasoning_effort:['reasoning_effort','str'],
+        stream_toggle:['stream_openai','bool'],
+        oai_max_context_unlocked:['max_context_unlocked','bool'],
+        continue_prefill:['continue_prefill','bool'],
+        squash_system_messages:['squash_system_messages','bool'],
+        use_sysprompt:['use_sysprompt','bool'],
+        openai_enable_web_search:['enable_web_search','bool'],
+        openai_function_calling:['function_calling','bool'],
+        openai_show_thoughts:['show_thoughts','bool'],
+      };
+      const mirrorToOai=(target,radioName)=>{
+        const x=current(), oaiList=[x.c?.chatCompletionSettings,cachedOpenAiMod?.oai_settings].filter(Boolean);
+        if(radioName) {
+          const val=Number(target.value);
+          const key=radioName==='character_names'?'names_behavior':radioName==='continue_postfix'?'continue_postfix':'';
+          if(key) for(const oai of oaiList) oai[key]=Number.isNaN(val)?target.value:val;
+          x.c?.saveSettingsDebounced?.();
+          return;
+        }
+        const pair=OAI_FIELD_MAP[target.id];
+        if(pair) {
+          const [key,kind]=pair;
+          const v=kind==='bool'?Boolean(target.checked):kind==='num'?Number(target.value):target.value;
+          for(const oai of oaiList) oai[key]=v;
+          x.c?.saveSettingsDebounced?.();
+        }
+        // Sync paired ST range/counter sibling if present
+        const counterId=target.id.endsWith('_openai')?target.id.replace('_openai','_counter_openai'):(target.id+'_counter');
+        const counterEl=native(counterId);
+        if(counterEl && counterEl!==target && target.type!=='checkbox') {
+          counterEl.value=target.value;
+          notifyControl(counterEl);
+        }
+      };
       const apply=input=>{
-        const target=native(input.dataset.radio?input.value:input.dataset.native);
+        const radioName=input.dataset.radio||'';
+        const target=native(radioName?input.value:input.dataset.native);
         if(!target || target.disabled) return;
         if(input.type==='number' && (!input.value || !input.checkValidity())) {
           input.value=target.value;
           return showError('请输入有效数值，范围 '+target.min+' 至 '+target.max);
         }
-        if(input.dataset.radio) target.click();
-        else if(input.type==='checkbox') {
+        if(radioName) {
+          target.checked=true;
+          target.click();
+          notifyControl(target);
+          mirrorToOai(target,radioName);
+        } else if(input.type==='checkbox') {
           if(target.checked!==input.checked) target.click();
+          if(target.checked!==input.checked) { target.checked=input.checked; notifyControl(target); }
           input.checked=target.checked;
+          mirrorToOai(target,'');
         } else {
           target.value=input.value;
           notifyControl(target);
+          mirrorToOai(target,'');
           input.value=target.value;
         }
         syncMetrics();
         if(['oai_max_context_unlocked','stream_toggle',...capIds].includes(target.id)) w.requestAnimationFrame(()=>{if(box.isConnected) renderPresetControls(stage,sub);});
       };
       box.onchange=e=>apply(e.target);
-      box.onclick=e=>{
+      box.onclick=async e=>{
         const btn=e.target.closest('button');
         if(!btn) return;
         if(btn.dataset.step) {
@@ -7015,7 +7092,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if(pEl){pEl.value=p;apply(pEl);}
           box.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('active',b===btn));
         } else if(btn.hasAttribute('data-save-preset')) {
-          native('update_oai_preset')?.click();
+          const nativeSave=native('update_oai_preset');
+          if(nativeSave) nativeSave.click();
+          else {
+            const x=current(), pm=x.c?.getPresetManager?.('openai');
+            const name=pm?.getSelectedPresetName?.();
+            if(pm?.savePreset && name) await pm.savePreset(name, x.c?.chatCompletionSettings);
+          }
+          pushIslandToast('mint','已保存当前预设参数',1500);
         }
       };
     }
@@ -7243,6 +7327,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         loadPeople().then(()=>{if(openMenu==='persona') schedulePanel();});
       }
       if(openMenu==='world' && next!==openMenu && !leaveWorld()) return;
+      if(openMenu==='world' && (next!=='world' || forcedSub!==null)){
+        islUI.worldSortBook='';
+        islUI.worldSortOrder=[];
+      }
       if(openMenu==='world' && next!=='world'){
         ++bookRequest;
         islUI.loadingBook=islUI.failedBook=islUI.loadedBookName='';
@@ -7384,12 +7472,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
 
       const editBtn = $('#isl-edit-btn');
-      const canExpand = openMenu === 'preset' && sub === 0;
-      editBtn.hidden = !canExpand;
-      if (canExpand) {
-        editBtn.innerHTML = symbol('expand');
-        editBtn.setAttribute('aria-pressed', String(isDeep));
-      }
+      editBtn.hidden = true;
 
       // 2) Render Current Module Stage
       const stage = $('#isl-stage');
@@ -8587,22 +8670,32 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <div class="wb-mac-list">
               ${sections.map(([heading, names]) => `<div class="wb-mac-sec">${E(heading)}</div>` + names.map((b) => {
                 const gOn = globalActives.includes(b);
-                const isPrimary = prof.world === b;
+                const isPrimaryActive = prof.world === b;
+                const isPrimaryMuted = !isPrimaryActive && prof.mutedWorld === b;
+                const isPersonaActive = personaWb === b;
+                const isEnabled = gOn || isPrimaryActive || isPersonaActive;
                 const isCur = b === curBook;
                 const delSel = selSet.has(b);
-                const statusHtml = isPrimary && gOn
+                const statusHtml = isPrimaryActive && gOn
                   ? '<span class="wb-mac-tag on">全局·角</span>'
-                  : isPrimary
+                  : isPrimaryActive
                     ? '<span class="wb-mac-tag on">角色书</span>'
-                    : gOn
-                      ? '<span class="wb-mac-tag on">已开启</span>'
-                      : '—';
+                    : isPrimaryMuted
+                      ? '<span class="wb-mac-tag">角色·关</span>'
+                      : isPersonaActive
+                        ? '<span class="wb-mac-tag on">人设书</span>'
+                        : gOn
+                          ? '<span class="wb-mac-tag on">已开启</span>'
+                          : '—';
+                const togAttr = (isPrimaryActive || isPrimaryMuted)
+                  ? `data-tog-cbook="${E(b)}" title="${isPrimaryActive ? '停用角色主书（保留绑定）' : '启用角色主书'}"`
+                  : `data-tog-gbook="${E(b)}" title="${gOn ? '关闭全局启用' : '全局启用'}"`;
                 return `
                   <div class="wb-mac-row lib ${(multi ? delSel : isCur) ? 'selected' : ''}">
                     <div class="wb-mac-namecell">
                       ${multi
                         ? `<button type="button" class="wb-mac-chk ${delSel ? 'del-on' : ''}" data-wb-lib="multi-pick" data-bname="${E(b)}" title="选择删除">${delSel ? gpIcon('check') : ''}</button>`
-                        : `<button type="button" class="wb-mac-chk ${gOn ? 'on' : ''}" data-tog-gbook="${E(b)}" title="${gOn ? '关闭全局启用' : '全局启用'}">${gOn ? gpIcon('check') : ''}</button>`
+                        : `<button type="button" class="wb-mac-chk ${isEnabled ? 'on' : ''}" ${togAttr}>${isEnabled ? gpIcon('check') : ''}</button>`
                       }
                       <button type="button" class="wb-mac-title" ${multi ? `data-wb-lib="multi-pick" data-bname="${E(b)}"` : `data-fm-act="pick-wbook" data-fm-val="${E(b)}"`}>${gpIcon('book')}<span>${E(b)}</span></button>
                     </div>
@@ -8616,7 +8709,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
             <div class="wb-mac-foot">
               <span>${allBooks.length} 本世界书 · 全局已开 ${globalActives.length} 本</span>
-              <span>${multi ? '勾选要删除的世界书' : '左勾切换全局启用'}</span>
+              <span>${multi ? '勾选要删除的世界书' : '左勾开关启用（角色主书保留绑定）'}</span>
             </div>
           </div>
         </div>`;
@@ -9887,6 +9980,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 
         // Worldbook actions
+        const togCb = t.closest('[data-tog-cbook]');
+        if (togCb) {
+          e.stopPropagation();
+          const bName = togCb.dataset.togCbook;
+          const x = current(), prof = readCharProfile(x);
+          if (!prof.valid) return;
+          if (prof.world === bName) {
+            await saveCharacterEdits({ world: '', mutedWorld: bName });
+            pushIslandToast('mint', `已停用角色主书「${bName}」（保留绑定）`, 1800);
+          } else {
+            await saveCharacterEdits({ world: bName, mutedWorld: '' });
+            pushIslandToast('mint', `已启用角色主书「${bName}」`, 1600);
+          }
+          refreshPanel();
+          return;
+        }
         const togGb = t.closest('[data-tog-gbook]');
         if (togGb) {
           e.stopPropagation();
@@ -9953,7 +10062,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (rxMd) {
           const x = current(), arr = getRegexArr(x);
           const item = arr?.find((r, i) => String(r?.id || i) === rxMd.dataset.rxMd);
-          if (item) { item.markdownOnly = !item.markdownOnly; refreshPanel(); }
+          if (item) {
+            item.markdownOnly = !item.markdownOnly;
+            if (islUI.regexScope === 'scoped') await saveCharacterEdits({});
+            else x.c?.saveSettingsDebounced?.();
+            refreshPanel();
+          }
           return;
         }
         const rxDel = t.closest('[data-rx-del]');
@@ -10033,9 +10147,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const toggle=native('auto_connect'), enabled=!readLiveApiState(x).autoConnect;
           if(toggle?.disabled) return;
           if(toggle && toggle.checked!==enabled) toggle.click();
+          if(toggle && toggle.checked!==enabled) { toggle.checked=enabled; notifyControl(toggle); }
           if(pu) pu.auto_connect=toggle?toggle.checked:enabled;
           x.c?.saveSettingsDebounced?.();
-          actEl.querySelector('[role=switch]')?.setAttribute('aria-checked',String(readLiveApiState(x).autoConnect));
+          actEl.setAttribute('aria-checked',String(readLiveApiState(x).autoConnect));
+          refreshPanel();
         }
         else if (act === 'apply-custom-model') {
           const val = $('#isl-fm-model-inp')?.value?.trim() || '';
@@ -10599,9 +10715,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const delSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.5 7V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3V7"/><path d="M6.8 7l.9 12.2c.1.9.8 1.6 1.7 1.6h5.2c.9 0 1.6-.7 1.7-1.6L17.2 7"/><path d="M10 11.2v5.6M14 11.2v5.6"/></svg>`;
       const closeSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
 
-      const st = homeUI.sheetTarget;
-      const sheetOpen = !!st;
-      const isPinnedTarget = st ? homeUI.pins.has(st.key) || !!st.pinned : false;
+      const expandedKey = homeUI.sheetTarget?.key || '';
 
       box.innerHTML = `
         <div class="gmh-topbar">
@@ -10634,56 +10748,57 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           `).join('')}
         </div>
         <div class="gmh-list">
-          ${rows.map((r, i) => `
-            <div class="gmh-row ${r.pinned ? 'pinned' : ''}" data-gmh-row="${i}">
-              <button type="button" class="gmh-av" data-gmh-av="${i}" title="管理此对话">
-                ${r.thumb ? `<img src="${escHtml(r.thumb)}" alt="" loading="lazy" onerror="this.remove()" />` : `<span>${escHtml(Array.from(r.charName)[0] || '·')}</span>`}
-              </button>
-              <button type="button" class="gmh-row-main" data-gmh-open="${i}">
-                <span class="gmh-row-mid">
-                  <span class="gmh-row-name">${escHtml(homeUI.filter === 'all' ? r.charName : r.title)}</span>
-                  <span class="gmh-row-sub">${escHtml(r.preview)}</span>
-                </span>
-                <span class="gmh-row-right">
-                  <span class="gmh-row-time">${escHtml(r.time)}</span>
-                  ${r.pinned
-                    ? `<span class="gmh-row-pin" aria-label="已置顶">${pinSvg}</span>`
-                    : (r.count ? `<span class="gmh-row-badge">${escHtml(r.count)}</span>` : '')}
-                </span>
-              </button>
-            </div>
-          `).join('') || `<div class="gmh-empty">${activeChar ? `${escHtml(activeChar.name)} 暂无聊天记录` : '暂无最近聊天，点击上方角色头像即可开启新对话'}</div>`}
-        </div>
-        ${sheetOpen ? `
-          <div class="gmh-sheet-mask" data-gmh-sheet-close>
-            <div class="gmh-sheet-wrap" onclick="event.stopPropagation()">
-              <div class="gmh-sheet-card">
-                <button type="button" class="gmh-sheet-item" data-gmh-act="pin">
-                  <span class="gmh-sheet-ico">${pinSvg}</span>
-                  <span class="gmh-sheet-txt">
-                    <span class="gmh-sheet-title">${isPinnedTarget ? '取消置顶' : '置顶聊天'}</span>
-                    <span class="gmh-sheet-desc">${isPinnedTarget ? '取消固定在对话列表顶部' : '将此段对话固定在列表最上方'}</span>
-                  </span>
+          ${rows.map((r, i) => {
+            const isExp = expandedKey && expandedKey === r.key;
+            const isPinnedRow = homeUI.pins.has(r.key) || !!r.pinned;
+            return `
+            <div class="gmh-item-wrap">
+              <div class="gmh-row ${r.pinned ? 'pinned' : ''}" data-gmh-row="${i}">
+                <button type="button" class="gmh-av" data-gmh-av="${i}" title="管理此对话">
+                  ${r.thumb ? `<img src="${escHtml(r.thumb)}" alt="" loading="lazy" onerror="this.remove()" />` : `<span>${escHtml(Array.from(r.charName)[0] || '·')}</span>`}
                 </button>
-                <button type="button" class="gmh-sheet-item" data-gmh-act="rename">
-                  <span class="gmh-sheet-ico">${renameSvg}</span>
-                  <span class="gmh-sheet-txt">
-                    <span class="gmh-sheet-title">重命名聊天</span>
-                    <span class="gmh-sheet-desc">修改当前对话记录的显示名称</span>
+                <button type="button" class="gmh-row-main" data-gmh-open="${i}">
+                  <span class="gmh-row-mid">
+                    <span class="gmh-row-name">${escHtml(homeUI.filter === 'all' ? r.charName : r.title)}</span>
+                    <span class="gmh-row-sub">${escHtml(r.preview)}</span>
                   </span>
-                </button>
-                <button type="button" class="gmh-sheet-item danger" data-gmh-act="delete">
-                  <span class="gmh-sheet-ico">${delSvg}</span>
-                  <span class="gmh-sheet-txt">
-                    <span class="gmh-sheet-title">删除聊天</span>
-                    <span class="gmh-sheet-desc">永久删除这条聊天记录，操作不可恢复</span>
+                  <span class="gmh-row-right">
+                    <span class="gmh-row-time">${escHtml(r.time)}</span>
+                    ${r.pinned
+                      ? `<span class="gmh-row-pin" aria-label="已置顶">${pinSvg}</span>`
+                      : (r.count ? `<span class="gmh-row-badge">${escHtml(r.count)}</span>` : '')}
                   </span>
                 </button>
               </div>
-              <button type="button" class="gmh-sheet-x" data-gmh-sheet-close aria-label="关闭">${closeSvg}</button>
+              ${isExp ? `
+                <div class="gmh-inline-menu">
+                  <button type="button" class="gmh-sheet-item" data-gmh-act="pin">
+                    <span class="gmh-sheet-ico">${pinSvg}</span>
+                    <span class="gmh-sheet-txt">
+                      <span class="gmh-sheet-title">${isPinnedRow ? '取消置顶' : '置顶聊天'}</span>
+                      <span class="gmh-sheet-desc">${isPinnedRow ? '取消固定在对话列表顶部' : '将此段对话固定在列表最上方'}</span>
+                    </span>
+                  </button>
+                  <button type="button" class="gmh-sheet-item" data-gmh-act="rename">
+                    <span class="gmh-sheet-ico">${renameSvg}</span>
+                    <span class="gmh-sheet-txt">
+                      <span class="gmh-sheet-title">重命名聊天</span>
+                      <span class="gmh-sheet-desc">修改当前对话记录的显示名称</span>
+                    </span>
+                  </button>
+                  <button type="button" class="gmh-sheet-item danger" data-gmh-act="delete">
+                    <span class="gmh-sheet-ico">${delSvg}</span>
+                    <span class="gmh-sheet-txt">
+                      <span class="gmh-sheet-title">删除聊天</span>
+                      <span class="gmh-sheet-desc">永久删除这条聊天记录，操作不可恢复</span>
+                    </span>
+                  </button>
+                </div>
+              ` : ''}
             </div>
-          </div>
-        ` : ''}
+          `;
+          }).join('') || `<div class="gmh-empty">${activeChar ? `${escHtml(activeChar.name)} 暂无聊天记录` : '暂无最近聊天，点击上方角色头像即可开启新对话'}</div>`}
+        </div>
       `;
 
       const qInp = box.querySelector('[data-gmh-q]');
@@ -10696,6 +10811,38 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (nextInp) { nextInp.focus(); nextInp.setSelectionRange(pos, pos); }
         };
       }
+
+      const findLiveRecentRow = (target) => {
+        if (target.el && wp.contains(target.el)) return target.el;
+        const allNative = Array.from(wp.querySelectorAll('.recentChat'));
+        if (target.nativeIdx >= 0 && allNative[target.nativeIdx]) return allNative[target.nativeIdx];
+        if (target.fileId) {
+          const hit = allNative.find((el) => (el.getAttribute('data-file') || el.dataset?.file || '').includes(target.fileId));
+          if (hit) return hit;
+        }
+        return null;
+      };
+      const clickNativeRowAction = (rowEl, kind) => {
+        if (!rowEl) return false;
+        const map = {
+          pin: '.pinChat, .pinChatButton, .recentChatPin, [class*="pin" i], [title*="置顶"], [title*="Pin" i], [data-i18n*="pin" i], .fa-thumbtack, .fa-map-pin',
+          rename: '.renameChat, .renameChatButton, .recentChatRename, [class*="rename" i], [title*="重命名"], [title*="Rename" i], [data-i18n*="rename" i], .fa-pen-to-square, .fa-edit, .fa-pen',
+          delete: '.deleteChat, .deleteChatButton, .recentChatDelete, [class*="delete" i], [class*="remove" i], [title*="删除"], [title*="Delete" i], [data-i18n*="delete" i], .fa-trash, .fa-trash-can',
+        };
+        let btn = rowEl.querySelector(map[kind]);
+        if (!btn) {
+          // Positional fallback: TauriTavern recentChat header renders 3 action icons [Pin, Rename, Delete]
+          const icons = Array.from(rowEl.querySelectorAll('.fa-solid, .fa-regular, i[class*="fa-"], button, .menu_button, .interactable'))
+            .filter((el) => !el.matches('.fa-comments, .fa-comment, .fa-message, img, .avatar') && !el.querySelector('img'));
+          const posIdx = kind === 'pin' ? 0 : kind === 'rename' ? 1 : 2;
+          if (icons.length >= 3) btn = icons[posIdx];
+        }
+        if (!btn) return false;
+        const hit = btn.closest('button, a, .menu_button, .interactable');
+        const clickable = (hit && hit !== rowEl && !hit.classList.contains('recentChat')) ? hit : btn;
+        clickable.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+        return true;
+      };
 
       box.onclick = async (e) => {
         const t = e.target;
@@ -10732,15 +10879,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const fltBtn = t.closest('[data-gmh-filter]');
         if (fltBtn) {
           homeUI.filter = fltBtn.dataset.gmhFilter || 'all';
+          homeUI.sheetTarget = null;
           renderWelcomeHome(wp);
           return;
         }
         const avBtn = t.closest('[data-gmh-av]');
         if (avBtn) {
+          e.stopPropagation();
           const idx = Number(avBtn.dataset.gmhAv);
           const row = rows[idx];
           if (row) {
-            homeUI.sheetTarget = row;
+            homeUI.sheetTarget = (homeUI.sheetTarget?.key === row.key) ? null : row;
             renderWelcomeHome(wp);
           }
           return;
@@ -10750,8 +10899,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const idx = Number(openBtn.dataset.gmhOpen);
           const row = rows[idx];
           if (!row) return;
-          if (row.el) {
-            row.el.click();
+          const liveEl = findLiveRecentRow(row);
+          if (liveEl) {
+            liveEl.click();
           } else if (row.chid >= 0 && row.fileId) {
             try {
               if (typeof c?.selectCharacterById === 'function') await c.selectCharacterById(row.chid, { switchMenu: false });
@@ -10760,59 +10910,57 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           }
           return;
         }
-        if (t.closest('[data-gmh-sheet-close]')) {
-          homeUI.sheetTarget = null;
-          renderWelcomeHome(wp);
-          return;
-        }
         const actBtn = t.closest('[data-gmh-act]');
         if (actBtn && homeUI.sheetTarget) {
+          e.stopPropagation();
           const act = actBtn.dataset.gmhAct;
           const target = homeUI.sheetTarget;
           homeUI.sheetTarget = null;
+          const liveEl = findLiveRecentRow(target);
           if (act === 'pin') {
-            const nativePin = target.el?.querySelector('.pinChat, .fa-thumbtack, [title*="置顶"], [title*="Pin"]');
             if (homeUI.pins.has(target.key)) homeUI.pins.delete(target.key);
             else homeUI.pins.add(target.key);
             saveHomePins();
-            if (nativePin) nativePin.click();
+            clickNativeRowAction(liveEl, 'pin');
             renderWelcomeHome(wp);
           } else if (act === 'rename') {
-            const nativeRen = target.el?.querySelector('.renameChatButton, .fa-pen-to-square, .fa-edit, [title*="重命名"], [title*="Rename"]');
-            if (nativeRen) {
-              nativeRen.click();
-            } else if (target.avatar && target.fileId) {
+            const clicked = clickNativeRowAction(liveEl, 'rename');
+            if (!clicked && target.avatar && target.fileId) {
               const nextName = w.prompt('输入新的聊天名称', target.fileId);
               if (nextName && nextName.trim() && nextName.trim() !== target.fileId) {
                 try {
                   const headers = c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-                  await w.fetch('/api/chats/rename', {
+                  const res = await w.fetch('/api/chats/rename', {
                     method: 'POST',
                     headers,
                     body: JSON.stringify({ is_group: false, avatar_url: target.avatar, original_file: `${target.fileId}.jsonl`, renamed_file: `${nextName.trim()}.jsonl` }),
                   });
-                  homeUI.charChatsCache.delete(target.avatar);
+                  if (res.ok) homeUI.charChatsCache.delete(target.avatar);
                 } catch (_) {}
               }
             }
-            renderWelcomeHome(wp);
+            w.setTimeout(() => scheduleWelcomeHome(), 180);
           } else if (act === 'delete') {
-            const nativeDel = target.el?.querySelector('.deleteChatButton, .fa-trash, .fa-trash-can, [title*="删除"], [title*="Delete"]');
-            if (nativeDel) {
-              nativeDel.click();
-            } else if (target.avatar && target.fileId && w.confirm(`确定删除聊天「${target.fileId}」吗？`)) {
+            const clicked = clickNativeRowAction(liveEl, 'delete');
+            if (!clicked && target.avatar && target.fileId && w.confirm(`确定删除聊天「${target.fileId}」吗？`)) {
               try {
                 const headers = c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-                await w.fetch('/api/chats/delete', {
+                const res = await w.fetch('/api/chats/delete', {
                   method: 'POST',
                   headers,
                   body: JSON.stringify({ chatfile: `${target.fileId}.jsonl`, avatar_url: target.avatar }),
                 });
-                homeUI.charChatsCache.delete(target.avatar);
+                if (res.ok) homeUI.charChatsCache.delete(target.avatar);
               } catch (_) {}
             }
-            renderWelcomeHome(wp);
+            w.setTimeout(() => scheduleWelcomeHome(), 180);
           }
+          return;
+        }
+        // Clicking anywhere else closes open inline menu
+        if (homeUI.sheetTarget && !t.closest('.gmh-inline-menu')) {
+          homeUI.sheetTarget = null;
+          renderWelcomeHome(wp);
         }
       };
     }
@@ -10822,6 +10970,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       homeSyncTimer = w.setTimeout(() => {
         if (dead) return;
         const wp = d.querySelector('#chat > .welcomePanel');
+        const isHome = Boolean(wp);
+        host.toggleAttribute('home-screen', isHome);
+        root.toggleAttribute('data-grid-home', isHome);
         if (wp) renderWelcomeHome(wp);
       }, 40);
     }
@@ -10834,10 +10985,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       chatHomeObs = new w.MutationObserver((muts) => {
         for (const m of muts) {
           if (m.target?.closest?.('.gm-home-messages')) continue;
-          if (chatEl.querySelector(':scope > .welcomePanel')) {
-            scheduleWelcomeHome();
-            break;
-          }
+          scheduleWelcomeHome();
+          break;
         }
       });
       chatHomeObs.observe(chatEl, { childList: true, subtree: true });
@@ -11024,6 +11173,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         freePrevious();
         if (disposeScrollGuardFn) { disposeScrollGuardFn(); disposeScrollGuardFn = null; }
         root.removeAttribute('data-grid-generating');
+        root.removeAttribute('data-grid-home');
+        host.removeAttribute('home-screen');
         if (chatHomeObs) { chatHomeObs.disconnect(); chatHomeObs = null; }
         w.clearTimeout(homeSyncTimer);
         d.querySelectorAll('.gm-home-messages').forEach((n) => n.remove());
