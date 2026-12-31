@@ -2797,95 +2797,189 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .rec-tl-slot{width:100%;height:38px;border-radius:14px;border:1.3px dashed var(--isl-edge);background:transparent;color:var(--isl-sub);font-size:11.8px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer}
 .rec-tl-slot:active{background:var(--isl-well)}
 #island[data-open=style] #isl-head{display:none!important}
-#island[data-open=style] #isl-stage{margin:0 7px;padding:6px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
-#isl-stage>#appearance{flex:1 1 auto;height:min(56dvh,454px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
-#isl-stage>#appearance .ap-bar{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 1px;background:transparent;border:none;flex:none}
-#isl-stage>#appearance .ap-tabs{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;min-width:0;flex:1;padding:0!important;background:transparent!important;border:none!important;margin:0!important;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#isl-stage>#appearance .ap-tabs::-webkit-scrollbar{display:none}
-#isl-stage>#appearance .ap-tabs .tab{flex:0 0 auto!important;width:auto!important;height:29px!important;min-height:29px!important;border-radius:9px!important;font-size:12px!important;font-weight:520!important;color:var(--isl-sub)!important;padding:0 11px!important;border:1px solid transparent!important;background:transparent!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap;box-shadow:none!important;transition:background-color .14s,color .14s,border-color .14s}
-#isl-stage>#appearance .ap-tabs .tab svg{width:13px;height:13px;stroke-width:1.65;flex:none;color:var(--isl-muted)}
-#isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg)!important;border-color:var(--isl-edge)!important;color:var(--isl-ink)!important;font-weight:620!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
-#isl-stage>#appearance .ap-tabs .tab.active svg{color:var(--isl-ink)}
+#island[data-open=style] #isl-stage{margin:0 6px;padding:4px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
+#isl-stage>#appearance{flex:1 1 auto;height:min(58dvh,470px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
+/* 图3 Top Minimal Porcelain Tab Dock */
+#isl-stage>#appearance .ap-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0;background:transparent;border:none;flex:none}
+#isl-stage>#appearance .ap-tabs{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;min-width:0;flex:1;padding:3px!important;background:rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:999px!important;margin:0!important;overflow:hidden;box-shadow:0 2px 10px rgba(18,22,34,.04)!important}
+:host(:not([light])) #isl-stage>#appearance .ap-tabs{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.08)!important;box-shadow:none!important}
+#isl-stage>#appearance .ap-tabs .tab{flex:1 1 0!important;width:auto!important;height:30px!important;min-height:30px!important;border-radius:999px!important;font-size:11.8px!important;font-weight:520!important;color:var(--isl-sub)!important;padding:0 10px!important;border:1px solid transparent!important;background:transparent!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap;box-shadow:none!important;transition:background-color .16s,color .16s,box-shadow .16s}
+#isl-stage>#appearance .ap-tabs .tab svg{width:13.5px;height:13.5px;stroke-width:1.7;flex:none;color:var(--isl-muted)}
+#isl-stage>#appearance .ap-tabs .tab.active{background:#ffffff!important;border-color:#ffffff!important;color:#141519!important;font-weight:640!important;box-shadow:0 3px 10px rgba(18,22,34,.07)!important}
+:host(:not([light])) #isl-stage>#appearance .ap-tabs .tab.active{background:#2a2c33!important;border-color:rgba(255,255,255,.1)!important;color:#f5f6f8!important;box-shadow:0 3px 10px rgba(0,0,0,.25)!important}
+#isl-stage>#appearance .ap-tabs .tab.active svg{color:currentColor}
 #isl-stage>#appearance .ap-tabs .tab.active::after{display:none!important}
-/* Sculpted Airy 3-Page Swipeable Appearance UI (Inspired by 图1: Porcelain Cards + Mist Hero + Oval Linear-Icon Pills) */
-#isl-stage>#appearance .ap-pager{flex:1 1 auto;min-height:0;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--isl-well);border:1px solid var(--isl-line);border-radius:20px}
+/* 图3 Borderless Swipeable Pager (Zero Nested Gray Frames, Zero Flex Crushing!) */
+#isl-stage>#appearance .ap-pager{flex:1 1 auto;min-height:0;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:transparent;border:none;border-radius:0}
 #isl-stage>#appearance .ap-pager::-webkit-scrollbar{display:none}
-#isl-stage>#appearance .ap-pager>.pane{flex:0 0 100%;width:100%;height:100%;min-height:0;display:flex!important;flex-direction:column;gap:9px;padding:10px 9px 16px;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;scrollbar-width:thin;animation:none!important}
-#isl-stage>#appearance .ap-dots{display:flex;align-items:center;justify-content:center;gap:5px;padding:2px 0 0;flex:none}
-#isl-stage>#appearance .ap-dots i{width:5px;height:5px;border-radius:999px;background:var(--isl-muted);opacity:.35;transition:width .2s ease,opacity .2s ease,background-color .2s ease}
-#isl-stage>#appearance .ap-dots i.on{width:16px;background:var(--isl-ink);opacity:.9}
-/* Porcelain Sculpted Card */
-#isl-stage>#appearance .ap-card{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:22px;padding:11px;display:flex;flex-direction:column;gap:11px;box-shadow:0 2px 10px rgba(0,0,0,.028)}
-/* Mist Hero Banner inside Card (图1 Crush Contrast Feel) */
-#isl-stage>#appearance .ap-hero{border-radius:16px;padding:12px 13px;background:linear-gradient(135deg,#e9edf3 0%,#dce3ec 100%);display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.65)}
-:host(:not([light])) #isl-stage>#appearance .ap-hero{background:linear-gradient(135deg,#252830 0%,#1b1d23 100%);border-color:rgba(255,255,255,.07)}
-#isl-stage>#appearance .ap-hero-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-#isl-stage>#appearance .ap-hero-txt strong{font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:var(--isl-ink);line-height:1.2}
-#isl-stage>#appearance .ap-hero-txt small{font-size:11px;color:var(--isl-sub);line-height:1.25}
-#isl-stage>#appearance .ap-hero-pill{height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);color:#18191e;font-size:11.4px;font-weight:620;display:inline-flex;align-items:center;gap:5px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .14s ease}
+#isl-stage>#appearance .ap-pager>.pane{flex:0 0 100%;width:100%;height:100%;min-height:0;display:flex!important;flex-direction:column;gap:11px;padding:4px 4px 16px;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;scrollbar-width:none;animation:none!important}
+#isl-stage>#appearance .ap-pager>.pane::-webkit-scrollbar{display:none}
+#isl-stage>#appearance .ap-pager>.pane>*{flex:none!important}
+#isl-stage>#appearance .ap-dots{display:flex;align-items:center;justify-content:center;gap:5px;padding:1px 0 2px;flex:none}
+#isl-stage>#appearance .ap-dots i{width:5px;height:5px;border-radius:999px;background:var(--isl-muted);opacity:.32;transition:width .2s ease,opacity .2s ease,background-color .2s ease}
+#isl-stage>#appearance .ap-dots i.on{width:16px;background:var(--isl-ink);opacity:.88}
+/* 图3 Soft Sculpted Porcelain Card (Single Unified Surface, Specular Rim, Soft Shadow) */
+#isl-stage>#appearance .ap-pcard{background:linear-gradient(180deg,#fcfcfd 0%,#f2f4f8 100%);border:1.5px solid #ffffff;border-radius:24px;padding:13px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 22px rgba(18,22,34,.05),0 1px 2px rgba(18,22,34,.03)}
+:host(:not([light])) #isl-stage>#appearance .ap-pcard{background:linear-gradient(180deg,#212228 0%,#191a1f 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 22px rgba(0,0,0,.26)}
+#isl-stage>#appearance .ap-sep{height:1px;background:rgba(18,22,34,.05);margin:0 -2px}
+:host(:not([light])) #isl-stage>#appearance .ap-sep{background:rgba(255,255,255,.06)}
+/* 图3 Crush Contrast Recessed Mist Hero Banner */
+#isl-stage>#appearance .ap-hero{border-radius:18px;padding:14px 15px;background:linear-gradient(125deg,#e6e9ef 0%,#dae1ea 100%);display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.75)}
+:host(:not([light])) #isl-stage>#appearance .ap-hero{background:linear-gradient(125deg,#2b2e37 0%,#20222a 100%);border-color:rgba(255,255,255,.07)}
+#isl-stage>#appearance .ap-hero-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+#isl-stage>#appearance .ap-hero-txt strong{font-size:15px;font-weight:560;letter-spacing:-.015em;color:#141519;line-height:1.2}
+:host(:not([light])) #isl-stage>#appearance .ap-hero-txt strong{color:#f5f6f8}
+#isl-stage>#appearance .ap-hero-txt small{font-size:12px;font-weight:430;color:#5a5f6b;line-height:1.25;font-variant-numeric:tabular-nums}
+:host(:not([light])) #isl-stage>#appearance .ap-hero-txt small{color:#9ca1ad}
+#isl-stage>#appearance .ap-hero-pill{height:31px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.94);color:#141519;font-size:11.5px;font-weight:560;display:inline-flex;align-items:center;gap:5px;flex:none;box-shadow:0 3px 10px rgba(18,22,34,.04);transition:transform .14s ease}
 #isl-stage>#appearance .ap-hero-pill:active{transform:scale(.94)}
-:host(:not([light])) #isl-stage>#appearance .ap-hero-pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#f5f5f7}
-#isl-stage>#appearance .ap-hero-pill svg{width:13.5px;height:13.5px;stroke-width:1.85}
-/* 图1 Sculpted Oval Icon-Pill Row (Pants / Glasses / Shirts / Shorts Aesthetic) */
-#isl-stage>#appearance .ap-ovals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:transparent!important;padding:0!important;border-radius:0!important}
-#isl-stage>#appearance .ap-ovals.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#isl-stage>#appearance .ap-ovals.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-#isl-stage>#appearance .ap-ovals button{height:auto!important;background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--isl-sub);font-size:10.6px;font-weight:520;line-height:1.15}
-#isl-stage>#appearance .ap-ovals button .ov-cap{width:100%;height:40px;border-radius:999px;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;color:var(--isl-ink);transition:background-color .16s ease,color .16s ease,transform .14s ease,border-color .16s ease}
+:host(:not([light])) #isl-stage>#appearance .ap-hero-pill{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#f5f6f8}
+#isl-stage>#appearance .ap-hero-pill svg{width:13.5px;height:13.5px;stroke-width:1.75}
+/* 图3 Borderless Soft-White Oval Pillows (Pants / Glasses / Shirts / Shorts Exact Feel) */
+#isl-stage>#appearance .ap-ovals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;background:transparent!important;padding:0!important;border-radius:0!important}
+#isl-stage>#appearance .ap-ovals.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#isl-stage>#appearance .ap-ovals.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#isl-stage>#appearance .ap-ovals button{height:auto!important;background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:6px;color:#6f7480;font-size:10.8px;font-weight:480;line-height:1.15}
+:host(:not([light])) #isl-stage>#appearance .ap-ovals button{color:#9498a4}
+#isl-stage>#appearance .ap-ovals button .ov-cap{width:100%;height:42px;border-radius:999px;background:linear-gradient(180deg,#ffffff 0%,#f7f8fb 100%);border:1px solid #ffffff;box-shadow:0 4px 12px rgba(18,22,34,.048);display:grid;place-items:center;color:#1c1d22;transition:background .16s ease,color .16s ease,transform .14s ease,box-shadow .16s ease}
+:host(:not([light])) #isl-stage>#appearance .ap-ovals button .ov-cap{background:linear-gradient(180deg,#2a2c34 0%,#23252c 100%);border-color:rgba(255,255,255,.08);box-shadow:0 4px 12px rgba(0,0,0,.22);color:#e5e7ed}
 #isl-stage>#appearance .ap-ovals button:active .ov-cap{transform:scale(.94)}
-#isl-stage>#appearance .ap-ovals button .ov-cap svg{width:17px;height:17px;stroke-width:1.65;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-#isl-stage>#appearance .ap-ovals button.active{color:var(--isl-ink);font-weight:660}
-#isl-stage>#appearance .ap-ovals button.active .ov-cap{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink);box-shadow:0 3px 10px rgba(0,0,0,.12)}
-/* 图1 Metric Strip (768 kcal · 5 hr Aesthetic) */
-#isl-stage>#appearance .ap-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:2px 2px}
-#isl-stage>#appearance .ap-metric{background:var(--isl-well);border-radius:14px;padding:9px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
-#isl-stage>#appearance .ap-metric b{font-size:16px;font-weight:720;letter-spacing:-.02em;color:var(--isl-ink);font-variant-numeric:tabular-nums;line-height:1.15}
-#isl-stage>#appearance .ap-metric small{font-size:10px;color:var(--isl-muted)}
-/* Collapsible Porcelain Accordion Card */
+#isl-stage>#appearance .ap-ovals button .ov-cap svg{width:17.5px;height:17.5px;stroke-width:1.55;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#isl-stage>#appearance .ap-ovals button.active{color:#141519;font-weight:620}
+:host(:not([light])) #isl-stage>#appearance .ap-ovals button.active{color:#f5f6f8}
+#isl-stage>#appearance .ap-ovals button.active .ov-cap{background:#15161b;border-color:#15161b;color:#ffffff;box-shadow:0 6px 16px rgba(20,22,30,.18)}
+:host(:not([light])) #isl-stage>#appearance .ap-ovals button.active .ov-cap{background:#f2f3f7;border-color:#f2f3f7;color:#141519;box-shadow:0 6px 16px rgba(0,0,0,.32)}
+/* 图3 Integrated Dock Strip Pill Selector (Home / Explore / [Cart] / Saved / Profile Feel) */
+#isl-stage>#appearance .seg:not(.ap-ovals){min-width:0;max-width:100%;padding:3px;border-radius:999px;gap:4px;background:rgba(18,22,34,.035);border:1px solid rgba(255,255,255,.6)}
+:host(:not([light])) #isl-stage>#appearance .seg:not(.ap-ovals){background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.05)}
+#isl-stage>#appearance .seg:not(.ap-ovals) button{height:32px;border-radius:999px;font-size:11.5px;font-weight:500;padding:0 10px;color:var(--isl-sub);background:transparent;border:1px solid transparent;transition:all .15s ease}
+#isl-stage>#appearance .seg:not(.ap-ovals) button.active{background:#ffffff;border-color:#ffffff;color:#141519;font-weight:640;box-shadow:0 4px 12px rgba(18,22,34,.07)}
+:host(:not([light])) #isl-stage>#appearance .seg:not(.ap-ovals) button.active{background:#2d2f37;border-color:rgba(255,255,255,.12);color:#f5f6f8;box-shadow:0 4px 12px rgba(0,0,0,.28)}
+/* 图3 Sculptural Figures ($15K+ Earned / 768 kcal Calories Feel) */
+#isl-stage>#appearance .ap-stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px 2px}
+#isl-stage>#appearance .ap-stat-cell{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9)}
+:host(:not([light])) #isl-stage>#appearance .ap-stat-cell{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06)}
+#isl-stage>#appearance .ap-stat-cell b{font-size:17.5px;font-weight:660;letter-spacing:-.025em;color:var(--isl-ink);font-variant-numeric:tabular-nums;line-height:1.1}
+#isl-stage>#appearance .ap-stat-cell small{font-size:10.4px;color:var(--isl-muted)}
 #isl-stage>#appearance .ap-kicker{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px}
-#isl-stage>#appearance .lbl{font-size:12px;font-weight:630;color:var(--isl-ink);letter-spacing:-.01em}
-#isl-stage>#appearance .ap-badge{font-size:10.3px;font-weight:560;padding:2px 8px;border-radius:999px;background:var(--isl-well);color:var(--isl-sub);max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#isl-stage>#appearance .sub{font-size:10.8px;color:var(--isl-muted);line-height:1.45}
-#isl-stage>#appearance details.ap-fold{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:20px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.024)}
-#isl-stage>#appearance details.ap-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;cursor:pointer;user-select:none}
-#isl-stage>#appearance details.ap-fold>summary::-webkit-details-marker{display:none}
-#isl-stage>#appearance .ap-fold-l{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.4px;font-weight:640;color:var(--isl-ink)}
-#isl-stage>#appearance .ap-fold-r{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
-#isl-stage>#appearance .ap-fold-chev{width:14px;height:14px;color:var(--isl-muted);flex:none;transition:transform .2s ease}
-#isl-stage>#appearance details.ap-fold[open] .ap-fold-chev{transform:rotate(90deg)}
-#isl-stage>#appearance .ap-fold-body{padding:2px 12px 13px;display:flex;flex-direction:column;gap:11px;border-top:1px solid var(--isl-line)}
-#isl-stage>#appearance .ap-sub-block{display:flex;flex-direction:column;gap:8px;padding-top:9px}
-#isl-stage>#appearance .ap-sub-block+.ap-sub-block{border-top:1px solid var(--isl-line)}
-/* Standard Roomy Pill Segmented Controls */
-#isl-stage>#appearance .seg:not(.ap-ovals){min-width:0;max-width:100%;padding:3px;border-radius:999px;gap:3px;background:var(--isl-well)}
-#isl-stage>#appearance .seg:not(.ap-ovals) button{height:30px;border-radius:999px;font-size:11.6px;font-weight:550;padding:0 8px;color:var(--isl-sub)}
-#isl-stage>#appearance .seg:not(.ap-ovals) button.active{background:var(--isl-bg);color:var(--isl-ink);font-weight:640;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#isl-stage>#appearance .lbl{font-size:11.6px;font-weight:580;color:var(--isl-ink);letter-spacing:-.01em}
+#isl-stage>#appearance .ap-hint{font-size:10.8px;font-weight:480;color:var(--isl-muted);font-variant-numeric:tabular-nums}
+#isl-stage>#appearance .sub{font-size:10.6px;color:var(--isl-muted);line-height:1.42}
+#isl-stage>#appearance .ap-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#isl-stage>#appearance .ap-pair>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+/* Soft Porcelain Sliders & Tactile Circle Steppers (No Harsh Black Browser Dots!) */
+#isl-stage>#appearance .ap-ctrl-line{display:flex;align-items:center;gap:8px}
 #isl-stage>#appearance .row{gap:6px}
 #isl-stage>#appearance .row>*{max-width:100%}
-#isl-stage>#appearance .step-btn{width:28px;height:28px;border-radius:999px;font-size:14px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink)}
-#isl-stage>#appearance .val{min-width:44px;font-size:11.8px;font-weight:640;color:var(--isl-ink);text-align:center}
-#isl-stage>#appearance .chip{height:28px;padding:0 12px;border-radius:999px;font-size:11.2px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub)}
+#isl-stage>#appearance .step-btn{width:28px;height:28px;border-radius:50%;font-size:14px;background:#ffffff;border:1px solid #ffffff;box-shadow:0 2px 8px rgba(18,22,34,.06);color:var(--isl-ink);flex:none}
+:host(:not([light])) #isl-stage>#appearance .step-btn{background:#2a2c34;border-color:rgba(255,255,255,.1);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+#isl-stage>#appearance .val{min-width:42px;font-size:11.6px;font-weight:620;color:var(--isl-ink);text-align:center;font-variant-numeric:tabular-nums}
+#isl-stage>#appearance .chip{height:28px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:520;background:#ffffff;border:1px solid #ffffff;box-shadow:0 2px 8px rgba(18,22,34,.045);color:var(--isl-sub)}
+:host(:not([light])) #isl-stage>#appearance .chip{background:#282a31;border-color:rgba(255,255,255,.08);box-shadow:none}
 #isl-stage>#appearance .chip.active{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink);font-weight:620}
-#isl-stage>#appearance input[type="range"]{height:22px;width:100%}
-#isl-stage>#appearance input[type="range"]::-webkit-slider-runnable-track{height:4.5px;border-radius:99px}
-#isl-stage>#appearance input[type="range"]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px}
+#isl-stage>#appearance input[type="range"]{height:22px;width:100%;accent-color:var(--isl-ink);background:transparent}
+#isl-stage>#appearance input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:rgba(18,22,34,.075)}
+:host(:not([light])) #isl-stage>#appearance input[type="range"]::-webkit-slider-runnable-track{background:rgba(255,255,255,.1)}
+#isl-stage>#appearance input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#ffffff;border:2px solid var(--isl-ink);box-shadow:0 2px 7px rgba(0,0,0,.16);margin-top:-6px}
+:host(:not([light])) #isl-stage>#appearance input[type="range"]::-webkit-slider-thumb{background:#262830;border-color:#f2f3f7}
 /* Circular Color Swatches */
 #isl-stage>#appearance .swatches{flex-wrap:wrap;gap:8px;align-items:center}
-#isl-stage>#appearance .sw{width:25px;height:25px;border-radius:50%;border:1px solid rgba(128,128,140,.22);transition:transform .12s}
-#isl-stage>#appearance .sw.active{box-shadow:0 0 0 2px var(--isl-bg),0 0 0 4px var(--isl-ink);transform:scale(1.04)}
-#isl-stage>#appearance .color-pick{width:25px;height:25px;border-radius:50%;font-size:12px;border:1px dashed var(--isl-muted)}
-/* Settings Tab Rows */
-#isl-stage>#appearance .controls .row{min-height:33px;font-size:12.2px;font-weight:540}
-#isl-stage>#appearance .controls .row+.row{min-height:36px;padding-top:6px;border-top:1px solid var(--isl-line)}
-#isl-stage>#appearance .switch{width:38px;height:22px;padding:2px}
-#isl-stage>#appearance .switch::after{width:18px;height:18px}
-#isl-stage>#appearance .switch[aria-checked="true"]::after{transform:translateX(16px)}
-#isl-stage>#appearance .footer-actions{margin:2px 0 0;gap:8px;display:grid;grid-template-columns:1fr 1fr}
-#isl-stage>#appearance .icon-btn{height:36px;padding:0 12px;font-size:11.8px;font-weight:600;border-radius:999px;border:1px solid var(--isl-line);background:var(--isl-bg);color:var(--isl-ink)}
+#isl-stage>#appearance .sw{width:25px;height:25px;border-radius:50%;border:1.5px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.1);transition:transform .12s}
+#isl-stage>#appearance .sw.active{box-shadow:0 0 0 2px var(--isl-bg),0 0 0 4px var(--isl-ink);transform:scale(1.05)}
+#isl-stage>#appearance .color-pick{width:25px;height:25px;border-radius:50%;font-size:12px;border:1px dashed var(--isl-muted);background:rgba(255,255,255,.5)}
+/* Settings Tab Icon-Badge Rows & Porcelain Action Pills */
+#isl-stage>#appearance .ap-set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}
+#isl-stage>#appearance .ap-set-row+.ap-set-row{padding-top:10px;border-top:1px solid rgba(18,22,34,.045)}
+:host(:not([light])) #isl-stage>#appearance .ap-set-row+.ap-set-row{border-top-color:rgba(255,255,255,.06)}
+#isl-stage>#appearance .ap-set-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+#isl-stage>#appearance .ap-set-ico{width:34px;height:34px;border-radius:50%;background:#ffffff;border:1px solid #ffffff;box-shadow:0 3px 10px rgba(18,22,34,.05);display:grid;place-items:center;flex:none;color:var(--isl-ink)}
+:host(:not([light])) #isl-stage>#appearance .ap-set-ico{background:#282a32;border-color:rgba(255,255,255,.08);box-shadow:none}
+#isl-stage>#appearance .ap-set-ico svg{width:16px;height:16px;stroke-width:1.65;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#isl-stage>#appearance .ap-set-txt{display:flex;flex-direction:column;gap:1.5px;min-width:0}
+#isl-stage>#appearance .ap-set-txt b{font-size:12.4px;font-weight:580;color:var(--isl-ink);line-height:1.25}
+#isl-stage>#appearance .ap-set-txt small{font-size:10.4px;color:var(--isl-muted);line-height:1.35}
+#isl-stage>#appearance .switch{width:40px;height:23px;padding:2px;flex:none}
+#isl-stage>#appearance .switch::after{width:19px;height:19px}
+#isl-stage>#appearance .switch[aria-checked="true"]::after{transform:translateX(17px)}
+#isl-stage>#appearance .footer-actions{margin:0;gap:9px;display:grid;grid-template-columns:1fr 1fr}
+#isl-stage>#appearance .icon-btn{height:38px;padding:0 12px;font-size:11.8px;font-weight:580;border-radius:999px;border:1.5px solid #ffffff;background:linear-gradient(180deg,#ffffff 0%,#f4f5f8 100%);box-shadow:0 4px 14px rgba(18,22,34,.05);color:var(--isl-ink)}
+:host(:not([light])) #isl-stage>#appearance .icon-btn{background:linear-gradient(180deg,#25272f 0%,#1d1f25 100%);border:1px solid rgba(255,255,255,.08);box-shadow:none}
+
+/* =====================================================================
+   Regex & Quick Reply Redesign (图4 Ticket & Structured Detail Sheet — Non-iOS)
+   ===================================================================== */
+.rx4-shell{display:flex;flex-direction:column;gap:9px;min-height:0;min-width:0}
+.rx4-card{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:9px;box-shadow:0 3px 14px rgba(18,22,34,.035)}
+/* 图4 Top 2-Column Recessed Gray Header Block (Airline | Flight number) */
+.rx4-ticket-hd{background:var(--isl-well);border-radius:13px;padding:9px 11px;display:grid;grid-template-columns:1.1fr 1px .9fr;align-items:center;gap:10px}
+.rx4-hd-col{display:flex;align-items:center;gap:8px;min-width:0}
+.rx4-hd-col.r{justify-content:space-between}
+.rx4-hd-div{width:1px;height:26px;background:var(--isl-edge)}
+.rx4-sq-ico{width:30px;height:30px;border-radius:8px;background:var(--isl-bg);border:1px solid var(--isl-line);display:grid;place-items:center;flex:none;color:#2563eb}
+:host(:not([light])) .rx4-sq-ico{color:#60a5fa}
+.rx4-sq-ico svg{width:15px;height:15px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.rx4-hd-meta{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rx4-hd-meta b{font-size:11.8px;font-weight:640;color:var(--isl-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rx4-hd-meta small{font-size:10.4px;color:var(--isl-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 图4 Outlined Pill Action Button (↗ Navigate / Show all style) */
+#island .rx4-nav-pill{height:28px;min-height:28px;padding:0 11px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.2px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.03);flex:none;transition:background-color .14s,transform .12s}
+#island .rx4-nav-pill:hover{background:var(--isl-well)}
+#island .rx4-nav-pill:active{transform:scale(.95)}
+#island .rx4-nav-pill.primary{background:var(--isl-ink);border-color:var(--isl-ink);color:var(--isl-bg)}
+#island .rx4-nav-pill.danger{color:var(--isl-danger);border-color:color-mix(in srgb,var(--isl-danger) 28%,var(--isl-edge))}
+#island .rx4-nav-pill svg{width:12.5px;height:12.5px;stroke-width:1.85;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* Flat Non-iOS Scope Filter Pills */
+.rx4-scopes{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+#island .rx4-scope-btn{flex:1;height:28px;min-height:28px;padding:0 8px;border-radius:9px;background:transparent;border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11.3px;font-weight:530;display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:none;transition:all .14s}
+#island .rx4-scope-btn i{width:5.5px;height:5.5px;border-radius:50%;background:var(--isl-muted);opacity:.4}
+#island .rx4-scope-btn.active{background:var(--isl-well);border-color:var(--isl-edge);color:var(--isl-ink);font-weight:640}
+#island .rx4-scope-btn.active i{background:#2563eb;opacity:1}
+:host(:not([light])) #island .rx4-scope-btn.active i{background:#60a5fa}
+/* 图4 Clean Structured Script List (Mike / Jacob rows + Route dot flow) */
+.rx4-list{display:flex;flex-direction:column;gap:2px;max-height:288px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding-right:1px}
+.rx4-item{display:flex;align-items:center;gap:10px;padding:8px 7px;border-radius:12px;transition:background-color .13s}
+.rx4-item:hover{background:color-mix(in srgb,var(--isl-well) 65%,transparent)}
+#island .rx4-node{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;flex:none;box-shadow:none;cursor:pointer}
+#island .rx4-node i{width:8px;height:8px;border-radius:50%;border:1.6px solid var(--isl-muted);background:transparent;transition:all .15s}
+#island .rx4-node.on{background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.24)}
+#island .rx4-node.on i{background:#2563eb;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.16)}
+:host(:not([light])) #island .rx4-node.on{background:rgba(96,165,250,.14);border-color:rgba(96,165,250,.28)}
+:host(:not([light])) #island .rx4-node.on i{background:#60a5fa;border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.18)}
+#island .rx4-main{flex:1;min-width:0;background:transparent;border:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;box-shadow:none;cursor:pointer}
+.rx4-title-line{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.rx4-name{font-size:12.6px;font-weight:620;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rx4-item.off .rx4-name{color:var(--isl-muted);text-decoration:line-through}
+/* 图4 Status Badges (Warm Cream "! Delayed" & Technical Blue "GHZYYY") */
+.rx4-tag{font-size:9.8px;font-weight:600;padding:1.5px 6.5px;border-radius:999px;flex:none;line-height:1.3}
+.rx4-tag.amber{background:#fef5dc;color:#946200}
+.rx4-tag.blue{background:#e8f0fe;color:#1967d2}
+:host(:not([light])) .rx4-tag.amber{background:rgba(245,184,46,.16);color:#f5c451}
+:host(:not([light])) .rx4-tag.blue{background:rgba(96,165,250,.16);color:#8ab8ff}
+.rx4-flow{display:flex;align-items:center;gap:6px;width:100%;min-width:0;font:450 10.8px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--isl-sub)}
+.rx4-flow code{background:transparent!important;padding:0!important;font:inherit;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46%}
+.rx4-flow .rx4-line{flex:0 0 22px;height:1px;background:var(--isl-edge);position:relative}
+.rx4-flow .rx4-line::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4.5px;height:4.5px;border-radius:50%;background:#2563eb}
+:host(:not([light])) .rx4-flow .rx4-line::after{background:#60a5fa}
+.rx4-chev{width:14px;height:14px;color:var(--isl-muted);flex:none}
+/* 图4 Right-Card Structured Detail Sheet Editor */
+.rx4-detail{display:flex;flex-direction:column;gap:11px}
+.rx4-route-bar{background:var(--isl-well);border-radius:13px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rx4-route-mid{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;font-weight:650;letter-spacing:.04em;color:var(--isl-muted)}
+.rx4-route-mid i{width:34px;height:1px;background:var(--isl-edge);position:relative;display:block}
+.rx4-route-mid i::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:#2563eb}
+:host(:not([light])) .rx4-route-mid i::after{background:#60a5fa}
+.rx4-field{display:flex;flex-direction:column;gap:4px}
+.rx4-field-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rx4-field-lbl{font-size:11.5px;font-weight:640;color:var(--isl-ink)}
+.rx4-inp{width:100%;height:34px;padding:0 11px;border-radius:10px;background:var(--isl-well);border:1px solid transparent;color:var(--isl-ink);font-size:12.5px;box-sizing:border-box;outline:none;transition:border-color .14s,background-color .14s}
+.rx4-inp:focus,.rx4-ta:focus{background:var(--isl-bg);border-color:rgba(37,99,235,.45)}
+.rx4-inp.code{font:520 12.2px/34px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1967d2}
+:host(:not([light])) .rx4-inp.code{color:#8ab8ff}
+.rx4-ta{width:100%;min-height:84px;padding:9px 11px;border-radius:11px;background:var(--isl-well);border:1px solid transparent;color:var(--isl-ink);font:480 12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-sizing:border-box;resize:vertical;outline:none}
+.rx4-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px solid var(--isl-line)}
 @media(max-width:365px){
- #island [data-rx-scope]{padding-inline:6px;font-size:11px}
- #island [data-act=add-regex]{padding-inline:8px}
- #isl-stage>#appearance .ap-card{padding:10px}
+ #isl-stage>#appearance .ap-pcard{padding:11px}
+ .rx4-ticket-hd{padding:8px 9px;gap:7px}
 }
 
 /* Shared widgets inside the island also use the host's generic color tokens. */
@@ -3305,7 +3399,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       </div>
       <div class="ap-pager" id="ap-pager">
         <div class="pane active" data-pane="ui">
-          <div class="ap-card">
+          <div class="ap-pcard">
             <div class="ap-hero">
               <div class="ap-hero-txt">
                 <strong id="ap-hero-series">默认系列</strong>
@@ -3316,211 +3410,223 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 <span id="ap-sum-mode">日间</span>
               </button>
             </div>
-            <div class="seg" data-bind="mode">
-              <button type="button" data-val="night">夜间模式</button>
-              <button type="button" data-val="day">日间模式</button>
-              <button type="button" data-val="auto">跟随系统</button>
-            </div>
-            <div class="ap-kicker"><span class="lbl">主题系列</span><span class="ap-badge">一键套用</span></div>
             <div class="seg ap-ovals" id="seg-series">
               <button type="button" data-series="default"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="4"/><path d="M8 10h8M8 14h5"/></svg></span><span>默认系列</span></button>
               <button type="button" data-series="snow"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg></span><span>初雪渐隐</span></button>
               <button type="button" data-series="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.2-4.2A8.5 8.5 0 1 1 21 12z"/></svg></span><span>极简系</span></button>
             </div>
+            <div class="ap-sep"></div>
+            <div class="seg" data-bind="mode">
+              <button type="button" data-val="night">夜间</button>
+              <button type="button" data-val="day">日间</button>
+              <button type="button" data-val="auto">跟随系统</button>
+            </div>
           </div>
 
-          <details class="ap-fold">
-            <summary>
-              <span class="ap-fold-l">顶栏与底栏</span>
-              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-chrome">经典双行 · 悬浮胶囊</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-            </summary>
-            <div class="ap-fold-body">
-              <div class="ap-sub-block">
-                <span class="lbl">顶栏样式</span>
-                <div class="seg ap-ovals c5" data-bind="islandStyle">
-                  <button type="button" data-val="classic"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4"/></svg></span><span>经典</span></button>
-                  <button type="button" data-val="compact"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="3"/><circle cx="15" cy="12" r="3"/></svg></span><span>双头像</span></button>
-                  <button type="button" data-val="podcast"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M4 9h10M4 15h16"/></svg></span><span>播客</span></button>
-                  <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><path d="M14 10h6M14 14h4"/></svg></span><span>极简</span></button>
-                  <button type="button" data-val="duoglass"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/></svg></span><span>浮璃</span></button>
-                </div>
-              </div>
-              <div class="ap-sub-block">
-                <span class="lbl">底栏输入框样式</span>
-                <div class="seg ap-ovals c4" data-bind="inputStyle">
-                  <button type="button" data-val="float"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5"/></svg></span><span>悬浮</span></button>
-                  <button type="button" data-val="dock"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M3 18V12a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6"/></svg></span><span>贴合</span></button>
-                  <button type="button" data-val="podcast"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="2.5"/><path d="M13 12h7"/></svg></span><span>播客</span></button>
-                  <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="3" y="8.5" width="12" height="7" rx="3.5"/><circle cx="18.5" cy="12" r="2.5"/></svg></span><span>极简</span></button>
-                </div>
-              </div>
+          <div class="ap-pcard">
+            <div class="ap-kicker"><span class="lbl">顶栏样式</span><span class="ap-hint" id="ap-sum-top">经典双行</span></div>
+            <div class="seg ap-ovals c5" data-bind="islandStyle">
+              <button type="button" data-val="classic"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4"/></svg></span><span>经典</span></button>
+              <button type="button" data-val="compact"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="3"/><circle cx="15" cy="12" r="3"/></svg></span><span>双头像</span></button>
+              <button type="button" data-val="podcast"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M4 9h10M4 15h16"/></svg></span><span>播客</span></button>
+              <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><path d="M14 10h6M14 14h4"/></svg></span><span>极简</span></button>
+              <button type="button" data-val="duoglass"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/></svg></span><span>浮璃</span></button>
             </div>
-          </details>
+            <div class="ap-sep"></div>
+            <div class="ap-kicker"><span class="lbl">底栏输入框</span><span class="ap-hint" id="ap-sum-inp">悬浮胶囊</span></div>
+            <div class="seg ap-ovals c4" data-bind="inputStyle">
+              <button type="button" data-val="float"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5"/></svg></span><span>悬浮</span></button>
+              <button type="button" data-val="dock"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M3 18V12a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6"/></svg></span><span>贴合</span></button>
+              <button type="button" data-val="podcast"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="2.5"/><path d="M13 12h7"/></svg></span><span>播客</span></button>
+              <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="3" y="8.5" width="12" height="7" rx="3.5"/><circle cx="18.5" cy="12" r="2.5"/></svg></span><span>极简</span></button>
+            </div>
+          </div>
 
-          <details class="ap-fold">
-            <summary>
-              <span class="ap-fold-l">正文与材质</span>
-              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-body">气泡卡片 · 纯色</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-            </summary>
-            <div class="ap-fold-body">
-              <div class="ap-sub-block">
-                <span class="lbl">正文样式（顶底栏自动适配）</span>
-                <div class="seg ap-ovals" data-bind="chatStyle">
-                  <button type="button" data-val="bubble"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/></svg></span><span>气泡卡片</span></button>
-                  <button type="button" data-val="snow"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 12h12M4 16h14"/></svg></span><span>初雪渐隐</span></button>
-                  <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M5 18l1-3.5A7.5 7.5 0 1 1 9.5 18H5z"/></svg></span><span>极简气泡</span></button>
-                </div>
-              </div>
-              <div class="ap-sub-block">
+          <div class="ap-pcard">
+            <div class="ap-kicker"><span class="lbl">正文样式</span><span class="ap-hint" id="ap-sum-body">气泡卡片 · 纯色</span></div>
+            <div class="seg ap-ovals" data-bind="chatStyle">
+              <button type="button" data-val="bubble"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/></svg></span><span>气泡卡片</span></button>
+              <button type="button" data-val="snow"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 12h12M4 16h14"/></svg></span><span>初雪渐隐</span></button>
+              <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M5 18l1-3.5A7.5 7.5 0 1 1 9.5 18H5z"/></svg></span><span>极简气泡</span></button>
+            </div>
+            <div class="ap-sep"></div>
+            <div class="ap-pair">
+              <div>
                 <span class="lbl">聊天背景</span>
-                <div class="seg" data-bind="wallpaper"><button type="button" data-val="grid">跟随日夜</button><button type="button" data-val="tt">酒馆壁纸</button></div>
-                <div class="sub" id="wallpaper-note"></div>
+                <div class="seg" data-bind="wallpaper"><button type="button" data-val="grid">日夜</button><button type="button" data-val="tt">壁纸</button></div>
               </div>
-              <div class="ap-sub-block">
-                <span class="lbl">消息卡片材质</span>
-                <div class="seg" data-bind="material"><button type="button" data-val="solid">纯色（省电）</button><button type="button" data-val="glass">毛玻璃</button></div>
-                <div id="glass-controls">
-                  <div id="material-demo"><div>薄雾散去，远处的灯塔亮了。</div></div>
-                  <label class="row" for="rng-glassOpacity">底色浓度<output id="val-glassOpacity"></output></label>
-                  <input id="rng-glassOpacity" type="range" min="40" max="96" step="1"/>
-                  <label class="row" for="rng-glassBlur">模糊强度<output id="val-glassBlur"></output></label>
-                  <input id="rng-glassBlur" type="range" min="0" max="24" step="1"/>
-                  <div class="sub" id="glass-note"></div>
-                </div>
+              <div>
+                <span class="lbl">卡片材质</span>
+                <div class="seg" data-bind="material"><button type="button" data-val="solid">纯色</button><button type="button" data-val="glass">毛玻璃</button></div>
               </div>
             </div>
-          </details>
+            <div class="sub" id="wallpaper-note"></div>
+            <div id="glass-controls">
+              <div id="material-demo"><div>薄雾散去，远处的灯塔亮了。</div></div>
+              <label class="row" for="rng-glassOpacity">底色浓度<output id="val-glassOpacity"></output></label>
+              <input id="rng-glassOpacity" type="range" min="40" max="96" step="1"/>
+              <label class="row" for="rng-glassBlur">模糊强度<output id="val-glassBlur"></output></label>
+              <input id="rng-glassBlur" type="range" min="0" max="24" step="1"/>
+              <div class="sub" id="glass-note"></div>
+            </div>
+          </div>
 
-          <details class="ap-fold">
-            <summary>
-              <span class="ap-fold-l">灵动岛与头像</span>
-              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-isl">68% · 40px</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-            </summary>
-            <div class="ap-fold-body">
-              <div class="ap-sub-block">
-                <div class="row"><span class="lbl">灵动岛展开高度</span><div class="stepper"><button type="button" class="step-btn" data-step="islandHeight:-4">−</button><span class="val" id="val-islandHeight">68%</span><button type="button" class="step-btn" data-step="islandHeight:4">+</button></div></div>
-                <input type="range" id="rng-islandHeight" min="46" max="92" step="2"/>
-                <div class="row" style="justify-content:flex-start;gap:6px">
-                  <button type="button" class="chip" data-isl-h="52">紧凑</button>
-                  <button type="button" class="chip" data-isl-h="68">标准</button>
-                  <button type="button" class="chip" data-isl-h="90">占满页面</button>
-                </div>
-              </div>
-              <div class="ap-sub-block">
-                <span class="lbl">头像样式</span>
-                <div class="seg ap-ovals c4" data-bind="avatarStyle">
-                  <button type="button" data-val="threads"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 14v4m-2-2h4"/></svg></span><span>Threads</span></button>
-                  <button type="button" data-val="ins"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/></svg></span><span>故事环</span></button>
-                  <button type="button" data-val="circle"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></span><span>纯圆</span></button>
-                  <button type="button" data-val="square"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3.5"/></svg></span><span>圆方</span></button>
-                </div>
-                <div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div>
-                <input type="range" id="rng-avatarSize" min="34" max="48" step="1"/>
+          <div class="ap-pcard">
+            <div class="ap-kicker">
+              <span class="lbl">灵动岛展开高度</span>
+              <div style="display:flex;gap:5px">
+                <button type="button" class="chip" data-isl-h="52">紧凑</button>
+                <button type="button" class="chip" data-isl-h="68">标准</button>
+                <button type="button" class="chip" data-isl-h="90">占满</button>
               </div>
             </div>
-          </details>
+            <div class="ap-ctrl-line">
+              <button type="button" class="step-btn" data-step="islandHeight:-4">−</button>
+              <input type="range" id="rng-islandHeight" min="46" max="92" step="2"/>
+              <span class="val" id="val-islandHeight">68%</span>
+              <button type="button" class="step-btn" data-step="islandHeight:4">+</button>
+            </div>
+            <div class="ap-sep"></div>
+            <div class="ap-kicker"><span class="lbl">头像样式与尺寸</span><span class="ap-hint" id="val-avatarSize">40px</span></div>
+            <div class="seg ap-ovals c4" data-bind="avatarStyle">
+              <button type="button" data-val="threads"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 14v4m-2-2h4"/></svg></span><span>Threads</span></button>
+              <button type="button" data-val="ins"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/></svg></span><span>故事环</span></button>
+              <button type="button" data-val="circle"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></span><span>纯圆</span></button>
+              <button type="button" data-val="square"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3.5"/></svg></span><span>圆方</span></button>
+            </div>
+            <div class="ap-ctrl-line">
+              <button type="button" class="step-btn" data-step="avatarSize:-1">−</button>
+              <input type="range" id="rng-avatarSize" min="34" max="48" step="1"/>
+              <button type="button" class="step-btn" data-step="avatarSize:1">+</button>
+            </div>
+          </div>
         </div>
 
         <div class="pane" data-pane="text">
-          <div class="ap-card">
-            <div class="ap-kicker"><span class="lbl">排版概览</span><span class="ap-badge" id="ap-sum-font">16px · 1.72</span></div>
-            <div class="ap-metrics">
-              <div class="ap-metric"><b id="ap-m-size">16px</b><small>字号</small></div>
-              <div class="ap-metric"><b id="ap-m-lh">1.72</b><small>行高</small></div>
-              <div class="ap-metric"><b id="ap-m-w">96%</b><small>文本宽</small></div>
+          <div class="ap-pcard">
+            <div class="ap-stats-row">
+              <div class="ap-stat-cell"><b id="ap-m-size">16px</b><small>正文字号</small></div>
+              <div class="ap-stat-cell"><b id="ap-m-lh">1.72</b><small>正文行高</small></div>
+              <div class="ap-stat-cell"><b id="ap-m-w">96%</b><small>文本宽度</small></div>
             </div>
-            <div class="row"><span class="lbl">正文字号</span><div class="stepper"><button type="button" class="step-btn" data-step="chatSize:-0.5">−</button><span class="val" id="val-chatSize">16px</span><button type="button" class="step-btn" data-step="chatSize:0.5">+</button></div></div>
-            <input type="range" id="rng-chatSize" min="12" max="22" step="0.5"/>
-            <div class="row"><span class="lbl">正文行高</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLh:-0.02">−</button><span class="val" id="val-chatLh">1.72</span><button type="button" class="step-btn" data-step="chatLh:0.02">+</button></div></div>
-            <input type="range" id="rng-chatLh" min="1.4" max="2.2" step="0.02"/>
-          </div>
-
-          <details class="ap-fold">
-            <summary>
-              <span class="ap-fold-l">字重、缩进与字色</span>
-              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-weight">常规 · 关闭</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-            </summary>
-            <div class="ap-fold-body">
-              <div class="ap-sub-block">
+            <div class="ap-kicker"><span class="lbl">正文字号</span><span class="ap-hint" id="val-chatSize">16px</span></div>
+            <div class="ap-ctrl-line">
+              <button type="button" class="step-btn" data-step="chatSize:-0.5">−</button>
+              <input type="range" id="rng-chatSize" min="12" max="22" step="0.5"/>
+              <button type="button" class="step-btn" data-step="chatSize:0.5">+</button>
+            </div>
+            <div class="ap-kicker"><span class="lbl">正文行高</span><span class="ap-hint" id="val-chatLh">1.72</span></div>
+            <div class="ap-ctrl-line">
+              <button type="button" class="step-btn" data-step="chatLh:-0.02">−</button>
+              <input type="range" id="rng-chatLh" min="1.4" max="2.2" step="0.02"/>
+              <button type="button" class="step-btn" data-step="chatLh:0.02">+</button>
+            </div>
+            <div class="ap-sep"></div>
+            <div class="ap-pair">
+              <div>
                 <span class="lbl">正文字重</span>
                 <div class="seg" data-bind="chatWeight"><button type="button" data-val="400">常规</button><button type="button" data-val="450">适中</button><button type="button" data-val="500">加粗</button></div>
+              </div>
+              <div>
                 <span class="lbl">首行缩进</span>
-                <div class="seg" data-bind="chatIndent"><button type="button" data-val="0">关闭</button><button type="button" data-val="2">缩进 2 字</button></div>
-                <span class="lbl">正文字色</span>
-                <div class="swatches" id="sw-chatColor"><button type="button" class="chip" data-auto="chatColor">默认</button><button type="button" class="sw" data-col="#f2f2f7" style="background:#f2f2f7"></button><button type="button" class="sw" data-col="#d1d1d6" style="background:#d1d1d6"></button><button type="button" class="sw" data-col="#ebe3d5" style="background:#ebe3d5"></button><button type="button" class="sw" data-col="#16161a" style="background:#16161a"></button><label class="color-pick" title="自定义颜色">+<input type="color" id="pick-chatColor"/></label></div>
+                <div class="seg" data-bind="chatIndent"><button type="button" data-val="0">关闭</button><button type="button" data-val="2">2 字</button></div>
               </div>
             </div>
-          </details>
+            <div class="ap-kicker"><span class="lbl">正文字色</span></div>
+            <div class="swatches" id="sw-chatColor"><button type="button" class="chip" data-auto="chatColor">默认</button><button type="button" class="sw" data-col="#f2f2f7" style="background:#f2f2f7"></button><button type="button" class="sw" data-col="#d1d1d6" style="background:#d1d1d6"></button><button type="button" class="sw" data-col="#ebe3d5" style="background:#ebe3d5"></button><button type="button" class="sw" data-col="#16161a" style="background:#16161a"></button><label class="color-pick" title="自定义颜色">+<input type="color" id="pick-chatColor"/></label></div>
+          </div>
 
-          <details class="ap-fold">
-            <summary>
-              <span class="ap-fold-l">文本宽度与间距</span>
-              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-space">96% · 14px</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-            </summary>
-            <div class="ap-fold-body">
-              <div class="ap-sub-block">
-                <div class="row"><span class="lbl">文本宽度</span><div class="stepper"><button type="button" class="step-btn" data-step="chatWidth:-2">−</button><span class="val" id="val-chatWidth">96%</span><button type="button" class="step-btn" data-step="chatWidth:2">+</button></div></div>
-                <input type="range" id="rng-chatWidth" min="70" max="100" step="2"/>
-                <div class="row"><span class="lbl">段落间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatParaGap:-0.05">−</button><span class="val" id="val-chatParaGap">0.75em</span><button type="button" class="step-btn" data-step="chatParaGap:0.05">+</button></div></div>
-                <input type="range" id="rng-chatParaGap" min="0.2" max="1.8" step="0.05"/>
-                <div class="row"><span class="lbl">消息间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatMesGap:-2">−</button><span class="val" id="val-chatMesGap">14px</span><button type="button" class="step-btn" data-step="chatMesGap:2">+</button></div></div>
-                <input type="range" id="rng-chatMesGap" min="4" max="28" step="2"/>
-                <div class="row"><span class="lbl">字间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLetterSpace:-0.01">−</button><span class="val" id="val-chatLetterSpace">0.00em</span><button type="button" class="step-btn" data-step="chatLetterSpace:0.01">+</button></div></div>
-                <input type="range" id="rng-chatLetterSpace" min="-0.02" max="0.12" step="0.01"/>
-              </div>
-            </div>
-          </details>
+          <div class="ap-pcard">
+            <div class="ap-kicker"><span class="lbl">文本宽度</span><span class="ap-hint" id="val-chatWidth">96%</span></div>
+            <div class="ap-ctrl-line"><button type="button" class="step-btn" data-step="chatWidth:-2">−</button><input type="range" id="rng-chatWidth" min="70" max="100" step="2"/><button type="button" class="step-btn" data-step="chatWidth:2">+</button></div>
+            <div class="ap-kicker"><span class="lbl">段落间距</span><span class="ap-hint" id="val-chatParaGap">0.75em</span></div>
+            <div class="ap-ctrl-line"><button type="button" class="step-btn" data-step="chatParaGap:-0.05">−</button><input type="range" id="rng-chatParaGap" min="0.2" max="1.8" step="0.05"/><button type="button" class="step-btn" data-step="chatParaGap:0.05">+</button></div>
+            <div class="ap-kicker"><span class="lbl">消息间距</span><span class="ap-hint" id="val-chatMesGap">14px</span></div>
+            <div class="ap-ctrl-line"><button type="button" class="step-btn" data-step="chatMesGap:-2">−</button><input type="range" id="rng-chatMesGap" min="4" max="28" step="2"/><button type="button" class="step-btn" data-step="chatMesGap:2">+</button></div>
+            <div class="ap-kicker"><span class="lbl">字间距</span><span class="ap-hint" id="val-chatLetterSpace">0.00em</span></div>
+            <div class="ap-ctrl-line"><button type="button" class="step-btn" data-step="chatLetterSpace:-0.01">−</button><input type="range" id="rng-chatLetterSpace" min="-0.02" max="0.12" step="0.01"/><button type="button" class="step-btn" data-step="chatLetterSpace:0.01">+</button></div>
+          </div>
 
-          <details class="ap-fold">
-            <summary>
-              <span class="ap-fold-l">“” 对话引号样式</span>
-              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-quote">胶囊底色</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-            </summary>
-            <div class="ap-fold-body">
-              <div class="ap-sub-block">
-                <div class="seg ap-ovals c4" data-bind="qtPreset">
-                  <button type="button" data-val="pill"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4"/></svg></span><span>胶囊</span></button>
-                  <button type="button" data-val="threads"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M5 15h3m3 0h3m3 0h2M7 10h10"/></svg></span><span>虚线</span></button>
-                  <button type="button" data-val="pure"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></span><span>纯净</span></button>
-                  <button type="button" data-val="outline"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="10" rx="2.5"/></svg></span><span>描边</span></button>
-                </div>
-                <div class="row"><span class="lbl">对话字号</span><div class="stepper"><button type="button" class="chip" id="btn-qtFollow">跟随</button><button type="button" class="step-btn" data-step="qtSize:-0.5">−</button><span class="val" id="val-qtSize">15.5px</span><button type="button" class="step-btn" data-step="qtSize:0.5">+</button></div></div>
-                <input type="range" id="rng-qtSize" min="12" max="22" step="0.5"/>
-                <div class="row"><span class="lbl">字重与斜体</span><div style="display:flex;gap:6px;align-items:center"><div class="seg" data-bind="qtWeight" style="width:154px"><button type="button" data-val="400">400</button><button type="button" data-val="500">500</button><button type="button" data-val="600">600</button><button type="button" data-val="700">粗</button></div><button type="button" class="chip" id="btn-qtItalic">斜体</button></div></div>
-                <span class="lbl">对话字色</span>
-                <div class="swatches" id="sw-qtColor"><button type="button" class="chip" data-auto="qtColor">默认</button><button type="button" class="sw" data-col="#ffffff" style="background:#fff"></button><button type="button" class="sw" data-col="#b8b8c0" style="background:#b8b8c0"></button><button type="button" class="sw" data-col="#e6c89c" style="background:#e6c89c"></button><button type="button" class="sw" data-col="#a8c7fa" style="background:#a8c7fa"></button><button type="button" class="sw" data-col="#14161a" style="background:#14161a"></button><label class="color-pick" title="自定义对话字色">+<input type="color" id="pick-qtColor"/></label></div>
-                <div class="row" id="row-qtBg"><span class="lbl">胶囊底色</span><div class="swatches" id="sw-qtBg"><button type="button" class="chip" data-auto="qtBg">默认</button><button type="button" class="sw" data-col="#2c2c30" style="background:#2c2c30"></button><button type="button" class="sw" data-col="#34302c" style="background:#34302c"></button><button type="button" class="sw" data-col="#f1f2f6" style="background:#f1f2f6"></button><button type="button" class="sw" data-col="#ebe6dc" style="background:#ebe6dc"></button><label class="color-pick" title="自定义胶囊底色">+<input type="color" id="pick-qtBg"/></label></div></div>
+          <div class="ap-pcard">
+            <div class="ap-kicker"><span class="lbl">“” 对话引号样式</span><span class="ap-hint" id="ap-sum-quote">胶囊底色</span></div>
+            <div class="seg ap-ovals c4" data-bind="qtPreset">
+              <button type="button" data-val="pill"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4"/></svg></span><span>胶囊</span></button>
+              <button type="button" data-val="threads"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M5 15h3m3 0h3m3 0h2M7 10h10"/></svg></span><span>虚线</span></button>
+              <button type="button" data-val="pure"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></span><span>纯净</span></button>
+              <button type="button" data-val="outline"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="10" rx="2.5"/></svg></span><span>描边</span></button>
+            </div>
+            <div class="ap-sep"></div>
+            <div class="ap-kicker">
+              <span class="lbl">对话字号</span>
+              <div style="display:flex;align-items:center;gap:6px">
+                <button type="button" class="chip" id="btn-qtFollow">跟随正文</button>
+                <span class="ap-hint" id="val-qtSize">15.5px</span>
               </div>
             </div>
-          </details>
+            <div class="ap-ctrl-line"><button type="button" class="step-btn" data-step="qtSize:-0.5">−</button><input type="range" id="rng-qtSize" min="12" max="22" step="0.5"/><button type="button" class="step-btn" data-step="qtSize:0.5">+</button></div>
+            <div class="row"><span class="lbl">对话字重</span><div style="display:flex;gap:6px;align-items:center"><div class="seg" data-bind="qtWeight" style="width:154px"><button type="button" data-val="400">400</button><button type="button" data-val="500">500</button><button type="button" data-val="600">600</button><button type="button" data-val="700">粗</button></div><button type="button" class="chip" id="btn-qtItalic">斜体</button></div></div>
+            <span class="lbl">对话字色</span>
+            <div class="swatches" id="sw-qtColor"><button type="button" class="chip" data-auto="qtColor">默认</button><button type="button" class="sw" data-col="#ffffff" style="background:#fff"></button><button type="button" class="sw" data-col="#b8b8c0" style="background:#b8b8c0"></button><button type="button" class="sw" data-col="#e6c89c" style="background:#e6c89c"></button><button type="button" class="sw" data-col="#a8c7fa" style="background:#a8c7fa"></button><button type="button" class="sw" data-col="#14161a" style="background:#14161a"></button><label class="color-pick" title="自定义对话字色">+<input type="color" id="pick-qtColor"/></label></div>
+            <div class="row" id="row-qtBg"><span class="lbl">胶囊底色</span><div class="swatches" id="sw-qtBg"><button type="button" class="chip" data-auto="qtBg">默认</button><button type="button" class="sw" data-col="#2c2c30" style="background:#2c2c30"></button><button type="button" class="sw" data-col="#34302c" style="background:#34302c"></button><button type="button" class="sw" data-col="#f1f2f6" style="background:#f1f2f6"></button><button type="button" class="sw" data-col="#ebe6dc" style="background:#ebe6dc"></button><label class="color-pick" title="自定义胶囊底色">+<input type="color" id="pick-qtBg"/></label></div></div>
+          </div>
         </div>
 
         <div class="pane" data-pane="sys">
-          <div class="ap-card">
+          <div class="ap-pcard">
             <div class="ap-hero">
               <div class="ap-hero-txt">
                 <strong>Grid Minimal · v3.12</strong>
                 <small>轻量渲染 · 原生防冲突与发送动画已内置</small>
               </div>
-              <span class="ap-badge">设置</span>
+              <span class="ap-hero-pill" style="pointer-events:none">设置</span>
             </div>
-            <div class="controls">
-              <div class="row"><span>灵动岛顶栏</span><button role="switch" type="button" class="switch" aria-label="灵动岛顶栏" data-option="header"></button></div>
-              <div class="row"><span>底栏上滑呼出 / 下滑隐藏</span><button role="switch" type="button" class="switch" aria-label="底栏手势" data-option="inputGesture"></button></div>
-              <span class="sub">开启后在底栏下滑隐藏输入框，屏幕底缘上滑即可呼出。</span>
-              <div class="row"><span>阅读位置保护</span><button role="switch" type="button" class="switch" aria-label="阅读位置保护" data-option="scrollGuard"></button></div>
-              <span class="sub">修复上滑加载历史聊天及删除消息时的页面乱跳，手动滑动即时释放。</span>
+            <div>
+              <div class="ap-set-row">
+                <div class="ap-set-l">
+                  <span class="ap-set-ico"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="6" rx="3"/><path d="M7 16h10"/></svg></span>
+                  <div class="ap-set-txt"><b>灵动岛顶栏</b><small>关闭后仅在下滑或菜单中呼出面板</small></div>
+                </div>
+                <button role="switch" type="button" class="switch" aria-label="灵动岛顶栏" data-option="header"></button>
+              </div>
+              <div class="ap-set-row">
+                <div class="ap-set-l">
+                  <span class="ap-set-ico"><svg viewBox="0 0 24 24"><path d="M12 5v14m-4-4 4 4 4-4M8 9l4-4 4 4"/></svg></span>
+                  <div class="ap-set-txt"><b>底栏手势隐藏 / 呼出</b><small>底栏下滑隐藏输入框，底缘上滑重新呼出</small></div>
+                </div>
+                <button role="switch" type="button" class="switch" aria-label="底栏手势" data-option="inputGesture"></button>
+              </div>
+              <div class="ap-set-row">
+                <div class="ap-set-l">
+                  <span class="ap-set-ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3 8.5-7 9.5C8 20.5 5 17 5 12V7l7-4z"/></svg></span>
+                  <div class="ap-set-txt"><b>阅读位置保护</b><small>防上滑加载历史及删除消息时页面乱跳</small></div>
+                </div>
+                <button role="switch" type="button" class="switch" aria-label="阅读位置保护" data-option="scrollGuard"></button>
+              </div>
             </div>
           </div>
-          <div class="ap-card controls">
-            <span class="lbl">性能与入口</span>
-            <div class="row"><span>减少动效</span><button role="switch" type="button" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div>
-            <div class="row"><span>省电模式</span><button role="switch" type="button" class="switch" aria-label="省电模式" data-option="lowPower"></button></div>
-            <div class="ap-sub-block" style="padding-top:6px">
-              <span class="lbl">设置面板入口</span>
-              <div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">仅顶栏 + 菜单</button></div>
+
+          <div class="ap-pcard">
+            <div>
+              <div class="ap-set-row">
+                <div class="ap-set-l">
+                  <span class="ap-set-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 12h6"/></svg></span>
+                  <div class="ap-set-txt"><b>减少动效</b><small>精简展开与切换过渡动画</small></div>
+                </div>
+                <button role="switch" type="button" class="switch" aria-label="减少动效" data-option="reduceMotion"></button>
+              </div>
+              <div class="ap-set-row">
+                <div class="ap-set-l">
+                  <span class="ap-set-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+                  <div class="ap-set-txt"><b>省电模式</b><small>降低高频视觉刷新以减少耗电</small></div>
+                </div>
+                <button role="switch" type="button" class="switch" aria-label="省电模式" data-option="lowPower"></button>
+              </div>
             </div>
+            <div class="ap-sep"></div>
+            <div class="ap-kicker"><span class="lbl">设置面板入口</span></div>
+            <div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">仅顶栏 + 菜单</button></div>
           </div>
+
           <div class="footer-actions">
             <button type="button" class="icon-btn" id="restore-tt-theme">恢复原酒馆主题</button>
             <button type="button" class="icon-btn" id="reset-all">恢复默认外观</button>
@@ -9151,8 +9257,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if(attrs.rxMd!==undefined) {
         const on=button.getAttribute('aria-pressed')!=='true';
         button.setAttribute('aria-pressed',String(on));
-        button.classList.toggle('mint',on);
-        button.textContent=on?'✓ 仅格式显示':'持久改写消息';
+        const sp=button.querySelector('span');
+        if(sp) sp.textContent=on?'仅格式显示':'持久改写消息';
+        else button.textContent=on?'仅格式显示':'持久改写消息';
         return;
       }
       const draft=presetRegexDraft?.key===state.key && presetRegexDraft.draft.id===id?presetRegexDraft.draft:null;
@@ -9161,6 +9268,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if(draft){
           draft.disabled=!draft.disabled;
           button.classList.toggle('on',!draft.disabled);
+          button.classList.toggle('primary',!draft.disabled);
+          if(button.classList.contains('rx4-nav-pill')) button.textContent=!draft.disabled?'已启用':'已停用';
           return;
         }
         rows[i]={...rows[i],disabled:!rows[i].disabled};
@@ -9179,14 +9288,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       try{
         await state.pm.writePresetExtensionField({name:state.name,path:'regex_scripts',value:rows});
         if(openMenu==='regex' && islUI.regexScope==='preset' && readPresetRegex(current()).key===state.key){
-          presetRegexDraft=null;islUI.editingRegexId='';refreshPanel();
+          if(attrs.rxTog===undefined){presetRegexDraft=null;islUI.editingRegexId='';}
+          refreshPanel();
         }
       } catch(err){showError(err.message||'预设正则保存失败');}
       finally {savingPresetRegex=false;}
     }
 
 
-    /* --- MODULE 6: 正则 · 快回 --- */
+    /* --- MODULE 6: 正则 · 快回 (图4 Non-iOS Ticket Header + Structured Detail Sheet) --- */
     function renderRegexQrPage(stage, x, sub) {
       if (sub === 1) {
         const qrApi = w.quickReplyApi;
@@ -9194,81 +9304,180 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const globalLinks = Array.isArray(qrApi?.settings?.config?.setList) ? qrApi.settings.config.setList : [];
         const charLinks = Array.isArray(qrApi?.settings?.charConfig?.setList) ? qrApi.settings.charConfig.setList : [];
         const activeSets = [...charLinks, ...globalLinks].map((l) => l?.set).filter((s) => s && !s.isDeleted);
+        const qrOn = qrApi?.settings?.isEnabled !== false;
 
         stage.innerHTML = `
-          <div class="isl-well tight">
-            <div class="isl-row">
-              <span class="isl-row-lbl">启用底部快速回复栏 (QR)</span>
-              <button type="button" class="isl-sw" role="switch" aria-checked="${qrApi?.settings?.isEnabled !== false}" data-act="tog-qr-enabled"></button>
-            </div>
-          </div>
-          ${activeSets.length ? `
-            <div class="isl-scroll" style="max-height:280px;gap:8px">
-              ${activeSets.map((set) => `
-                <div class="isl-well" style="gap:7px">
-                  <div class="grp-mint-pill mint" style="align-self:flex-start">${symbol('cube')}<span>${escHtml(set.name)}</span></div>
-                  <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    ${(Array.isArray(set.qrList) ? set.qrList : []).filter((q) => !q?.isHidden).map((q) => `
-                      <button type="button" class="isl-pill-btn white" style="height:28px" data-fire-qr="${escHtml(set.name)}|${escHtml(String(q.id ?? q.label))}">${escHtml(q.label || q.title || '执行')}</button>
-                    `).join('') || '<span style="font-size:12px;color:var(--isl-sub)">此集合无可见按钮</span>'}
+          <div class="rx4-shell">
+            <div class="rx4-card">
+              <div class="rx4-ticket-hd">
+                <div class="rx4-hd-col">
+                  <span class="rx4-sq-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+                  <div class="rx4-hd-meta">
+                    <b>快速回复 (QR)</b>
+                    <small>${activeSets.length ? `已挂载 ${activeSets.length} 组` : `共 ${sets.length} 组可用`}</small>
                   </div>
                 </div>
-              `).join('')}
+                <span class="rx4-hd-div"></span>
+                <div class="rx4-hd-col r">
+                  <div class="rx4-hd-meta"><b>底栏显示</b><small>${qrOn ? '正在生效' : '已隐藏'}</small></div>
+                  <button type="button" class="rx4-nav-pill ${qrOn ? 'primary' : ''}" data-act="tog-qr-enabled">${qrOn ? '已启用' : '启用'}</button>
+                </div>
+              </div>
+              ${activeSets.length ? `
+                <div class="rx4-list" style="max-height:256px;gap:8px">
+                  ${activeSets.map((set) => {
+                    const vis = (Array.isArray(set.qrList) ? set.qrList : []).filter((q) => !q?.isHidden);
+                    return `
+                      <div style="padding:8px 9px;border-radius:12px;background:var(--isl-well);display:flex;flex-direction:column;gap:7px">
+                        <div class="rx4-title-line" style="justify-content:space-between">
+                          <span class="rx4-name">${escHtml(set.name)}</span>
+                          <span class="rx4-tag blue">${vis.length} 项</span>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap">
+                          ${vis.map((q) => `
+                            <button type="button" class="rx4-nav-pill" data-fire-qr="${escHtml(set.name)}|${escHtml(String(q.id ?? q.label))}">
+                              <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                              <span>${escHtml(q.label || q.title || '执行')}</span>
+                            </button>
+                          `).join('') || '<span style="font-size:11.5px;color:var(--isl-muted)">此集合无可见动作</span>'}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div style="padding:18px 12px;text-align:center;color:var(--isl-muted);font-size:12px">
+                  ${sets.length ? `当前未挂载集合（酒馆共 ${sets.length} 个 QR 集合）` : '当前未配置快速回复 (QR) 集合'}
+                </div>
+              `}
             </div>
-          ` : `
-            <div style="padding:20px;text-align:center;color:var(--isl-sub);font-size:12.5px">
-              ${sets.length ? `共 ${sets.length} 个 QR 集合可用` : '当前未配置快速回复 (QR) 集合'}
-            </div>
-          `}
+          </div>
         `;
         return;
       }
 
       const globalList = Array.isArray(x.c?.extensionSettings?.regex) ? x.c.extensionSettings.regex : [];
       const scopedList = Array.isArray(x.subject?.data?.extensions?.regex_scripts) ? x.subject.data.extensions.regex_scripts : [];
-      const preset=readPresetRegex(x),isPreset=islUI.regexScope==='preset',isScoped=islUI.regexScope==='scoped';
-      const draft=presetRegexDraft?.key===preset.key?presetRegexDraft.draft:null;
-      const list=isPreset?(draft?[draft,...preset.list]:preset.list):isScoped?scopedList:globalList;
+      const preset = readPresetRegex(x), isPreset = islUI.regexScope === 'preset', isScoped = islUI.regexScope === 'scoped';
+      const draft = presetRegexDraft?.key === preset.key ? presetRegexDraft.draft : null;
+      const list = isPreset ? (draft ? [draft, ...preset.list] : preset.list) : isScoped ? scopedList : globalList;
+      const enabledCount = list.filter((r) => !r?.disabled).length;
+      const scopeName = isPreset ? '预设正则' : isScoped ? '角色正则' : '全局正则';
+      const targetName = isPreset ? (preset.name || '未选预设') : isScoped ? (x.name || '未选角色') : '所有会话生效';
+
+      // Check if an item is currently open in 图4 Detail Sheet mode
+      const edIdx = islUI.editingRegexId
+        ? list.findIndex((rx, idx) => String(rx?.id || (isPreset && draft ? idx - 1 : idx)) === islUI.editingRegexId)
+        : -1;
+      const edItem = edIdx >= 0 ? list[edIdx] : null;
+
+      if (edItem) {
+        const id = islUI.editingRegexId;
+        const on = !edItem?.disabled;
+        const mdOn = !!edItem?.markdownOnly;
+        stage.innerHTML = `
+          <div class="rx4-shell" data-regex-key="${escHtml(preset.key)}">
+            <div class="rx4-card rx4-detail entry-editor">
+              <div class="rx4-route-bar">
+                <button type="button" class="rx4-nav-pill" data-rx-edit="${escHtml(id)}">
+                  <svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+                  <span>列表</span>
+                </button>
+                <div class="rx4-route-mid"><span>FIND</span><i></i><span>REPLACE</span></div>
+                <button type="button" class="rx4-nav-pill ${on ? 'primary' : ''}" data-rx-tog="${escHtml(id)}">${on ? '已启用' : '已停用'}</button>
+              </div>
+
+              <div class="rx4-field">
+                <div class="rx4-field-hd">
+                  <span class="rx4-field-lbl">脚本名称</span>
+                  <button type="button" class="rx4-nav-pill" aria-pressed="${mdOn}" data-rx-md="${escHtml(id)}">
+                    <svg viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                    <span>${mdOn ? '仅格式显示' : '持久改写消息'}</span>
+                  </button>
+                </div>
+                <input class="rx4-inp" type="text" value="${escHtml(edItem?.scriptName || '')}" placeholder="输入规则名称..." data-rx-name="${escHtml(id)}" />
+              </div>
+
+              <div class="rx4-field">
+                <span class="rx4-field-lbl">查找正则 (Find Pattern)</span>
+                <input class="rx4-inp code" type="text" value="${escHtml(edItem?.findRegex || '')}" placeholder="/查找正则表达式/g" data-rx-find="${escHtml(id)}" />
+              </div>
+
+              <div class="rx4-field">
+                <span class="rx4-field-lbl">替换内容 (Replace With)</span>
+                <textarea class="rx4-ta" placeholder="留空表示删除匹配文本，支持 $1 捕获组与 HTML..." data-rx-rep="${escHtml(id)}">${escHtml(edItem?.replaceString || '')}</textarea>
+              </div>
+
+              <div class="rx4-foot">
+                <button type="button" class="rx4-nav-pill danger" data-rx-del="${escHtml(id)}">删除脚本</button>
+                <button type="button" class="rx4-nav-pill primary" data-rx-save="${escHtml(id)}">保存更改</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       stage.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <div class="isl-seg" data-regex-key="${escHtml(preset.key)}">
-            <button type="button" class="${isPreset ? 'active' : ''}" data-rx-scope="preset">预设 (${preset.list.length})</button>
-            <button type="button" class="${!isScoped && !isPreset ? 'active' : ''}" data-rx-scope="global">全局 (${globalList.length})</button>
-            <button type="button" class="${isScoped ? 'active' : ''}" data-rx-scope="scoped">角色 (${scopedList.length})</button>
-          </div>
-          <button type="button" class="isl-pill-btn primary" style="height:28px" data-act="add-regex" ${isPreset&&!preset.writable?'disabled':''}>＋ 新建</button>
-        </div>
-
-        <div class="isl-scroll" style="max-height:${islUI.editingRegexId ? '360px' : '295px'};gap:1px">
-          ${list.map((rx, idx) => {
-            const id = String(rx?.id || (isPreset && draft ? idx-1 : idx));
-            const on = !rx?.disabled;
-            const isEd = islUI.editingRegexId === id;
-            return `
-              <div class="entry-item">
-                <div class="entry-line">
-                  <button type="button" class="chk-circle ${on ? 'on' : ''}" data-rx-tog="${escHtml(id)}">${symbol('check')}</button>
-                  <button type="button" class="entry-title-btn ${on ? '' : 'off'}" data-rx-edit="${escHtml(id)}">${escHtml(rx?.scriptName || '未命名正则')}</button>
-                  <span class="entry-badge">${rx?.markdownOnly ? '仅显示' : '持久化'}</span>
+        <div class="rx4-shell" data-regex-key="${escHtml(preset.key)}">
+          <div class="rx4-card">
+            <div class="rx4-ticket-hd">
+              <div class="rx4-hd-col">
+                <span class="rx4-sq-ico"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-10-4 12"/></svg></span>
+                <div class="rx4-hd-meta">
+                  <b>${escHtml(scopeName)}</b>
+                  <small>启用 ${enabledCount} / 共 ${list.length} 条</small>
                 </div>
-                ${isEd ? `
-                  <div class="entry-editor">
-                    <input class="isl-input" style="height:31px" type="text" value="${escHtml(rx?.scriptName || '')}" placeholder="脚本名称" data-rx-name="${escHtml(id)}" />
-                    <input class="isl-input" style="height:31px;font-family:monospace" type="text" value="${escHtml(rx?.findRegex || '')}" placeholder="/查找正则/g" data-rx-find="${escHtml(id)}" />
-                    <textarea class="isl-textarea" style="min-height:76px;font-family:monospace" placeholder="替换为..." data-rx-rep="${escHtml(id)}">${escHtml(rx?.replaceString || '')}</textarea>
-                    <div style="display:flex;justify-content:space-between;align-items:center">
-                      <button type="button" class="entry-badge ${rx?.markdownOnly ? 'mint' : ''}" aria-pressed="${!!rx?.markdownOnly}" data-rx-md="${escHtml(id)}">${rx?.markdownOnly ? '✓ 仅格式显示' : '持久改写消息'}</button>
-                      <div style="display:flex;gap:5px">
-                        <button type="button" class="isl-pill-btn danger" style="height:26px" data-rx-del="${escHtml(id)}">删除</button>
-                        <button type="button" class="isl-pill-btn primary" style="height:26px" data-rx-save="${escHtml(id)}">保存</button>
-                      </div>
-                    </div>
-                  </div>
-                ` : ''}
               </div>
-            `;
-          }).join('') || '<div style="padding:22px;text-align:center;color:var(--isl-sub);font-size:12.5px">当前分类暂无正则脚本</div>'}
+              <span class="rx4-hd-div"></span>
+              <div class="rx4-hd-col r">
+                <div class="rx4-hd-meta">
+                  <b>作用对象</b>
+                  <small>${escHtml(targetName)}</small>
+                </div>
+                <button type="button" class="rx4-nav-pill" data-act="add-regex" ${isPreset && !preset.writable ? 'disabled' : ''}>＋ 新建</button>
+              </div>
+            </div>
+
+            <div class="rx4-scopes">
+              <button type="button" class="rx4-scope-btn ${isPreset ? 'active' : ''}" data-rx-scope="preset"><i></i><span>预设 (${preset.list.length})</span></button>
+              <button type="button" class="rx4-scope-btn ${!isScoped && !isPreset ? 'active' : ''}" data-rx-scope="global"><i></i><span>全局 (${globalList.length})</span></button>
+              <button type="button" class="rx4-scope-btn ${isScoped ? 'active' : ''}" data-rx-scope="scoped"><i></i><span>角色 (${scopedList.length})</span></button>
+            </div>
+
+            ${list.length ? `
+              <div class="rx4-list">
+                ${list.map((rx, idx) => {
+                  const id = String(rx?.id || (isPreset && draft ? idx - 1 : idx));
+                  const on = !rx?.disabled;
+                  const findTxt = String(rx?.findRegex || '').trim() || '/未设表达式/';
+                  const repRaw = String(rx?.replaceString ?? '').replace(/\s+/g, ' ').trim();
+                  const repTxt = repRaw ? repRaw.slice(0, 26) : '∅ 清除匹配';
+                  return `
+                    <div class="rx4-item ${on ? '' : 'off'}">
+                      <button type="button" class="rx4-node ${on ? 'on' : ''}" data-rx-tog="${escHtml(id)}" title="${on ? '点击停用' : '点击启用'}"><i></i></button>
+                      <button type="button" class="rx4-main" data-rx-edit="${escHtml(id)}">
+                        <div class="rx4-title-line">
+                          <span class="rx4-name">${escHtml(rx?.scriptName || '未命名正则')}</span>
+                          <span class="rx4-tag ${rx?.markdownOnly ? 'amber' : 'blue'}">${rx?.markdownOnly ? '仅显示' : '持久改写'}</span>
+                        </div>
+                        <div class="rx4-flow">
+                          <code>${escHtml(findTxt)}</code>
+                          <span class="rx4-line"></span>
+                          <code>${escHtml(repTxt)}</code>
+                        </div>
+                      </button>
+                      <svg class="rx4-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div style="padding:20px 12px;text-align:center;color:var(--isl-muted);font-size:12px;background:var(--isl-well);border-radius:12px">
+                当前分类暂无正则规则，点击右上角「＋ 新建」创建
+              </div>
+            `}
+          </div>
         </div>
       `;
     }
@@ -10394,8 +10603,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if(cmDel) return deleteSavedProfile(cmDel.dataset.cmDel);
 
 
-        // Records
-      // Character & Library actions
+        // Character & Library actions
         const starEl = t.closest('[data-star-av]');
         if (starEl) {
           e.stopPropagation();
@@ -10534,13 +10742,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (rxEdit) { islUI.editingRegexId = islUI.editingRegexId === rxEdit.dataset.rxEdit ? '' : rxEdit.dataset.rxEdit; refreshPanel(); return; }
         const rxMd = t.closest('[data-rx-md]');
         if (rxMd) {
+          const nextOn = rxMd.getAttribute('aria-pressed') !== 'true';
+          rxMd.setAttribute('aria-pressed', String(nextOn));
+          const sp = rxMd.querySelector('span');
+          if (sp) sp.textContent = nextOn ? '仅格式显示' : '持久改写消息';
           const x = current(), arr = getRegexArr(x);
           const item = arr?.find((r, i) => String(r?.id || i) === rxMd.dataset.rxMd);
           if (item) {
-            item.markdownOnly = !item.markdownOnly;
+            item.markdownOnly = nextOn;
             if (islUI.regexScope === 'scoped') await saveCharacterEdits({});
             else x.c?.saveSettingsDebounced?.();
-            refreshPanel();
           }
           return;
         }
@@ -10565,6 +10776,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             item.scriptName = shadow.querySelector(`[data-rx-name="${CSS.escape(id)}"]`)?.value?.trim() || '正则脚本';
             item.findRegex = shadow.querySelector(`[data-rx-find="${CSS.escape(id)}"]`)?.value || '';
             item.replaceString = shadow.querySelector(`[data-rx-rep="${CSS.escape(id)}"]`)?.value ?? '';
+            const mdBtn = shadow.querySelector(`[data-rx-md="${CSS.escape(id)}"]`);
+            if (mdBtn) item.markdownOnly = mdBtn.getAttribute('aria-pressed') === 'true';
             if (islUI.regexScope === 'scoped') await saveCharacterEdits({});
             else x.c?.saveSettingsDebounced?.();
             pushIslandToast('mint', '已保存正则脚本', 1800);
@@ -12392,11 +12605,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       syncColorGroup('qtColor', 'qtColorMode', 'qtColorDay', 'qtColorNight', isDay);
       syncColorGroup('qtBg', 'qtBgMode', 'qtBgDay', 'qtBgNight', isDay);
       // Sync collapsible accordion summary badges
-      const topLabels = { classic: '经典双行', compact: '双头像', podcast: '播客极简', minimal: '极简联络', duoglass: '双钮浮璃' };
+      const topLabels = { classic: '经典双行', compact: '极简双头像', podcast: '播客极简', minimal: '极简联络', duoglass: '双钮浮璃' };
       const inpLabels = { float: '悬浮胶囊', dock: '底部贴合', podcast: '播客胶囊', minimal: '极简输入' };
       const chatLabels = { bubble: '气泡卡片', snow: '初雪渐隐', minimal: '极简气泡' };
       const qtLabels = { pill: '胶囊底色', threads: '虚线着重', pure: '纯净高亮', outline: '细线描边' };
-      const wtLabels = { 400: '常规', 450: '适中', 500: '加粗' };
       const isSnowS = cfg.chatStyle === 'snow' && cfg.islandStyle === 'podcast' && cfg.inputStyle === 'podcast';
       const isMinS = cfg.chatStyle === 'minimal' && cfg.islandStyle === 'minimal' && cfg.inputStyle === 'minimal';
       const isDefS = cfg.chatStyle === 'bubble' && cfg.islandStyle === 'classic' && cfg.inputStyle === 'float';
@@ -12404,15 +12616,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       put('ap-hero-series', isSnowS ? '初雪渐隐' : isMinS ? '极简系' : isDefS ? '默认系列' : '自定义混搭');
       put('ap-hero-sub', `${modeStr} · ${topLabels[cfg.islandStyle] || '经典双行'} · ${inpLabels[cfg.inputStyle] || '悬浮胶囊'}`);
       put('ap-sum-mode', isDay ? '日间' : '夜间');
-      put('ap-sum-chrome', (topLabels[cfg.islandStyle] || '经典双行') + ' · ' + (inpLabels[cfg.inputStyle] || '悬浮胶囊'));
+      put('ap-sum-top', topLabels[cfg.islandStyle] || '经典双行');
+      put('ap-sum-inp', inpLabels[cfg.inputStyle] || '悬浮胶囊');
       put('ap-sum-body', (chatLabels[cfg.chatStyle] || '气泡卡片') + ' · ' + (cfg.material === 'glass' ? '毛玻璃' : '纯色'));
-      put('ap-sum-isl', Math.round(cfg.islandHeight || 68) + '% · ' + cfg.avatarSize + 'px');
-      put('ap-sum-font', cfg.chatSize + 'px · ' + Number(cfg.chatLh).toFixed(2));
       put('ap-m-size', cfg.chatSize + 'px');
       put('ap-m-lh', Number(cfg.chatLh).toFixed(2));
       put('ap-m-w', cfg.chatWidth + '%');
-      put('ap-sum-weight', (wtLabels[cfg.chatWeight] || '常规') + ' · ' + (cfg.chatIndent ? '缩进2字' : '无缩进'));
-      put('ap-sum-space', cfg.chatWidth + '% · ' + cfg.chatMesGap + 'px');
       put('ap-sum-quote', qtLabels[cfg.qtPreset] || '胶囊底色');
     }
 
