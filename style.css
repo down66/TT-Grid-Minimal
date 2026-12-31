@@ -281,13 +281,31 @@ body {
   }
 }
 @keyframes cmToastIn {
-  from {
+  0% {
     opacity: 0;
-    transform: translate3d(0, -10px, 0) scale(0.96);
+    transform: translate3d(0, -18px, 0) scale(0.92);
   }
-  to {
+  65% {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 2px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes cmChatModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 .drawer-content.closedDrawer {
@@ -313,7 +331,7 @@ body {
   animation: none !important;
 }
 :is(dialog.popup[open], .popup:not(dialog), #dialogue_popup, .ttas-dialog[open]) {
-  animation: cmSheetIn 230ms var(--cm-spring) backwards;
+  animation: cmChatModalIn 260ms cubic-bezier(0.22, 1.2, 0.36, 1) backwards;
 }
 :is(dialog.popup::backdrop, .ttas-dialog::backdrop, #shadow_popup) {
   animation: cmFadeIn 180ms var(--cm-ease) backwards;
@@ -1777,13 +1795,18 @@ input[type='checkbox']:not(.sr-only, [hidden]):active {
   border-radius: var(--radius-l) !important;
   border: 1px solid var(--bubble-border) !important;
 }
-/* 12. 弹窗、左下菜单与 iOS 通知横幅 (根治平铺图标圆球 BUG) */
+/* 12. 现代 Chat 气泡风弹窗、提示横幅与菜单 */
 :is(.popup, #dialogue_popup, .ui-widget-content) {
   background: var(--gray-800) !important;
   border: 1px solid var(--bubble-border) !important;
-  border-radius: var(--radius-xl) !important;
-  box-shadow: var(--popover-shadow) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.24) !important;
   color: var(--text-primary) !important;
+}
+:root[data-grid-mode='day'] :is(.popup, #dialogue_popup, .ui-widget-content) {
+  background: #ffffff !important;
+  border-color: rgba(20, 22, 32, 0.08) !important;
+  box-shadow: 0 14px 36px rgba(18, 22, 34, 0.12) !important;
 }
 :is(#options, #extensionsMenu, .popup .popper-modal, #export_format_popup) {
   background: var(--popover-bg) !important;
@@ -1870,12 +1893,12 @@ input[type='checkbox']:not(.sr-only, [hidden]):active {
 }
 html body #toast-container {
   position: fixed !important;
-  top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+  top: calc(14px + env(safe-area-inset-top, 0px)) !important;
   bottom: auto !important;
   left: 50% !important;
   right: auto !important;
   transform: translateX(-50%) !important;
-  width: min(356px, calc(100vw - 24px)) !important;
+  width: min(344px, calc(100vw - 28px)) !important;
   margin: 0 !important;
   padding: 0 !important;
   pointer-events: none !important;
@@ -1887,70 +1910,103 @@ html body #toast-container > :is(div, .toast, .toast-info, .toast-error, .toast-
   max-width: 100% !important;
   max-height: 210px !important;
   margin: 0 0 8px !important;
-  padding: 11px 30px 11px 18px !important;
-  background: var(--popover-bg) !important;
+  padding: 11px 32px 11px 46px !important;
+  background: #1f2025 !important;
   background-image: none !important;
-  color: var(--text-primary) !important;
-  border: 1px solid var(--float-input-border) !important;
-  border-radius: 16px !important;
-  box-shadow: var(--popover-shadow) !important;
+  color: #f4f5f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 22px 22px 22px 6px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
   opacity: 1 !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   pointer-events: auto !important;
   box-sizing: border-box !important;
   word-break: break-word !important;
-  animation: cmToastIn 220ms var(--cm-spring) backwards !important;
+  animation: cmToastIn 320ms cubic-bezier(0.22, 1.25, 0.36, 1) backwards !important;
 }
+:root[data-grid-mode='day'] body #toast-container > :is(div, .toast, .toast-info, .toast-error, .toast-success, .toast-warning) {
+  background: #ffffff !important;
+  color: #18191e !important;
+  border-color: rgba(20, 22, 32, 0.08) !important;
+  box-shadow: 0 10px 28px rgba(20, 24, 38, 0.11) !important;
+}
+/* Chat 消息气泡左侧圆形状态徽章 */
 html body #toast-container > :is(div, .toast)::before {
   content: '' !important;
   position: absolute !important;
-  left: 6px !important;
-  top: 10px !important;
-  bottom: 10px !important;
-  width: 3.5px !important;
-  border-radius: 99px !important;
-  background: var(--accentColor) !important;
+  left: 11px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background: rgba(74, 158, 255, 0.18) !important;
+  box-shadow: inset 0 0 0 6.5px transparent !important;
+  pointer-events: none !important;
+}
+html body #toast-container > :is(div, .toast)::after {
+  content: '' !important;
+  position: absolute !important;
+  left: 19px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #4a9eff !important;
   pointer-events: none !important;
 }
 html body #toast-container > .toast-error::before {
-  background: var(--danger) !important;
+  background: rgba(239, 68, 68, 0.18) !important;
+}
+html body #toast-container > .toast-error::after {
+  background: #ef4444 !important;
 }
 html body #toast-container > .toast-warning::before {
+  background: rgba(245, 184, 46, 0.2) !important;
+}
+html body #toast-container > .toast-warning::after {
   background: #f5b82e !important;
 }
 html body #toast-container > .toast-success::before {
+  background: rgba(50, 215, 75, 0.18) !important;
+}
+html body #toast-container > .toast-success::after {
   background: #32d74b !important;
 }
 html body #toast-container > .toast-info::before {
+  background: rgba(74, 158, 255, 0.18) !important;
+}
+html body #toast-container > .toast-info::after {
   background: #4a9eff !important;
 }
 #toast-container .toast-title {
   font-size: 13px !important;
-  font-weight: 600 !important;
-  color: var(--text-primary) !important;
-  line-height: 1.35 !important;
+  font-weight: 620 !important;
+  color: inherit !important;
+  line-height: 1.32 !important;
   margin-bottom: 2px !important;
 }
 #toast-container .toast-message {
-  font-size: 12.5px !important;
+  font-size: 12.2px !important;
   color: var(--text-secondary) !important;
-  line-height: 1.45 !important;
+  line-height: 1.42 !important;
   word-break: break-word !important;
 }
 #toast-container .toast-close-button {
   position: absolute !important;
-  top: 6px !important;
-  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  right: 11px !important;
   float: none !important;
   color: var(--text-muted) !important;
   text-shadow: none !important;
-  font-size: 18px !important;
-  opacity: 0.8 !important;
+  font-size: 17px !important;
+  opacity: 0.7 !important;
 }
 #toast-container .toast-progress {
-  height: 2px !important;
-  opacity: 0.3 !important;
+  display: none !important;
 }
 /* 13. 代码、对话引号、引用块与人设历史 */
 code {
@@ -4890,7 +4946,8 @@ html[data-grid-home] body #sheld #chat {
   gap: 14px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 2px 0 8px;
+  margin-inline: -16px;
+  padding: 2px 16px 8px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -4972,7 +5029,8 @@ html[data-grid-home] body #sheld #chat {
   align-items: center;
   gap: 8px;
   overflow-x: auto;
-  padding: 0 0 14px;
+  margin-inline: -16px;
+  padding: 0 16px 14px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -6473,15 +6531,42 @@ html[data-grid-mode][data-grid-input='dock'] body #sheld #form_sheld {
   border-radius: 22px 22px 0 0 !important;
   box-shadow: none !important;
 }
-/* 悬浮胶囊：纯白胶囊 + 完整实底渐变防露字 */
+/* =====================================================================
+   Grid Minimal v3.11.0 · 正文驱动全局画布色令牌（顶栏 & 底栏渐变自动贴合当前正文风格）
+   ===================================================================== */
+:root {
+  --gm-surf: #121212;
+  --gm-surf-rgb: 18, 18, 18;
+}
+:root[data-grid-mode='day'] {
+  --gm-surf: #f4f5f7;
+  --gm-surf-rgb: 244, 245, 247;
+}
+:root[data-grid-chat='snow'] {
+  --gm-surf: #0b0c10;
+  --gm-surf-rgb: 11, 12, 16;
+}
+:root[data-grid-chat='snow'][data-grid-mode='day'] {
+  --gm-surf: #f7f8fa;
+  --gm-surf-rgb: 247, 248, 250;
+}
+:root[data-grid-chat='minimal'] {
+  --gm-surf: #16171a;
+  --gm-surf-rgb: 22, 23, 26;
+}
+:root[data-grid-chat='minimal'][data-grid-mode='day'] {
+  --gm-surf: #f6f7f9;
+  --gm-surf-rgb: 246, 247, 249;
+}
+/* 悬浮胶囊：纯白胶囊 + 自动贴合当前正文底色的实底渐变 */
 html[data-grid-mode][data-grid-input='float'] body #sheld::after {
-  height: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  height: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   background: linear-gradient(
     to bottom,
-    transparent 0%,
-    color-mix(in srgb, var(--gray-900) 76%, transparent) 28%,
-    var(--gray-900) 50%,
-    var(--gray-900) 100%
+    rgba(var(--gm-surf-rgb), 0) 0%,
+    rgba(var(--gm-surf-rgb), 0.76) 30%,
+    rgba(var(--gm-surf-rgb), 1) 54%,
+    rgba(var(--gm-surf-rgb), 1) 100%
   ) !important;
 }
 html[data-grid-mode][data-grid-input='float'] body #sheld #form_sheld {
@@ -6717,12 +6802,11 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
    Grid Minimal v3.11.0 · 系列「极简系」(完全对齐图2底栏比例 + 图4气泡外元信息与宽大气泡)
    ===================================================================== */
 :root[data-grid-input='minimal'] {
-  --min-pill: rgba(255, 255, 255, 0.09);
+  --min-pill: rgba(255, 255, 255, 0.085);
   --min-ring: rgba(255, 255, 255, 0.13);
   --min-ico: #d4d4dc;
   --min-send-bg: rgba(255, 255, 255, 0.11);
   --min-send-fg: #f5f5f7;
-  --min-fog: 9, 9, 11;
   --min-ic-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h16M4 12h12M4 17h14' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
   --min-ic-ext: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='1.8' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='3.25' fill='none' stroke='%23000' stroke-width='1.65'/%3E%3C/svg%3E");
   --min-ic-plane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 18.2V6.2M6.8 11.4 12 6.2l5.2 5.2' fill='none' stroke='%23000' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -6734,16 +6818,15 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   --min-ico: #565864;
   --min-send-bg: #ffffff;
   --min-send-fg: #18191e;
-  --min-fog: 246, 247, 249;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #sheld::after {
-  height: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  height: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
   background: linear-gradient(
     to bottom,
-    rgba(var(--min-fog), 0) 0%,
-    rgba(var(--min-fog), 0.84) 36%,
-    rgba(var(--min-fog), 1) 62%,
-    rgba(var(--min-fog), 1) 100%
+    rgba(var(--gm-surf-rgb), 0) 0%,
+    rgba(var(--gm-surf-rgb), 0.78) 36%,
+    rgba(var(--gm-surf-rgb), 0.98) 62%,
+    rgba(var(--gm-surf-rgb), 1) 100%
   ) !important;
 }
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #form_sheld {
@@ -6934,26 +7017,26 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #mes_stop
   mask: var(--min-ic-stop) center / contain no-repeat !important;
 }
 
-/* 极简系正文（图4元信息外置居中 + 宽大舒适气泡 + 柔和气泡色 + 彻底防黑底黑字） */
+/* 极简系正文（柔和炭灰画布与顶底零色差 + 气泡外元信息零重叠 + 仿气泡无阴影下方操作胶囊） */
 :root[data-grid-chat='minimal'] {
-  --mc-bg: radial-gradient(circle at 20% 6%, #2b2d31 0%, #141517 34%, #09090b 80%);
-  --mc-char-bg: rgba(255, 255, 255, 0.075);
-  --mc-char-bd: rgba(255, 255, 255, 0.07);
-  --mc-user-bg: rgba(255, 255, 255, 0.14);
-  --mc-user-bd: rgba(255, 255, 255, 0.1);
+  --mc-bg: #16171a;
+  --mc-char-bg: rgba(255, 255, 255, 0.068);
+  --mc-char-bd: rgba(255, 255, 255, 0.075);
+  --mc-user-bg: rgba(255, 255, 255, 0.13);
+  --mc-user-bd: rgba(255, 255, 255, 0.09);
   --mc-ink: #f0f0f2;
   --mc-user-ink: #f7f7fa;
   --mc-name: #e2e2e8;
   --mc-time: #8e9099;
-  --mc-muted: #72747d;
-  --mc-btn-bg: #1e1f23;
+  --mc-muted: #84868f;
+  --mc-btn-bg: #232429;
 }
 :root[data-grid-chat='minimal'][data-grid-mode='day'] {
   --mc-bg: #f6f7f9;
   --mc-char-bg: #ffffff;
   --mc-char-bd: rgba(20, 22, 32, 0.06);
   --mc-user-bg: #e9eaef;
-  --mc-user-bd: rgba(20, 22, 32, 0.04);
+  --mc-user-bd: rgba(20, 22, 32, 0.045);
   --mc-ink: #1a1b20;
   --mc-user-ink: #18191e;
   --mc-name: #1d1e24;
@@ -6982,6 +7065,10 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.sma
   box-shadow: none !important;
   border-radius: 0 !important;
   overflow: visible !important;
+  transition: padding-bottom 180ms ease !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):is(.gm-min-reveal, :has(.extraMesButtons.visible)) {
+  padding-bottom: 36px !important;
 }
 /* Char 气泡全宽舒展，上方留出 44px 独立外置元信息区 */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) {
@@ -7000,14 +7087,15 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user=
   margin-left: auto !important;
   margin-right: 0 !important;
 }
-/* 无双方头像 */
+/* 无双方头像；.mes_block 强制 order:1 置顶，.mesAvatarWrapper(含楼层/耗时/token) order:2 排到气泡下方，彻底零重叠！ */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .avatar {
   display: none !important;
 }
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesAvatarWrapper, .ch_name, .ch_name > div:not(.mes_buttons):not(.mes_edit_buttons)) {
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.ch_name, .ch_name > div:not(.mes_buttons):not(.mes_edit_buttons)) {
   display: contents !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_block {
+  order: 1 !important;
   position: relative !important;
   display: flex !important;
   flex-direction: column !important;
@@ -7025,7 +7113,52 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user=
   border: 1px solid var(--mc-user-bd) !important;
   padding: 11px 16px !important;
 }
-/* 图4 外置居中头信息：角色名 + 时间（严密位于气泡外上方，零重叠） */
+/* 下方左侧：仿气泡微缩元信息条（仅点击展开，绝不撞上方名字与时间） */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mesAvatarWrapper {
+  order: 2 !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 2px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  max-width: calc(100% - 96px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  transform: translateY(-4px) scale(0.96) !important;
+  pointer-events: none !important;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1.2, 0.36, 1) !important;
+  z-index: 6 !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mesAvatarWrapper {
+  left: auto !important;
+  right: 92px !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):is(.gm-min-reveal, :has(.extraMesButtons.visible)) .mesAvatarWrapper {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 22px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: 11px 11px 11px 4px !important;
+  background: var(--mc-btn-bg) !important;
+  border: 1px solid var(--mc-char-bd) !important;
+  font-size: 10.2px !important;
+  line-height: 1 !important;
+  color: var(--mc-muted) !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+/* 图4 外置居中头信息：角色名 + 时间（独享气泡外上方 44px，零碰撞） */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .name_text {
   position: absolute !important;
   top: -40px !important;
@@ -7039,7 +7172,7 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user=
   height: 18px !important;
   color: var(--mc-name) !important;
   margin: 0 !important;
-  padding: 0 36px !important;
+  padding: 0 18px !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
@@ -7059,7 +7192,7 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user=
   color: var(--mc-time) !important;
   opacity: 1 !important;
   margin: 0 !important;
-  padding: 0 36px !important;
+  padding: 0 18px !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   white-space: nowrap !important;
@@ -7083,42 +7216,43 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user=
   border: none !important;
   padding: 0 !important;
 }
-/* 隐性交互：常态隐藏操作按钮与元信息，轻点气泡后平滑浮现 */
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mes_buttons, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, .swipe_left, .swipeRightBlock) {
+/* 下方右侧：仿气泡无阴影操作微胶囊（轻点气泡后在下方轻弹浮现，绝不遮挡上方名字时间） */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mes_buttons, .swipe_left, .swipeRightBlock) {
   opacity: 0 !important;
   pointer-events: none !important;
-  transition: opacity 160ms ease !important;
-}
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):is(.gm-min-reveal, :has(#curEditTextarea), :has(.extraMesButtons.visible)) :is(.mes_buttons, .mesIDDisplay, .mes_timer, .tokenCounterDisplay, .swipe_left, .swipeRightBlock) {
-  opacity: 1 !important;
-  pointer-events: auto !important;
+  transition: opacity 180ms ease, transform 180ms cubic-bezier(0.22, 1.2, 0.36, 1) !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_buttons {
   position: absolute !important;
-  right: 4px !important;
-  top: -36px !important;
+  right: 0 !important;
+  bottom: -34px !important;
+  top: auto !important;
   background: var(--mc-btn-bg) !important;
   border: 1px solid var(--mc-char-bd) !important;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14) !important;
-  border-radius: 999px !important;
-  padding: 3px 8px !important;
+  box-shadow: none !important;
+  border-radius: 14px 4px 14px 14px !important;
+  padding: 3px 9px !important;
+  gap: 6px !important;
+  transform: translateY(-4px) scale(0.94) !important;
   z-index: 12 !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_buttons {
-  top: -32px !important;
+  background: var(--mc-user-bg) !important;
+  border-color: var(--mc-user-bd) !important;
 }
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
-  font-size: 10.5px !important;
-  color: var(--mc-muted) !important;
-  margin-top: 6px !important;
-  padding: 0 4px !important;
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):is(.gm-min-reveal, :has(#curEditTextarea), :has(.extraMesButtons.visible)) :is(.mes_buttons, .swipe_left, .swipeRightBlock) {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):is(.gm-min-reveal, :has(.extraMesButtons.visible)) .mes_buttons {
+  transform: translateY(0) scale(1) !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes):has(#curEditTextarea) .mes_buttons {
   display: none !important;
 }
 
 /* =====================================================================
-   Grid Minimal v3.11.0 · 首页 Messages 独立美化隔离（绝不受任何系列主题/底栏影响）
+   Grid Minimal v3.11.0 · 首页 Messages 独立美化隔离（彻底贴满左右边缘无右侧白条）
    ===================================================================== */
 html[data-grid-mode][data-grid-home],
 html[data-grid-mode][data-grid-home] body,
@@ -7136,6 +7270,15 @@ html[data-grid-mode='day']:has(#chat > .welcomePanel) body,
 html[data-grid-mode='day']:has(#chat > .welcomePanel) body #sheld {
   background: #ffffff !important;
 }
+html[data-grid-mode][data-grid-home] body #sheld,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 html[data-grid-mode][data-grid-home] body #sheld #chat,
 html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat {
   background: transparent !important;
@@ -7144,6 +7287,12 @@ html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat {
   width: 100% !important;
   max-width: 100% !important;
   gap: 0 !important;
+  scrollbar-width: none !important;
+}
+html[data-grid-mode][data-grid-home] body #sheld #chat::-webkit-scrollbar,
+html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
 }
 html[data-grid-mode][data-grid-home] body #sheld::before,
 html[data-grid-mode][data-grid-home] body #sheld::after,
@@ -7155,12 +7304,17 @@ html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #form_sheld {
 }
 html[data-grid-mode][data-grid-home] body #sheld #chat > .welcomePanel,
 html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat > .welcomePanel {
+  width: 100% !important;
+  max-width: 100% !important;
   min-height: 100dvh !important;
   padding: 0 !important;
   margin: 0 !important;
 }
 html[data-grid-mode][data-grid-home] .gm-home-messages,
 html[data-grid-mode]:has(#chat > .welcomePanel) .gm-home-messages {
+  width: 100% !important;
+  max-width: 100% !important;
   min-height: 100dvh !important;
   padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+  overflow-x: hidden !important;
 }
