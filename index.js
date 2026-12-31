@@ -2756,6 +2756,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .rec-wcard{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:16px;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;min-width:0;box-shadow:0 2px 8px rgba(0,0,0,.03)}
 .rec-wcard-hd{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;font-weight:600;color:var(--isl-sub)}
 .rec-wcard-hd small{font-size:10.4px;font-weight:500;color:var(--isl-muted);font-variant-numeric:tabular-nums}
+.rec-mo-nav{display:inline-flex;align-items:center;gap:2px}
+.rec-mo-btn{width:18px;height:18px;border-radius:999px;background:var(--isl-well);color:var(--isl-ink);display:grid;place-items:center;font-size:12px;line-height:1;padding:0;transition:opacity .12s,transform .12s}
+.rec-mo-btn:active{transform:scale(.88)}
+.rec-mo-btn:disabled{opacity:.3;pointer-events:none}
 .rec-cal-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:3.5px}
 .rec-cal-dots i{display:block;aspect-ratio:1/1;border-radius:3.5px;background:var(--isl-well)}
 .rec-cal-dots i.past{background:color-mix(in srgb,var(--isl-ink) 78%,var(--isl-bg))}
@@ -2803,56 +2807,65 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-stage>#appearance .ap-tabs .tab.active{background:var(--isl-bg)!important;border-color:var(--isl-edge)!important;color:var(--isl-ink)!important;font-weight:620!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
 #isl-stage>#appearance .ap-tabs .tab.active svg{color:var(--isl-ink)}
 #isl-stage>#appearance .ap-tabs .tab.active::after{display:none!important}
-/* Bento Collapsible Accordion Appearance Panel (No Preview, Day/Night On Top, Comfortable Tap Targets) */
-#isl-stage>#appearance .ap-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:9px 8px 14px;background:var(--isl-well);border:1px solid var(--isl-line);border-radius:16px;scrollbar-width:thin}
-#isl-stage>#appearance .body{display:flex;flex-direction:column;gap:8px;padding:0}
-#isl-stage>#appearance .pane{gap:8px}
-#isl-stage>#appearance .group{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:16px;padding:11px 12px;margin:0;gap:9px;box-shadow:0 1px 4px rgba(0,0,0,.025)}
-#isl-stage>#appearance .ap-kicker{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#isl-stage>#appearance .lbl{font-size:12px;font-weight:620;color:var(--isl-ink);letter-spacing:-.01em}
-#isl-stage>#appearance .ap-badge{font-size:10.5px;font-weight:560;padding:2px 8px;border-radius:999px;background:var(--isl-well);color:var(--isl-sub);max-width:56%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Sculpted Airy 3-Page Swipeable Appearance UI (Inspired by 图1: Porcelain Cards + Mist Hero + Oval Linear-Icon Pills) */
+#isl-stage>#appearance .ap-pager{flex:1 1 auto;min-height:0;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--isl-well);border:1px solid var(--isl-line);border-radius:20px}
+#isl-stage>#appearance .ap-pager::-webkit-scrollbar{display:none}
+#isl-stage>#appearance .ap-pager>.pane{flex:0 0 100%;width:100%;height:100%;min-height:0;display:flex!important;flex-direction:column;gap:9px;padding:10px 9px 16px;overflow-y:auto;overflow-x:hidden;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;scrollbar-width:thin;animation:none!important}
+#isl-stage>#appearance .ap-dots{display:flex;align-items:center;justify-content:center;gap:5px;padding:2px 0 0;flex:none}
+#isl-stage>#appearance .ap-dots i{width:5px;height:5px;border-radius:999px;background:var(--isl-muted);opacity:.35;transition:width .2s ease,opacity .2s ease,background-color .2s ease}
+#isl-stage>#appearance .ap-dots i.on{width:16px;background:var(--isl-ink);opacity:.9}
+/* Porcelain Sculpted Card */
+#isl-stage>#appearance .ap-card{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:22px;padding:11px;display:flex;flex-direction:column;gap:11px;box-shadow:0 2px 10px rgba(0,0,0,.028)}
+/* Mist Hero Banner inside Card (图1 Crush Contrast Feel) */
+#isl-stage>#appearance .ap-hero{border-radius:16px;padding:12px 13px;background:linear-gradient(135deg,#e9edf3 0%,#dce3ec 100%);display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(255,255,255,.65)}
+:host(:not([light])) #isl-stage>#appearance .ap-hero{background:linear-gradient(135deg,#252830 0%,#1b1d23 100%);border-color:rgba(255,255,255,.07)}
+#isl-stage>#appearance .ap-hero-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+#isl-stage>#appearance .ap-hero-txt strong{font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:var(--isl-ink);line-height:1.2}
+#isl-stage>#appearance .ap-hero-txt small{font-size:11px;color:var(--isl-sub);line-height:1.25}
+#isl-stage>#appearance .ap-hero-pill{height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.95);color:#18191e;font-size:11.4px;font-weight:620;display:inline-flex;align-items:center;gap:5px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .14s ease}
+#isl-stage>#appearance .ap-hero-pill:active{transform:scale(.94)}
+:host(:not([light])) #isl-stage>#appearance .ap-hero-pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#f5f5f7}
+#isl-stage>#appearance .ap-hero-pill svg{width:13.5px;height:13.5px;stroke-width:1.85}
+/* 图1 Sculpted Oval Icon-Pill Row (Pants / Glasses / Shirts / Shorts Aesthetic) */
+#isl-stage>#appearance .ap-ovals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:transparent!important;padding:0!important;border-radius:0!important}
+#isl-stage>#appearance .ap-ovals.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#isl-stage>#appearance .ap-ovals.c5{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#isl-stage>#appearance .ap-ovals button{height:auto!important;background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--isl-sub);font-size:10.6px;font-weight:520;line-height:1.15}
+#isl-stage>#appearance .ap-ovals button .ov-cap{width:100%;height:40px;border-radius:999px;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;color:var(--isl-ink);transition:background-color .16s ease,color .16s ease,transform .14s ease,border-color .16s ease}
+#isl-stage>#appearance .ap-ovals button:active .ov-cap{transform:scale(.94)}
+#isl-stage>#appearance .ap-ovals button .ov-cap svg{width:17px;height:17px;stroke-width:1.65;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#isl-stage>#appearance .ap-ovals button.active{color:var(--isl-ink);font-weight:660}
+#isl-stage>#appearance .ap-ovals button.active .ov-cap{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink);box-shadow:0 3px 10px rgba(0,0,0,.12)}
+/* 图1 Metric Strip (768 kcal · 5 hr Aesthetic) */
+#isl-stage>#appearance .ap-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:2px 2px}
+#isl-stage>#appearance .ap-metric{background:var(--isl-well);border-radius:14px;padding:9px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#isl-stage>#appearance .ap-metric b{font-size:16px;font-weight:720;letter-spacing:-.02em;color:var(--isl-ink);font-variant-numeric:tabular-nums;line-height:1.15}
+#isl-stage>#appearance .ap-metric small{font-size:10px;color:var(--isl-muted)}
+/* Collapsible Porcelain Accordion Card */
+#isl-stage>#appearance .ap-kicker{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px}
+#isl-stage>#appearance .lbl{font-size:12px;font-weight:630;color:var(--isl-ink);letter-spacing:-.01em}
+#isl-stage>#appearance .ap-badge{font-size:10.3px;font-weight:560;padding:2px 8px;border-radius:999px;background:var(--isl-well);color:var(--isl-sub);max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #isl-stage>#appearance .sub{font-size:10.8px;color:var(--isl-muted);line-height:1.45}
-/* Collapsible Bento Accordion Card */
-#isl-stage>#appearance details.ap-fold{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.025)}
+#isl-stage>#appearance details.ap-fold{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:20px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.024)}
 #isl-stage>#appearance details.ap-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;cursor:pointer;user-select:none}
 #isl-stage>#appearance details.ap-fold>summary::-webkit-details-marker{display:none}
-#isl-stage>#appearance .ap-fold-l{display:flex;align-items:center;gap:8px;min-width:0;font-size:12.4px;font-weight:630;color:var(--isl-ink)}
+#isl-stage>#appearance .ap-fold-l{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.4px;font-weight:640;color:var(--isl-ink)}
 #isl-stage>#appearance .ap-fold-r{display:flex;align-items:center;gap:6px;min-width:0;flex:0 1 auto}
 #isl-stage>#appearance .ap-fold-chev{width:14px;height:14px;color:var(--isl-muted);flex:none;transition:transform .2s ease}
 #isl-stage>#appearance details.ap-fold[open] .ap-fold-chev{transform:rotate(90deg)}
-#isl-stage>#appearance .ap-fold-body{padding:2px 12px 12px;display:flex;flex-direction:column;gap:11px;border-top:1px solid var(--isl-line)}
-#isl-stage>#appearance .ap-sub-block{display:flex;flex-direction:column;gap:7px;padding-top:9px}
+#isl-stage>#appearance .ap-fold-body{padding:2px 12px 13px;display:flex;flex-direction:column;gap:11px;border-top:1px solid var(--isl-line)}
+#isl-stage>#appearance .ap-sub-block{display:flex;flex-direction:column;gap:8px;padding-top:9px}
 #isl-stage>#appearance .ap-sub-block+.ap-sub-block{border-top:1px solid var(--isl-line)}
-/* Roomy Series Cards */
-#isl-stage>#appearance #seg-series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:transparent;padding:0;border-radius:0}
-#isl-stage>#appearance #seg-series button{height:auto;min-height:76px;padding:8px 6px 7px;border-radius:14px;background:var(--isl-well);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;color:var(--isl-sub);font-size:11.4px;font-weight:580;position:relative;transition:border-color .14s,background-color .14s}
-#isl-stage>#appearance #seg-series button.active{background:var(--isl-bg);border-color:var(--isl-ink);color:var(--isl-ink);font-weight:660;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.ap-s-thumb{width:100%;height:38px;border-radius:9px;padding:4px 5px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;border:1px solid rgba(128,128,140,.14)}
-.ap-s-thumb.t-def{background:#f4f5f8}
-.ap-s-thumb.t-snow{background:#121318}
-.ap-s-thumb.t-min{background:#16171b}
-.ap-s-thumb.t-def .b1{width:76%;height:11px;border-radius:5px;background:#ffffff;border:1px solid rgba(20,22,32,.07)}
-.ap-s-thumb.t-def .b2{width:54%;height:8px;border-radius:5px;background:#e4e6ed;align-self:flex-end}
-.ap-s-thumb.t-snow .b1{width:88%;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
-.ap-s-thumb.t-snow .b2{width:64%;height:6px;border-radius:3px;background:rgba(255,255,255,.12)}
-.ap-s-thumb.t-min .b1{width:86%;height:12px;border-radius:6px;background:rgba(255,255,255,.12)}
-.ap-s-thumb.t-min .b2{width:56%;height:9px;border-radius:6px;background:rgba(255,255,255,.22);align-self:flex-end}
-/* Comfortable Generous Option Tiles inside Folded Cards */
-#isl-stage>#appearance .seg.ap-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:transparent;padding:0;border-radius:0}
-#isl-stage>#appearance .seg.ap-tiles.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#isl-stage>#appearance .seg.ap-tiles button{height:auto;min-height:46px;padding:8px 8px;border-radius:12px;background:var(--isl-well);border:1.5px solid transparent;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;color:var(--isl-sub);font-size:11.6px;font-weight:550;line-height:1.2;transition:border-color .14s,background-color .14s}
-#isl-stage>#appearance .seg.ap-tiles.cols-3 button{flex-direction:column;min-height:54px;gap:5px;font-size:11.2px}
-#isl-stage>#appearance .seg.ap-tiles button.active{background:var(--isl-bg);border-color:var(--isl-ink);color:var(--isl-ink);font-weight:640}
-/* Standard Roomy Segmented Pills */
-#isl-stage>#appearance .seg:not(#seg-series):not(.ap-tiles){min-width:0;max-width:100%;padding:3px;border-radius:11px;gap:3px;background:var(--isl-well)}
-#isl-stage>#appearance .seg:not(#seg-series):not(.ap-tiles) button{height:31px;border-radius:8.5px;font-size:11.8px;font-weight:550;padding:0 6px;color:var(--isl-sub)}
-#isl-stage>#appearance .seg:not(#seg-series):not(.ap-tiles) button.active{background:var(--isl-bg);color:var(--isl-ink);font-weight:640;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* Standard Roomy Pill Segmented Controls */
+#isl-stage>#appearance .seg:not(.ap-ovals){min-width:0;max-width:100%;padding:3px;border-radius:999px;gap:3px;background:var(--isl-well)}
+#isl-stage>#appearance .seg:not(.ap-ovals) button{height:30px;border-radius:999px;font-size:11.6px;font-weight:550;padding:0 8px;color:var(--isl-sub)}
+#isl-stage>#appearance .seg:not(.ap-ovals) button.active{background:var(--isl-bg);color:var(--isl-ink);font-weight:640;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 #isl-stage>#appearance .row{gap:6px}
 #isl-stage>#appearance .row>*{max-width:100%}
-#isl-stage>#appearance .step-btn{width:27px;height:27px;border-radius:8px;font-size:14px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink)}
-#isl-stage>#appearance .val{min-width:44px;font-size:11.8px;font-weight:630;color:var(--isl-ink);text-align:center}
-#isl-stage>#appearance .chip{height:27px;padding:0 11px;border-radius:999px;font-size:11.2px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub)}
-#isl-stage>#appearance .chip.active{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink);font-weight:600}
+#isl-stage>#appearance .step-btn{width:28px;height:28px;border-radius:999px;font-size:14px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink)}
+#isl-stage>#appearance .val{min-width:44px;font-size:11.8px;font-weight:640;color:var(--isl-ink);text-align:center}
+#isl-stage>#appearance .chip{height:28px;padding:0 12px;border-radius:999px;font-size:11.2px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-sub)}
+#isl-stage>#appearance .chip.active{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink);font-weight:620}
 #isl-stage>#appearance input[type="range"]{height:22px;width:100%}
 #isl-stage>#appearance input[type="range"]::-webkit-slider-runnable-track{height:4.5px;border-radius:99px}
 #isl-stage>#appearance input[type="range"]::-webkit-slider-thumb{width:16px;height:16px;margin-top:-6px}
@@ -2861,18 +2874,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #isl-stage>#appearance .sw{width:25px;height:25px;border-radius:50%;border:1px solid rgba(128,128,140,.22);transition:transform .12s}
 #isl-stage>#appearance .sw.active{box-shadow:0 0 0 2px var(--isl-bg),0 0 0 4px var(--isl-ink);transform:scale(1.04)}
 #isl-stage>#appearance .color-pick{width:25px;height:25px;border-radius:50%;font-size:12px;border:1px dashed var(--isl-muted)}
-/* Bento Toggle Rows in Settings Tab */
-#isl-stage>#appearance .controls .row{min-height:32px;font-size:12.2px;font-weight:540}
+/* Settings Tab Rows */
+#isl-stage>#appearance .controls .row{min-height:33px;font-size:12.2px;font-weight:540}
 #isl-stage>#appearance .controls .row+.row{min-height:36px;padding-top:6px;border-top:1px solid var(--isl-line)}
 #isl-stage>#appearance .switch{width:38px;height:22px;padding:2px}
 #isl-stage>#appearance .switch::after{width:18px;height:18px}
 #isl-stage>#appearance .switch[aria-checked="true"]::after{transform:translateX(16px)}
 #isl-stage>#appearance .footer-actions{margin:2px 0 0;gap:8px;display:grid;grid-template-columns:1fr 1fr}
-#isl-stage>#appearance .icon-btn{height:34px;padding:0 12px;font-size:11.8px;font-weight:580;border-radius:12px;border:1px solid var(--isl-line);background:var(--isl-bg);color:var(--isl-ink)}
+#isl-stage>#appearance .icon-btn{height:36px;padding:0 12px;font-size:11.8px;font-weight:600;border-radius:999px;border:1px solid var(--isl-line);background:var(--isl-bg);color:var(--isl-ink)}
 @media(max-width:365px){
  #island [data-rx-scope]{padding-inline:6px;font-size:11px}
  #island [data-act=add-regex]{padding-inline:8px}
- #isl-stage>#appearance .group{padding:10px}
+ #isl-stage>#appearance .ap-card{padding:10px}
 }
 
 /* Shared widgets inside the island also use the host's generic color tokens. */
@@ -3290,222 +3303,231 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         </div>
         <button type="button" class="p-bar-ico" data-act="close-island" title="收起"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
-      <div class="ap-scroll">
-        <div class="body">
-          <div class="pane active" data-pane="ui">
-            <div class="group">
-              <div class="ap-kicker"><span class="lbl">主题日夜模式</span><span class="ap-badge" id="ap-sum-mode">日间</span></div>
-              <div class="seg" data-bind="mode">
-                <button type="button" data-val="night">夜间</button>
-                <button type="button" data-val="day">日间</button>
-                <button type="button" data-val="auto">跟随系统</button>
+      <div class="ap-pager" id="ap-pager">
+        <div class="pane active" data-pane="ui">
+          <div class="ap-card">
+            <div class="ap-hero">
+              <div class="ap-hero-txt">
+                <strong id="ap-hero-series">默认系列</strong>
+                <small id="ap-hero-sub">日间 · 经典双行 · 悬浮胶囊</small>
               </div>
+              <button type="button" class="ap-hero-pill" id="ap-hero-mode-btn" title="快速切换日夜模式">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+                <span id="ap-sum-mode">日间</span>
+              </button>
             </div>
-
-            <div class="group">
-              <div class="ap-kicker"><span class="lbl">主题系列</span><span class="ap-badge">一键套用</span></div>
-              <div class="seg" id="seg-series">
-                <button type="button" data-series="default"><span class="ap-s-thumb t-def"><span class="b1"></span><span class="b2"></span></span><span>默认系列</span></button>
-                <button type="button" data-series="snow"><span class="ap-s-thumb t-snow"><span class="b1"></span><span class="b2"></span></span><span>初雪渐隐</span></button>
-                <button type="button" data-series="minimal"><span class="ap-s-thumb t-min"><span class="b1"></span><span class="b2"></span></span><span>极简系</span></button>
-              </div>
+            <div class="seg" data-bind="mode">
+              <button type="button" data-val="night">夜间模式</button>
+              <button type="button" data-val="day">日间模式</button>
+              <button type="button" data-val="auto">跟随系统</button>
             </div>
-
-            <details class="ap-fold">
-              <summary>
-                <span class="ap-fold-l">顶栏与底栏样式</span>
-                <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-chrome">经典双行 · 悬浮胶囊</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-              </summary>
-              <div class="ap-fold-body">
-                <div class="ap-sub-block">
-                  <span class="lbl">顶栏样式</span>
-                  <div class="seg ap-tiles" data-bind="islandStyle">
-                    <button type="button" data-val="classic">经典双行</button>
-                    <button type="button" data-val="compact">极简双头像</button>
-                    <button type="button" data-val="podcast">播客极简</button>
-                    <button type="button" data-val="minimal">极简联络</button>
-                    <button type="button" data-val="duoglass">双钮浮璃</button>
-                  </div>
-                </div>
-                <div class="ap-sub-block">
-                  <span class="lbl">底栏输入框样式</span>
-                  <div class="seg ap-tiles" data-bind="inputStyle">
-                    <button type="button" data-val="float">悬浮胶囊</button>
-                    <button type="button" data-val="dock">底部贴合</button>
-                    <button type="button" data-val="podcast">播客胶囊</button>
-                    <button type="button" data-val="minimal">极简输入</button>
-                  </div>
-                </div>
-              </div>
-            </details>
-
-            <details class="ap-fold">
-              <summary>
-                <span class="ap-fold-l">正文风格与材质</span>
-                <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-body">气泡卡片 · 纯色</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-              </summary>
-              <div class="ap-fold-body">
-                <div class="ap-sub-block">
-                  <span class="lbl">正文样式（顶底栏自动适配底色）</span>
-                  <div class="seg ap-tiles cols-3" data-bind="chatStyle">
-                    <button type="button" data-val="bubble">气泡卡片</button>
-                    <button type="button" data-val="snow">初雪渐隐</button>
-                    <button type="button" data-val="minimal">极简气泡</button>
-                  </div>
-                </div>
-                <div class="ap-sub-block">
-                  <span class="lbl">聊天背景</span>
-                  <div class="seg" data-bind="wallpaper">
-                    <button type="button" data-val="grid">跟随日夜</button>
-                    <button type="button" data-val="tt">酒馆壁纸</button>
-                  </div>
-                  <div class="sub" id="wallpaper-note"></div>
-                </div>
-                <div class="ap-sub-block">
-                  <span class="lbl">消息卡片材质</span>
-                  <div class="seg" data-bind="material">
-                    <button type="button" data-val="solid">纯色（省电）</button>
-                    <button type="button" data-val="glass">毛玻璃</button>
-                  </div>
-                  <div id="glass-controls">
-                    <div id="material-demo"><div>薄雾散去，远处的灯塔亮了。</div></div>
-                    <label class="row" for="rng-glassOpacity">底色浓度<output id="val-glassOpacity"></output></label>
-                    <input id="rng-glassOpacity" type="range" min="40" max="96" step="1"/>
-                    <label class="row" for="rng-glassBlur">模糊强度<output id="val-glassBlur"></output></label>
-                    <input id="rng-glassBlur" type="range" min="0" max="24" step="1"/>
-                    <div class="sub" id="glass-note"></div>
-                  </div>
-                </div>
-              </div>
-            </details>
-
-            <details class="ap-fold">
-              <summary>
-                <span class="ap-fold-l">灵动岛高度与头像</span>
-                <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-isl">68% · 40px</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-              </summary>
-              <div class="ap-fold-body">
-                <div class="ap-sub-block">
-                  <div class="row"><span class="lbl">灵动岛展开高度</span><div class="stepper"><button type="button" class="step-btn" data-step="islandHeight:-4">−</button><span class="val" id="val-islandHeight">68%</span><button type="button" class="step-btn" data-step="islandHeight:4">+</button></div></div>
-                  <input type="range" id="rng-islandHeight" min="46" max="92" step="2"/>
-                  <div class="row" style="justify-content:flex-start;gap:6px">
-                    <button type="button" class="chip" data-isl-h="52">紧凑</button>
-                    <button type="button" class="chip" data-isl-h="68">标准</button>
-                    <button type="button" class="chip" data-isl-h="90">占满页面</button>
-                  </div>
-                </div>
-                <div class="ap-sub-block">
-                  <span class="lbl">头像样式</span>
-                  <div class="seg ap-tiles" data-bind="avatarStyle">
-                    <button type="button" data-val="threads">Threads (+)</button>
-                    <button type="button" data-val="ins">故事环</button>
-                    <button type="button" data-val="circle">极简纯圆</button>
-                    <button type="button" data-val="square">圆角方标</button>
-                  </div>
-                  <div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div>
-                  <input type="range" id="rng-avatarSize" min="34" max="48" step="1"/>
-                </div>
-              </div>
-            </details>
+            <div class="ap-kicker"><span class="lbl">主题系列</span><span class="ap-badge">一键套用</span></div>
+            <div class="seg ap-ovals" id="seg-series">
+              <button type="button" data-series="default"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="4"/><path d="M8 10h8M8 14h5"/></svg></span><span>默认系列</span></button>
+              <button type="button" data-series="snow"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg></span><span>初雪渐隐</span></button>
+              <button type="button" data-series="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L4 20.5l1.2-4.2A8.5 8.5 0 1 1 21 12z"/></svg></span><span>极简系</span></button>
+            </div>
           </div>
 
-          <div class="pane" data-pane="text">
-            <details class="ap-fold" open>
-              <summary>
-                <span class="ap-fold-l">字号、行高与字重</span>
-                <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-font">16px · 1.72</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-              </summary>
-              <div class="ap-fold-body">
-                <div class="ap-sub-block">
-                  <div class="row"><span class="lbl">正文字号</span><div class="stepper"><button type="button" class="step-btn" data-step="chatSize:-0.5">−</button><span class="val" id="val-chatSize">16px</span><button type="button" class="step-btn" data-step="chatSize:0.5">+</button></div></div>
-                  <input type="range" id="rng-chatSize" min="12" max="22" step="0.5"/>
-                  <div class="row"><span class="lbl">正文行高</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLh:-0.02">−</button><span class="val" id="val-chatLh">1.72</span><button type="button" class="step-btn" data-step="chatLh:0.02">+</button></div></div>
-                  <input type="range" id="rng-chatLh" min="1.4" max="2.2" step="0.02"/>
-                </div>
-                <div class="ap-sub-block">
-                  <span class="lbl">正文字重</span>
-                  <div class="seg" data-bind="chatWeight"><button type="button" data-val="400">常规</button><button type="button" data-val="450">适中</button><button type="button" data-val="500">加粗</button></div>
-                  <span class="lbl">首行缩进</span>
-                  <div class="seg" data-bind="chatIndent"><button type="button" data-val="0">关闭</button><button type="button" data-val="2">缩进 2 字</button></div>
-                  <span class="lbl">正文字色</span>
-                  <div class="swatches" id="sw-chatColor"><button type="button" class="chip" data-auto="chatColor">默认</button><button type="button" class="sw" data-col="#f2f2f7" style="background:#f2f2f7"></button><button type="button" class="sw" data-col="#d1d1d6" style="background:#d1d1d6"></button><button type="button" class="sw" data-col="#ebe3d5" style="background:#ebe3d5"></button><button type="button" class="sw" data-col="#16161a" style="background:#16161a"></button><label class="color-pick" title="自定义颜色">+<input type="color" id="pick-chatColor"/></label></div>
+          <details class="ap-fold">
+            <summary>
+              <span class="ap-fold-l">顶栏与底栏</span>
+              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-chrome">经典双行 · 悬浮胶囊</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </summary>
+            <div class="ap-fold-body">
+              <div class="ap-sub-block">
+                <span class="lbl">顶栏样式</span>
+                <div class="seg ap-ovals c5" data-bind="islandStyle">
+                  <button type="button" data-val="classic"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4"/></svg></span><span>经典</span></button>
+                  <button type="button" data-val="compact"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="3"/><circle cx="15" cy="12" r="3"/></svg></span><span>双头像</span></button>
+                  <button type="button" data-val="podcast"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M4 9h10M4 15h16"/></svg></span><span>播客</span></button>
+                  <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><path d="M14 10h6M14 14h4"/></svg></span><span>极简</span></button>
+                  <button type="button" data-val="duoglass"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="3.5"/><circle cx="17" cy="12" r="3.5"/></svg></span><span>浮璃</span></button>
                 </div>
               </div>
-            </details>
+              <div class="ap-sub-block">
+                <span class="lbl">底栏输入框样式</span>
+                <div class="seg ap-ovals c4" data-bind="inputStyle">
+                  <button type="button" data-val="float"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5"/></svg></span><span>悬浮</span></button>
+                  <button type="button" data-val="dock"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M3 18V12a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6"/></svg></span><span>贴合</span></button>
+                  <button type="button" data-val="podcast"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="2.5"/><path d="M13 12h7"/></svg></span><span>播客</span></button>
+                  <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="3" y="8.5" width="12" height="7" rx="3.5"/><circle cx="18.5" cy="12" r="2.5"/></svg></span><span>极简</span></button>
+                </div>
+              </div>
+            </div>
+          </details>
 
-            <details class="ap-fold">
-              <summary>
-                <span class="ap-fold-l">文本宽度与间距</span>
-                <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-space">96% · 14px</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-              </summary>
-              <div class="ap-fold-body">
-                <div class="ap-sub-block">
-                  <div class="row"><span class="lbl">文本宽度</span><div class="stepper"><button type="button" class="step-btn" data-step="chatWidth:-2">−</button><span class="val" id="val-chatWidth">96%</span><button type="button" class="step-btn" data-step="chatWidth:2">+</button></div></div>
-                  <input type="range" id="rng-chatWidth" min="70" max="100" step="2"/>
-                  <div class="row"><span class="lbl">段落间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatParaGap:-0.05">−</button><span class="val" id="val-chatParaGap">0.75em</span><button type="button" class="step-btn" data-step="chatParaGap:0.05">+</button></div></div>
-                  <input type="range" id="rng-chatParaGap" min="0.2" max="1.8" step="0.05"/>
-                  <div class="row"><span class="lbl">消息间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatMesGap:-2">−</button><span class="val" id="val-chatMesGap">14px</span><button type="button" class="step-btn" data-step="chatMesGap:2">+</button></div></div>
-                  <input type="range" id="rng-chatMesGap" min="4" max="28" step="2"/>
-                  <div class="row"><span class="lbl">字间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLetterSpace:-0.01">−</button><span class="val" id="val-chatLetterSpace">0.00em</span><button type="button" class="step-btn" data-step="chatLetterSpace:0.01">+</button></div></div>
-                  <input type="range" id="rng-chatLetterSpace" min="-0.02" max="0.12" step="0.01"/>
+          <details class="ap-fold">
+            <summary>
+              <span class="ap-fold-l">正文与材质</span>
+              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-body">气泡卡片 · 纯色</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </summary>
+            <div class="ap-fold-body">
+              <div class="ap-sub-block">
+                <span class="lbl">正文样式（顶底栏自动适配）</span>
+                <div class="seg ap-ovals" data-bind="chatStyle">
+                  <button type="button" data-val="bubble"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="4"/></svg></span><span>气泡卡片</span></button>
+                  <button type="button" data-val="snow"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 12h12M4 16h14"/></svg></span><span>初雪渐隐</span></button>
+                  <button type="button" data-val="minimal"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M5 18l1-3.5A7.5 7.5 0 1 1 9.5 18H5z"/></svg></span><span>极简气泡</span></button>
                 </div>
               </div>
-            </details>
+              <div class="ap-sub-block">
+                <span class="lbl">聊天背景</span>
+                <div class="seg" data-bind="wallpaper"><button type="button" data-val="grid">跟随日夜</button><button type="button" data-val="tt">酒馆壁纸</button></div>
+                <div class="sub" id="wallpaper-note"></div>
+              </div>
+              <div class="ap-sub-block">
+                <span class="lbl">消息卡片材质</span>
+                <div class="seg" data-bind="material"><button type="button" data-val="solid">纯色（省电）</button><button type="button" data-val="glass">毛玻璃</button></div>
+                <div id="glass-controls">
+                  <div id="material-demo"><div>薄雾散去，远处的灯塔亮了。</div></div>
+                  <label class="row" for="rng-glassOpacity">底色浓度<output id="val-glassOpacity"></output></label>
+                  <input id="rng-glassOpacity" type="range" min="40" max="96" step="1"/>
+                  <label class="row" for="rng-glassBlur">模糊强度<output id="val-glassBlur"></output></label>
+                  <input id="rng-glassBlur" type="range" min="0" max="24" step="1"/>
+                  <div class="sub" id="glass-note"></div>
+                </div>
+              </div>
+            </div>
+          </details>
 
-            <details class="ap-fold">
-              <summary>
-                <span class="ap-fold-l">“” 对话引号样式</span>
-                <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-quote">胶囊底色</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
-              </summary>
-              <div class="ap-fold-body">
-                <div class="ap-sub-block">
-                  <div class="seg ap-tiles" data-bind="qtPreset">
-                    <button type="button" data-val="pill">胶囊底色</button>
-                    <button type="button" data-val="threads">虚线着重</button>
-                    <button type="button" data-val="pure">纯净高亮</button>
-                    <button type="button" data-val="outline">细线描边</button>
-                  </div>
-                  <div class="row"><span class="lbl">对话字号</span><div class="stepper"><button type="button" class="chip" id="btn-qtFollow">跟随正文</button><button type="button" class="step-btn" data-step="qtSize:-0.5">−</button><span class="val" id="val-qtSize">15.5px</span><button type="button" class="step-btn" data-step="qtSize:0.5">+</button></div></div>
-                  <input type="range" id="rng-qtSize" min="12" max="22" step="0.5"/>
-                  <div class="row"><span class="lbl">字重与斜体</span><div style="display:flex;gap:6px;align-items:center"><div class="seg" data-bind="qtWeight" style="width:154px"><button type="button" data-val="400">400</button><button type="button" data-val="500">500</button><button type="button" data-val="600">600</button><button type="button" data-val="700">粗</button></div><button type="button" class="chip" id="btn-qtItalic">斜体</button></div></div>
-                  <span class="lbl">对话字色</span>
-                  <div class="swatches" id="sw-qtColor"><button type="button" class="chip" data-auto="qtColor">默认</button><button type="button" class="sw" data-col="#ffffff" style="background:#fff"></button><button type="button" class="sw" data-col="#b8b8c0" style="background:#b8b8c0"></button><button type="button" class="sw" data-col="#e6c89c" style="background:#e6c89c"></button><button type="button" class="sw" data-col="#a8c7fa" style="background:#a8c7fa"></button><button type="button" class="sw" data-col="#14161a" style="background:#14161a"></button><label class="color-pick" title="自定义对话字色">+<input type="color" id="pick-qtColor"/></label></div>
-                  <div class="row" id="row-qtBg"><span class="lbl">胶囊底色</span><div class="swatches" id="sw-qtBg"><button type="button" class="chip" data-auto="qtBg">默认</button><button type="button" class="sw" data-col="#2c2c30" style="background:#2c2c30"></button><button type="button" class="sw" data-col="#34302c" style="background:#34302c"></button><button type="button" class="sw" data-col="#f1f2f6" style="background:#f1f2f6"></button><button type="button" class="sw" data-col="#ebe6dc" style="background:#ebe6dc"></button><label class="color-pick" title="自定义胶囊底色">+<input type="color" id="pick-qtBg"/></label></div></div>
+          <details class="ap-fold">
+            <summary>
+              <span class="ap-fold-l">灵动岛与头像</span>
+              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-isl">68% · 40px</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </summary>
+            <div class="ap-fold-body">
+              <div class="ap-sub-block">
+                <div class="row"><span class="lbl">灵动岛展开高度</span><div class="stepper"><button type="button" class="step-btn" data-step="islandHeight:-4">−</button><span class="val" id="val-islandHeight">68%</span><button type="button" class="step-btn" data-step="islandHeight:4">+</button></div></div>
+                <input type="range" id="rng-islandHeight" min="46" max="92" step="2"/>
+                <div class="row" style="justify-content:flex-start;gap:6px">
+                  <button type="button" class="chip" data-isl-h="52">紧凑</button>
+                  <button type="button" class="chip" data-isl-h="68">标准</button>
+                  <button type="button" class="chip" data-isl-h="90">占满页面</button>
                 </div>
               </div>
-            </details>
+              <div class="ap-sub-block">
+                <span class="lbl">头像样式</span>
+                <div class="seg ap-ovals c4" data-bind="avatarStyle">
+                  <button type="button" data-val="threads"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 14v4m-2-2h4"/></svg></span><span>Threads</span></button>
+                  <button type="button" data-val="ins"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="4"/></svg></span><span>故事环</span></button>
+                  <button type="button" data-val="circle"><span class="ov-cap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></svg></span><span>纯圆</span></button>
+                  <button type="button" data-val="square"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="3.5"/></svg></span><span>圆方</span></button>
+                </div>
+                <div class="row"><span class="sub">头像尺寸</span><div class="stepper"><button type="button" class="step-btn" data-step="avatarSize:-1">−</button><span class="val" id="val-avatarSize">40px</span><button type="button" class="step-btn" data-step="avatarSize:1">+</button></div></div>
+                <input type="range" id="rng-avatarSize" min="34" max="48" step="1"/>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="pane" data-pane="text">
+          <div class="ap-card">
+            <div class="ap-kicker"><span class="lbl">排版概览</span><span class="ap-badge" id="ap-sum-font">16px · 1.72</span></div>
+            <div class="ap-metrics">
+              <div class="ap-metric"><b id="ap-m-size">16px</b><small>字号</small></div>
+              <div class="ap-metric"><b id="ap-m-lh">1.72</b><small>行高</small></div>
+              <div class="ap-metric"><b id="ap-m-w">96%</b><small>文本宽</small></div>
+            </div>
+            <div class="row"><span class="lbl">正文字号</span><div class="stepper"><button type="button" class="step-btn" data-step="chatSize:-0.5">−</button><span class="val" id="val-chatSize">16px</span><button type="button" class="step-btn" data-step="chatSize:0.5">+</button></div></div>
+            <input type="range" id="rng-chatSize" min="12" max="22" step="0.5"/>
+            <div class="row"><span class="lbl">正文行高</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLh:-0.02">−</button><span class="val" id="val-chatLh">1.72</span><button type="button" class="step-btn" data-step="chatLh:0.02">+</button></div></div>
+            <input type="range" id="rng-chatLh" min="1.4" max="2.2" step="0.02"/>
           </div>
 
-          <div class="pane" data-pane="sys">
-            <div class="group controls">
-              <span class="lbl">交互与防抖保护</span>
+          <details class="ap-fold">
+            <summary>
+              <span class="ap-fold-l">字重、缩进与字色</span>
+              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-weight">常规 · 关闭</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </summary>
+            <div class="ap-fold-body">
+              <div class="ap-sub-block">
+                <span class="lbl">正文字重</span>
+                <div class="seg" data-bind="chatWeight"><button type="button" data-val="400">常规</button><button type="button" data-val="450">适中</button><button type="button" data-val="500">加粗</button></div>
+                <span class="lbl">首行缩进</span>
+                <div class="seg" data-bind="chatIndent"><button type="button" data-val="0">关闭</button><button type="button" data-val="2">缩进 2 字</button></div>
+                <span class="lbl">正文字色</span>
+                <div class="swatches" id="sw-chatColor"><button type="button" class="chip" data-auto="chatColor">默认</button><button type="button" class="sw" data-col="#f2f2f7" style="background:#f2f2f7"></button><button type="button" class="sw" data-col="#d1d1d6" style="background:#d1d1d6"></button><button type="button" class="sw" data-col="#ebe3d5" style="background:#ebe3d5"></button><button type="button" class="sw" data-col="#16161a" style="background:#16161a"></button><label class="color-pick" title="自定义颜色">+<input type="color" id="pick-chatColor"/></label></div>
+              </div>
+            </div>
+          </details>
+
+          <details class="ap-fold">
+            <summary>
+              <span class="ap-fold-l">文本宽度与间距</span>
+              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-space">96% · 14px</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </summary>
+            <div class="ap-fold-body">
+              <div class="ap-sub-block">
+                <div class="row"><span class="lbl">文本宽度</span><div class="stepper"><button type="button" class="step-btn" data-step="chatWidth:-2">−</button><span class="val" id="val-chatWidth">96%</span><button type="button" class="step-btn" data-step="chatWidth:2">+</button></div></div>
+                <input type="range" id="rng-chatWidth" min="70" max="100" step="2"/>
+                <div class="row"><span class="lbl">段落间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatParaGap:-0.05">−</button><span class="val" id="val-chatParaGap">0.75em</span><button type="button" class="step-btn" data-step="chatParaGap:0.05">+</button></div></div>
+                <input type="range" id="rng-chatParaGap" min="0.2" max="1.8" step="0.05"/>
+                <div class="row"><span class="lbl">消息间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatMesGap:-2">−</button><span class="val" id="val-chatMesGap">14px</span><button type="button" class="step-btn" data-step="chatMesGap:2">+</button></div></div>
+                <input type="range" id="rng-chatMesGap" min="4" max="28" step="2"/>
+                <div class="row"><span class="lbl">字间距</span><div class="stepper"><button type="button" class="step-btn" data-step="chatLetterSpace:-0.01">−</button><span class="val" id="val-chatLetterSpace">0.00em</span><button type="button" class="step-btn" data-step="chatLetterSpace:0.01">+</button></div></div>
+                <input type="range" id="rng-chatLetterSpace" min="-0.02" max="0.12" step="0.01"/>
+              </div>
+            </div>
+          </details>
+
+          <details class="ap-fold">
+            <summary>
+              <span class="ap-fold-l">“” 对话引号样式</span>
+              <span class="ap-fold-r"><span class="ap-badge" id="ap-sum-quote">胶囊底色</span><svg class="ap-fold-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+            </summary>
+            <div class="ap-fold-body">
+              <div class="ap-sub-block">
+                <div class="seg ap-ovals c4" data-bind="qtPreset">
+                  <button type="button" data-val="pill"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4"/></svg></span><span>胶囊</span></button>
+                  <button type="button" data-val="threads"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M5 15h3m3 0h3m3 0h2M7 10h10"/></svg></span><span>虚线</span></button>
+                  <button type="button" data-val="pure"><span class="ov-cap"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></span><span>纯净</span></button>
+                  <button type="button" data-val="outline"><span class="ov-cap"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="10" rx="2.5"/></svg></span><span>描边</span></button>
+                </div>
+                <div class="row"><span class="lbl">对话字号</span><div class="stepper"><button type="button" class="chip" id="btn-qtFollow">跟随</button><button type="button" class="step-btn" data-step="qtSize:-0.5">−</button><span class="val" id="val-qtSize">15.5px</span><button type="button" class="step-btn" data-step="qtSize:0.5">+</button></div></div>
+                <input type="range" id="rng-qtSize" min="12" max="22" step="0.5"/>
+                <div class="row"><span class="lbl">字重与斜体</span><div style="display:flex;gap:6px;align-items:center"><div class="seg" data-bind="qtWeight" style="width:154px"><button type="button" data-val="400">400</button><button type="button" data-val="500">500</button><button type="button" data-val="600">600</button><button type="button" data-val="700">粗</button></div><button type="button" class="chip" id="btn-qtItalic">斜体</button></div></div>
+                <span class="lbl">对话字色</span>
+                <div class="swatches" id="sw-qtColor"><button type="button" class="chip" data-auto="qtColor">默认</button><button type="button" class="sw" data-col="#ffffff" style="background:#fff"></button><button type="button" class="sw" data-col="#b8b8c0" style="background:#b8b8c0"></button><button type="button" class="sw" data-col="#e6c89c" style="background:#e6c89c"></button><button type="button" class="sw" data-col="#a8c7fa" style="background:#a8c7fa"></button><button type="button" class="sw" data-col="#14161a" style="background:#14161a"></button><label class="color-pick" title="自定义对话字色">+<input type="color" id="pick-qtColor"/></label></div>
+                <div class="row" id="row-qtBg"><span class="lbl">胶囊底色</span><div class="swatches" id="sw-qtBg"><button type="button" class="chip" data-auto="qtBg">默认</button><button type="button" class="sw" data-col="#2c2c30" style="background:#2c2c30"></button><button type="button" class="sw" data-col="#34302c" style="background:#34302c"></button><button type="button" class="sw" data-col="#f1f2f6" style="background:#f1f2f6"></button><button type="button" class="sw" data-col="#ebe6dc" style="background:#ebe6dc"></button><label class="color-pick" title="自定义胶囊底色">+<input type="color" id="pick-qtBg"/></label></div></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="pane" data-pane="sys">
+          <div class="ap-card">
+            <div class="ap-hero">
+              <div class="ap-hero-txt">
+                <strong>Grid Minimal · v3.12</strong>
+                <small>轻量渲染 · 原生防冲突与发送动画已内置</small>
+              </div>
+              <span class="ap-badge">设置</span>
+            </div>
+            <div class="controls">
               <div class="row"><span>灵动岛顶栏</span><button role="switch" type="button" class="switch" aria-label="灵动岛顶栏" data-option="header"></button></div>
               <div class="row"><span>底栏上滑呼出 / 下滑隐藏</span><button role="switch" type="button" class="switch" aria-label="底栏手势" data-option="inputGesture"></button></div>
               <span class="sub">开启后在底栏下滑隐藏输入框，屏幕底缘上滑即可呼出。</span>
               <div class="row"><span>阅读位置保护</span><button role="switch" type="button" class="switch" aria-label="阅读位置保护" data-option="scrollGuard"></button></div>
               <span class="sub">修复上滑加载历史聊天及删除消息时的页面乱跳，手动滑动即时释放。</span>
             </div>
-            <div class="group controls">
-              <span class="lbl">性能与省电</span>
-              <div class="row"><span>减少动效</span><button role="switch" type="button" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div>
-              <div class="row"><span>省电模式</span><button role="switch" type="button" class="switch" aria-label="省电模式" data-option="lowPower"></button></div>
-              <span class="sub">原生主题防冲突、档案与记录、发送动画已默认内置开启。</span>
-            </div>
-            <div class="group">
+          </div>
+          <div class="ap-card controls">
+            <span class="lbl">性能与入口</span>
+            <div class="row"><span>减少动效</span><button role="switch" type="button" class="switch" aria-label="减少动效" data-option="reduceMotion"></button></div>
+            <div class="row"><span>省电模式</span><button role="switch" type="button" class="switch" aria-label="省电模式" data-option="lowPower"></button></div>
+            <div class="ap-sub-block" style="padding-top:6px">
               <span class="lbl">设置面板入口</span>
-              <div class="seg" data-bind="entryMode">
-                <button type="button" data-val="float">加贴边按钮</button>
-                <button type="button" data-val="menu">仅顶栏 + 菜单</button>
-              </div>
-              <span class="sub">点击灵动岛默认回到上次浏览的页面；底部功能栏支持自由左右滑动。</span>
+              <div class="seg" data-bind="entryMode"><button type="button" data-val="float">加贴边按钮</button><button type="button" data-val="menu">仅顶栏 + 菜单</button></div>
             </div>
-            <div class="footer-actions">
-              <button type="button" class="icon-btn" id="restore-tt-theme">恢复原酒馆主题</button>
-              <button type="button" class="icon-btn" id="reset-all">恢复默认外观</button>
-            </div>
+          </div>
+          <div class="footer-actions">
+            <button type="button" class="icon-btn" id="restore-tt-theme">恢复原酒馆主题</button>
+            <button type="button" class="icon-btn" id="reset-all">恢复默认外观</button>
           </div>
         </div>
       </div>
+      <div class="ap-dots" id="ap-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </section>
   </div>
 </section>
@@ -4825,6 +4847,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       extraParamsOpen: false,
 
 
+      // Records
+      recMonthOffset: 0,
       // Char
       greetIdx: 0,
       greetCharKey: '',
@@ -9322,20 +9346,29 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const charIni = Array.from(x.name || '·')[0] || '·';
       const stats = computeChatStats(x);
 
-      // Build current-month calendar activity dot matrix (图1 Calendar Widget)
+      // Build browsable calendar activity dot matrix (supports browsing previous months!)
       const now = new Date();
-      const yr = now.getFullYear(), mo = now.getMonth(), today = now.getDate();
+      const moOff = Math.min(0, Number(islUI.recMonthOffset) || 0);
+      const viewDate = new Date(now.getFullYear(), now.getMonth() + moOff, 1);
+      const yr = viewDate.getFullYear(), mo = viewDate.getMonth();
+      const isCurMo = yr === now.getFullYear() && mo === now.getMonth();
+      const today = now.getDate();
       const daysInMonth = new Date(yr, mo + 1, 0).getDate();
-      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-      const activeDays = new Set([today]);
+      const moLabel = `${yr}.${String(mo + 1).padStart(2, '0')}`;
+      const activeDays = new Set(isCurMo ? [today] : []);
       for (const r of allRows) {
         const m = String(r.rawDate || r.id).match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-        if (m && Number(m[1]) === yr && Number(m[2]) === mo + 1) activeDays.add(Number(m[3]));
+        if (m && Number(m[1]) === yr && Number(m[2]) === mo + 1) {
+          activeDays.add(Number(m[3]));
+        } else if (r.ts) {
+          const dt = new Date(r.ts);
+          if (!Number.isNaN(dt.getTime()) && dt.getFullYear() === yr && dt.getMonth() === mo) activeDays.add(dt.getDate());
+        }
       }
       let calDotsHtml = '';
       for (let day = 1; day <= daysInMonth; day++) {
-        const cls = day === today ? 'today' : activeDays.has(day) ? 'act' : day < today ? 'past' : '';
-        calDotsHtml += `<i class="${cls}" title="${mo + 1}/${day}"></i>`;
+        const cls = (isCurMo && day === today) ? 'today' : activeDays.has(day) ? 'act' : (!isCurMo || day < today) ? 'past' : '';
+        calDotsHtml += `<i class="${cls}" title="${yr}/${mo + 1}/${day}"></i>`;
       }
 
       const plusSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`;
@@ -9358,7 +9391,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           <div class="rec-scroll">
             <div class="rec-bento-grid">
               <div class="rec-wcard">
-                <div class="rec-wcard-hd"><span>${monthNames[mo]}</span><small>${today}/${daysInMonth}</small></div>
+                <div class="rec-wcard-hd">
+                  <span class="rec-mo-nav">
+                    <button type="button" class="rec-mo-btn" data-rec-mo="-1" title="上个月">‹</button>
+                    <span>${moLabel}</span>
+                    <button type="button" class="rec-mo-btn" data-rec-mo="1" title="下个月" ${moOff >= 0 ? 'disabled' : ''}>›</button>
+                  </span>
+                  <small>${isCurMo ? `${today}/${daysInMonth}` : `${activeDays.size}天`}</small>
+                </div>
                 <div class="rec-cal-dots">${calDotsHtml}</div>
               </div>
               <div class="rec-wcard">
@@ -9373,7 +9413,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             <div class="rec-bento-4">
               <div class="rec-mini-tile">${gpIcon('chat')}<b>${allRows.length}</b><small>会话</small></div>
               <div class="rec-mini-tile">${gpIcon('book')}<b>${totalItems || stats.floors || 0}</b><small>总消息</small></div>
-              <div class="rec-mini-tile">${gpIcon('sparkle')}<b>${activeDays.size}天</b><small>本月活跃</small></div>
+              <div class="rec-mini-tile">${gpIcon('sparkle')}<b>${activeDays.size}天</b><small>${isCurMo ? '本月活跃' : '该月活跃'}</small></div>
               <div class="rec-mini-tile">${gpIcon('clock')}<b>${now.getMonth() + 1}/${today}</b><small>日期</small></div>
             </div>
 
@@ -9432,8 +9472,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       syncSheetUI();
       if(entering) {
-        const apScroller = appearancePanel.querySelector('.ap-scroll') || appearancePanel;
-        apScroller.scrollTop=offsets[activeTab]||0;
+        w.requestAnimationFrame(() => selectPane(activeTab, false));
       }
     }
 
@@ -9880,12 +9919,38 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       scroller.scrollTop = offsets[key] || 0;
     }
 
-    function selectPane(tab) {
-      activeTab = ['ui', 'text', 'sys'].includes(tab) ? tab : 'ui';
+    const AP_TABS = ['ui', 'text', 'sys'];
+    function selectPane(tab, smooth = false) {
+      activeTab = AP_TABS.includes(tab) ? tab : 'ui';
+      const idx = AP_TABS.indexOf(activeTab);
       shadow.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === activeTab));
       shadow.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === activeTab));
+      shadow.querySelectorAll('#ap-dots i').forEach((dEl, i) => dEl.classList.toggle('on', i === idx));
+      const pager = $('#ap-pager');
+      if (pager && pager.clientWidth > 0) {
+        const targetLeft = idx * pager.clientWidth;
+        if (Math.abs(pager.scrollLeft - targetLeft) > 4) {
+          pager.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
+        }
+      }
     }
     selectPane(activeTab);
+    let apSwipeTimer = 0;
+    $('#ap-pager')?.addEventListener('scroll', () => {
+      w.clearTimeout(apSwipeTimer);
+      apSwipeTimer = w.setTimeout(() => {
+        const pager = $('#ap-pager');
+        if (!pager || pager.clientWidth <= 0) return;
+        const idx = clamp(Math.round(pager.scrollLeft / pager.clientWidth), 0, AP_TABS.length - 1);
+        const tab = AP_TABS[idx];
+        if (tab && tab !== activeTab) {
+          activeTab = tab;
+          shadow.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === activeTab));
+          shadow.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.dataset.pane === activeTab));
+          shadow.querySelectorAll('#ap-dots i').forEach((dEl, i) => dEl.classList.toggle('on', i === idx));
+        }
+      }, 60);
+    }, { passive: true });
 
     let archivePage = resumePage === 'history' ? 'history' : 'profile';
 
@@ -10329,7 +10394,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if(cmDel) return deleteSavedProfile(cmDel.dataset.cmDel);
 
 
-        // Character & Library actions
+        // Records
+      // Character & Library actions
         const starEl = t.closest('[data-star-av]');
         if (starEl) {
           e.stopPropagation();
@@ -10530,6 +10596,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (setQt) { cfg.qtPreset = setQt.dataset.setQt; saveCfg(); applyTheme(); refreshPanel(); return; }
         const setAv = t.closest('[data-set-av]');
         if (setAv) { cfg.avatarStyle = setAv.dataset.setAv; saveCfg(); applyTheme(); refreshBar(false); refreshPanel(); return; }
+        const recMoBtn = t.closest('[data-rec-mo]');
+        if (recMoBtn) {
+          islUI.recMonthOffset = Math.min(0, (Number(islUI.recMonthOffset) || 0) + Number(recMoBtn.dataset.recMo));
+          refreshPanel();
+          return;
+        }
         const openChatBtn = t.closest('[data-open-chat]');
         if (openChatBtn) {
           const cid = openChatBtn.dataset.openChat, x = current();
@@ -12324,11 +12396,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const inpLabels = { float: '悬浮胶囊', dock: '底部贴合', podcast: '播客胶囊', minimal: '极简输入' };
       const chatLabels = { bubble: '气泡卡片', snow: '初雪渐隐', minimal: '极简气泡' };
       const qtLabels = { pill: '胶囊底色', threads: '虚线着重', pure: '纯净高亮', outline: '细线描边' };
-      put('ap-sum-mode', cfg.mode === 'auto' ? (isDay ? '自动 · 日间' : '自动 · 夜间') : isDay ? '日间' : '夜间');
+      const wtLabels = { 400: '常规', 450: '适中', 500: '加粗' };
+      const isSnowS = cfg.chatStyle === 'snow' && cfg.islandStyle === 'podcast' && cfg.inputStyle === 'podcast';
+      const isMinS = cfg.chatStyle === 'minimal' && cfg.islandStyle === 'minimal' && cfg.inputStyle === 'minimal';
+      const isDefS = cfg.chatStyle === 'bubble' && cfg.islandStyle === 'classic' && cfg.inputStyle === 'float';
+      const modeStr = cfg.mode === 'auto' ? (isDay ? '自动 · 日间' : '自动 · 夜间') : isDay ? '日间' : '夜间';
+      put('ap-hero-series', isSnowS ? '初雪渐隐' : isMinS ? '极简系' : isDefS ? '默认系列' : '自定义混搭');
+      put('ap-hero-sub', `${modeStr} · ${topLabels[cfg.islandStyle] || '经典双行'} · ${inpLabels[cfg.inputStyle] || '悬浮胶囊'}`);
+      put('ap-sum-mode', isDay ? '日间' : '夜间');
       put('ap-sum-chrome', (topLabels[cfg.islandStyle] || '经典双行') + ' · ' + (inpLabels[cfg.inputStyle] || '悬浮胶囊'));
       put('ap-sum-body', (chatLabels[cfg.chatStyle] || '气泡卡片') + ' · ' + (cfg.material === 'glass' ? '毛玻璃' : '纯色'));
       put('ap-sum-isl', Math.round(cfg.islandHeight || 68) + '% · ' + cfg.avatarSize + 'px');
       put('ap-sum-font', cfg.chatSize + 'px · ' + Number(cfg.chatLh).toFixed(2));
+      put('ap-m-size', cfg.chatSize + 'px');
+      put('ap-m-lh', Number(cfg.chatLh).toFixed(2));
+      put('ap-m-w', cfg.chatWidth + '%');
+      put('ap-sum-weight', (wtLabels[cfg.chatWeight] || '常规') + ' · ' + (cfg.chatIndent ? '缩进2字' : '无缩进'));
       put('ap-sum-space', cfg.chatWidth + '% · ' + cfg.chatMesGap + 'px');
       put('ap-sum-quote', qtLabels[cfg.qtPreset] || '胶囊底色');
     }
@@ -12400,17 +12483,19 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     shadow.querySelectorAll('.tab').forEach((btn) =>
       btn.addEventListener('click', () => {
         if(openMenu==='style'){
-          const apScroller = appearancePanel.querySelector('.ap-scroll') || appearancePanel;
-          offsets[activeTab]=apScroller.scrollTop;
-          selectPane(btn.dataset.tab);
-          apScroller.scrollTop=offsets[activeTab]||0;
+          selectPane(btn.dataset.tab, true);
           return;
         }
         rememberPage();
-        selectPane(btn.dataset.tab);
+        selectPane(btn.dataset.tab, true);
         restorePage();
       }),
     );
+    $('#ap-hero-mode-btn')?.addEventListener('click', () => {
+      cfg.mode = resolveMode() === 'day' ? 'night' : 'day';
+      saveCfg();
+      applyTheme();
+    });
     $('#quick-toggle').addEventListener('click', () => {
       cfg.mode = resolveMode() === 'day' ? 'night' : 'day';
       saveCfg();
