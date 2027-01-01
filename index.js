@@ -887,8 +887,19 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 :host([light]) #island[data-pill="minimal"]:not([data-open]){
   height:76px;
-  background:linear-gradient(180deg,rgba(var(--top-surf-rgb),.95) 0%,rgba(var(--top-surf-rgb),.72) 58%,rgba(var(--top-surf-rgb),0) 100%);
+  background:transparent;
   border-bottom:none;
+}
+:host([light]) #island[data-pill="minimal"]:not([data-open])::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:108px;
+  background:linear-gradient(180deg,rgba(var(--top-surf-rgb),1) 0%,rgba(var(--top-surf-rgb),.96) 46%,rgba(var(--top-surf-rgb),.7) 75%,rgba(var(--top-surf-rgb),0) 100%);
+  pointer-events:none;
+  z-index:-1;
 }
 #island[data-pill="minimal"] #mini{
   padding:12px 16px 16px;
@@ -3209,42 +3220,46 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .p-link-pill.on{background:var(--isl-ink);color:var(--isl-bg);border-color:var(--isl-ink)}
 #island .p-link-pill svg{width:11px;height:11px;stroke-width:1.7}
 #island .identity-page .p-pos-sel{height:26px!important;min-height:26px!important;min-width:74px;max-width:106px;padding:0 20px 0 9px!important;margin:0!important;line-height:24px!important;border-radius:8px;background:var(--isl-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6.5 8 10l3.5-3.5' fill='none' stroke='%238c8c96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 6px center/10px 10px no-repeat!important;border:1px solid var(--isl-line)!important;color:var(--isl-sub)!important;font:500 11px/24px inherit!important;appearance:none;-webkit-appearance:none;cursor:pointer;box-sizing:border-box;flex:none}
-/* Mac Finder Persona Library (Grouped by Name on Left + Crisp Mac List Rows on Right) */
+/* 图5 + 图6 Spacious Suggested-Style Persona Library (Top Pill Filter Chips + Borderless Rows + Outlined Apply Button) */
 .p-finder{display:flex;flex-direction:column;width:100%;background:var(--isl-bg)}
-.p-finder-search{height:25px;min-width:0;width:96px;padding:0 9px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11px;outline:none}
-.p-finder-body{display:flex;min-height:244px;max-height:min(50dvh,340px);overflow:hidden}
-.p-finder-side{width:96px;flex:none;background:var(--isl-well);border-right:1px solid var(--isl-line);padding:6px 5px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:2px}
-.p-finder-side::-webkit-scrollbar{display:none}
-.p-finder-side-ttl{font-size:9.6px;font-weight:600;color:var(--isl-muted);padding:2px 6px 4px;letter-spacing:.02em}
-.p-finder-nav{width:100%;height:26px;padding:0 6px;border-radius:6px;text-align:left;font-size:11.2px;font-weight:480;color:var(--isl-sub);display:flex;align-items:center;justify-content:space-between;gap:4px;overflow:hidden;flex:none}
-.p-finder-nav:hover{background:rgba(128,128,140,.1);color:var(--isl-ink)}
-.p-finder-nav.on{background:var(--isl-bg);color:var(--isl-ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.p-finder-nav>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.p-finder-nav>b{font-size:9.5px;font-weight:500;color:var(--isl-muted);flex:none;font-variant-numeric:tabular-nums}
-.p-finder-main{flex:1;min-width:0;overflow-y:auto;padding:0;display:flex;flex-direction:column;scrollbar-width:thin}
-.p-finder-colhead{display:flex;align-items:center;justify-content:space-between;padding:4px 9px;background:linear-gradient(180deg,var(--isl-bg) 0%,var(--isl-well) 100%);border-bottom:1px solid var(--isl-line);font-size:10px;font-weight:560;color:var(--isl-muted);position:sticky;top:0;z-index:2}
-.p-lib-row{display:flex;align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid var(--isl-line);background:var(--isl-bg);transition:background-color .12s}
-.p-lib-row:nth-child(even){background:color-mix(in srgb,var(--isl-well) 45%,var(--isl-bg))}
-.p-lib-row.chosen{background:var(--isl-well-hv)}
-.p-lib-main{display:flex;align-items:center;gap:7px;flex:1;min-width:0;text-align:left;background:none;border:none;padding:0;cursor:pointer}
-.p-lib-av{width:30px;height:30px;border-radius:7px;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;font-size:11.5px;font-weight:600;color:var(--isl-sub);overflow:hidden;flex:none;position:relative}
-.p-lib-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.p-lib-txt{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.p-lib-name{font-size:11.8px;font-weight:600;color:var(--isl-ink);display:flex;align-items:center;gap:4px;min-width:0}
-.p-lib-name>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p-lib-remark{font-size:9.8px;font-weight:500;color:var(--isl-sub);background:var(--isl-well);border:1px solid var(--isl-line);border-radius:4px;padding:0 4px;flex:none;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.p-lib-sub{font-size:10.4px;color:var(--isl-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-lib-acts{display:flex;align-items:center;gap:3px;flex:none}
-.p-lib-btn{width:24px;height:24px;border-radius:6px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);display:inline-flex;align-items:center;justify-content:center}
-.p-lib-btn:hover{color:var(--isl-ink);background:var(--isl-well)}
-.p-lib-btn.danger:hover{color:var(--isl-danger);background:var(--isl-danger-bg)}
-.p-lib-btn svg{width:12px;height:12px;stroke-width:1.65}
-/* Compact Mac Finder Footer Bar */
-.p-finder-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;background:var(--isl-well);border-top:1px solid var(--isl-line)}
-.p-finder-foot-l{display:inline-flex;align-items:center;gap:6px;font-size:10.8px;color:var(--isl-sub)}
-.p-finder-foot-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:540;color:var(--isl-ink);padding:3px 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge)}
-.p-finder-foot-btn:hover{background:var(--isl-well-hv)}
-.p-finder-foot-btn svg{width:12px;height:12px;stroke-width:1.7}
+#island .p5-new-pill{height:25px;min-height:25px;padding:0 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:11px;font-weight:580;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;box-shadow:none;white-space:nowrap;transition:background-color .14s,transform .12s}
+#island .p5-new-pill:hover{background:var(--isl-well-hv)}
+#island .p5-new-pill:active{transform:scale(.95)}
+#island .p5-new-pill svg{width:11.5px;height:11.5px;stroke-width:1.8}
+/* 图6 Top Horizontal Group Filter Chips (Gender / Price / In stock / On sale) */
+.p5-chips{display:flex;align-items:center;gap:6px;padding:9px 11px 3px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;background:var(--isl-bg)}
+.p5-chips::-webkit-scrollbar{display:none}
+#island .p5-chip{height:28px;min-height:28px;padding:0 13px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.5px;font-weight:530;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;white-space:nowrap;box-shadow:none;transition:background-color .14s,border-color .14s,color .14s}
+#island .p5-chip:hover{background:var(--isl-well)}
+#island .p5-chip.on{background:var(--isl-well-hv);border-color:transparent;color:var(--isl-ink);font-weight:630}
+:host([light]) #island .p5-chip.on{background:#ebebef}
+#island .p5-chip small{font-size:10.4px;font-weight:500;color:var(--isl-sub);font-variant-numeric:tabular-nums}
+/* 图5 Section Header (Suggested / See all) */
+.p5-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 13px 3px;background:var(--isl-bg)}
+.p5-head-ttl{font-size:13.8px;font-weight:680;letter-spacing:-.015em;color:var(--isl-ink);line-height:1.25}
+#island .p5-head-all{min-height:auto;height:auto;padding:2px 4px;border:none;background:transparent;color:var(--isl-ink);font-size:11.2px;font-weight:600;border-radius:6px;box-shadow:none}
+#island .p5-head-all.muted{color:var(--isl-muted);font-weight:500;pointer-events:none}
+/* 图5 Spacious Single-Column Persona List */
+.p5-list{display:flex;flex-direction:column;gap:3px;padding:3px 8px 12px;min-height:294px;max-height:min(56dvh,408px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;background:var(--isl-bg)}
+.p5-row{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:14px;background:transparent;transition:background-color .14s}
+.p5-row.chosen{background:var(--isl-well)}
+:host([light]) .p5-row.chosen{background:#f3f3f6}
+.p5-av{width:38px;height:38px;border-radius:50%;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;font-size:13px;font-weight:620;color:var(--isl-sub);overflow:hidden;flex:none;position:relative}
+.p5-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.p5-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.p5-name{display:flex;align-items:baseline;gap:5px;min-width:0;line-height:1.25}
+.p5-name strong{font-size:12.8px;font-weight:640;color:var(--isl-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p5-rem{font-size:10.6px;font-weight:500;color:var(--isl-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.p5-sub{font-size:11.2px;font-weight:430;color:var(--isl-sub);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p5-acts{display:flex;align-items:center;gap:4px;flex:none}
+#island .p5-apply-btn{height:27px;min-height:27px;padding:0 13px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.3px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:none;transition:background-color .14s,transform .12s}
+#island .p5-apply-btn:hover{background:var(--isl-well)}
+#island .p5-apply-btn:active{transform:scale(.95)}
+.p5-cur-pill{height:27px;padding:0 12px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11.1px;font-weight:560;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;user-select:none}
+#island .p5-ico-btn{width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;background:transparent;border:1px solid transparent;color:var(--isl-sub);display:inline-flex;align-items:center;justify-content:center;box-shadow:none;transition:background-color .14s,color .14s}
+#island .p5-ico-btn:hover{background:var(--isl-bg);border-color:var(--isl-line);color:var(--isl-ink)}
+#island .p5-ico-btn.danger:hover{background:var(--isl-danger-bg);border-color:transparent;color:var(--isl-danger)}
+#island .p5-ico-btn svg{width:12.5px;height:12.5px;stroke-width:1.65}
 #island:has(.people-pop) .person-page{min-height:min(340px,48dvh)}
 #island .people-pop{width:min(74%,262px)!important;background:var(--isl-bg);border-radius:16px;padding:6px}
 #island .people-pop button{border-radius:11px;min-height:46px;padding:7px 10px;gap:10px;font-size:13.2px}
@@ -4985,6 +5000,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       // Persona
       editingPersonaId: '',
       personaEditingDesc: false,
+      personaReturnSub: 0,
       personaGroup: '',
       personaQuery: '',
       // Worldbook
@@ -5149,7 +5165,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       closeFlyout();
       return true;
     }
-    async function selectPersonaById(id) {
+    async function selectPersonaById(id, opts = {}) {
       if(!id || !leaveIdentity()) return;
       try {
         const mod=await loadPeople();
@@ -5157,7 +5173,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if(mod.getUserAvatars && !(await mod.getUserAvatars(false)).includes(id)) throw Error('人设头像不存在，请先编辑并补传头像');
         await mod.setUserAvatar(id,{navigateToCurrent:true});
         islUI.editingPersonaId=id;
-        islUI.sub.persona=0;
+        if (!opts.keepSub) islUI.sub.persona=0;
         islUI.deep.persona=false;
         refreshBar(false);
         schedulePanel();
@@ -5165,6 +5181,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
     function startPersona(source=null) {
       if(!leaveIdentity()) return;
+      islUI.personaReturnSub=islUI.sub.persona||0;
       newPersona={id:'',name:source?.name||'',title:source?(source.title?source.title+' · 副本':'副本'):'',
         description:source?.description||'',position:source?.position??0,depth:source?.depth??2,role:source?.role??0,
         thumb:source?.thumb||'',source:source?.id};
@@ -5238,7 +5255,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         await mod.getUserAvatars(true,id);
         page.removeAttribute('data-dirty');
         releaseDraft();
+        const retSub=islUI.personaReturnSub||0;
+        islUI.personaReturnSub=0;
         islUI.editingPersonaId=id;
+        islUI.sub.persona=retSub;
         islUI.deep.persona=false;
         page.remove();
         pushIslandToast('mint','已保存人设',1700);
@@ -5257,10 +5277,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if(!draft && islUI.personaEditingDesc) {
         island.setAttribute('data-detail','');
         put('isl-title-txt','编辑人设 · '+person.name);
+        const exitBackToPersonaView=()=>{
+          islUI.personaEditingDesc=false;
+          const retSub=islUI.personaReturnSub||0;
+          islUI.personaReturnSub=0;
+          islUI.sub.persona=retSub;
+          if(retSub===1) islUI.editingPersonaId=state.activeId;
+          refreshPanel();
+        };
         const leaveDesc=()=>{
           if(page.hasAttribute('data-dirty') && !w.confirm('放弃未保存的人设描述修改？')) return;
-          islUI.personaEditingDesc=false;
-          refreshPanel();
+          exitBackToPersonaView();
         };
         $('#isl-detail-back').onclick=leaveDesc;
         stage.innerHTML=`<form class="identity-page person-page ed-shell" data-person="${E(id)}" data-desc-editor="1">
@@ -5294,7 +5321,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           }
           if(e.target.closest('[data-p-desc-cancel]')) leaveDesc();
           if(e.target.closest('[data-p-apply-cur]')) {
-            await selectPersonaById(id);
+            await selectPersonaById(id, { keepSub: true });
             pushIslandToast('mint','已应用为当前人设',1500);
             refreshPanel();
           }
@@ -5314,9 +5341,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             }
             x.c?.saveSettingsDebounced?.();
             page.removeAttribute('data-dirty');
-            islUI.personaEditingDesc=false;
             pushIslandToast('mint','已保存人设描述',1600);
-            refreshPanel();
+            exitBackToPersonaView();
           }
         };
         return;
@@ -5326,7 +5352,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         island.setAttribute('data-detail','');
         put('isl-title-txt',person.source?'复制人设':'新建人设');
         const leaveDraft=()=>{
-          if(leaveIdentity()) {islUI.editingPersonaId=state.activeId;islUI.deep.persona=false;refreshPanel();}
+          if(leaveIdentity()) {
+            const retSub=islUI.personaReturnSub||0;
+            islUI.personaReturnSub=0;
+            islUI.editingPersonaId=state.activeId;
+            islUI.sub.persona=retSub;
+            islUI.deep.persona=false;
+            refreshPanel();
+          }
         };
         $('#isl-detail-back').onclick=leaveDraft;
         const head=`<div class="person-head">
@@ -5525,7 +5558,14 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           }
           return;
         }
-        if(btn.hasAttribute('data-cancel') && leaveIdentity()) {islUI.editingPersonaId=state.activeId;islUI.deep.persona=false;refreshPanel();}
+        if(btn.hasAttribute('data-cancel') && leaveIdentity()) {
+          const retSub=islUI.personaReturnSub||0;
+          islUI.personaReturnSub=0;
+          islUI.editingPersonaId=state.activeId;
+          islUI.sub.persona=retSub;
+          islUI.deep.persona=false;
+          refreshPanel();
+        }
         if(btn.hasAttribute('data-duplicate')) startPersona(person);
         if(btn.hasAttribute('data-remove') && id===personaApi?.user_avatar && leaveIdentity()) native('persona_delete_button')?.click();
       };
@@ -7846,6 +7886,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       const candidates = [
         '.rec-scroll',
+        '.p5-list',
         '.rx4-list',
         '.wb-scroll',
         '.gp-list',
@@ -8920,7 +8961,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (islUI.personaGroup && !groupMap.has(islUI.personaGroup)) islUI.personaGroup = '';
         const baseList = islUI.personaGroup ? (groupMap.get(islUI.personaGroup) || []) : pState.list;
         const filtered = baseList.filter((p) => !q || `${p.name} ${p.title} ${p.description}`.toLowerCase().includes(q));
-        const activeP = pState.list.find((p) => p.active);
         stage.innerHTML = `
           <div class="p-finder">
             <div class="p-bar">
@@ -8928,50 +8968,52 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <button type="button" class="p-addr" data-isl-sub="0" title="返回人设当前页">
                 ${gpIcon('globe')}<span>人设 / 人设库</span>
               </button>
-              <input id="isl-p-query" class="p-finder-search" type="text" value="${escHtml(islUI.personaQuery)}" placeholder="搜索..." />
+              <button type="button" class="p5-new-pill" data-act="create-persona" title="新建人设">${gpIcon('plus')}<span>新建</span></button>
               <button type="button" class="p-bar-ico" data-act="close-island" title="收起">${symbol('close')}</button>
             </div>
-            <div class="p-finder-body">
-              <div class="p-finder-side">
-                <div class="p-finder-side-ttl">同名分组</div>
-                <button type="button" class="p-finder-nav ${!islUI.personaGroup ? 'on' : ''}" data-p-group="">
-                  <span>全部</span><b>${pState.list.length}</b>
+            <div class="p5-chips" role="tablist">
+              <button type="button" class="p5-chip ${!islUI.personaGroup ? 'on' : ''}" data-p-group="">
+                <span>全部</span><small>${pState.list.length}</small>
+              </button>
+              ${groups.map(([gName, items]) => `
+                <button type="button" class="p5-chip ${islUI.personaGroup === gName ? 'on' : ''}" data-p-group="${escHtml(gName)}">
+                  <span>${escHtml(gName)}</span>${items.length > 1 ? `<small>${items.length}</small>` : ''}
                 </button>
-                ${groups.map(([gName, items]) => `
-                  <button type="button" class="p-finder-nav ${islUI.personaGroup === gName ? 'on' : ''}" data-p-group="${escHtml(gName)}" title="${escHtml(gName)}">
-                    <span>${escHtml(gName)}</span><b>${items.length}</b>
-                  </button>
-                `).join('')}
-              </div>
-              <div class="p-finder-main people-library">
-                <div class="p-finder-colhead"><span>${islUI.personaGroup ? escHtml(islUI.personaGroup) : '全部人设'} · ${filtered.length} 项</span><span>操作</span></div>
-                ${filtered.map((p) => `
-                  <div class="p-lib-row ${p.active ? 'chosen' : ''}">
-                    <button type="button" class="p-lib-main" data-fm-act="pick-persona" data-fm-val="${escHtml(p.id)}">
-                      <span class="p-lib-av">
-                        <span>${escHtml(Array.from(p.name)[0] || '·')}</span>
-                        ${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="" onerror="this.remove()" />` : ''}
-                      </span>
-                      <span class="p-lib-txt">
-                        <span class="p-lib-name">
-                          <span>${escHtml(p.name)}</span>
-                          ${p.title ? `<span class="p-lib-remark">${escHtml(p.title)}</span>` : ''}
-                          ${p.active ? '<span class="entry-badge mint">当前</span>' : ''}
-                        </span>
-                        <span class="p-lib-sub">${escHtml(p.description.replace(/\s+/g, ' ').slice(0, 60) || '暂无设定描述')}</span>
-                      </span>
-                    </button>
-                    <div class="p-lib-acts">
-                      <button type="button" class="p-lib-btn" data-edit-persona="${escHtml(p.id)}" title="编辑人设（不切换当前）">${gpIcon('edit')}</button>
-                      <button type="button" class="p-lib-btn danger" data-del-persona="${escHtml(p.id)}" title="删除人设">${gpIcon('bin')}</button>
+              `).join('')}
+            </div>
+            <div class="p5-head">
+              <span class="p5-head-ttl">${islUI.personaGroup ? escHtml(islUI.personaGroup) : '全部人设'}</span>
+              ${islUI.personaGroup
+                ? `<button type="button" class="p5-head-all" data-p-group="">查看全部</button>`
+                : `<span class="p5-head-all muted">共 ${filtered.length} 项</span>`}
+            </div>
+            <div class="p5-list people-library">
+              ${filtered.map((p) => {
+                const descLine = p.description.replace(/\s+/g, ' ').trim();
+                const subLine = descLine ? descLine.slice(0, 68) : (p.title || '暂无设定描述');
+                return `
+                  <div class="p5-row ${p.active ? 'chosen' : ''}">
+                    <span class="p5-av">
+                      <span>${escHtml(Array.from(p.name)[0] || '·')}</span>
+                      ${p.thumb ? `<img src="${escHtml(p.thumb)}" alt="" onerror="this.remove()" />` : ''}
+                    </span>
+                    <div class="p5-info">
+                      <div class="p5-name">
+                        <strong>${escHtml(p.name)}</strong>
+                        ${p.title ? `<span class="p5-rem">${escHtml(p.title)}</span>` : ''}
+                      </div>
+                      <span class="p5-sub">${escHtml(subLine)}</span>
+                    </div>
+                    <div class="p5-acts">
+                      ${p.active
+                        ? `<span class="p5-cur-pill">当前</span>`
+                        : `<button type="button" class="p5-apply-btn" data-apply-persona="${escHtml(p.id)}">应用</button>`}
+                      <button type="button" class="p5-ico-btn" data-edit-persona="${escHtml(p.id)}" title="编辑人设" aria-label="编辑人设">${gpIcon('edit')}</button>
+                      <button type="button" class="p5-ico-btn danger" data-del-persona="${escHtml(p.id)}" title="删除人设" aria-label="删除人设">${gpIcon('bin')}</button>
                     </div>
                   </div>
-                `).join('') || '<div class="gp-empty">暂无匹配人设</div>'}
-              </div>
-            </div>
-            <div class="p-finder-foot">
-              <span class="p-finder-foot-l">当前：${escHtml(activeP?.name || '未选择')}</span>
-              <button type="button" class="p-finder-foot-btn" data-act="create-persona">${gpIcon('plus')}<span>新建人设</span></button>
+                `;
+              }).join('') || '<div class="gp-empty">暂无匹配人设</div>'}
             </div>
           </div>
         `;
@@ -9619,25 +9661,80 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
     /* --- MODULE 7: 聊天记录 (图3风格：仅当前角色，圆角头像，前两条置顶+双勾已读，其余时间+圆角计数胶囊) --- */
+    function parseChatTimestamp(raw) {
+      if (raw == null || raw === '') return { ts: 0, hasTime: false };
+      try {
+        if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) {
+          return { ts: raw < 1e11 ? raw * 1000 : raw, hasTime: true };
+        }
+        const s = String(raw).trim();
+        if (!s) return { ts: 0, hasTime: false };
+        if (/^\d{10,15}$/.test(s)) {
+          const n = Number(s);
+          return { ts: n < 1e11 ? n * 1000 : n, hasTime: true };
+        }
+        // SillyTavern @HHh MMm SSs or YYYY-MM-DD@HHhMMmSSs format
+        const stMatch = s.match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})日?(?:[ T@_-]+(\d{1,2})\s*[h:时]\s*(\d{1,2})(?:\s*[m:分]\s*(\d{1,2}))?)?/i);
+        if (stMatch && (s.includes('@') || s.includes('h') || s.includes('年'))) {
+          const hasT = stMatch[4] !== undefined;
+          const dt = new Date(
+            Number(stMatch[1]),
+            Number(stMatch[2]) - 1,
+            Number(stMatch[3]),
+            Number(stMatch[4] || 0),
+            Number(stMatch[5] || 0),
+            Number(stMatch[6] || 0),
+          );
+          if (!Number.isNaN(dt.getTime())) return { ts: dt.getTime(), hasTime: hasT };
+        }
+        // Chinese AM/PM e.g. 2027/1/2 下午2:36 or 上午11:34
+        const cnAmPm = s.match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})日?\s*(上午|下午|凌晨|中午|晚上)?\s*(\d{1,2}):(\d{2})/);
+        if (cnAmPm) {
+          let hr = Number(cnAmPm[5]);
+          const mer = cnAmPm[4] || '';
+          if ((mer === '下午' || mer === '晚上') && hr < 12) hr += 12;
+          if (mer === '凌晨' && hr === 12) hr = 0;
+          const dt = new Date(Number(cnAmPm[1]), Number(cnAmPm[2]) - 1, Number(cnAmPm[3]), hr, Number(cnAmPm[6]));
+          if (!Number.isNaN(dt.getTime())) return { ts: dt.getTime(), hasTime: true };
+        }
+        const hasTime = /\d{1,2}:\d{2}|\d{1,2}\s*(?:am|pm)\b|\d{1,2}h\s*\d{1,2}m|T\d{2}:\d{2}/i.test(s);
+        // Normalize "11:34am" -> "11:34 am" so V8 Date.parse succeeds
+        const norm = s.replace(/(\d)(am|pm)\b/gi, '$1 $2');
+        let dt = new Date(norm);
+        if (Number.isNaN(dt.getTime()) && stMatch) {
+          dt = new Date(
+            Number(stMatch[1]),
+            Number(stMatch[2]) - 1,
+            Number(stMatch[3]),
+            Number(stMatch[4] || 0),
+            Number(stMatch[5] || 0),
+            Number(stMatch[6] || 0),
+          );
+        }
+        if (!Number.isNaN(dt.getTime())) {
+          return { ts: dt.getTime(), hasTime };
+        }
+      } catch (_) {}
+      return { ts: 0, hasTime: false };
+    }
+
     function formatRecTime(raw) {
       if (!raw) return '';
       try {
-        const s = String(raw).trim();
-        let dt = new Date(s);
-        if (Number.isNaN(dt.getTime())) {
-          const m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T@]+(\d{1,2})[h:](\d{1,2}))?/);
-          if (m) dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0), Number(m[5] || 0));
-        }
-        if (!Number.isNaN(dt.getTime())) {
+        const { ts, hasTime } = parseChatTimestamp(raw);
+        if (ts > 0) {
+          const dt = new Date(ts);
           const now = new Date();
           const pad = (n) => String(n).padStart(2, '0');
-          if (dt.toDateString() === now.toDateString()) return `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+          if (dt.toDateString() === now.toDateString()) {
+            return hasTime ? `${pad(dt.getHours())}:${pad(dt.getMinutes())}` : '今天';
+          }
           const yest = new Date(now);
           yest.setDate(now.getDate() - 1);
           if (dt.toDateString() === yest.toDateString()) return '昨天';
           return `${dt.getMonth() + 1}/${dt.getDate()}`;
         }
-        const tm = s.match(/(\d{1,2}:\d{2})/);
+        const tm = String(raw).trim().match(/(\d{1,2}:\d{2})/);
         if (tm) return tm[1];
       } catch (_) {}
       return '';
@@ -9993,6 +10090,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       );
     }
 
+    function syncSystemTint() {
+      const isDay = resolveMode() === 'day';
+      const onHome = root.hasAttribute('data-grid-home');
+      let tint = isDay ? '#f5f5f7' : '#161618';
+      if (onHome) {
+        tint = isDay ? '#ffffff' : '#0d0d0f';
+        root.style.setProperty('background-color', tint, 'important');
+        d.body?.style.setProperty('background-color', tint, 'important');
+      } else {
+        root.style.removeProperty('background-color');
+        d.body?.style.removeProperty('background-color');
+        if (cfg.chatStyle === 'minimal') tint = isDay ? '#f6f7f9' : '#16171a';
+        else if (cfg.chatStyle === 'snow') tint = isDay ? '#f7f8fa' : '#0b0c10';
+      }
+      const meta = d.querySelector('meta[name="theme-color"]');
+      if (meta && meta.content !== tint) meta.content = tint;
+    }
+
     function updateOptions() {
       const effMode = resolveMode(),
         isDay = effMode === 'day';
@@ -10025,9 +10140,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const modeButton = $('#cc-mode');
       if (modeButton) modeButton.innerHTML = symbol(isDay?'moon':'sun') + (isDay?'夜间':'日间');
 
-      const meta = d.querySelector('meta[name="theme-color"]');
-      const tint = isDay ? '#f5f5f7' : '#161618';
-      if (meta && meta.content !== tint) meta.content = tint;
+      syncSystemTint();
 
       setAvatarStyleAttr();
       syncMaterial();
@@ -10809,18 +10922,27 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           refreshPanel();
           return;
         }
+        const applyP = t.closest('[data-apply-persona]');
+        if (applyP) {
+          const pid = applyP.dataset.applyPersona;
+          await selectPersonaById(pid, { keepSub: true });
+          pushIslandToast('mint', '已应用为当前人设', 1500);
+          refreshPanel();
+          return;
+        }
         const delP = t.closest('[data-del-persona]');
         if (delP) {
           const pid = delP.dataset.delPersona;
           const pState = readPersonasState(current());
           const target = pState.list.find((p) => p.id === pid);
           if (!target) return;
-          if (!target.active) await selectPersonaById(pid);
+          if (!target.active) await selectPersonaById(pid, { keepSub: true });
           native('persona_delete_button')?.click();
           return;
         }
         const editP = t.closest('[data-edit-persona]');
         if (editP) {
+          islUI.personaReturnSub = islUI.sub.persona || 0;
           islUI.editingPersonaId = editP.dataset.editPersona;
           islUI.sub.persona = 0;
           islUI.personaEditingDesc = true;
@@ -11455,9 +11577,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const callback =
           {
             GENERATION_STARTED: generation,
-            GENERATION_ENDED: finishGeneration,
+            GENERATION_ENDED: () => {
+              touchActiveChatTimestamp(true);
+              finishGeneration();
+            },
             GENERATION_STOPPED: () => {
               typing = false;
+              touchActiveChatTimestamp(true);
               renderIslandState(true);
             },
             GENERATION_ERROR: () => {
@@ -11465,9 +11591,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               showError();
             },
             CHAT_CHANGED: () => {
-
               resetStatus();
               syncNativeThemeBridge(resolveMode());
+              touchActiveChatTimestamp(false);
+              syncWelcomeHomeNow();
               refreshBar(false);
             },
             APP_READY: () => {
@@ -11477,12 +11604,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               syncSendPlaceholder();
               refreshBar(false);
             },
-            MESSAGE_RECEIVED: () => renderIslandState(false),
+            MESSAGE_RECEIVED: () => {
+              touchActiveChatTimestamp(true);
+              renderIslandState(false);
+            },
             USER_MESSAGE_RENDERED: (id) => {
+              touchActiveChatTimestamp(true);
               animateSend(id);
               renderIslandState(false);
             },
             MESSAGE_SENT: (id) => {
+              touchActiveChatTimestamp(true);
               animateSend(id);
               renderIslandState(false);
             },
@@ -11496,12 +11628,25 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
     /* --- MODULE 9: 首页聊天页面 (图1 Messages 完整复刻 · 替代原 welcomePanel) --- */
     const HOME_PIN_KEY = 'grid_minimal_home_pins_v1';
+    const HOME_TOUCH_KEY = 'grid_minimal_home_touch_v1';
     const homeUI = {
       filter: 'all',
       query: '',
       searchOpen: false,
       sheetTarget: null, // { key, chid, avatar, name, fileId, nativeIdx }
       charChatsCache: new Map(),
+      recentMetaMap: new Map(), // `${avatar}::${fileId}` -> { ts, hasTime, rawDate, count, preview }
+      fetchingChars: new Set(),
+      recentFetchedAt: 0,
+      recentFetching: false,
+      liveTouchMap: (() => {
+        try {
+          const obj = JSON.parse(w.localStorage.getItem(HOME_TOUCH_KEY) || '{}');
+          return new Map(Object.entries(obj || {}).map(([k, v]) => [k, Number(v) || 0]).filter(([, v]) => v > 0));
+        } catch (_) {
+          return new Map();
+        }
+      })(),
       pins: (() => {
         try { return new Set(JSON.parse(w.localStorage.getItem(HOME_PIN_KEY) || '[]')); }
         catch (_) { return new Set(); }
@@ -11510,7 +11655,90 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     const saveHomePins = () => {
       try { w.localStorage.setItem(HOME_PIN_KEY, JSON.stringify([...homeUI.pins])); } catch (_) {}
     };
+    const saveHomeTouches = () => {
+      try {
+        const entries = [...homeUI.liveTouchMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 120);
+        w.localStorage.setItem(HOME_TOUCH_KEY, JSON.stringify(Object.fromEntries(entries)));
+      } catch (_) {}
+    };
+    function touchActiveChatTimestamp(isNow = false) {
+      const x = current();
+      if (!x.key || x.group || !x.subject?.avatar || !x.id) return;
+      const mapKey = `${x.subject.avatar}::${x.id}`;
+      let ts = isNow ? Date.now() : 0;
+      if (!ts && Array.isArray(x.c?.chat) && x.c.chat.length) {
+        const lastMsg = x.c.chat[x.c.chat.length - 1];
+        const parsed = parseChatTimestamp(lastMsg?.send_date);
+        if (parsed.ts > 0 && parsed.hasTime) ts = parsed.ts;
+      }
+      if (ts > 0) {
+        const prev = homeUI.liveTouchMap.get(mapKey) || 0;
+        if (ts >= prev) {
+          homeUI.liveTouchMap.set(mapKey, ts);
+          saveHomeTouches();
+        }
+      }
+      if (isNow) {
+        homeUI.charChatsCache.delete(x.subject.avatar);
+        homeUI.recentFetchedAt = 0;
+      }
+    }
     let homeSyncTimer = 0;
+
+    function resolveRowBestTimestamp(avatarFile, fileId, dateText) {
+      const cleanId = strip(fileId || '');
+      const mapKey = avatarFile && cleanId ? `${avatarFile}::${cleanId}` : '';
+      let bestTs = 0;
+      let bestHasTime = false;
+      let bestRaw = '';
+
+      // 1) Live session message send/generate timestamp (exact ms)
+      if (mapKey && homeUI.liveTouchMap.has(mapKey)) {
+        const lts = homeUI.liveTouchMap.get(mapKey) || 0;
+        if (lts > 0) {
+          bestTs = lts;
+          bestHasTime = true;
+          bestRaw = lts;
+        }
+      }
+      // 2) Server metadata from /api/chats/recent or /api/characters/chats (exact last_mes)
+      if (mapKey && homeUI.recentMetaMap.has(mapKey)) {
+        const meta = homeUI.recentMetaMap.get(mapKey);
+        if (meta && meta.ts > 0 && (meta.ts > bestTs || (meta.hasTime && !bestHasTime))) {
+          bestTs = meta.ts;
+          bestHasTime = meta.hasTime;
+          bestRaw = meta.rawDate;
+        }
+      }
+      // 3) Native DOM dateText (note: TT welcomePanel often omits HH:mm here, e.g. "1/2/2027")
+      if (dateText) {
+        const p = parseChatTimestamp(dateText);
+        if (p.ts > 0 && (!bestTs || (p.hasTime && !bestHasTime && p.ts > bestTs))) {
+          if (!bestHasTime) {
+            bestTs = p.ts;
+            bestHasTime = p.hasTime;
+            bestRaw = dateText;
+          }
+        }
+      }
+      // 4) Chat filename timestamp (e.g. "2027-01-02@11h30m12s") — if same calendar day as date-only bestTs, upgrade with creation HH:mm until API last_mes arrives
+      if (cleanId) {
+        const fp = parseChatTimestamp(cleanId);
+        if (fp.ts > 0) {
+          if (!bestTs) {
+            bestTs = fp.ts;
+            bestHasTime = fp.hasTime;
+            bestRaw = cleanId;
+          } else if (!bestHasTime && fp.hasTime && new Date(fp.ts).toDateString() === new Date(bestTs).toDateString()) {
+            bestTs = fp.ts;
+            bestHasTime = true;
+            bestRaw = cleanId;
+          }
+        }
+      }
+      const label = bestRaw ? formatRecTime(bestRaw) : (formatRecTime(dateText) || String(dateText || '').slice(0, 10));
+      return { ts: bestTs, hasTime: bestHasTime, timeLabel: label };
+    }
 
     function readNativeRecentChats(wp, c) {
       const nodes = Array.from(wp.querySelectorAll('.recentChat'));
@@ -11541,12 +11769,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (chid >= 0) charObj = chars[chid];
         }
         const avatarFile = charObj?.avatar || avAttr || '';
+        const cleanFileId = fileAttr ? strip(fileAttr) : '';
         const thumb = avatarFile ? resolveCharThumbUrl(c, avatarFile) : (imgEl?.src || '');
         const charName = charObj?.name || rawTitle.split(/\s*[–—-]\s*/)[0] || '未命名';
-        const chatTitle = fileAttr ? strip(fileAttr) : (rawTitle || charName);
+        const chatTitle = cleanFileId || (rawTitle || charName);
         const preview = (msgEl?.textContent || '').replace(/\s+/g, ' ').trim();
-        const dateText = (dateEl?.textContent || '').trim();
-        const isNativePinned = el.classList.contains('pinned') || !!el.querySelector('.pinChat.pinned, .fa-thumbtack.pinned, [data-pinned="true"]');
+        const dateText = (dateEl?.getAttribute('title') || dateEl?.textContent || '').trim();
         let count = '';
         if (countEl) {
           const m = (countEl.textContent || '').match(/\d+/);
@@ -11558,6 +11786,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (m && Number(m[0]) < 1900) count = m[0];
         }
         const key = `${avatarFile || charName}::${fileAttr || chatTitle || idx}`;
+        const best = resolveRowBestTimestamp(avatarFile, cleanFileId, dateText);
         return {
           key,
           nativeIdx: idx,
@@ -11568,10 +11797,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           charName,
           title: chatTitle,
           preview: preview || '点击进入对话',
-          time: formatRecTime(dateText) || dateText.slice(0, 10),
+          time: best.timeLabel,
+          ts: best.ts,
+          hasTime: best.hasTime,
           count,
-          fileId: fileAttr ? strip(fileAttr) : '',
-          pinned: isNativePinned || homeUI.pins.has(key),
+          fileId: cleanFileId,
+          pinned: homeUI.pins.has(key),
         };
       });
     }
@@ -11589,12 +11820,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         if (!res.ok) return [];
         const raw = await res.json();
         const arr = Array.isArray(raw) ? raw : Object.values(raw || {});
-        const list = arr.map((it) => {
+        const list = arr.map((it, idx) => {
           const fid = strip(it?.file_name || it?.file_id || '');
           const key = `${charObj.avatar}::${fid}`;
+          const rawDate = it?.last_mes || it?.file_name || '';
+          const parsed = parseChatTimestamp(rawDate);
+          if (fid && parsed.ts > 0) {
+            homeUI.recentMetaMap.set(key, {
+              ts: parsed.ts,
+              hasTime: parsed.hasTime,
+              rawDate,
+              count: it?.chat_items ? String(it.chat_items) : '',
+              preview: String(it?.mes || '').replace(/\s+/g, ' ').trim(),
+            });
+          }
+          const best = resolveRowBestTimestamp(charObj.avatar, fid, rawDate);
           return {
             key,
-            nativeIdx: -1,
+            nativeIdx: idx,
             el: null,
             chid: (x.c?.characters || []).indexOf(charObj),
             avatar: charObj.avatar,
@@ -11602,7 +11845,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             charName: charObj.name || '未命名',
             title: fid || charObj.name || '未命名',
             preview: String(it?.mes || '').replace(/\s+/g, ' ').trim() || '点击进入对话',
-            time: formatRecTime(it?.last_mes || it?.file_name || ''),
+            time: best.timeLabel,
+            ts: best.ts,
+            hasTime: best.hasTime,
             count: it?.chat_items ? String(it.chat_items) : '',
             fileId: fid,
             pinned: homeUI.pins.has(key),
@@ -11611,6 +11856,68 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         homeUI.charChatsCache.set(charObj.avatar, list);
         return list;
       } catch (_) { return []; }
+    }
+
+    async function enrichHomeRecentTimestamps(recentItems, c) {
+      if (dead || typeof w.fetch !== 'function') return;
+      let updated = false;
+      const nowMs = Date.now();
+      // 1) Try /api/chats/recent once per 12s window
+      if (!homeUI.recentFetching && nowMs - homeUI.recentFetchedAt > 12000) {
+        homeUI.recentFetching = true;
+        homeUI.recentFetchedAt = nowMs;
+        try {
+          const headers = c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+          const res = await w.fetch('/api/chats/recent', { method: 'POST', headers, body: JSON.stringify({}) });
+          if (res.ok) {
+            const arr = await res.json();
+            if (Array.isArray(arr)) {
+              for (const it of arr) {
+                const av = it?.avatar || '';
+                const fid = strip(it?.file_name || it?.file_id || '');
+                const rawDate = it?.last_mes || '';
+                if (!av || !fid || !rawDate) continue;
+                const p = parseChatTimestamp(rawDate);
+                if (p.ts > 0) {
+                  const mk = `${av}::${fid}`;
+                  const old = homeUI.recentMetaMap.get(mk);
+                  if (!old || old.ts !== p.ts || (!old.hasTime && p.hasTime)) {
+                    homeUI.recentMetaMap.set(mk, { ts: p.ts, hasTime: p.hasTime, rawDate });
+                    updated = true;
+                  }
+                }
+              }
+            }
+          }
+        } catch (_) {}
+        homeUI.recentFetching = false;
+      }
+
+      // 2) For any visible recent row still missing HH:mm time component, fetch its character's chats once
+      const missingAvatars = [];
+      for (const r of recentItems) {
+        if (r.avatar && r.fileId && !r.hasTime && !homeUI.charChatsCache.has(r.avatar) && !homeUI.fetchingChars.has(r.avatar)) {
+          if (!missingAvatars.includes(r.avatar)) missingAvatars.push(r.avatar);
+        }
+      }
+      if (missingAvatars.length) {
+        const chars = Array.isArray(c?.characters) ? c.characters : [];
+        await Promise.all(missingAvatars.slice(0, 6).map(async (av) => {
+          homeUI.fetchingChars.add(av);
+          try {
+            const chObj = chars.find((ch) => ch && ch.avatar === av) || { avatar: av, name: '' };
+            const list = await fetchHomeCharChats(chObj);
+            if (list.length) updated = true;
+          } finally {
+            homeUI.fetchingChars.delete(av);
+          }
+        }));
+      }
+
+      if (updated && !dead) {
+        const curWp = d.querySelector('#chat > .welcomePanel');
+        if (curWp && isVisibleWelcomePanel(curWp)) renderWelcomeHome(curWp);
+      }
     }
 
     function renderWelcomeHome(wp) {
@@ -11627,15 +11934,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         .filter(Boolean);
 
       const recentItems = readNativeRecentChats(wp, c);
+      if (recentItems.length) enrichHomeRecentTimestamps(recentItems, c);
+      const charMaxTs = new Map();
       const recentRank = new Map();
       recentItems.forEach((r, i) => {
-        if (r.avatar && !recentRank.has(r.avatar)) recentRank.set(r.avatar, i);
+        if (r.avatar) {
+          if (!recentRank.has(r.avatar)) recentRank.set(r.avatar, i);
+          if ((r.ts || 0) > (charMaxTs.get(r.avatar) || 0)) charMaxTs.set(r.avatar, r.ts || 0);
+        }
       });
       chars.sort((a, b) => {
+        const ta = Math.max(charMaxTs.get(a.avatar) || 0, a.lastChat || 0);
+        const tb = Math.max(charMaxTs.get(b.avatar) || 0, b.lastChat || 0);
+        if (tb !== ta) return tb - ta;
         const ra = recentRank.has(a.avatar) ? recentRank.get(a.avatar) : 99999;
         const rb = recentRank.has(b.avatar) ? recentRank.get(b.avatar) : 99999;
-        if (ra !== rb) return ra - rb;
-        return (b.lastChat || 0) - (a.lastChat || 0);
+        return ra - rb;
       });
 
       const activeChar = homeUI.filter !== 'all' ? chars.find((ch) => ch.avatar === homeUI.filter) : null;
@@ -11654,12 +11968,18 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         ? (homeUI.charChatsCache.get(activeChar.avatar) || recentItems.filter((r) => r.avatar === activeChar.avatar))
         : recentItems.slice();
 
-      rows = rows.map((r) => ({ ...r, pinned: r.pinned || homeUI.pins.has(r.key) }));
+      rows = rows.map((r) => ({ ...r, pinned: homeUI.pins.has(r.key) }));
       const q = homeUI.query.trim().toLowerCase();
       if (q) {
         rows = rows.filter((r) => `${r.charName} ${r.title} ${r.preview}`.toLowerCase().includes(q));
       }
-      rows.sort((a, b) => Number(b.pinned) - Number(a.pinned));
+      rows.sort((a, b) => {
+        const pinDiff = Number(b.pinned) - Number(a.pinned);
+        if (pinDiff !== 0) return pinDiff;
+        const tsDiff = (b.ts || 0) - (a.ts || 0);
+        if (tsDiff !== 0) return tsDiff;
+        return (a.nativeIdx ?? 0) - (b.nativeIdx ?? 0);
+      });
 
       let box = wp.querySelector(':scope > .gm-home-messages');
       if (!box) {
@@ -11962,31 +12282,54 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (!wp || !wp.isConnected) return false;
       const cs = w.getComputedStyle(wp);
       if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
-      return wp.offsetParent !== null || cs.position === 'fixed';
+      const parentCs = wp.parentElement ? w.getComputedStyle(wp.parentElement) : null;
+      if (parentCs && (parentCs.display === 'none' || parentCs.visibility === 'hidden')) return false;
+      return true;
+    }
+
+    function syncWelcomeHomeNow() {
+      if (dead) return;
+      w.clearTimeout(homeSyncTimer);
+      const wp = d.querySelector('#chat > .welcomePanel');
+      const visible = isVisibleWelcomePanel(wp);
+      const wasHome = root.hasAttribute('data-grid-home');
+      if (!visible) {
+        if (wasHome) {
+          host.removeAttribute('home-screen');
+          root.removeAttribute('data-grid-home');
+          syncSystemTint();
+          syncBackdrop(true);
+        }
+        return;
+      }
+      let ok = false;
+      try {
+        renderWelcomeHome(wp);
+        ok = Boolean(wp.querySelector(':scope > .gm-home-messages'));
+      } catch (err) {
+        console.error('[Grid Minimal] renderWelcomeHome failed:', err);
+        ok = false;
+      }
+      host.toggleAttribute('home-screen', ok);
+      root.toggleAttribute('data-grid-home', ok);
+      if (ok !== wasHome) {
+        syncSystemTint();
+        syncBackdrop(true);
+      }
     }
 
     function scheduleWelcomeHome() {
+      if (dead) return;
+      const wp = d.querySelector('#chat > .welcomePanel');
+      // Zero-flash path: if entering or leaving Home screen, apply synchronously before next browser paint!
+      const shouldBeHome = isVisibleWelcomePanel(wp);
+      const mounted = Boolean(wp?.querySelector(':scope > .gm-home-messages'));
+      if (shouldBeHome !== root.hasAttribute('data-grid-home') || (shouldBeHome && !mounted)) {
+        syncWelcomeHomeNow();
+        return;
+      }
       w.clearTimeout(homeSyncTimer);
-      homeSyncTimer = w.setTimeout(() => {
-        if (dead) return;
-        const wp = d.querySelector('#chat > .welcomePanel');
-        const visible = isVisibleWelcomePanel(wp);
-        if (!visible) {
-          host.removeAttribute('home-screen');
-          root.removeAttribute('data-grid-home');
-          return;
-        }
-        let ok = false;
-        try {
-          renderWelcomeHome(wp);
-          ok = Boolean(wp.querySelector(':scope > .gm-home-messages'));
-        } catch (err) {
-          console.error('[Grid Minimal] renderWelcomeHome failed:', err);
-          ok = false;
-        }
-        host.toggleAttribute('home-screen', ok);
-        root.toggleAttribute('data-grid-home', ok);
-      }, 40);
+      homeSyncTimer = w.setTimeout(syncWelcomeHomeNow, 24);
     }
 
     let chatHomeObs = null;
@@ -12010,7 +12353,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
       });
       chatHomeObs.observe(chatEl, { childList: true, subtree: true });
-      scheduleWelcomeHome();
+      syncWelcomeHomeNow();
     }
 
     /* --- MODULE 10: TT 阅读位置保护（合并「删除消息保持位置」+「上滑加载历史消息防乱跳锚定」）--- */
@@ -13229,6 +13572,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       d.getElementById(EXT_ITEM_ID)?.remove();
       root.style.removeProperty('--grid-glass-opacity');
       root.style.removeProperty('--grid-blur');
+      root.style.removeProperty('background-color');
+      d.body?.style.removeProperty('background-color');
       root.removeAttribute('data-grid-material');
       root.removeAttribute('data-grid-wallpaper');
       root.removeAttribute('data-grid-library');
