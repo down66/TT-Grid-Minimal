@@ -886,9 +886,9 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   background:linear-gradient(180deg,rgba(var(--top-surf-rgb),.92) 0%,rgba(var(--top-surf-rgb),.66) 58%,rgba(var(--top-surf-rgb),0) 100%);
 }
 :host([light]) #island[data-pill="minimal"]:not([data-open]){
-  height:68px;
-  background:var(--top-surf-hex);
-  border-bottom:1px solid rgba(20,22,32,.06);
+  height:76px;
+  background:linear-gradient(180deg,rgba(var(--top-surf-rgb),.95) 0%,rgba(var(--top-surf-rgb),.72) 58%,rgba(var(--top-surf-rgb),0) 100%);
+  border-bottom:none;
 }
 #island[data-pill="minimal"] #mini{
   padding:12px 16px 16px;
@@ -901,7 +901,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
   box-shadow:none;
 }
 :host([light]) #island[data-pill="minimal"] #mini{
-  padding:12px 16px;
+  padding:12px 16px 16px;
 }
 #island[data-pill="minimal"] #mini-core{
   justify-content:flex-start;
@@ -2217,11 +2217,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
   content:"";
   position:absolute;
   top:100%;
-  left:-1px;
-  right:-1px;
+  left:0;
+  right:0;
   height:14px;
   background:inherit;
-  border-inline:1px solid var(--isl-edge);
+  border:none;
   pointer-events:none;
 }
 #isl-ear svg{width:13px;height:13px;flex:none}
@@ -2241,8 +2241,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island[data-live] #isl-card{max-height:calc(min(90dvh,760px,var(--isl-visible-height,100dvh) - 18px) - 101px)}
 #isl-wall{width:100%;height:34px;flex:none;background:var(--isl-well);color:var(--isl-ink)}
 #isl-wall[aria-pressed=true]{color:var(--isl-bg);background:var(--isl-ink)}
-#isl-ear{background:color-mix(in srgb,var(--isl-well) 92%,var(--isl-ink));border:1px solid var(--isl-edge);border-bottom:none}
-:host([light]) #isl-ear{background:#eaeaf0;color:#656573}
+#isl-ear{background:color-mix(in srgb,var(--isl-well) 92%,var(--isl-ink));border:none}
+:host([light]) #isl-ear{background:#eaeaf0;color:#656573;border:none}
 #island[data-live] #isl-stage{overflow:hidden;animation:none;padding:9px 12px 13px;gap:7px}
 #isl-live-slot{width:100%;height:min(64dvh,560px);min-height:0;flex:1 1 auto;color:var(--isl-sub);text-align:center}
 #isl-live-slot[data-short]{height:min(49dvh,402px)}
@@ -2796,6 +2796,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .rec-tl-meta svg{width:11.5px;height:11.5px;stroke-width:1.6}
 .rec-tl-slot{width:100%;height:38px;border-radius:14px;border:1.3px dashed var(--isl-edge);background:transparent;color:var(--isl-sub);font-size:11.8px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer}
 .rec-tl-slot:active{background:var(--isl-well)}
+.rec-tl-wrap{display:flex;flex-direction:column;gap:6px;min-width:0;width:100%}
+.rec-tl-card.exp{border-color:color-mix(in srgb,var(--isl-ink) 22%,var(--isl-edge))}
+@keyframes recActIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.rec-tl-acts{display:flex;align-items:center;gap:5px;padding:4px 5px;border-radius:13px;background:var(--isl-bg);border:1px solid var(--isl-line);animation:recActIn .16s ease both}
+#island .rec-act-btn{height:28px;min-height:28px;padding:0 9px;border-radius:9px;background:var(--isl-well);border:none;color:var(--isl-ink);font-size:11px;font-weight:560;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;box-shadow:none;flex:none;transition:transform .12s,background-color .14s}
+#island .rec-act-btn:active{transform:scale(.94)}
+#island .rec-act-btn.pri{flex:1;background:var(--isl-ink);color:var(--isl-bg);font-weight:620}
+#island .rec-act-btn.ico{width:28px;padding:0;color:var(--isl-sub)}
+#island .rec-act-btn.ico:hover{color:var(--isl-ink)}
+#island .rec-act-btn.danger{color:var(--isl-danger);background:var(--isl-danger-bg)}
+#island .rec-act-btn svg{width:13px;height:13px;stroke-width:1.75;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 #island[data-open=style] #isl-head{display:none!important}
 #island[data-open=style] #isl-stage{margin:0 6px;padding:4px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
 #isl-stage>#appearance{flex:1 1 auto;height:min(58dvh,470px);min-width:0;padding:0;color:var(--isl-ink);font-size:12px;display:flex;flex-direction:column;gap:6px;overflow:hidden;background:transparent}
@@ -2906,9 +2917,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 :host(:not([light])) #isl-stage>#appearance .icon-btn{background:linear-gradient(180deg,#25272f 0%,#1d1f25 100%);border:1px solid rgba(255,255,255,.08);box-shadow:none}
 
 /* =====================================================================
-   Regex & Quick Reply Redesign (图4 Ticket & Structured Detail Sheet — Non-iOS)
+   Regex & Quick Reply Redesign (图4 Ticket & Structured Detail Sheet — Non-iOS, No Outer Tab Nesting)
    ===================================================================== */
-.rx4-shell{display:flex;flex-direction:column;gap:9px;min-height:0;min-width:0}
+#island[data-open=regex] #isl-head{display:none!important}
+#island[data-open=regex] #isl-stage{margin:0 6px;padding:4px 0 0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
+.rx4-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 0;flex:none}
+.rx4-tabs{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--isl-well);border:1px solid var(--isl-line)}
+#island .rx4-tab{height:27px;min-height:27px;padding:0 12px;border-radius:999px;background:transparent;border:none;color:var(--isl-sub);font-size:11.6px;font-weight:530;display:inline-flex;align-items:center;gap:5px;box-shadow:none;transition:background-color .15s,color .15s}
+#island .rx4-tab.active{background:var(--isl-bg);color:var(--isl-ink);font-weight:640;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.rx4-shell{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
 .rx4-card{background:var(--isl-bg);border:1px solid var(--isl-line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:9px;box-shadow:0 3px 14px rgba(18,22,34,.035)}
 /* 图4 Top 2-Column Recessed Gray Header Block (Airline | Flight number) */
 .rx4-ticket-hd{background:var(--isl-well);border-radius:13px;padding:9px 11px;display:grid;grid-template-columns:1.1fr 1px .9fr;align-items:center;gap:10px}
@@ -4955,6 +4972,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       // Records
       recMonthOffset: 0,
+      expandedChatId: '',
+      scrollPos: {},
       // Char
       greetIdx: 0,
       greetCharKey: '',
@@ -6414,6 +6433,40 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       w.setTimeout(() => w.URL.revokeObjectURL(url), 1500);
     }
 
+    function downloadTextFile(filename, text, mime = 'text/plain;charset=utf-8') {
+      const blob = new w.Blob([text], { type: mime });
+      const url = w.URL.createObjectURL(blob);
+      const a = d.createElement('a');
+      a.href = url;
+      a.download = filename;
+      d.body.appendChild(a);
+      a.click();
+      a.remove();
+      w.setTimeout(() => w.URL.revokeObjectURL(url), 1500);
+    }
+
+    async function fetchChatEntriesForRecord(x, cid) {
+      const curId = strip(x.c?.getCurrentChatId?.() ?? x.c?.chatId);
+      if (x.subject && typeof w.fetch === 'function') {
+        try {
+          const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+          const url = x.group ? '/api/chats/group/get' : '/api/chats/get';
+          const body = x.group
+            ? { id: cid }
+            : { ch_name: x.subject.name, file_name: cid, avatar_url: x.subject.avatar };
+          const res = await w.fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length) return data;
+          }
+        } catch (_) {}
+      }
+      if (cid === curId && Array.isArray(x.c?.chat) && x.c.chat.length) {
+        return [{ user_name: x.user, character_name: x.name, create_date: new Date().toISOString() }, ...x.c.chat];
+      }
+      return [];
+    }
+
     function promptFileUpload(accept, cb) {
       const inp = $('#isl-file-inp');
       if (!inp) return;
@@ -7778,8 +7831,77 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       });
     }
 
+    let scrollRestoreTimer = 0;
+    function getStageScrollKey(mod = openMenu, sub = null) {
+      if (!mod) return '';
+      if (mod === 'style') return `style:${activeTab}`;
+      const s = sub === null ? (islUI.sub[mod] || 0) : sub;
+      return `${mod}:${s}`;
+    }
+
+    function findStageScroller(stage, mod = openMenu) {
+      if (!stage) return null;
+      if (mod === 'style') {
+        return appearancePanel.querySelector(`.pane[data-pane="${activeTab}"]`) || appearancePanel.querySelector('.ap-scroll') || stage;
+      }
+      const candidates = [
+        '.rec-scroll',
+        '.rx4-list',
+        '.wb-scroll',
+        '.gp-list',
+        '.profile-scroll',
+        '.p-finder-col:last-child',
+        '.char-gal-grid',
+        '.api-list',
+      ];
+      for (const sel of candidates) {
+        const el = stage.querySelector(sel);
+        if (el && el.scrollHeight > el.clientHeight + 2) return el;
+      }
+      if (stage.scrollHeight > stage.clientHeight + 2) return stage;
+      for (const sel of candidates) {
+        const el = stage.querySelector(sel);
+        if (el) return el;
+      }
+      return stage;
+    }
+
+    function saveStageScroll() {
+      if (!openMenu || island.hasAttribute('data-detail')) return;
+      const key = getStageScrollKey(openMenu);
+      if (!key) return;
+      const stage = $('#isl-stage');
+      if (live?.panel) {
+        const sc = live.panel.querySelector('.scrollableInner') || live.panel;
+        if (sc) islUI.scrollPos[key] = sc.scrollTop;
+        return;
+      }
+      const sc = findStageScroller(stage, openMenu);
+      if (sc) islUI.scrollPos[key] = sc.scrollTop;
+      if (openMenu === 'style' && sc) offsets[activeTab] = sc.scrollTop;
+    }
+
+    function restoreStageScroll(mod = openMenu, sub = null) {
+      w.clearTimeout(scrollRestoreTimer);
+      if (!mod || island.hasAttribute('data-detail')) return;
+      const key = getStageScrollKey(mod, sub);
+      const saved = islUI.scrollPos[key];
+      if (!saved || saved <= 0) return;
+      const apply = () => {
+        if (dead || openMenu !== mod || island.hasAttribute('data-detail')) return;
+        const stage = $('#isl-stage');
+        const sc = live?.panel ? (live.panel.querySelector('.scrollableInner') || live.panel) : findStageScroller(stage, mod);
+        if (sc && sc.scrollHeight > sc.clientHeight) {
+          sc.scrollTop = Math.min(saved, Math.max(0, sc.scrollHeight - sc.clientHeight));
+        }
+      };
+      w.requestAnimationFrame(apply);
+      scrollRestoreTimer = w.setTimeout(apply, 65);
+    }
+
     function setOpenMenu(next, forcedSub = null, dir = '') {
       if ((!cfg.header && next!=='style') || !decks.includes(next)) next = '';
+      if (openMenu) saveStageScroll();
       if (next) {
         lastOpenMenu = next;
         try { w.localStorage.setItem('ttgm_last_mod', next); } catch (_) {}
@@ -7802,8 +7924,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       if (openMenu==='preset' && (next!==openMenu || forcedSub!==null) && gp.page!=='list' && !gpBack()) return;
       if(openMenu==='style' && next!=='style'){
-        const apScroller = appearancePanel.querySelector('.ap-scroll') || appearancePanel;
+        const apScroller = appearancePanel.querySelector(`.pane[data-pane="${activeTab}"]`) || appearancePanel.querySelector('.ap-scroll') || appearancePanel;
         offsets[activeTab]=apScroller.scrollTop;
+        islUI.scrollPos[`style:${activeTab}`]=apScroller.scrollTop;
         appearancePanel.hidden=true;
         appearanceHome.append(appearancePanel);
       }
@@ -7966,8 +8089,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
 
 
-      // 3) Detached Bottom Floating Dock
+      // 3) Detached Bottom Floating Dock & Restore Scroll Position
       renderDetachedDock();
+      restoreStageScroll(openMenu, sub);
 
       // 4) Floating Dropdown Picker
       renderFloatMenu(x);
@@ -9296,8 +9420,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     }
 
 
-    /* --- MODULE 6: 正则 · 快回 (图4 Non-iOS Ticket Header + Structured Detail Sheet) --- */
+    /* --- MODULE 6: 正则 · 快回 (图4 Non-iOS Ticket Header + Structured Detail Sheet, No Outer Tab Nesting) --- */
     function renderRegexQrPage(stage, x, sub) {
+      const rxTopHtml = `
+        <div class="rx4-top">
+          <div class="rx4-tabs">
+            <button type="button" class="rx4-tab ${sub === 0 ? 'active' : ''}" data-isl-sub="0">正则</button>
+            <button type="button" class="rx4-tab ${sub === 1 ? 'active' : ''}" data-isl-sub="1">快捷回复</button>
+          </div>
+          <button type="button" class="p-bar-ico" data-act="close-island" title="收起">${symbol('close')}</button>
+        </div>
+      `;
       if (sub === 1) {
         const qrApi = w.quickReplyApi;
         const sets = typeof qrApi?.listSets === 'function' ? qrApi.listSets() : [];
@@ -9308,6 +9441,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
         stage.innerHTML = `
           <div class="rx4-shell">
+            ${rxTopHtml}
             <div class="rx4-card">
               <div class="rx4-ticket-hd">
                 <div class="rx4-hd-col">
@@ -9377,6 +9511,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         const mdOn = !!edItem?.markdownOnly;
         stage.innerHTML = `
           <div class="rx4-shell" data-regex-key="${escHtml(preset.key)}">
+            ${rxTopHtml}
             <div class="rx4-card rx4-detail entry-editor">
               <div class="rx4-route-bar">
                 <button type="button" class="rx4-nav-pill" data-rx-edit="${escHtml(id)}">
@@ -9420,6 +9555,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       stage.innerHTML = `
         <div class="rx4-shell" data-regex-key="${escHtml(preset.key)}">
+          ${rxTopHtml}
           <div class="rx4-card">
             <div class="rx4-ticket-hd">
               <div class="rx4-hd-col">
@@ -9635,6 +9771,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               ${rows.map((r, idx) => {
                 const isCur = r.id === curChatId;
                 const isPin = !isCur && idx === 0;
+                const isExp = islUI.expandedChatId === r.id;
                 const timeMain = r.time || formatRecTime(r.id) || (isCur ? '刚刚' : '—');
                 const timeSub = isCur ? '进行中' : (timeMain.includes(':') ? '今天' : '历史');
                 const countStr = r.items ? `${r.items} 条` : '已存档';
@@ -9645,22 +9782,35 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   : isPin
                     ? `<span class="rec-tl-tag pin">最近活跃</span>`
                     : `<span class="rec-tl-tag"><i></i>已保存</span>`;
+                const penSvg = `<svg viewBox="0 0 24 24"><path d="M16.5 3.8a2.1 2.1 0 0 1 3 3L8.2 18.1 4 19.5l1.4-4.2z"/><path d="M14 6.3 17.7 10"/></svg>`;
+                const delSvg = `<svg viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.8c0-.7.6-1.3 1.3-1.3h2.4c.7 0 1.3.6 1.3 1.3V7"/><path d="M6.8 7l.9 12.2c.1.9.8 1.6 1.7 1.6h5.2c.9 0 1.6-.7 1.7-1.6L17.2 7"/></svg>`;
                 return `
                   <div class="rec-tl-row">
                     <div class="rec-tl-time"><span>${escHtml(timeMain)}</span><small>${escHtml(timeSub)}</small></div>
-                    <button type="button" class="rec-tl-card" data-open-chat="${escHtml(r.id)}">
-                      <div class="rec-tl-top">
-                        <span class="rec-tl-av">${charAv ? `<img src="${escHtml(charAv)}" alt="" onerror="this.remove()" />` : escHtml(charIni)}</span>
-                        <div class="rec-tl-info">
-                          <span class="rec-tl-name">${escHtml(cleanName)}</span>
-                          <span class="rec-tl-sub">${escHtml(cleanPreview || '点击切换进入该段会话')}</span>
+                    <div class="rec-tl-wrap">
+                      <button type="button" class="rec-tl-card ${isExp ? 'exp' : ''}" data-rec-toggle="${escHtml(r.id)}">
+                        <div class="rec-tl-top">
+                          <span class="rec-tl-av">${charAv ? `<img src="${escHtml(charAv)}" alt="" onerror="this.remove()" />` : escHtml(charIni)}</span>
+                          <div class="rec-tl-info">
+                            <span class="rec-tl-name">${escHtml(cleanName)}</span>
+                            <span class="rec-tl-sub">${escHtml(cleanPreview || '点击展开会话操作')}</span>
+                          </div>
                         </div>
-                      </div>
-                      <div class="rec-tl-foot">
-                        ${pillHtml}
-                        <span class="rec-tl-meta">${chatIco}<span>${escHtml(countStr)}</span></span>
-                      </div>
-                    </button>
+                        <div class="rec-tl-foot">
+                          ${pillHtml}
+                          <span class="rec-tl-meta">${chatIco}<span>${escHtml(countStr)}</span></span>
+                        </div>
+                      </button>
+                      ${isExp ? `
+                        <div class="rec-tl-acts">
+                          <button type="button" class="rec-act-btn pri" data-open-chat="${escHtml(r.id)}">打开会话</button>
+                          <button type="button" class="rec-act-btn" data-rec-exp-jsonl="${escHtml(r.id)}" title="导出 JSONL">JSONL</button>
+                          <button type="button" class="rec-act-btn" data-rec-exp-txt="${escHtml(r.id)}" title="导出 TXT">TXT</button>
+                          <button type="button" class="rec-act-btn ico" data-rec-rename="${escHtml(r.id)}" title="重命名" aria-label="重命名">${penSvg}</button>
+                          <button type="button" class="rec-act-btn ico danger" data-rec-del="${escHtml(r.id)}" title="删除" aria-label="删除">${delSvg}</button>
+                        </div>
+                      ` : ''}
+                    </div>
                   </div>
                 `;
               }).join('') || `<div style="padding:20px;text-align:center;color:var(--isl-muted);font-size:12px">当前角色暂无历史会话</div>`}
@@ -9692,6 +9842,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       syncBoundPresetForActiveChat(x);
       syncLoreVaultPrompts(x);
       upgradeChatAvatarsHD();
+      syncSendPlaceholder();
       const name = x.key ? `${x.name} · ${x.user}` : 'Winter Lover';
       put('who', name);
       setAvatarStyleAttr();
@@ -10373,6 +10524,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 
       $('#back-chip').onclick = returnToChat;
       $('#mini-char').onclick = (e) => { e.stopPropagation(); setOpenMenu('char', 0); };
+      const stageTrack = $('#isl-stage');
+      if (stageTrack) {
+        const onStageScroll = (e) => {
+          if (!openMenu || island.hasAttribute('data-detail')) return;
+          const el = e.target;
+          if (!el || el.nodeType !== 1) return;
+          if (el.classList.contains('ap-pager') || el.classList.contains('greet-carousel') || el.classList.contains('dock-track')) return;
+          if (el.scrollHeight <= el.clientHeight + 2) return;
+          const key = getStageScrollKey(openMenu);
+          if (key) islUI.scrollPos[key] = el.scrollTop;
+        };
+        stageTrack.addEventListener('scroll', onStageScroll, { capture: true, passive: true });
+        unsub.push(() => {
+          stageTrack.removeEventListener('scroll', onStageScroll, true);
+          w.clearTimeout(scrollRestoreTimer);
+        });
+      }
       $('#mini-user').onclick = (e) => { e.stopPropagation(); setOpenMenu('persona', 0); };
       $('#min-acts')?.addEventListener('click', (e) => {
         const b = e.target.closest('button[data-min-mod]');
@@ -10815,10 +10983,107 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           refreshPanel();
           return;
         }
+        const recToggleBtn = t.closest('[data-rec-toggle]');
+        if (recToggleBtn) {
+          saveStageScroll();
+          const cid = recToggleBtn.dataset.recToggle;
+          islUI.expandedChatId = islUI.expandedChatId === cid ? '' : cid;
+          refreshPanel();
+          return;
+        }
+        const recRenameBtn = t.closest('[data-rec-rename]');
+        if (recRenameBtn) {
+          const cid = recRenameBtn.dataset.recRename, x = current();
+          const nextName = w.prompt('输入会话的新名称（不含 .jsonl）：', cid);
+          const clean = (nextName || '').trim().replace(/\.jsonl$/i, '');
+          if (!clean || clean === cid) return;
+          try {
+            const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+            const res = await w.fetch('/api/chats/rename', {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                is_group: !!x.group,
+                avatar_url: x.subject?.avatar || '',
+                original_file: `${cid}.jsonl`,
+                renamed_file: `${clean}.jsonl`,
+              }),
+            });
+            if (!res.ok) throw Error('重命名失败');
+            const wasCur = strip(x.c?.getCurrentChatId?.() ?? x.c?.chatId) === cid;
+            islUI.expandedChatId = clean;
+            islUI.chatSessionsToken = '';
+            if (wasCur && !x.group && typeof x.c?.openCharacterChat === 'function') {
+              await x.c.openCharacterChat(clean);
+            }
+            await loadIslandChatSessions(true);
+            pushIslandToast('mint', '会话已重命名', 1800);
+          } catch (err) {
+            showError(err?.message || '会话重命名失败');
+          }
+          return;
+        }
+        const recJsonlBtn = t.closest('[data-rec-exp-jsonl]');
+        if (recJsonlBtn) {
+          const cid = recJsonlBtn.dataset.recExpJsonl, x = current();
+          const entries = await fetchChatEntriesForRecord(x, cid);
+          if (!entries.length) { showError('未能读取会话内容'); return; }
+          const jsonl = entries.map((o) => JSON.stringify(o)).join('\n');
+          downloadTextFile(`${cid}.jsonl`, jsonl, 'application/x-ndjson;charset=utf-8');
+          pushIslandToast('mint', '已导出 JSONL', 1600);
+          return;
+        }
+        const recTxtBtn = t.closest('[data-rec-exp-txt]');
+        if (recTxtBtn) {
+          const cid = recTxtBtn.dataset.recExpTxt, x = current();
+          const entries = await fetchChatEntriesForRecord(x, cid);
+          if (!entries.length) { showError('未能读取会话内容'); return; }
+          const lines = entries
+            .filter((m) => m && typeof m.mes === 'string')
+            .map((m) => {
+              const who = m.name || (m.is_user ? x.user : x.name) || '消息';
+              const dt = m.send_date ? ` (${m.send_date})` : '';
+              return `${who}${dt}:\n${m.mes}`;
+            });
+          downloadTextFile(`${cid}.txt`, lines.join('\n\n') || '', 'text/plain;charset=utf-8');
+          pushIslandToast('mint', '已导出 TXT', 1600);
+          return;
+        }
+        const recDelBtn = t.closest('[data-rec-del]');
+        if (recDelBtn) {
+          const cid = recDelBtn.dataset.recDel, x = current();
+          if (!w.confirm(`确定永久删除会话「${cid}」吗？此操作不可恢复。`)) return;
+          try {
+            const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+            const url = x.group ? '/api/chats/group/delete' : '/api/chats/delete';
+            const body = x.group
+              ? { id: cid }
+              : { chatfile: `${cid}.jsonl`, avatar_url: x.subject?.avatar || '' };
+            const res = await w.fetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
+            if (!res.ok) throw Error('删除会话失败');
+            const wasCur = strip(x.c?.getCurrentChatId?.() ?? x.c?.chatId) === cid;
+            islUI.expandedChatId = '';
+            islUI.chatSessions = islUI.chatSessions.filter((r) => r.id !== cid);
+            islUI.chatSessionsToken = '';
+            if (wasCur && typeof x.c?.doNewChat === 'function') {
+              await x.c.doNewChat({ deleteCurrentChat: false });
+            }
+            refreshPanel();
+            loadIslandChatSessions(true);
+            pushIslandToast('mint', '已删除会话', 1800);
+          } catch (err) {
+            showError(err?.message || '删除会话失败');
+          }
+          return;
+        }
         const openChatBtn = t.closest('[data-open-chat]');
         if (openChatBtn) {
           const cid = openChatBtn.dataset.openChat, x = current();
-          try { await x.c?.openCharacterChat?.(cid); } catch (_) {}
+          islUI.expandedChatId = '';
+          try {
+            if (x.group && typeof x.c?.openGroupChat === 'function') await x.c.openGroupChat(x.c.groupId, cid);
+            else await x.c?.openCharacterChat?.(cid);
+          } catch (_) {}
           setOpenMenu('');
           return;
         }
@@ -11208,6 +11473,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             APP_READY: () => {
               primeOpenAiMod().then(groupGate);
               syncNativeThemeBridge(resolveMode());
+              watchWelcomeHome();
+              syncSendPlaceholder();
               refreshBar(false);
             },
             MESSAGE_RECEIVED: () => renderIslandState(false),
@@ -11264,7 +11531,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           if (chid >= 0) charObj = chars[chid];
         }
         if (!charObj && imgEl?.src) {
-          const decoded = decodeURIComponent(imgEl.src);
+          let decoded = imgEl.src;
+          try { decoded = decodeURIComponent(imgEl.src); } catch (_) {}
           chid = chars.findIndex((ch) => ch && ch.avatar && decoded.includes(ch.avatar));
           if (chid >= 0) charObj = chars[chid];
         }
@@ -11516,25 +11784,54 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         return null;
       };
       const clickNativeRowAction = (rowEl, kind) => {
-        if (!rowEl) return false;
+        if (!rowEl || kind === 'pin') return false;
         const map = {
-          pin: '.pinChat, .pinChatButton, .recentChatPin, [class*="pin" i], [title*="置顶"], [title*="Pin" i], [data-i18n*="pin" i], .fa-thumbtack, .fa-map-pin',
           rename: '.renameChat, .renameChatButton, .recentChatRename, [class*="rename" i], [title*="重命名"], [title*="Rename" i], [data-i18n*="rename" i], .fa-pen-to-square, .fa-edit, .fa-pen',
           delete: '.deleteChat, .deleteChatButton, .recentChatDelete, [class*="delete" i], [class*="remove" i], [title*="删除"], [title*="Delete" i], [data-i18n*="delete" i], .fa-trash, .fa-trash-can',
         };
-        let btn = rowEl.querySelector(map[kind]);
-        if (!btn) {
-          // Positional fallback: TauriTavern recentChat header renders 3 action icons [Pin, Rename, Delete]
-          const icons = Array.from(rowEl.querySelectorAll('.fa-solid, .fa-regular, i[class*="fa-"], button, .menu_button, .interactable'))
-            .filter((el) => !el.matches('.fa-comments, .fa-comment, .fa-message, img, .avatar') && !el.querySelector('img'));
-          const posIdx = kind === 'pin' ? 0 : kind === 'rename' ? 1 : 2;
-          if (icons.length >= 3) btn = icons[posIdx];
-        }
+        const btn = rowEl.querySelector(map[kind]);
         if (!btn) return false;
         const hit = btn.closest('button, a, .menu_button, .interactable');
         const clickable = (hit && hit !== rowEl && !hit.classList.contains('recentChat')) ? hit : btn;
-        clickable.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+        clickable.dispatchEvent(new w.MouseEvent('click', { bubbles: false, cancelable: true }));
         return true;
+      };
+
+      const lockHomeScrollDuringPopup = () => {
+        const chatEl = d.getElementById('chat');
+        if (!chatEl) return () => {};
+        const savedY = chatEl.scrollTop;
+        let released = false;
+        root.setAttribute('data-grid-scroll-lock', '');
+        const keep = () => {
+          if (!released && chatEl.scrollTop !== savedY) chatEl.scrollTop = savedY;
+        };
+        chatEl.addEventListener('scroll', keep, { passive: true });
+        w.visualViewport?.addEventListener('resize', keep);
+        let sawPopup = false;
+        const release = () => {
+          if (released) return;
+          released = true;
+          root.removeAttribute('data-grid-scroll-lock');
+          chatEl.removeEventListener('scroll', keep);
+          w.visualViewport?.removeEventListener('resize', keep);
+          w.clearInterval(poll);
+          w.clearTimeout(guard);
+          w.requestAnimationFrame(() => {
+            chatEl.scrollTop = savedY;
+            w.setTimeout(() => { chatEl.scrollTop = savedY; }, 80);
+          });
+        };
+        const hasPopup = () => Boolean(
+          d.querySelector('dialog.popup[open], .popup:not(dialog):not([style*="display: none"]):not([style*="display:none"]), #dialogue_popup:not([style*="display: none"]):not([style*="display:none"])'),
+        );
+        const poll = w.setInterval(() => {
+          keep();
+          if (hasPopup()) sawPopup = true;
+          else if (sawPopup) release();
+        }, 90);
+        const guard = w.setTimeout(release, 60000);
+        return release;
       };
 
       box.onclick = async (e) => {
@@ -11614,25 +11911,28 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             if (homeUI.pins.has(target.key)) homeUI.pins.delete(target.key);
             else homeUI.pins.add(target.key);
             saveHomePins();
-            clickNativeRowAction(liveEl, 'pin');
             renderWelcomeHome(wp);
           } else if (act === 'rename') {
+            const releaseLock = lockHomeScrollDuringPopup();
             const clicked = clickNativeRowAction(liveEl, 'rename');
-            if (!clicked && target.avatar && target.fileId) {
-              const nextName = w.prompt('输入新的聊天名称', target.fileId);
-              if (nextName && nextName.trim() && nextName.trim() !== target.fileId) {
-                try {
-                  const headers = c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
-                  const res = await w.fetch('/api/chats/rename', {
-                    method: 'POST',
-                    headers,
-                    body: JSON.stringify({ is_group: false, avatar_url: target.avatar, original_file: `${target.fileId}.jsonl`, renamed_file: `${nextName.trim()}.jsonl` }),
-                  });
-                  if (res.ok) homeUI.charChatsCache.delete(target.avatar);
-                } catch (_) {}
+            if (!clicked) {
+              if (target.avatar && target.fileId) {
+                const nextName = w.prompt('输入新的聊天名称', target.fileId);
+                if (nextName && nextName.trim() && nextName.trim() !== target.fileId) {
+                  try {
+                    const headers = c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+                    const res = await w.fetch('/api/chats/rename', {
+                      method: 'POST',
+                      headers,
+                      body: JSON.stringify({ is_group: false, avatar_url: target.avatar, original_file: `${target.fileId}.jsonl`, renamed_file: `${nextName.trim()}.jsonl` }),
+                    });
+                    if (res.ok) homeUI.charChatsCache.delete(target.avatar);
+                  } catch (_) {}
+                }
               }
+              releaseLock();
             }
-            w.setTimeout(() => scheduleWelcomeHome(), 180);
+            w.setTimeout(() => scheduleWelcomeHome(), 220);
           } else if (act === 'delete') {
             const clicked = clickNativeRowAction(liveEl, 'delete');
             if (!clicked && target.avatar && target.fileId && w.confirm(`确定删除聊天「${target.fileId}」吗？`)) {
@@ -11658,15 +11958,34 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       };
     }
 
+    function isVisibleWelcomePanel(wp) {
+      if (!wp || !wp.isConnected) return false;
+      const cs = w.getComputedStyle(wp);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+      return wp.offsetParent !== null || cs.position === 'fixed';
+    }
+
     function scheduleWelcomeHome() {
       w.clearTimeout(homeSyncTimer);
       homeSyncTimer = w.setTimeout(() => {
         if (dead) return;
         const wp = d.querySelector('#chat > .welcomePanel');
-        const isHome = Boolean(wp);
-        host.toggleAttribute('home-screen', isHome);
-        root.toggleAttribute('data-grid-home', isHome);
-        if (wp) renderWelcomeHome(wp);
+        const visible = isVisibleWelcomePanel(wp);
+        if (!visible) {
+          host.removeAttribute('home-screen');
+          root.removeAttribute('data-grid-home');
+          return;
+        }
+        let ok = false;
+        try {
+          renderWelcomeHome(wp);
+          ok = Boolean(wp.querySelector(':scope > .gm-home-messages'));
+        } catch (err) {
+          console.error('[Grid Minimal] renderWelcomeHome failed:', err);
+          ok = false;
+        }
+        host.toggleAttribute('home-screen', ok);
+        root.toggleAttribute('data-grid-home', ok);
       }, 40);
     }
 
@@ -11674,7 +11993,15 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function watchWelcomeHome() {
       if (chatHomeObs) chatHomeObs.disconnect();
       const chatEl = d.getElementById('chat');
-      if (!chatEl) return;
+      if (!chatEl) {
+        if (d.body) {
+          chatHomeObs = new w.MutationObserver(() => {
+            if (d.getElementById('chat')) watchWelcomeHome();
+          });
+          chatHomeObs.observe(d.body, { childList: true, subtree: true });
+        }
+        return;
+      }
       chatHomeObs = new w.MutationObserver((muts) => {
         for (const m of muts) {
           if (m.target?.closest?.('.gm-home-messages')) continue;
@@ -11900,24 +12227,56 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if (e.target?.closest?.('button, a, input, textarea, select, .mes_buttons, .mes_edit_buttons, .swipe_left, .swipe_right')) return;
       const mes = e.target?.closest?.('#chat > .mes:not(.smallSysMes)');
       if (!mes) return;
+      mes.querySelectorAll('.mesAvatarWrapper > :not(.avatar)').forEach((el) => {
+        const txt = (el.textContent || '').trim();
+        el.toggleAttribute('data-gm-blank', !txt || txt === '0s' || txt === '0.0s');
+      });
       const wasOpen = mes.classList.contains('gm-min-reveal');
       d.querySelectorAll('#chat > .mes.gm-min-reveal').forEach((n) => n.classList.remove('gm-min-reveal'));
       if (!wasOpen) mes.classList.add('gm-min-reveal');
     }
 
+    let placeholderObs = null;
+    function syncSendPlaceholder() {
+      const sendTa = d.getElementById('send_textarea');
+      if (!sendTa) return;
+      if (!sendTa.dataset.gmOrigPh) sendTa.dataset.gmOrigPh = sendTa.getAttribute('placeholder') || '';
+      const want = cfg.inputStyle === 'podcast'
+        ? '첫 눈 My lover'
+        : cfg.inputStyle === 'minimal'
+          ? 'Type here'
+          : 'Send a message...';
+      if (sendTa.getAttribute('placeholder') !== want) sendTa.setAttribute('placeholder', want);
+    }
+
+    function watchSendPlaceholder() {
+      if (placeholderObs) placeholderObs.disconnect();
+      const sendTa = d.getElementById('send_textarea');
+      if (!sendTa) return;
+      syncSendPlaceholder();
+      placeholderObs = new w.MutationObserver(() => {
+        if (!dead) syncSendPlaceholder();
+      });
+      placeholderObs.observe(sendTa, { attributes: true, attributeFilter: ['placeholder'] });
+    }
+
     function initTT() {
-      initRail();
-      initIslandAndCC();
-      watchCustomStyleShield();
-      installPanel();
-      configureOptions();
-      watchDrawers();
-      watchWelcomeHome();
-      syncScrollGuard();
-      syncInputGesture();
+      const safeRun = (fn) => {
+        try { fn(); } catch (err) { console.error('[Grid Minimal] init step failed:', err); }
+      };
+      safeRun(initRail);
+      safeRun(initIslandAndCC);
+      safeRun(watchCustomStyleShield);
+      safeRun(installPanel);
+      safeRun(configureOptions);
+      safeRun(watchDrawers);
+      safeRun(watchWelcomeHome);
+      safeRun(watchSendPlaceholder);
+      safeRun(syncScrollGuard);
+      safeRun(syncInputGesture);
       d.addEventListener('click', onMinimalMesTap, false);
-      refreshBar(false);
-      clearance();
+      safeRun(() => refreshBar(false));
+      safeRun(clearance);
       const meta = d.querySelector('meta[name="theme-color"]'),
         old = meta?.content;
       holder?.addEventListener('click', beforeToggle, true);
@@ -11928,10 +12287,12 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         freePrevious();
         if (disposeScrollGuardFn) { disposeScrollGuardFn(); disposeScrollGuardFn = null; }
         if (disposeInputGestureFn) { disposeInputGestureFn(); disposeInputGestureFn = null; }
+        if (placeholderObs) { placeholderObs.disconnect(); placeholderObs = null; }
         d.removeEventListener('click', onMinimalMesTap, false);
         root.removeAttribute('data-grid-generating');
         root.removeAttribute('data-grid-input-hidden');
         root.removeAttribute('data-grid-home');
+        root.removeAttribute('data-grid-scroll-lock');
         host.removeAttribute('home-screen');
         if (chatHomeObs) { chatHomeObs.disconnect(); chatHomeObs = null; }
         w.clearTimeout(homeSyncTimer);
@@ -12655,13 +13016,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.setAttribute('data-grid-avatar', cfg.avatarStyle);
       root.setAttribute('data-grid-chat', ['snow', 'minimal'].includes(cfg.chatStyle) ? cfg.chatStyle : 'bubble');
       root.setAttribute('data-grid-input', cfg.inputStyle);
-      const sendTa = d.getElementById('send_textarea');
-      if (sendTa) {
-        if (!sendTa.dataset.gmOrigPh) sendTa.dataset.gmOrigPh = sendTa.getAttribute('placeholder') || '';
-        if (cfg.inputStyle === 'podcast') sendTa.setAttribute('placeholder', '첫 눈 My lover');
-        else if (cfg.inputStyle === 'minimal') sendTa.setAttribute('placeholder', 'Type here');
-        else sendTa.setAttribute('placeholder', 'Send a message...');
-      }
+      syncSendPlaceholder();
       island.dataset.pill = ['classic', 'compact', 'podcast', 'minimal', 'duoglass'].includes(cfg.islandStyle) ? cfg.islandStyle : 'classic';
       const islH = clamp(Number(cfg.islandHeight) || 68, 46, 92);
       island.style.setProperty('--isl-open-dvh', islH + 'dvh');

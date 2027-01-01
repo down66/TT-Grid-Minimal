@@ -2237,11 +2237,11 @@ input[type='range']::-webkit-slider-thumb {
   }
 }
 /* TT 的窗口已扣掉系统栏和软键盘。只有聊天列表负责垂直滚动。 */
-html,
-body {
+html[data-grid-mode],
+html[data-grid-mode] body {
   overscroll-behavior-y: none;
 }
-html body #sheld {
+html[data-grid-mode] body #sheld {
   position: fixed !important;
   top: 0 !important;
   bottom: auto !important;
@@ -2253,7 +2253,7 @@ html body #sheld {
   padding-block: 0 !important;
   box-sizing: border-box !important;
 }
-html body #sheld #chat {
+html[data-grid-mode] body #sheld #chat {
   flex: 1 1 0% !important;
   min-height: 0 !important;
   max-height: none !important;
@@ -2264,52 +2264,55 @@ html body #sheld #chat {
   scroll-behavior: auto !important;
   box-sizing: border-box !important;
 }
-:root[data-grid-input='dock'] body #sheld #chat {
+html[data-grid-mode][data-grid-scroll-lock] body #sheld #chat {
+  overflow-y: hidden !important;
+}
+:root[data-grid-mode][data-grid-input='dock'] body #sheld #chat {
   padding-bottom: 14px !important;
   scroll-padding-bottom: 14px;
 }
-html body #chat > .mes {
+html[data-grid-mode] body #chat > .mes {
   flex-shrink: 0 !important;
   animation: none !important;
 }
-html body #chat[data-tt-chat-surface='bounded'] {
+html[data-grid-mode] body #chat[data-tt-chat-surface='bounded'] {
   overflow-anchor: none !important;
 }
-html body #chat > tt-chat-spacer {
+html[data-grid-mode] body #chat > tt-chat-spacer {
   flex: 0 0 auto !important;
 }
-html body #sheld #form_sheld {
+html[data-grid-mode] body #sheld #form_sheld {
   top: auto !important;
   flex: none !important;
   padding-bottom: 8px !important;
 }
-:root:not([data-grid-input='dock']) body #sheld #form_sheld {
+:root[data-grid-mode]:not([data-grid-input='dock']) body #sheld #form_sheld {
   bottom: 0 !important;
   position: absolute !important;
 }
-html body #sheld #send_form,
-html body #sheld #qr--bar,
-:root:not([data-grid-input='dock']) body #sheld #form_sheld,
-html body #top-bar {
+html[data-grid-mode] body #sheld #send_form,
+html[data-grid-mode] body #sheld #qr--bar,
+:root[data-grid-mode]:not([data-grid-input='dock']) body #sheld #form_sheld,
+html[data-grid-mode] body #top-bar {
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-html body #sheld #send_form {
+html[data-grid-mode] body #sheld #send_form {
   pointer-events: none !important;
   flex-wrap: nowrap !important;
   border-radius: 0 !important;
 }
-html body #sheld #send_form:is([style*='display: none'], [style*='display:none']) {
+html[data-grid-mode] body #sheld #send_form:is([style*='display: none'], [style*='display:none']) {
   display: none !important;
 }
-html body #sheld #nonQRFormItems {
+html[data-grid-mode] body #sheld #nonQRFormItems {
   box-shadow: var(--grid-shadow) !important;
   pointer-events: auto !important;
 }
-html body #sheld #send_textarea {
+html[data-grid-mode] body #sheld #send_textarea {
   font-size: 16px !important;
   max-height: min(150px, 32dvh) !important;
 }
@@ -2390,14 +2393,14 @@ html[data-grid-mode]
   border-radius: 0;
   transform-origin: center;
 }
-/* 原生抽屉保持原来的 DOM 和点击事件。 */
-html body #top-bar,
-html body.no-blur #top-bar {
+/* 原生抽屉保持原来的 DOM 和点击事件（仅在 Grid 启用后接管，避免影响未挂载态或 PC 原生酒馆） */
+html[data-grid-mode] body #top-bar,
+html[data-grid-mode] body.no-blur #top-bar {
   pointer-events: none !important;
   background: transparent !important;
   box-shadow: none !important;
 }
-html body #top-settings-holder {
+html[data-grid-mode] body #top-settings-holder {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -2413,7 +2416,7 @@ html body #top-settings-holder {
   pointer-events: none !important;
   overflow: visible !important;
 }
-html body #top-settings-holder::before {
+html[data-grid-mode] body #top-settings-holder::before {
   content: '';
   position: absolute;
   inset: 7px 0;
@@ -2427,14 +2430,14 @@ html body #top-settings-holder::before {
   z-index: -1;
   pointer-events: none;
 }
-html body #top-settings-holder > .drawer {
+html[data-grid-mode] body #top-settings-holder > .drawer {
   height: 100% !important;
   flex: 1 1 0 !important;
   max-width: 96px;
   min-width: 0 !important;
 }
-html body #top-settings-holder > .drawer > .drawer-toggle,
-html body #top-settings-holder .drawer-content {
+html[data-grid-mode] body #top-settings-holder > .drawer > .drawer-toggle,
+html[data-grid-mode] body #top-settings-holder .drawer-content {
   pointer-events: auto !important;
 }
 html body #top-settings-holder > .drawer > .drawer-toggle > .drawer-icon {
@@ -4759,8 +4762,8 @@ html[data-grid-input-hidden] body #sheld::after {
 }
 
 /* 下拉菜单：基础精巧尺寸 + 按各自底栏样式精准对齐按钮位置 */
-html body #options:not([style*='display: none']):not([style*='display:none']),
-html body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+html[data-grid-mode] body #options:not([style*='display: none']):not([style*='display:none']),
+html[data-grid-mode] body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
   position: fixed !important;
   top: auto !important;
   bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
@@ -4773,67 +4776,66 @@ html body #extensionsMenu:not([style*='display: none']):not([style*='display:non
   animation: gmMenuPopUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 /* 1) 播客底栏：左按钮在最左，右按钮在最右 */
-html[data-grid-input='podcast'] body #options:not([style*='display: none']):not([style*='display:none']) {
+html[data-grid-mode][data-grid-input='podcast'] body #options:not([style*='display: none']):not([style*='display:none']) {
   left: 12px !important;
   right: auto !important;
   transform-origin: bottom left !important;
 }
-html[data-grid-input='podcast'] body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+html[data-grid-mode][data-grid-input='podcast'] body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
   right: 12px !important;
   left: auto !important;
   transform-origin: bottom right !important;
 }
 /* 2) 悬浮胶囊 / 底部贴合（图3样式）：左按钮在最左圆钮，右按钮在输入框右侧声纹处 */
-html:is([data-grid-input='float'], [data-grid-input='dock']) body #options:not([style*='display: none']):not([style*='display:none']) {
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #options:not([style*='display: none']):not([style*='display:none']) {
   left: 12px !important;
   right: auto !important;
   bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
   transform-origin: bottom left !important;
 }
-html:is([data-grid-input='float'], [data-grid-input='dock']) body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
   right: 46px !important;
   left: auto !important;
   bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
   transform-origin: bottom right !important;
 }
 /* 3) 极简系底栏（图4样式）：两个功能按钮均位于输入框内部靠右 */
-html[data-grid-input='minimal'] body #options:not([style*='display: none']):not([style*='display:none']) {
+html[data-grid-mode][data-grid-input='minimal'] body #options:not([style*='display: none']):not([style*='display:none']) {
   right: 84px !important;
   left: auto !important;
   bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
   transform-origin: bottom right !important;
 }
-html[data-grid-input='minimal'] body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
+html[data-grid-mode][data-grid-input='minimal'] body #extensionsMenu:not([style*='display: none']):not([style*='display:none']) {
   right: 52px !important;
   left: auto !important;
   bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
   transform-origin: bottom right !important;
 }
-html body :is(#options .options-content a, #extensionsMenu > .extension_container > div, #extensionsMenu > div:not(.extension_container), #extensionsMenu .list-group-item):not(.displayNone, [hidden], [style*='display: none'], [style*='display:none']) {
+html[data-grid-mode] body :is(#options .options-content a, #extensionsMenu > .extension_container > div, #extensionsMenu > div:not(.extension_container), #extensionsMenu .list-group-item):not(.displayNone, [hidden], [style*='display: none'], [style*='display:none']) {
   min-height: 30px !important;
   padding: 5px 9px !important;
   font-size: 12.2px !important;
   column-gap: 8px !important;
   border-radius: 9px !important;
 }
-html body :is(#options .options-content a > i, #options .options-content a > div:first-child, #extensionsMenu .extensionsMenuExtensionButton, #extensionsMenu .list-group-item > :is(i, div[class*='fa-']):first-child, #extensionsMenu > div:not(.extension_container) > :is(i, div[class*='fa-']):first-child) {
+html[data-grid-mode] body :is(#options .options-content a > i, #options .options-content a > div:first-child, #extensionsMenu .extensionsMenuExtensionButton, #extensionsMenu .list-group-item > :is(i, div[class*='fa-']):first-child, #extensionsMenu > div:not(.extension_container) > :is(i, div[class*='fa-']):first-child) {
   width: 16px !important;
   min-width: 16px !important;
   height: 16px !important;
   font-size: 13px !important;
 }
 
-/* 首页 Welcome Panel 完全重构为图4 Messages 风格（无顶栏直接顶起，彻底屏蔽原首页元素） */
-#chat:has(> .welcomePanel),
-html[data-grid-home] body #sheld #chat {
+/* 首页 Welcome Panel 重构为 Messages 风格（严格限定仅在 .gm-home-messages 已挂载且 data-grid-home 激活时接管，彻底杜绝 PC 原生酒馆白屏） */
+html[data-grid-mode][data-grid-home] body #sheld #chat:has(> .welcomePanel > .gm-home-messages) {
   padding-top: 8px !important;
   padding-inline: 0 !important;
   gap: 0 !important;
 }
-#chat:has(> .welcomePanel) > :not(.welcomePanel) {
+html[data-grid-mode][data-grid-home] #chat:has(> .welcomePanel > .gm-home-messages) > :not(.welcomePanel) {
   display: none !important;
 }
-#chat > .welcomePanel {
+html[data-grid-mode][data-grid-home] #chat > .welcomePanel:has(> .gm-home-messages) {
   width: 100% !important;
   max-width: 100% !important;
   min-height: calc(100dvh - 16px) !important;
@@ -4844,7 +4846,7 @@ html[data-grid-home] body #sheld #chat {
   box-shadow: none !important;
   flex: none !important;
 }
-#chat > .welcomePanel > :not(.gm-home-messages) {
+html[data-grid-mode][data-grid-home] #chat > .welcomePanel:has(> .gm-home-messages) > :not(.gm-home-messages) {
   display: none !important;
 }
 .gm-home-messages {
@@ -6830,13 +6832,13 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld::after {
   ) !important;
 }
 html[data-grid-mode='night'][data-grid-input='minimal'] body #sheld::after {
-  height: calc(114px + env(safe-area-inset-bottom, 0px)) !important;
+  height: calc(136px + env(safe-area-inset-bottom, 0px)) !important;
   background: linear-gradient(
     to bottom,
     rgba(var(--gm-surf-rgb), 0) 0%,
-    rgba(var(--gm-surf-rgb), 0.56) 28%,
-    rgba(var(--gm-surf-rgb), 0.92) 56%,
-    rgba(var(--gm-surf-rgb), 1) 78%,
+    rgba(var(--gm-surf-rgb), 0.58) 26%,
+    rgba(var(--gm-surf-rgb), 0.92) 54%,
+    rgba(var(--gm-surf-rgb), 1) 76%,
     rgba(var(--gm-surf-rgb), 1) 100%
   ) !important;
 }
@@ -7153,8 +7155,8 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.sma
   transform: translateY(0) scale(1) !important;
   pointer-events: auto !important;
 }
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mesAvatarWrapper > :not(.avatar):not(:empty),
-html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay) {
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mesAvatarWrapper > :not(.avatar):not(:empty):not([data-gm-blank]),
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay):not(:empty):not([data-gm-blank]) {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -7172,6 +7174,88 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.sma
   opacity: 1 !important;
   box-shadow: none !important;
   box-sizing: border-box !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[mesid='0'] :is(.mes_timer, .tokenCounterDisplay),
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mesAvatarWrapper > :is(:empty, [data-gm-blank], .displayNone, [style*='display: none'], [style*='display:none']) {
+  display: none !important;
+}
+/* 极简编辑态：编辑工具条排在文本框下方，绝不遮挡正文输入 */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) #curEditTextarea {
+  order: 1 !important;
+  width: 100% !important;
+  min-height: 92px !important;
+  box-sizing: border-box !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_edit_buttons:not([style*='display: none']):not([style*='display:none']) {
+  position: static !important;
+  top: auto !important;
+  right: auto !important;
+  order: 2 !important;
+  align-self: flex-end !important;
+  margin-top: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 6px !important;
+  border-radius: 12px !important;
+  background: var(--mc-btn-bg) !important;
+  border: 1px solid var(--mc-char-bd) !important;
+  box-shadow: none !important;
+}
+/* 极简圆形翻页按钮（左/右圆钮，轻巧精致） */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .swipe_left {
+  position: absolute !important;
+  left: 8px !important;
+  bottom: 8px !important;
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--mc-btn-bg) !important;
+  border: 1px solid var(--mc-char-bd) !important;
+  color: var(--mc-muted) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+  z-index: 10 !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .swipeRightBlock {
+  position: absolute !important;
+  right: 8px !important;
+  bottom: 8px !important;
+  display: inline-flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  z-index: 10 !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .swipeRightBlock .swipe_right {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  max-width: 26px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--mc-btn-bg) !important;
+  border: 1px solid var(--mc-char-bd) !important;
+  color: var(--mc-muted) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .swipeRightBlock .swipes-counter {
+  font-size: 10.4px !important;
+  color: var(--mc-muted) !important;
+  margin: 0 !important;
 }
 /* 图4 外置居中头信息：角色名 + 时间（独享气泡外上方 44px，零碰撞） */
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='false']:not(.smallSysMes) .name_text {
@@ -7265,9 +7349,26 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.sma
   margin: 0 !important;
   font-size: 11px !important;
   line-height: 18px !important;
-  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_buttons .mes_button:not([style*='display: none']):not([style*='display:none']) {
+  display: inline-flex;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_buttons .extraMesButtons:not(.visible) {
+  display: none !important;
+}
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_buttons .extraMesButtons.visible {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+/* 极简正文展开工具栏仅保留图5的5个核心按钮：隐藏/取消隐藏(互斥)、附件、检查点、分支、复制 */
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.smallSysMes) .mes_buttons .extraMesButtons > :not(.mes_hide):not(.mes_unhide):not(.mes_file):not(.mes_attach):not([class*='attach']):not(.fa-paperclip):not(.mes_create_bookmark):not(.fa-flag-checkered):not(.mes_branch):not(.mes_create_branch):not(.fa-code-branch):not(.mes_copy):not(.fa-copy),
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_system='true'] .mes_buttons .mes_hide,
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_system='false'] .mes_buttons .mes_unhide,
+html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[bookmark_link=''] .mes_buttons .mes_bookmark {
+  display: none !important;
 }
 html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes[is_user='true']:not(.smallSysMes) .mes_buttons {
   background: var(--mc-user-bg) !important;
@@ -7285,26 +7386,19 @@ html[data-grid-mode][data-grid-chat='minimal'] body #sheld #chat > .mes:not(.sma
 }
 
 /* =====================================================================
-   Grid Minimal v3.11.0 · 首页 Messages 独立美化隔离（彻底贴满左右边缘无右侧白条）
+   Grid Minimal v3.12.0 · 首页 Messages 独立美化隔离（严格双守卫：仅当 .gm-home-messages 已挂载且 data-grid-home 激活）
    ===================================================================== */
-html[data-grid-mode][data-grid-home],
-html[data-grid-mode][data-grid-home] body,
-html[data-grid-mode][data-grid-home] body #sheld,
-html[data-grid-mode]:has(#chat > .welcomePanel),
-html[data-grid-mode]:has(#chat > .welcomePanel) body,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld {
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages),
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body,
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld {
   background: #0d0d0f !important;
 }
-html[data-grid-mode='day'][data-grid-home],
-html[data-grid-mode='day'][data-grid-home] body,
-html[data-grid-mode='day'][data-grid-home] body #sheld,
-html[data-grid-mode='day']:has(#chat > .welcomePanel),
-html[data-grid-mode='day']:has(#chat > .welcomePanel) body,
-html[data-grid-mode='day']:has(#chat > .welcomePanel) body #sheld {
+html[data-grid-mode='day'][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages),
+html[data-grid-mode='day'][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body,
+html[data-grid-mode='day'][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld {
   background: #ffffff !important;
 }
-html[data-grid-mode][data-grid-home] body #sheld,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld {
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld {
   left: 0 !important;
   right: 0 !important;
   width: 100vw !important;
@@ -7312,8 +7406,7 @@ html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld {
   margin: 0 !important;
   padding: 0 !important;
 }
-html[data-grid-mode][data-grid-home] body #sheld #chat,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat {
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld #chat {
   background: transparent !important;
   padding: 0 !important;
   margin: 0 !important;
@@ -7322,32 +7415,32 @@ html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat {
   gap: 0 !important;
   scrollbar-width: none !important;
 }
-html[data-grid-mode][data-grid-home] body #sheld #chat::-webkit-scrollbar,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat::-webkit-scrollbar {
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld #chat::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
 }
-html[data-grid-mode][data-grid-home] body #sheld::before,
-html[data-grid-mode][data-grid-home] body #sheld::after,
-html[data-grid-mode][data-grid-home] body #sheld #form_sheld,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld::before,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld::after,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #form_sheld {
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld::before,
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld::after,
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld #form_sheld {
   display: none !important;
 }
-html[data-grid-mode][data-grid-home] body #sheld #chat > .welcomePanel,
-html[data-grid-mode]:has(#chat > .welcomePanel) body #sheld #chat > .welcomePanel {
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) body #sheld #chat > .welcomePanel {
   width: 100% !important;
   max-width: 100% !important;
   min-height: 100dvh !important;
   padding: 0 !important;
   margin: 0 !important;
 }
-html[data-grid-mode][data-grid-home] .gm-home-messages,
-html[data-grid-mode]:has(#chat > .welcomePanel) .gm-home-messages {
+html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) .gm-home-messages {
   width: 100% !important;
   max-width: 100% !important;
   min-height: 100dvh !important;
   padding: calc(10px + env(safe-area-inset-top, 0px)) 16px calc(28px + env(safe-area-inset-bottom, 0px)) !important;
   overflow-x: hidden !important;
+}
+@media (min-width: 1001px) {
+  html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) .gm-home-messages {
+    max-width: 720px !important;
+    margin-inline: auto !important;
+  }
 }
