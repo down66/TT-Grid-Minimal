@@ -103,6 +103,7 @@ export async function onGridMinimalDisable() {
     reduceMotion: false,
     scrollGuard: true,
     inputGesture: false,
+    fullBleed: true,
     islandHeight: 68,
     avatarStyle: 'threads',
     avatarSize: 40,
@@ -165,6 +166,9 @@ export async function onGridMinimalDisable() {
           syncTheme: true,
           archive: true,
           bubble: true,
+          scrollGuard: r.scrollGuard !== false,
+          inputGesture: Boolean(r.inputGesture),
+          fullBleed: r.fullBleed !== false,
           avatarStyle: ['threads', 'ins', 'circle', 'square'].includes(r.avatarStyle) ? r.avatarStyle : 'threads',
           avatarSize: clamp(r.avatarSize ?? 40, 34, 48),
           chatStyle: ['bubble', 'snow', 'minimal'].includes(r.chatStyle) ? r.chatStyle : 'bubble',
@@ -565,6 +569,15 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 }
 
 :host([home-screen]) #island:not([data-open]){display:none!important}
+:host([fullbleed]) #island:not([data-pill="minimal"]):not([data-pill="podcast"]){top:calc(8px + env(safe-area-inset-top,0px))}
+:host([fullbleed]) #island[data-pill="podcast"]:not([data-open]),
+:host([fullbleed]) #island[data-pill="minimal"]:not([data-open]){
+  padding-top:env(safe-area-inset-top,0px);
+  height:calc(76px + env(safe-area-inset-top,0px));
+}
+:host([fullbleed][light]) #island[data-pill="minimal"]:not([data-open])::after{
+  height:calc(108px + env(safe-area-inset-top,0px));
+}
 #island[data-size="wide"]{--isl-idle-w:min(92vw,392px)}
 #island[data-state="typing"]{width:min(92vw,394px);height:48px}
 #island[data-state="done"]{width:min(82vw,332px);height:48px}
@@ -578,7 +591,7 @@ button{appearance:none;background:none;border:none;padding:0;cursor:pointer;user
 #island[data-open]:not([data-kb]) #surface{height:100%}
 #island[data-open]:not([data-kb]) #isl-card{flex:1 1 auto;min-height:0;max-height:100%!important}
 #island[data-open]:not([data-kb]) #isl-stage{flex:1 1 auto;min-height:0}
-#island[data-open]:not([data-kb]) :is(.wb-shell,.wb-sheet,.wb-mac-list,.wb-status-scroll,.p-card,.p-finder,.p-finder-body,.api-page,.api-scroll,.api-lib-list,.gp,.gp-list,.identity-page,.profile-scroll,.char-lib-wrap,.char-lib-wrap .isl-scroll,#isl-stage>#appearance,.rec-page,.rec-scroll){
+#island[data-open]:not([data-kb]) :is(.wb-shell,.wb-sheet,.wb-mac-list,.wb-status-scroll,.wb4-scroll,.wbl-scroll,.wbe-list,.p-card,.p-finder,.p5-list,.api-page,.api-scroll,.api-lib-list,.gp,.gp-list,.identity-page,.profile-scroll,.char-lib-wrap,.char-lib-wrap .isl-scroll,#isl-stage>#appearance,.rec-page,.rec-scroll){
   flex:1 1 auto;min-height:0;max-height:none!important;
 }
 #island[data-open]:not([data-kb]) .p-card{height:100%}
@@ -2369,6 +2382,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 #island .ed-seg button.on{background:var(--isl-bg)!important;color:var(--isl-ink)!important;border-color:var(--isl-edge)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)!important}
 #island .ed-seg button.on.blue i{background:#3b82f6;opacity:1}
 #island .ed-seg button.on.green i{background:#22c55e;opacity:1}
+#island .ed-seg button.on.purple i{background:#8b5cf6;opacity:1}
 .ed-rec-wrap{position:relative;display:flex;flex-direction:column;gap:3px}
 #island .ed-multi-trig{width:100%!important;height:27px!important;min-height:27px!important;padding:0 8px!important;border-radius:8px!important;background:var(--isl-bg)!important;border:1px solid var(--isl-line)!important;color:var(--isl-ink)!important;font-size:11.2px!important;font-weight:480!important;display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:none!important}
 #island .ed-multi-trig>span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2544,6 +2558,154 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
 .wb-vault-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .wb-vault-ttl{font-size:12.2px;font-weight:580;color:var(--isl-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wb-vault-sub{font-size:10.4px;color:var(--isl-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* =====================================================================
+   Worldbook v3.12 Redesign: 速览 (图4+图2) · 书库 (图1+P3) · 条目 (分类筛选)
+   ===================================================================== */
+.wb4-scroll,.wbl-scroll{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;max-height:min(56dvh,420px);scrollbar-width:thin;overscroll-behavior:contain}
+.wb4-scroll>*,.wbl-scroll>*{flex:none}
+/* 图4 Overview Top Dashboard */
+.wb4-hero{padding:11px 12px 9px;display:flex;flex-direction:column;gap:9px;border-bottom:1px solid var(--isl-line);background:var(--isl-bg)}
+.wb4-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wb4-title-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.wb4-emblem{width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,#f59e0b 14%,var(--isl-well));color:#d97706;display:grid;place-items:center;flex:none}
+:host(:not([light])) .wb4-emblem{background:rgba(245,158,11,.16);color:#fbbf24}
+.wb4-emblem svg{width:17px;height:17px;stroke-width:1.75}
+.wb4-title-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.wb4-title-txt b{font-size:13.8px;font-weight:680;color:var(--isl-ink);line-height:1.22;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb4-title-txt small{font-size:10.8px;color:var(--isl-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#island .wb4-add-btn{height:29px;min-height:29px;padding:0 11px;border-radius:9px;background:#18191e;border:1px solid #18191e;color:#ffffff;font-size:11.3px;font-weight:600;display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+:host(:not([light])) #island .wb4-add-btn{background:#f2f3f7;border-color:#f2f3f7;color:#15161a}
+#island .wb4-add-btn svg{width:12.5px;height:12.5px;stroke-width:2}
+/* 图4 3-Column Rounded Metric Mini-Cards */
+.wb4-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wb4-mcard{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:11px;background:var(--isl-bg);border:1px solid var(--isl-line);min-width:0}
+.wb4-mico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;flex:none}
+.wb4-mico.g{background:rgba(22,163,74,.11);color:#16a34a}
+.wb4-mico.b{background:rgba(37,99,235,.11);color:#2563eb}
+.wb4-mico.p{background:rgba(139,92,246,.12);color:#7c3aed}
+:host(:not([light])) .wb4-mico.g{background:rgba(34,197,94,.16);color:#4ade80}
+:host(:not([light])) .wb4-mico.b{background:rgba(96,165,250,.16);color:#60a5fa}
+:host(:not([light])) .wb4-mico.p{background:rgba(167,139,250,.18);color:#c4b5fd}
+.wb4-mico svg{width:13px;height:13px;stroke-width:1.8}
+.wb4-mtxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.wb4-mtxt small{font-size:9.8px;color:var(--isl-muted);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb4-mtxt b{font-size:11.4px;font-weight:650;color:var(--isl-ink);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.wb4-search{position:relative;display:flex;align-items:center}
+.wb4-search svg{position:absolute;left:10px;width:13px;height:13px;color:var(--isl-muted);pointer-events:none}
+.wb4-search input{width:100%;height:31px;padding:0 10px 0 30px;border-radius:9px;background:var(--isl-well);border:1px solid transparent;color:var(--isl-ink);font-size:11.8px;outline:none;box-sizing:border-box}
+.wb4-search input:focus{background:var(--isl-bg);border-color:var(--isl-edge)}
+/* 图2 Collapsible Active Worldbook Tree + Multi-Book Simultaneous Entry List */
+.wb2-groups{display:flex;flex-direction:column;padding:4px 0 8px}
+.wb2-grp{display:flex;flex-direction:column;border-bottom:1px solid var(--isl-line)}
+.wb2-grp:last-child{border-bottom:none}
+.wb2-ghd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 11px;background:var(--isl-bg)}
+#island .wb2-gtog{flex:1;min-width:0;padding:0;min-height:24px;border:none;background:transparent;display:flex;align-items:center;justify-content:flex-start;gap:6px;text-align:left;color:var(--isl-ink);font-size:12.5px;font-weight:640;box-shadow:none}
+.wb2-chev{width:13px;height:13px;color:var(--isl-muted);transition:transform .16s ease;flex:none}
+.wb2-grp.open .wb2-chev{transform:rotate(90deg)}
+.wb2-gname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wb2-gcnt{height:18px;min-width:18px;padding:0 6px;border-radius:999px;background:var(--isl-well);color:var(--isl-sub);font-size:10.2px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none;font-variant-numeric:tabular-nums}
+.wb2-gacts{display:inline-flex;align-items:center;gap:4px;flex:none}
+.wb2-entries{display:flex;flex-direction:column;padding:0 8px 7px 14px;gap:2px}
+.wb2-erow{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:10px;transition:background-color .12s}
+.wb2-erow.off{opacity:.52}
+#island .wb2-echk{width:16px;height:16px;min-height:16px;padding:0;border-radius:50%;border:1.5px solid var(--isl-muted);background:transparent;color:transparent;display:grid;place-items:center;flex:none;box-shadow:none}
+#island .wb2-echk.on{background:var(--isl-ink);border-color:var(--isl-ink);color:var(--isl-bg)}
+#island .wb2-echk svg{width:10px;height:10px;stroke-width:2.6}
+.wb2-ebadge{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none;font-size:10px;font-weight:700}
+.wb2-ebadge.const{background:rgba(59,130,246,.12);color:#2563eb}
+.wb2-ebadge.kw{background:rgba(34,197,94,.12);color:#16a34a}
+.wb2-ebadge.vec{background:rgba(139,92,246,.13);color:#7c3aed}
+:host(:not([light])) .wb2-ebadge.const{background:rgba(96,165,250,.18);color:#93c5fd}
+:host(:not([light])) .wb2-ebadge.kw{background:rgba(74,222,128,.16);color:#86efac}
+:host(:not([light])) .wb2-ebadge.vec{background:rgba(167,139,250,.2);color:#d8b4fe}
+.wb2-ebadge svg{width:13.5px;height:13.5px;stroke-width:1.8}
+#island .wb2-emain{flex:1;min-width:0;padding:0;border:none;background:transparent;display:flex;flex-direction:column;align-items:flex-start;gap:1.5px;text-align:left;box-shadow:none}
+.wb2-ettl{font-size:12.3px;font-weight:580;color:var(--isl-ink);line-height:1.28;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb2-esub{font-size:10.5px;color:var(--isl-muted);line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 书库 (Tab 2): Top Collapsible Drawers + 图1 Clean Table + P3 Structured Expand Card */
+.wbl-folds{display:flex;flex-direction:column;border-bottom:1px solid var(--isl-line);background:var(--isl-bg)}
+.wbl-fold{border-bottom:1px solid var(--isl-line)}
+.wbl-fold:last-child{border-bottom:none}
+.wbl-fold-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 11px}
+#island .wbl-fold-trig{flex:1;min-width:0;padding:0;min-height:24px;border:none;background:transparent;display:flex;align-items:center;justify-content:flex-start;gap:6px;font-size:11.9px;font-weight:620;color:var(--isl-ink);text-align:left;box-shadow:none}
+#island .wbl-fold-trig small{font-size:10.6px;font-weight:480;color:var(--isl-muted)}
+.wbl-fold-body{padding:2px 11px 9px;display:flex;flex-direction:column;gap:6px}
+.wbl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 11px 6px;background:var(--isl-bg)}
+.wbl-flt-strip{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.wbl-flt-strip::-webkit-scrollbar{display:none}
+#island .wbl-flt{height:25px;min-height:25px;padding:0 10px;border-radius:999px;background:var(--isl-bg);border:1px solid var(--isl-line);color:var(--isl-sub);font-size:11px;font-weight:530;display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap;box-shadow:none}
+#island .wbl-flt.on{background:var(--isl-well-hv);border-color:transparent;color:var(--isl-ink);font-weight:630}
+.wbl-colhead{display:flex;align-items:center;justify-content:space-between;padding:5px 12px;border-top:1px solid var(--isl-line);border-bottom:1px solid var(--isl-line);background:color-mix(in srgb,var(--isl-well) 55%,var(--isl-bg));font-size:10.5px;font-weight:560;color:var(--isl-muted)}
+/* 图1 Table Rows */
+.wbl-item{display:flex;flex-direction:column;border-bottom:1px solid var(--isl-line);background:var(--isl-bg)}
+.wbl-item:last-child{border-bottom:none}
+.wbl-row{display:flex;align-items:center;gap:9px;min-height:42px;padding:7px 11px}
+.wbl-item.exp>.wbl-row{background:color-mix(in srgb,var(--isl-well) 60%,var(--isl-bg))}
+#island .wbl-chk{width:18px;height:18px;min-height:18px;padding:0;border-radius:5px;border:1.4px solid var(--isl-edge);background:var(--isl-bg);color:transparent;display:grid;place-items:center;flex:none;box-shadow:none;transition:all .13s}
+#island .wbl-chk.on{background:#16171c;border-color:#16171c;color:#ffffff}
+:host(:not([light])) #island .wbl-chk.on{background:#f2f3f7;border-color:#f2f3f7;color:#15161a}
+#island .wbl-chk.del{background:var(--isl-danger);border-color:var(--isl-danger);color:#ffffff}
+#island .wbl-chk svg{width:11.5px;height:11.5px;stroke-width:2.5}
+#island .wbl-main{flex:1;min-width:0;padding:0;border:none;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;box-shadow:none}
+.wbl-name{font-size:12.6px;font-weight:560;color:var(--isl-ink);line-height:1.35;min-width:0;flex:1;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wbl-right{display:inline-flex;align-items:center;gap:7px;flex:none}
+/* 图1 Pastel Dot Status Pills */
+.wbl-pill{height:21px;padding:0 8px;border-radius:999px;font-size:10.3px;font-weight:580;display:inline-flex;align-items:center;gap:4.5px;white-space:nowrap}
+.wbl-pill i{width:5.5px;height:5.5px;border-radius:50%;background:currentColor;flex:none}
+.wbl-pill.green{background:#e7f7ed;color:#187941}
+.wbl-pill.blue{background:#e8f1fe;color:#1c62c6}
+.wbl-pill.purple{background:#efeafe;color:#6340c9}
+.wbl-pill.amber{background:#fef4df;color:#9a6408}
+.wbl-pill.gray{background:var(--isl-well);color:var(--isl-muted)}
+:host(:not([light])) .wbl-pill.green{background:rgba(34,197,94,.16);color:#6ee7b7}
+:host(:not([light])) .wbl-pill.blue{background:rgba(96,165,250,.17);color:#93c5fd}
+:host(:not([light])) .wbl-pill.purple{background:rgba(167,139,250,.18);color:#d8b4fe}
+:host(:not([light])) .wbl-pill.amber{background:rgba(251,191,36,.16);color:#fcd34d}
+/* 图1 Overlapping Bound Character Avatars */
+.wbl-avs{display:inline-flex;align-items:center;flex:none}
+.wbl-av{width:21px;height:21px;border-radius:50%;background:var(--isl-well);border:1.5px solid var(--isl-bg);overflow:hidden;display:grid;place-items:center;font-size:9.5px;font-weight:650;color:var(--isl-sub);margin-left:-6px;position:relative;flex:none}
+.wbl-av:first-child{margin-left:0}
+.wbl-av img{width:100%;height:100%;object-fit:cover;display:block}
+/* P3 (图3) Structured Property & Action Card */
+@keyframes wbP3In{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.wb-p3-wrap{padding:4px 11px 11px;background:color-mix(in srgb,var(--isl-well) 45%,var(--isl-bg));animation:wbP3In .16s ease both}
+.wb-p3-card{background:var(--isl-bg);border:1px solid var(--isl-edge);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 4px 14px rgba(18,22,34,.045)}
+.wb-p3-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--isl-line)}
+.wb-p3-htxt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.wb-p3-htxt strong{font-size:13px;font-weight:660;color:var(--isl-ink);line-height:1.25;overflow-wrap:anywhere}
+.wb-p3-htxt small{font-size:10.6px;color:var(--isl-muted)}
+.wb-p3-props{display:flex;flex-direction:column;gap:8px}
+.wb-p3-prop{display:flex;align-items:flex-start;gap:9px;min-width:0}
+.wb-p3-pico{width:16px;height:16px;margin-top:2px;color:var(--isl-muted);flex:none;display:grid;place-items:center}
+.wb-p3-pico svg{width:14.5px;height:14.5px;stroke-width:1.65}
+.wb-p3-pbody{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.wb-p3-plbl{font-size:10.4px;color:var(--isl-muted);line-height:1.2}
+.wb-p3-pval{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11.6px;font-weight:540;color:var(--isl-ink);min-width:0}
+.wb-p3-char{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.wb-p3-char-av{width:20px;height:20px;border-radius:50%;overflow:hidden;background:var(--isl-well);border:1px solid var(--isl-line);display:grid;place-items:center;font-size:9.5px;font-weight:600;color:var(--isl-sub);flex:none}
+.wb-p3-char-av img{width:100%;height:100%;object-fit:cover;display:block}
+#island .wb-p3-chip{height:23px;min-height:23px;padding:0 9px;border-radius:999px;background:var(--isl-well);border:1px solid var(--isl-line);color:var(--isl-ink);font-size:10.8px;font-weight:540;display:inline-flex;align-items:center;gap:4px;box-shadow:none}
+#island .wb-p3-chip.on{background:color-mix(in srgb,#2563eb 11%,var(--isl-bg));border-color:color-mix(in srgb,#2563eb 28%,transparent);color:#2563eb;font-weight:620}
+:host(:not([light])) #island .wb-p3-chip.on{color:#93c5fd}
+.wb-p3-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+#island .wb-p3-link{height:23px;min-height:23px;padding:0 4px;border:none;background:transparent;color:var(--isl-ink);font-size:11.2px;font-weight:540;display:inline-flex;align-items:center;gap:4px;border-radius:6px;box-shadow:none}
+#island .wb-p3-link:hover{background:var(--isl-well)}
+#island .wb-p3-link svg{width:12.5px;height:12.5px;color:var(--isl-sub);stroke-width:1.7}
+#island .wb-p3-link.danger{color:var(--isl-danger)}
+#island .wb-p3-link.danger svg{color:var(--isl-danger)}
+#island .wb-p3-cta{width:100%!important;height:33px;min-height:33px;padding:0 12px;border-radius:9px;background:var(--isl-bg);border:1px solid var(--isl-edge);color:var(--isl-ink);font-size:11.8px;font-weight:620;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+#island .wb-p3-cta:hover{background:var(--isl-well)}
+#island .wb-p3-cta svg{width:13.5px;height:13.5px;stroke-width:1.85}
+/* 条目页 (Tab 3): 图4 Underline Category Filter Strip + Vector Badge */
+.wbe-cats{display:flex;align-items:center;gap:2px;padding:0 9px;border-bottom:1px solid var(--isl-line);overflow-x:auto;scrollbar-width:none;background:var(--isl-bg);flex:none}
+.wbe-cats::-webkit-scrollbar{display:none}
+#island .wbe-cat{position:relative;height:31px;min-height:31px;padding:0 9px;border:none;border-radius:0;background:transparent;color:var(--isl-sub);font-size:11.3px;font-weight:530;display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap;box-shadow:none}
+#island .wbe-cat small{font-size:10px;color:var(--isl-muted);font-variant-numeric:tabular-nums}
+#island .wbe-cat.on{color:var(--isl-ink);font-weight:650}
+#island .wbe-cat.on::after{content:'';position:absolute;left:7px;right:7px;bottom:0;height:2px;border-radius:2px 2px 0 0;background:#2563eb}
+:host(:not([light])) #island .wbe-cat.on::after{background:#60a5fa}
+#island .wb-mac-mode.vec{color:#7c3aed;background:color-mix(in srgb,#8b5cf6 12%,var(--isl-bg));border-color:color-mix(in srgb,#8b5cf6 26%,transparent)}
+:host(:not([light])) #island .wb-mac-mode.vec{color:#c4b5fd}
 .gp-folder summary{font-size:12px;color:var(--isl-sub);border-bottom:1px solid var(--isl-edge)}
 .gp-folder[open] summary svg{transform:none}
 .gp-folder:not([open]) summary svg{transform:rotate(-90deg)}
@@ -3633,6 +3795,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                   <div class="ap-set-txt"><b>阅读位置保护</b><small>防上滑加载历史及删除消息时页面乱跳</small></div>
                 </div>
                 <button role="switch" type="button" class="switch" aria-label="阅读位置保护" data-option="scrollGuard"></button>
+              </div>
+              <div class="ap-set-row">
+                <div class="ap-set-l">
+                  <span class="ap-set-ico"><svg viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></span>
+                  <div class="ap-set-txt"><b>沉浸全屏延伸 (iOS)</b><small>启用 viewport-fit=cover 并同步上下安全区背景色</small></div>
+                </div>
+                <button role="switch" type="button" class="switch" aria-label="沉浸全屏延伸" data-option="fullBleed"></button>
               </div>
             </div>
           </div>
@@ -4958,7 +5127,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       { id: 'api', title: 'API', icon: 'bolt', page: 0, tabs: ['连接', '配置库'] },
       { id: 'char', title: '角色', icon: 'sparkUser', page: 0, tabs: ['设定', '详情', '角色库'] },
       { id: 'persona', title: '人设', icon: 'idCard', page: 0, tabs: ['当前', '人设库'] },
-      { id: 'world', title: '世界书', icon: 'book', page: 0, tabs: ['条目', '书库', '状态'] },
+      { id: 'world', title: '世界书', icon: 'book', page: 0, tabs: ['速览', '书库', '条目'] },
       { id: 'regex', title: '正则 · 快回', icon: 'code', page: 1, tabs: ['正则', '快回'] },
       { id: 'records', title: '记录', icon: 'history', page: 1, tabs: [] },
       { id: 'style', title: 'Grid 外观与排版', icon: 'palette', page: 1, tabs: [] },
@@ -5010,7 +5179,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       loadingBook: '', failedBook: '',
       editingLoreUid: '',
       editingVaultId: '',
+      wbEditReturnSub: null,
+      wbEditBookName: '',
       worldQuery: '',
+      wbOverviewQuery: '',
+      wbEntryFilter: 'all',
+      wbLibFilter: 'all',
+      wbExpandedLibBook: '',
+      wbExpandedBooks: [],
+      wbExpandedInit: false,
+      wbFoldFolders: false,
+      wbFoldVault: false,
       worldSortBook: '',
       worldSortOrder: [],
       wbEntryMulti: false,
@@ -5942,12 +6121,149 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
     function wbNavBar(activeSub) {
       return `<div class="wb-bar">
         <div class="wb-nav-pills" role="tablist">
-          <button type="button" class="${activeSub===2?'on':''}" data-isl-sub="2">${gpIcon('grid')}<span>状态</span></button>
-          <button type="button" class="${activeSub===0?'on':''}" data-isl-sub="0">${gpIcon('book')}<span>条目</span></button>
+          <button type="button" class="${activeSub===0?'on':''}" data-isl-sub="0">${gpIcon('grid')}<span>速览</span></button>
           <button type="button" class="${activeSub===1?'on':''}" data-isl-sub="1">${gpIcon('folder')}<span>书库</span></button>
+          <button type="button" class="${activeSub===2?'on':''}" data-isl-sub="2">${gpIcon('book')}<span>条目</span></button>
         </div>
         <button type="button" class="p-bar-ico" data-act="close-island" title="收起">${symbol('close')}</button>
       </div>`;
+    }
+
+    const wbBooksCache = new Map();
+    const wbLoadingSet = new Set();
+    async function loadWbBookCached(bookName, force = false) {
+      if (!bookName) return null;
+      if (!force && wbBooksCache.has(bookName)) return wbBooksCache.get(bookName);
+      if (!force && islUI.loadedBookName === bookName && islUI.loadedBookData) {
+        wbBooksCache.set(bookName, islUI.loadedBookData);
+        return islUI.loadedBookData;
+      }
+      if (wbLoadingSet.has(bookName)) return null;
+      wbLoadingSet.add(bookName);
+      try {
+        const mod = await primeWorldInfoMod();
+        let data = null;
+        try { data = await mod?.loadWorldInfo?.(bookName); } catch (_) {}
+        if (!data && typeof w.fetch === 'function') {
+          try {
+            const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+            const res = await w.fetch('/api/worldinfo/get', { method: 'POST', headers, body: JSON.stringify({ name: bookName }) });
+            if (res.ok) data = await res.json();
+          } catch (_) {}
+        }
+        if (data && typeof data === 'object' && !Array.isArray(data) && !data.error) {
+          data.entries ||= {};
+          wbBooksCache.set(bookName, data);
+          if (islUI.loadedBookName === bookName) islUI.loadedBookData = data;
+          return data;
+        }
+      } finally {
+        wbLoadingSet.delete(bookName);
+      }
+      return null;
+    }
+
+    async function saveWbBookCached(bookName, draft) {
+      if (!bookName || !draft) return;
+      await persistLoadedWorldBook(bookName, draft);
+      wbBooksCache.set(bookName, draft);
+      if (islUI.loadedBookName === bookName) islUI.loadedBookData = draft;
+    }
+
+    function setGlobalWorldBookEnabled(bName, enable) {
+      const sel = native('world_info');
+      const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
+      const opt = Array.from(sel?.options || []).find((o) => o.textContent.trim() === bName);
+      if (opt) {
+        const next = enable === undefined ? !opt.selected : Boolean(enable);
+        opt.selected = next;
+        sel.dataset.gridSynced = '1';
+        if (Array.isArray(mod?.selected_world_info)) {
+          const idx = mod.selected_world_info.indexOf(bName);
+          if (next && idx < 0) mod.selected_world_info.push(bName);
+          else if (!next && idx >= 0) mod.selected_world_info.splice(idx, 1);
+        }
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+        try { w.jQuery?.(sel)?.trigger?.('change'); } catch (_) {}
+        return true;
+      }
+      if (Array.isArray(mod?.selected_world_info)) {
+        const idx = mod.selected_world_info.indexOf(bName);
+        const next = enable === undefined ? idx < 0 : Boolean(enable);
+        if (next && idx < 0) mod.selected_world_info.push(bName);
+        else if (!next && idx >= 0) mod.selected_world_info.splice(idx, 1);
+        current().c?.saveSettingsDebounced?.();
+        return true;
+      }
+      return false;
+    }
+
+    async function cloneWorldBookByName(srcName, customName = '') {
+      const x = current();
+      const all = listWorldBookNames(x);
+      const defName = customName || `${srcName} · 副本`;
+      const nmRaw = w.prompt('输入克隆后的新世界书名称：', defName);
+      const nm = (nmRaw || '').trim();
+      if (!nm) return '';
+      if (all.includes(nm)) { showError('已存在同名世界书'); return ''; }
+      const srcData = await loadWbBookCached(srcName, true);
+      if (!srcData) { showError('无法读取源世界书内容'); return ''; }
+      const copy = structuredClone(srcData);
+      const mod = await primeWorldInfoMod();
+      if (Array.isArray(mod?.world_names) && !mod.world_names.includes(nm)) mod.world_names.unshift(nm);
+      await saveWbBookCached(nm, copy);
+      try { await mod?.updateWorldInfoList?.(); } catch (_) {}
+      pushIslandToast('mint', `已克隆《${nm}》`, 1700);
+      return nm;
+    }
+
+    async function renameWorldBookByName(oldName) {
+      const x = current();
+      const all = listWorldBookNames(x);
+      const nmRaw = w.prompt('重命名世界书：', oldName);
+      const nm = (nmRaw || '').trim();
+      if (!nm || nm === oldName) return '';
+      if (all.includes(nm)) { showError('已存在同名世界书'); return ''; }
+      const srcData = await loadWbBookCached(oldName, true);
+      if (!srcData) { showError('无法读取原世界书数据'); return ''; }
+      const wasGlobal = listActiveGlobalBooks().includes(oldName);
+      const prof = readCharProfile(x);
+      const wasCharActive = prof.world === oldName;
+      const wasCharMuted = prof.mutedWorld === oldName;
+      const mod = await primeWorldInfoMod();
+      const copy = structuredClone(srcData);
+      if (Array.isArray(mod?.world_names)) {
+        const idx = mod.world_names.indexOf(oldName);
+        if (idx >= 0) mod.world_names[idx] = nm;
+        else mod.world_names.unshift(nm);
+      }
+      await saveWbBookCached(nm, copy);
+      // Update folders before deleting old
+      const folders = getWbFolders(x);
+      let fMod = false;
+      for (const f of folders) {
+        if (Array.isArray(f.books) && f.books.includes(oldName)) {
+          f.books = f.books.map((b) => (b === oldName ? nm : b));
+          fMod = true;
+        }
+      }
+      if (fMod) saveWbFolders(x, folders);
+      if (wasCharActive) await saveCharacterEdits({ world: nm });
+      else if (wasCharMuted) await saveCharacterEdits({ mutedWorld: nm });
+      // Delete old book file silently
+      const headers = x.c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
+      let delOk = false;
+      try { if (typeof mod?.deleteWorldInfo === 'function') { await mod.deleteWorldInfo(oldName); delOk = true; } } catch (_) {}
+      if (!delOk && typeof w.fetch === 'function') {
+        try { const r = await w.fetch('/api/worldinfo/delete', { method: 'POST', headers, body: JSON.stringify({ name: oldName }) }); delOk = r.ok; } catch (_) {}
+      }
+      wbBooksCache.delete(oldName);
+      if (islUI.activeBookName === oldName) islUI.activeBookName = nm;
+      if (islUI.loadedBookName === oldName) { islUI.loadedBookName = nm; islUI.loadedBookData = copy; }
+      try { await mod?.updateWorldInfoList?.(); } catch (_) {}
+      if (wasGlobal) setGlobalWorldBookEnabled(nm, true);
+      pushIslandToast('mint', `已重命名为《${nm}》`, 1700);
+      return nm;
     }
 
     function renderWorldEntryEditorForm(stage, opts) {
@@ -5956,7 +6272,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const val = pos + '|' + role;
       const positions = [...LORE_POSITIONS];
       if (!positions.some((p) => p.val === val)) positions.push({ val, pos, role, label: '位置 ' + pos, short: '位' + pos });
-      const isConst = Boolean(entry.constant);
+      const initMode = entry.constant ? 'const' : entry.vectorized ? 'vec' : 'kw';
       const recState = {
         excludeRecursion: Boolean(entry.excludeRecursion),
         preventRecursion: Boolean(entry.preventRecursion),
@@ -5981,10 +6297,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               <input class="ed-inp" name="comment" value="${E(entry.comment || '')}" placeholder="条目标题 / 备注">
             </div>
             <div class="ed-seg" data-trig-seg>
-              <button type="button" class="${isConst ? 'on blue' : ''}" data-trig-mode="const"><i></i>蓝灯常驻</button>
-              <button type="button" class="${!isConst ? 'on green' : ''}" data-trig-mode="kw"><i></i>绿灯触发</button>
+              <button type="button" class="${initMode === 'const' ? 'on blue' : ''}" data-trig-mode="const"><i></i>常驻</button>
+              <button type="button" class="${initMode === 'kw' ? 'on green' : ''}" data-trig-mode="kw"><i></i>关键字</button>
+              <button type="button" class="${initMode === 'vec' ? 'on purple' : ''}" data-trig-mode="vec"><i></i>向量</button>
             </div>
-            <input type="hidden" name="constant" value="${isConst ? '1' : '0'}">
+            <input type="hidden" name="trigMode" value="${initMode}">
           </div>
 
           <div class="ed-row-3">
@@ -5999,13 +6316,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             </div>
           </div>
 
-          <details class="ed-adv" ${!isConst ? 'open' : ''}>
+          <details class="ed-adv" ${initMode !== 'const' ? 'open' : ''}>
             <summary><span data-adv-sum>触发词与防递归 · ${E(recLabel())}</span>${gpIcon('down')}</summary>
             <div class="ed-adv-body">
-              <div class="ed-row-2 ed-keys-row ${isConst ? 'muted' : ''}" data-keys-wrap>
+              <div class="ed-row-2 ed-keys-row ${initMode === 'const' ? 'muted' : ''}" data-keys-wrap>
                 <div class="ed-field grow">
                   <span class="ed-lbl">触发词</span>
-                  <input class="ed-inp" name="key" value="${E((entry.key || []).join(', '))}" placeholder="${isConst ? '蓝灯常驻无需触发词；切回绿灯可预填' : '逗号分隔主触发词'}">
+                  <input class="ed-inp" name="key" value="${E((entry.key || []).join(', '))}" placeholder="${initMode === 'const' ? '常驻模式无需触发词；切回关键字/向量可预填' : '逗号分隔主触发词'}">
                 </div>
                 <div class="ed-field grow">
                   <span class="ed-lbl">备用触发词（可留空）</span>
@@ -6052,10 +6369,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           const arr = Array.isArray(orig) ? orig : [];
           return s === arr.join(', ') ? arr : s.split(/[,，\n]/).map((t) => t.trim()).filter(Boolean);
         };
+        const tMode = String(fd.get('trigMode') || 'kw');
         return {
           comment: String(fd.get('comment') || ''),
-          constant: fd.get('constant') === '1',
-          vectorized: false,
+          constant: tMode === 'const',
+          vectorized: tMode === 'vec',
           key: parseKeys(fd.get('key'), entry.key),
           keysecondary: parseKeys(fd.get('keysecondary'), entry.keysecondary),
           content: String(fd.get('content') || ''),
@@ -6095,15 +6413,17 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       form.onclick = async (e) => {
         const trigBtn = e.target.closest('[data-trig-mode]');
         if (trigBtn) {
-          const toConst = trigBtn.dataset.trigMode === 'const';
-          form.elements.constant.value = toConst ? '1' : '0';
+          const nextM = trigBtn.dataset.trigMode;
+          const toConst = nextM === 'const';
+          form.elements.trigMode.value = nextM;
           form.querySelectorAll('[data-trig-mode]').forEach((b) => {
-            const active = (b.dataset.trigMode === 'const') === toConst;
-            b.className = active ? (toConst ? 'on blue' : 'on green') : '';
+            const m = b.dataset.trigMode;
+            const active = m === nextM;
+            b.className = active ? (m === 'const' ? 'on blue' : m === 'vec' ? 'on purple' : 'on green') : '';
           });
           form.querySelector('[data-keys-wrap]')?.classList.toggle('muted', toConst);
           const kInp = form.elements.key;
-          if (kInp) kInp.placeholder = toConst ? '蓝灯常驻无需触发词；切回绿灯可预填...' : '逗号分隔主触发词...';
+          if (kInp) kInp.placeholder = toConst ? '常驻模式无需触发词；切回关键字/向量可预填...' : '逗号分隔主触发词...';
           form.setAttribute('data-unsaved', '');
           return;
         }
@@ -6159,16 +6479,24 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       function patch(draft,id,values) {
         const v=draft.entries[id];
-        const paths={order:'insertion_order',disable:'enabled',key:'keys',keysecondary:'secondary_keys',comment:'comment',content:'content',constant:'constant'};
+        const paths={order:'insertion_order',disable:'enabled',key:'keys',keysecondary:'secondary_keys',comment:'comment',content:'content',constant:'constant',vectorized:'vectorized'};
         for(const [k,value] of Object.entries(values)) {
           v[k]=value;
           mod?.setWIOriginalDataValue?.(draft,v.uid,paths[k]||'extensions.'+k.replace(/[A-Z]/g,m=>'_'+m.toLowerCase()),k==='disable'?!value:value);
         }
       }
 
-      // Dedicated Full-Page Worldbook Entry Editor (图5 + 图6 Redesign)
+      // Dedicated Full-Page Worldbook Entry Editor
       if(data && islUI.editingLoreUid && data.entries?.[islUI.editingLoreUid]) {
         const id=islUI.editingLoreUid, v=data.entries[id];
+        const exitAfterEdit=()=>{
+          islUI.editingLoreUid='';
+          if(islUI.wbEditReturnSub!==null) {
+            islUI.sub.world=islUI.wbEditReturnSub;
+            islUI.wbEditReturnSub=null;
+          }
+          refreshPanel();
+        };
         renderWorldEntryEditorForm(stage, {
           E,
           title: '编辑条目 · ' + (v.comment || v.key?.[0] || '未命名'),
@@ -6177,8 +6505,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           isVault: false,
           onBack: () => {
             if (!leaveWorld()) return;
-            islUI.editingLoreUid = '';
-            refreshPanel();
+            exitAfterEdit();
           },
           onDelete: (form) => {
             if (!w.confirm('删除此世界书条目？')) return;
@@ -6186,6 +6513,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             change((draft) => {
               mod?.deleteWIOriginalDataValue?.(draft, v.uid);
               delete draft.entries[id];
+              wbBooksCache.set(curBook, draft);
+              if (islUI.wbEditReturnSub !== null) {
+                islUI.sub.world = islUI.wbEditReturnSub;
+                islUI.wbEditReturnSub = null;
+              }
               return '';
             });
           },
@@ -6195,6 +6527,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               const entry = mod?.createWorldInfoEntry?.(curBook, draft);
               if (!entry) throw Error('酒馆无法创建条目');
               Object.assign(entry, structuredClone(v), { uid: entry.uid, comment: (v.comment || '条目') + ' · 副本' });
+              wbBooksCache.set(curBook, draft);
               return String(entry.uid);
             }, true);
             pushIslandToast('mint', '已克隆条目', 1400);
@@ -6215,6 +6548,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           onSave: (fields) => {
             change((draft) => {
               patch(draft, id, fields);
+              wbBooksCache.set(curBook, draft);
+              if (islUI.wbEditReturnSub !== null) {
+                islUI.sub.world = islUI.wbEditReturnSub;
+                islUI.wbEditReturnSub = null;
+              }
               return '';
             });
             pushIslandToast('mint', '已保存世界书条目', 1500);
@@ -6227,10 +6565,23 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       if(prev && prev.bookData===data && prev.bookName===curBook && prev.contains(shadow.activeElement) && !islUI.wbEntryMulti) return;
       const allEntries=data?Object.entries(data.entries).filter(([,v])=>v):[];
       const enabledCount=allEntries.filter(([,v])=>!v.disable).length;
+      const disabledCount=allEntries.length - enabledCount;
+      const constCount=allEntries.filter(([,v])=>Boolean(v.constant)).length;
+      const vecCount=allEntries.filter(([,v])=>!v.constant && Boolean(v.vectorized)).length;
+      const kwCount=allEntries.length - constCount - vecCount;
+      const flt=islUI.wbEntryFilter || 'all';
       const multi=Boolean(islUI.wbEntryMulti);
       const selSet=new Set(islUI.wbEntrySelected);
+      const catTabs=[
+        ['all','全部',allEntries.length],
+        ['on','已开启',enabledCount],
+        ['off','已关闭',disabledCount],
+        ['const','常驻',constCount],
+        ['kw','关键字',kwCount],
+        ['vec','向量',vecCount],
+      ];
       stage.innerHTML=`<div class="wb-shell gp gw">
-        ${wbNavBar(0)}
+        ${wbNavBar(2)}
         <div class="wb-sheet">
           <div class="wb-sheet-tools">
             <div class="wb-mac-top">
@@ -6238,11 +6589,11 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 <span>${E(curBook||'选择世界书')}</span>${gpIcon('down')}
               </button>
               ${data?`
-                <button type="button" class="wb-mac-btn" data-act="export-wbook" title="导出世界书">导出</button>
                 <button type="button" class="wb-mac-btn ico pri" data-gp="create" title="新建条目" aria-label="新建条目">${gpIcon('plus')}</button>
                 <button type="button" class="wb-mac-btn ico ${multi?'active':''}" data-gp="multi-toggle" title="多选删除条目" aria-label="多选删除">${gpIcon('bin')}</button>
               `:''}
             </div>
+            ${data ? `<div class="wb4-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input type="search" value="${E(islUI.worldQuery)}" placeholder="搜索当前世界书条目名称、触发词或内容..." /></div>` : ''}
             ${data && multi ? `
               <div class="wb-multi-bar">
                 <span>已选 <b>${selSet.size}</b> 项</span>
@@ -6255,13 +6606,16 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             ` : ''}
           </div>
           ${data?`
-            <div class="wb-mac-thead"><span>名称</span><span>触发 · 位置</span><span>顺序</span></div>
-            <div class="wb-mac-list"></div>
-            <div class="wb-mac-foot">
-              <span>${allEntries.length} 个项目 · 已启用 ${enabledCount} 项</span>
-              <span class="wb-mac-foot-r">${multi?'勾选要删除的条目':'点击条目编辑'}</span>
+            <div class="wbe-cats" role="tablist">
+              ${catTabs.map(([cid,lbl,cnt])=>`<button type="button" class="wbe-cat ${flt===cid?'on':''}" data-gp="cat" data-cat="${cid}"><span>${lbl}</span><small>${cnt}</small></button>`).join('')}
             </div>
-          `:gpEmpty(!curBook?'请先新建或导入世界书':islUI.failedBook===curBook?'读取失败':'正在读取…')+(curBook&&islUI.failedBook===curBook?B('retry','重试'):'')}
+            <div class="wb-mac-thead"><span>条目名称</span><span>策略 · 位置</span><span>顺序</span></div>
+            <div class="wb-mac-list wbe-list"></div>
+            <div class="wb-mac-foot">
+              <span>共 ${allEntries.length} 条 · 已启用 ${enabledCount} 条</span>
+              <span class="wb-mac-foot-r">${multi?'勾选要删除的条目':'点击策略标签可切换常驻/关键字/向量'}</span>
+            </div>
+          `:gpEmpty(!curBook?'请先在书库新建或选择世界书':islUI.failedBook===curBook?'读取失败':'正在读取…')+(curBook&&islUI.failedBook===curBook?B('retry','重试'):'')}
         </div>
       </div>`;
       const box=stage.firstElementChild, list=box.querySelector('.wb-mac-list');
@@ -6269,7 +6623,6 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       let filteredIds=[];
       function renderRows() {
         if(!list) return;
-        const entryMap=new Map(allEntries);
         // 仅在首次打开或切换/刷新该世界书时计算“已开启在前 + 顺序从大到小”的排序快照；当前页内开关条目不跳位！
         if(islUI.worldSortBook!==curBook || !islUI.worldSortOrder.length) {
           islUI.worldSortBook=curBook;
@@ -6280,33 +6633,41 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         }
         const rankMap=new Map(islUI.worldSortOrder.map((id,idx)=>[id,idx]));
         const q=islUI.worldQuery.trim().toLowerCase();
-        const rows=allEntries.filter(([,v])=>!q || [v.comment,v.key,v.keysecondary,v.content].join(' ').toLowerCase().includes(q))
-          .sort(([idA,a],[idB,b])=>{
-            const ra=rankMap.has(idA)?rankMap.get(idA):-1;
-            const rb=rankMap.has(idB)?rankMap.get(idB):-1;
-            if(ra!==rb) return ra-rb;
-            return (Number(b.order??100)-Number(a.order??100)) || (Number(b.uid??0)-Number(a.uid??0));
-          });
+        const curCat=islUI.wbEntryFilter || 'all';
+        const rows=allEntries.filter(([,v])=>{
+          if(curCat==='on' && v.disable) return false;
+          if(curCat==='off' && !v.disable) return false;
+          if(curCat==='const' && !v.constant) return false;
+          if(curCat==='vec' && (v.constant || !v.vectorized)) return false;
+          if(curCat==='kw' && (v.constant || v.vectorized)) return false;
+          if(q && ![v.comment,v.key,v.keysecondary,v.content].join(' ').toLowerCase().includes(q)) return false;
+          return true;
+        }).sort(([idA,a],[idB,b])=>{
+          const ra=rankMap.has(idA)?rankMap.get(idA):-1;
+          const rb=rankMap.has(idB)?rankMap.get(idB):-1;
+          if(ra!==rb) return ra-rb;
+          return (Number(b.order??100)-Number(a.order??100)) || (Number(b.uid??0)-Number(a.uid??0));
+        });
         filteredIds=rows.map(([id])=>id);
         list.innerHTML=rows.slice(0,wiLimit).map(([id,v])=>{
           const pos=Number(v.position??0), role=pos===4?Number(v.role??0):0;
-          const modeLabel=v.constant?'蓝灯':v.vectorized?'向量':'绿灯';
-          const modeCls=v.constant?'const':v.vectorized?'':'kw';
+          const modeLabel=v.constant?'常驻':v.vectorized?'向量':'关键字';
+          const modeCls=v.constant?'const':v.vectorized?'vec':'kw';
           const posObj=LORE_POSITIONS.find(a=>a.val===pos+'|'+role);
           const posLabel=posObj?.short || ('位'+pos);
           const checked=multi?selSet.has(id):!v.disable;
           return `<div class="wb-mac-row ${!multi&&v.disable?'off':''} ${multi&&checked?'selected':''}" data-uid="${E(id)}">
             <div class="wb-mac-namecell">
               <button type="button" class="wb-mac-chk ${checked?(multi?'del-on':'on'):''}" data-gp="${multi?'multi-pick':'enable'}" title="${multi?'选中删除':v.disable?'启用':'停用'}">${checked?gpIcon('check'):''}</button>
-              <button type="button" class="wb-mac-title" data-gp="${multi?'multi-pick':'expand'}">${gpIcon('book')}<span>${E(v.comment||v.key?.[0]||'未命名条目')}</span></button>
+              <button type="button" class="wb-mac-title" data-gp="${multi?'multi-pick':'expand'}"><span>${E(v.comment||v.key?.[0]||'未命名条目')}</span></button>
             </div>
             <div class="wb-mac-col">
-              <button type="button" class="wb-mac-mode ${modeCls}" data-gp="mode" title="切换触发模式">${modeLabel}</button>
+              <button type="button" class="wb-mac-mode ${modeCls}" data-gp="mode" title="点击切换 常驻 / 关键字 / 向量">${modeLabel}</button>
               <span class="wb-mac-pos" title="${E(posObj?.label||posLabel)}">${E(posLabel)}</span>
             </div>
             <div class="wb-mac-col num">${Number(v.order??100)}</div>
           </div>`;
-        }).join('') || gpEmpty('暂无匹配条目');
+        }).join('') || gpEmpty('当前分类下暂无匹配条目');
         if(rows.length>wiLimit) list.insertAdjacentHTML('beforeend',`<div style="padding:6px;text-align:center">${B('more','继续显示 · '+(rows.length-wiLimit))}</div>`);
         list.scrollTop=wiScroll;
       }
@@ -6397,14 +6758,28 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           pushIslandToast('mint',`已删除 ${ids.length} 条条目`,1600);
           return;
         }
+        if(op==='cat') {
+          islUI.wbEntryFilter=trig.dataset.cat||'all';
+          wiLimit=40; wiScroll=0;
+          box.querySelectorAll('.wbe-cat').forEach(b=>b.classList.toggle('on',b.dataset.cat===islUI.wbEntryFilter));
+          renderRows();
+          return;
+        }
         if(op==='retry') {const request=ensureWorldBookLoaded(curBook);refreshPanel();await request;schedulePanel();}
         if(op==='more') {wiLimit+=40;renderRows();}
         if(op==='expand' && id) {
+          islUI.wbEditReturnSub=2;
           islUI.editingLoreUid=id;
           refreshPanel();
         }
-        if(op==='enable' && id) change(draft=>patch(draft,id,{disable:!v.disable}));
-        if(op==='mode' && id) change(draft=>patch(draft,id,{constant:!v.constant,vectorized:false}));
+        if(op==='enable' && id) change(draft=>{patch(draft,id,{disable:!v.disable});wbBooksCache.set(curBook,draft);});
+        if(op==='mode' && id) change(draft=>{
+          // Cycle: 常驻 -> 关键字 -> 向量 -> 常驻
+          const nextConst = !v.constant && Boolean(v.vectorized);
+          const nextVec = !v.constant && !v.vectorized;
+          patch(draft,id,{constant:nextConst,vectorized:nextVec});
+          wbBooksCache.set(curBook,draft);
+        });
         if(op==='create') change(draft=>{
           const entry=mod?.createWorldInfoEntry?.(curBook,draft);
           if(!entry) throw Error('酒馆无法创建条目');
@@ -6448,6 +6823,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         data.entries ||= {};
         islUI.loadedBookName = bookName;
         islUI.loadedBookData = data;
+        wbBooksCache.set(bookName, data);
       }
       return data;
     }
@@ -7886,6 +8262,9 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       }
       const candidates = [
         '.rec-scroll',
+        '.wb4-scroll',
+        '.wbl-scroll',
+        '.wbe-list',
         '.p5-list',
         '.rx4-list',
         '.wb-scroll',
@@ -8065,7 +8444,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const useNative = liveId(sub);
       if (openMenu!=='char'||sub) islUI.charEditingDesc=false;
       if (openMenu!=='persona'||sub) islUI.personaEditingDesc=false;
-      const keepDetail = (openMenu==='preset'&&!useNative&&!sub) || (openMenu==='char'&&!sub&&islUI.charEditingDesc) || (openMenu==='persona'&&!sub&&(islUI.personaEditingDesc||!!newPersona)) || (openMenu==='world'&&((!sub&&!!islUI.editingLoreUid)||(sub===2&&!!islUI.editingVaultId)));
+      const keepDetail = (openMenu==='preset'&&!useNative&&!sub) || (openMenu==='char'&&!sub&&islUI.charEditingDesc) || (openMenu==='persona'&&!sub&&(islUI.personaEditingDesc||!!newPersona)) || (openMenu==='world'&&(!!islUI.editingLoreUid||!!islUI.editingVaultId));
       if (!keepDetail) island.removeAttribute('data-detail');
       if (!useNative) releaseLive();
       const orb = $('#isl-head-orb');
@@ -9023,7 +9402,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       renderPerson(stage,x,pState,newPersona||curP,isDeep);
     }
 
-    /* --- MODULE 5: 世界书 (Flat Shell: 状态 / 条目 / 书库 + Folders + Entry Favorites Vault) --- */
+    /* --- MODULE 5: 世界书 v3.12 (0: 速览 图4+图2 · 1: 书库 图1+P3+折叠文件夹/收藏库 · 2: 条目 分类筛选) --- */
     function renderWorldPage(stage, x, sub) {
       const E = escHtml;
       const prof = readCharProfile(x);
@@ -9032,157 +9411,687 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       const personaWb = readPersonaWorldBook(x);
       const sections = worldSections(x, allBooks, prof, globalActives);
       const curBook = allBooks.includes(islUI.activeBookName) ? islUI.activeBookName : sections[0]?.[1][0] || '';
+      const vault = getLoreVault(x);
+      const folders = getWbFolders(x);
 
-      if (sub === 0 && islUI.failedBook !== curBook && curBook && (islUI.loadedBookName !== curBook || !islUI.loadedBookData) && islUI.loadingBook !== curBook) {
+      // Shared Vault Entry Editor (accessible from both 速览 and 书库)
+      if ((sub === 0 || sub === 1) && islUI.editingVaultId) {
+        const vItem = vault.find((it) => it.id === islUI.editingVaultId);
+        if (vItem) {
+          renderWorldEntryEditorForm(stage, {
+            E,
+            title: '编辑收藏条目 · ' + (vItem.comment || vItem.key?.[0] || '未命名'),
+            entry: vItem,
+            uidLabel: vItem.sourceBook ? `来源：${vItem.sourceBook}` : '条目收藏库',
+            isVault: true,
+            onBack: () => {
+              if (!leaveWorld()) return;
+              islUI.editingVaultId = '';
+              refreshPanel();
+            },
+            onDelete: (form) => {
+              if (!w.confirm('从条目收藏库移除此条目？')) return;
+              form.removeAttribute('data-unsaved');
+              saveLoreVault(x, vault.filter((it) => it.id !== vItem.id));
+              islUI.editingVaultId = '';
+              refreshPanel();
+            },
+            onClone: (form) => {
+              form.removeAttribute('data-unsaved');
+              const copy = { ...structuredClone(vItem), id: 'lv_' + Date.now().toString(36), comment: (vItem.comment || '条目') + ' · 副本' };
+              vault.unshift(copy);
+              saveLoreVault(x, vault);
+              islUI.editingVaultId = copy.id;
+              refreshPanel();
+            },
+            onSave: (fields) => {
+              Object.assign(vItem, fields);
+              saveLoreVault(x, vault);
+              islUI.editingVaultId = '';
+              pushIslandToast('mint', '已保存收藏条目', 1500);
+              refreshPanel();
+            },
+          });
+          return;
+        }
+        islUI.editingVaultId = '';
+      }
+
+      if (sub === 2 && islUI.failedBook !== curBook && curBook && (islUI.loadedBookName !== curBook || !islUI.loadedBookData) && islUI.loadingBook !== curBook) {
         ensureWorldBookLoaded(curBook).then(() => openMenu === 'world' && schedulePanel());
       }
 
-      // Sub 2: Status / Worldbook Folders / Favorite Entries Vault
-      if (sub === 2) {
-        const folders = getWbFolders(x);
-        const vault = getLoreVault(x);
-        if (islUI.editingVaultId) {
-          const vItem = vault.find((it) => it.id === islUI.editingVaultId);
-          if (vItem) {
-            renderWorldEntryEditorForm(stage, {
-              E,
-              title: '编辑收藏条目 · ' + (vItem.comment || vItem.key?.[0] || '未命名'),
-              entry: vItem,
-              uidLabel: vItem.sourceBook ? `来源：${vItem.sourceBook}` : '条目收藏库',
-              isVault: true,
-              onBack: () => {
-                if (!leaveWorld()) return;
-                islUI.editingVaultId = '';
-                refreshPanel();
-              },
-              onDelete: (form) => {
-                if (!w.confirm('从条目收藏库移除此条目？')) return;
-                form.removeAttribute('data-unsaved');
-                saveLoreVault(x, vault.filter((it) => it.id !== vItem.id));
-                islUI.editingVaultId = '';
-                refreshPanel();
-              },
-              onClone: (form) => {
-                form.removeAttribute('data-unsaved');
-                const copy = { ...structuredClone(vItem), id: 'lv_' + Date.now().toString(36), comment: (vItem.comment || '条目') + ' · 副本' };
-                vault.unshift(copy);
-                saveLoreVault(x, vault);
-                islUI.editingVaultId = copy.id;
-                refreshPanel();
-              },
-              onSave: (fields) => {
-                Object.assign(vItem, fields);
-                saveLoreVault(x, vault);
-                islUI.editingVaultId = '';
-                pushIslandToast('mint', '已保存收藏条目', 1500);
-                refreshPanel();
-              },
-            });
+      // =======================================================================
+      // SUB 0: 速览 (图4 Dashboard + 图2 Collapsible Multi-Book Entry Tree)
+      // =======================================================================
+      if (sub === 0) {
+        // If user clicked an entry in 速览 to open full editor, delegate cleanly to renderWorldEntries
+        if (islUI.editingLoreUid && curBook) {
+          if (islUI.loadedBookName === curBook && islUI.loadedBookData) {
+            renderWorldEntries(stage, x, curBook, sections, globalActives);
             return;
           }
-          islUI.editingVaultId = '';
+          ensureWorldBookLoaded(curBook).then(() => openMenu === 'world' && schedulePanel());
         }
 
-        const activeVaultCount = vault.filter((v) => v.enabled).length;
+        const activeBookMeta = [];
+        const seenAct = new Set();
+        const pushAct = (bName, roleText, pillCls) => {
+          if (!bName || !allBooks.includes(bName) || seenAct.has(bName)) return;
+          seenAct.add(bName);
+          activeBookMeta.push({ name: bName, roleText, pillCls });
+        };
+        if (prof.world) pushAct(prof.world, globalActives.includes(prof.world) ? '角色 · 全局' : '角色主书', 'blue');
+        if (personaWb) pushAct(personaWb, '人设世界书', 'purple');
+        for (const gb of globalActives) pushAct(gb, '全局开启', 'green');
+
+        // Default expand first active book on first visit so user immediately sees 图2 entry tree
+        if (!islUI.wbExpandedInit && activeBookMeta.length) {
+          islUI.wbExpandedInit = true;
+          islUI.wbExpandedBooks = [activeBookMeta[0].name];
+        }
+        const expSet = new Set(islUI.wbExpandedBooks);
+
+        // Background-load all active books into wbBooksCache so counts & expanded trees render live
+        for (const bm of activeBookMeta) {
+          if (!wbBooksCache.has(bm.name) && !wbLoadingSet.has(bm.name)) {
+            loadWbBookCached(bm.name).then((dObj) => {
+              if (dObj && openMenu === 'world' && islUI.sub.world === 0) schedulePanel();
+            });
+          }
+        }
+
+        const activeVault = vault.filter((v) => v.enabled);
+        let loadedActiveEntries = activeVault.length;
+        for (const bm of activeBookMeta) {
+          const bData = wbBooksCache.get(bm.name);
+          if (bData?.entries) {
+            loadedActiveEntries += Object.values(bData.entries).filter((en) => en && !en.disable).length;
+          }
+        }
+
+        const q = (islUI.wbOverviewQuery || '').trim().toLowerCase();
+        const boundText = prof.world ? prof.world : (personaWb || '未绑定');
+
         stage.innerHTML = `<div class="wb-shell">
-          ${wbNavBar(2)}
+          ${wbNavBar(0)}
           <div class="wb-sheet">
-            <div class="wb-status-scroll">
-              <div class="wb-st-sec">
-                <div class="wb-st-grid">
-                  <button type="button" class="wb-st-tile" data-isl-sub="1" title="查看全局开启的世界书">
-                    <small>全局开启</small>
-                    <strong>${globalActives.length} / ${allBooks.length} 本</strong>
-                  </button>
-                  <button type="button" class="wb-st-tile" ${prof.world ? `data-fm-act="pick-wbook" data-fm-val="${E(prof.world)}"` : 'data-open-fm="char-world"'} title="${E(prof.world || '绑定角色主书')}">
-                    <small>角色世界书</small>
-                    <strong>${E(prof.world || '未绑定')}</strong>
-                  </button>
-                  <button type="button" class="wb-st-tile" ${personaWb ? `data-fm-act="pick-wbook" data-fm-val="${E(personaWb)}"` : ''} title="${E(personaWb || '未绑定人设书')}">
-                    <small>人设世界书</small>
-                    <strong>${E(personaWb || '未绑定')}</strong>
-                  </button>
-                </div>
-                ${globalActives.length ? `<div class="wb-st-quickbar">
-                  <div class="wb-st-chips" style="justify-content:flex-start">
-                    ${globalActives.map((b) => `<button type="button" class="wb-st-chip" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>`).join('')}
+            <div class="wb4-scroll">
+              <div class="wb4-hero">
+                <div class="wb4-title-row">
+                  <div class="wb4-title-l">
+                    <span class="wb4-emblem">${gpIcon('book')}</span>
+                    <div class="wb4-title-txt">
+                      <b>生效世界书速览</b>
+                      <small>${E(x.name || '当前会话')} · 共 ${activeBookMeta.length} 本世界书生效</small>
+                    </div>
                   </div>
-                  <button type="button" class="wb-mac-btn danger" data-wb-clear-global style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">全部关闭</button>
-                </div>` : ''}
+                  <button type="button" class="wb4-add-btn" data-wb-ov="add-book">${gpIcon('plus')}<span>添加启用</span></button>
+                </div>
+
+                <div class="wb4-metrics">
+                  <div class="wb4-mcard">
+                    <span class="wb4-mico g">${gpIcon('globe')}</span>
+                    <div class="wb4-mtxt"><small>全局开启</small><b>${globalActives.length} 本</b></div>
+                  </div>
+                  <div class="wb4-mcard">
+                    <span class="wb4-mico b">${gpIcon('link')}</span>
+                    <div class="wb4-mtxt"><small>角色 / 人设</small><b title="${E(boundText)}">${E(boundText)}</b></div>
+                  </div>
+                  <div class="wb4-mcard">
+                    <span class="wb4-mico p">${gpIcon('sparkle')}</span>
+                    <div class="wb4-mtxt"><small>启用条目</small><b>${loadedActiveEntries} 条</b></div>
+                  </div>
+                </div>
+
+                <div class="wb4-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                  <input id="isl-wb-ov-q" type="search" value="${E(islUI.wbOverviewQuery)}" placeholder="搜索已开启世界书中的条目，支持多书同时操作..." />
+                </div>
               </div>
 
-              <div class="wb-st-sec">
-                <div class="wb-st-head">
-                  <span>世界书文件夹 <small>· ${folders.length} 个</small></span>
-                  <div class="wb-folder-acts">
-                    ${prof.valid ? `<button type="button" class="wb-mac-btn" data-open-fm="char-world" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">绑角色书</button>` : ''}
-                    <button type="button" class="wb-mac-btn" data-wb-folder="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建文件夹</button>
-                  </div>
-                </div>
-                ${folders.length ? folders.map((f) => `
-                  <div class="wb-folder-item" data-fid="${E(f.id)}">
-                    <div class="wb-folder-top">
-                      <span class="wb-folder-name">${gpIcon('folder')}<span>${E(f.name)}</span><small style="color:var(--isl-muted);font-weight:450">(${(f.books || []).length})</small></span>
-                      <div class="wb-folder-acts">
-                        <button type="button" class="wb-mini-ico" data-wb-folder="addbook" data-fid="${E(f.id)}" title="添加世界书到文件夹">${gpIcon('plus')}</button>
-                        <button type="button" class="wb-mini-ico" data-wb-folder="rename" data-fid="${E(f.id)}" title="重命名文件夹">${gpIcon('edit')}</button>
-                        <button type="button" class="wb-mini-ico danger" data-wb-folder="del" data-fid="${E(f.id)}" title="删除文件夹">${gpIcon('bin')}</button>
+              <div class="wb2-groups">
+                ${activeBookMeta.map((bm) => {
+                  const bData = wbBooksCache.get(bm.name);
+                  const rawEntries = bData?.entries ? Object.entries(bData.entries).filter(([, en]) => en) : [];
+                  const onCnt = rawEntries.filter(([, en]) => !en.disable).length;
+                  const filteredEntries = rawEntries
+                    .filter(([, en]) => !q || [en.comment, en.key, en.keysecondary, en.content].join(' ').toLowerCase().includes(q))
+                    .sort(([, a], [, b]) => (Number(Boolean(a.disable)) - Number(Boolean(b.disable))) || (Number(b.order ?? 100) - Number(a.order ?? 100)));
+                  const isOpen = q ? filteredEntries.length > 0 : expSet.has(bm.name);
+                  const isCharPrimary = prof.world === bm.name;
+                  return `
+                    <div class="wb2-grp ${isOpen ? 'open' : ''}">
+                      <div class="wb2-ghd">
+                        <button type="button" class="wb2-gtog" data-wb-ov="fold" data-bname="${E(bm.name)}">
+                          <svg class="wb2-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                          <span class="wb2-gname">${E(bm.name)}</span>
+                          <span class="wb2-gcnt">${bData ? `${onCnt}/${rawEntries.length}` : '…'}</span>
+                        </button>
+                        <div class="wb2-gacts">
+                          <span class="wbl-pill ${bm.pillCls}"><i></i>${E(bm.roleText)}</span>
+                          <button type="button" class="wb-mini-ico" data-wb-ov="jump" data-bname="${E(bm.name)}" title="进入条目页查看全部">${gpIcon('edit')}</button>
+                          <button type="button" class="wb-mini-ico" ${isCharPrimary ? `data-tog-cbook="${E(bm.name)}"` : `data-tog-gbook="${E(bm.name)}"`} title="停用此世界书">${symbol('close')}</button>
+                        </div>
                       </div>
+                      ${isOpen ? `
+                        <div class="wb2-entries">
+                          ${!bData ? `<div class="wb-st-empty" style="padding:6px 4px">正在读取条目...</div>` : (
+                            filteredEntries.length ? filteredEntries.map(([uid, en]) => {
+                              const on = !en.disable;
+                              const mCls = en.constant ? 'const' : en.vectorized ? 'vec' : 'kw';
+                              const mLbl = en.constant ? '常驻' : en.vectorized ? '向量' : '关键字';
+                              const pos = Number(en.position ?? 0), role = pos === 4 ? Number(en.role ?? 0) : 0;
+                              const posLabel = LORE_POSITIONS.find((a) => a.val === pos + '|' + role)?.short || ('位' + pos);
+                              const keysPreview = !en.constant && Array.isArray(en.key) && en.key.length ? ` · ${en.key.slice(0, 2).join(', ')}` : '';
+                              return `
+                                <div class="wb2-erow ${on ? '' : 'off'}">
+                                  <button type="button" class="wb2-echk ${on ? 'on' : ''}" data-wb-ov="tog-entry" data-bname="${E(bm.name)}" data-uid="${E(uid)}" title="${on ? '点击停用条目' : '点击启用条目'}">${on ? gpIcon('check') : ''}</button>
+                                  <span class="wb2-ebadge ${mCls}">${mCls === 'const' ? '常' : mCls === 'vec' ? '向' : '键'}</span>
+                                  <button type="button" class="wb2-emain" data-wb-ov="edit-entry" data-bname="${E(bm.name)}" data-uid="${E(uid)}">
+                                    <span class="wb2-ettl">${E(en.comment || en.key?.[0] || '未命名条目')}</span>
+                                    <span class="wb2-esub">${mLbl} · ${E(posLabel)} · 顺序 ${Number(en.order ?? 100)}${E(keysPreview)}</span>
+                                  </button>
+                                  <button type="button" class="wb-mini-ico" data-wb-ov="edit-entry" data-bname="${E(bm.name)}" data-uid="${E(uid)}" title="编辑条目">›</button>
+                                </div>
+                              `;
+                            }).join('') : `<div class="wb-st-empty" style="padding:6px 4px">${q ? '无匹配条目' : '此世界书暂无条目'}</div>`
+                          )}
+                        </div>
+                      ` : ''}
                     </div>
-                    <div class="wb-st-chips" style="justify-content:flex-start">
-                      ${(f.books || []).length ? f.books.map((b) => `
-                        <span class="wb-st-chip" style="padding-right:4px">
-                          <button type="button" style="display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;background:none;border:none;padding:0;min-height:0" data-fm-act="pick-wbook" data-fm-val="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>
-                          <button type="button" data-wb-folder="rmbook" data-fid="${E(f.id)}" data-bname="${E(b)}" title="移出文件夹" style="width:16px;height:16px;min-height:16px;border-radius:4px;color:var(--isl-muted);display:grid;place-items:center;margin-left:2px">×</button>
-                        </span>
-                      `).join('') : '<span class="wb-st-empty">暂无世界书，点右上角 + 添加</span>'}
-                    </div>
-                  </div>
-                `).join('') : '<div class="wb-st-empty" style="padding:2px 0">可将常用世界书按题材、角色或规则分类收纳</div>'}
-              </div>
+                  `;
+                }).join('') || `<div class="gp-empty" style="padding:26px 14px">当前未开启任何世界书，点击右上角「＋ 添加启用」或前往书库勾选即可</div>`}
 
-              <div class="wb-st-sec">
-                <div class="wb-st-head">
-                  <span>条目收藏库 <small>· 已开 ${activeVaultCount}/${vault.length}</small></span>
-                  <div class="wb-folder-acts">
-                    ${vault.length ? `<button type="button" class="wb-mac-btn" data-wb-vault="togall" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">${activeVaultCount ? '全部停用' : '全部启用'}</button>` : ''}
-                    <button type="button" class="wb-mac-btn" data-wb-vault="new" style="height:24px;min-height:24px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建条目</button>
-                  </div>
-                </div>
-                <div class="wb-vault-list">
-                  ${vault.length ? vault.slice().sort((a, b) => Number(Boolean(b.enabled)) - Number(Boolean(a.enabled))).map((it) => `
-                    <div class="wb-vault-row ${it.enabled ? '' : 'off'}">
-                      <button type="button" class="wb-mac-chk ${it.enabled ? 'on' : ''}" data-wb-vault="tog" data-vid="${E(it.id)}" title="独立开关（无需开启原世界书）">${it.enabled ? gpIcon('check') : ''}</button>
-                      <div class="wb-vault-meta" data-wb-vault="edit" data-vid="${E(it.id)}" style="cursor:pointer">
-                        <span class="wb-vault-ttl"><i class="wb-vault-dot ${it.constant ? 'blue' : 'green'}"></i>${E(it.comment || it.key?.[0] || '未命名条目')}</span>
-                        <span class="wb-vault-sub">${it.constant ? '蓝灯常驻' : '绿灯触发'}${it.sourceBook ? ' · ' + E(it.sourceBook) : ''} · ${String(it.content || '').length} 字</span>
+                ${vault.length ? `
+                  <div class="wb2-grp ${expSet.has('__vault__') || q ? 'open' : ''}">
+                    <div class="wb2-ghd">
+                      <button type="button" class="wb2-gtog" data-wb-ov="fold" data-bname="__vault__">
+                        <svg class="wb2-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                        <span class="wb2-gname">独立条目收藏库</span>
+                        <span class="wb2-gcnt">${activeVault.length}/${vault.length}</span>
+                      </button>
+                      <div class="wb2-gacts">
+                        <span class="wbl-pill amber"><i></i>收藏直开</span>
                       </div>
-                      <button type="button" class="wb-mini-ico" data-wb-vault="edit" data-vid="${E(it.id)}" title="编辑">${gpIcon('edit')}</button>
-                      <button type="button" class="wb-mini-ico danger" data-wb-vault="del" data-vid="${E(it.id)}" title="移除">${gpIcon('bin')}</button>
                     </div>
-                  `).join('') : '<div class="wb-st-empty" style="padding:2px 0">在条目编辑页点「存库」，即可在此独立开关单条设定，无需开启整本世界书</div>'}
-                </div>
+                    ${expSet.has('__vault__') || q ? `
+                      <div class="wb2-entries">
+                        ${vault.filter((it) => !q || `${it.comment} ${(it.key || []).join(' ')} ${it.content}`.toLowerCase().includes(q)).map((it) => {
+                          const mCls = it.constant ? 'const' : it.vectorized ? 'vec' : 'kw';
+                          const mLbl = it.constant ? '常驻' : it.vectorized ? '向量' : '关键字';
+                          return `
+                            <div class="wb2-erow ${it.enabled ? '' : 'off'}">
+                              <button type="button" class="wb2-echk ${it.enabled ? 'on' : ''}" data-wb-ov="vault-tog" data-vid="${E(it.id)}">${it.enabled ? gpIcon('check') : ''}</button>
+                              <span class="wb2-ebadge ${mCls}">${mCls === 'const' ? '常' : mCls === 'vec' ? '向' : '键'}</span>
+                              <button type="button" class="wb2-emain" data-wb-ov="vault-edit" data-vid="${E(it.id)}">
+                                <span class="wb2-ettl">${E(it.comment || it.key?.[0] || '未命名收藏')}</span>
+                                <span class="wb2-esub">${mLbl}${it.sourceBook ? ' · 来源 ' + E(it.sourceBook) : ''} · ${String(it.content || '').length} 字</span>
+                              </button>
+                              <button type="button" class="wb-mini-ico" data-wb-ov="vault-edit" data-vid="${E(it.id)}">›</button>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : ''}
               </div>
             </div>
           </div>
         </div>`;
 
         const box = stage.firstElementChild;
-        box.onclick = (e) => {
-          if (e.target.closest('[data-wb-clear-global]')) {
-            if (!w.confirm('关闭全部已开启的全局世界书？')) return;
-            const sel = native('world_info');
-            const mod = cachedWorldInfoMod || w.__gridMockWorldInfo;
-            if (sel?.options?.length) {
-              for (const o of Array.from(sel.options)) o.selected = false;
-              sel.dataset.gridSynced = '1';
-              sel.dispatchEvent(new Event('change', { bubbles: true }));
-              try { w.jQuery?.(sel)?.trigger?.('change'); } catch (_) {}
-            }
-            if (Array.isArray(mod?.selected_world_info)) mod.selected_world_info.splice(0, mod.selected_world_info.length);
-            current().c?.saveSettingsDebounced?.();
-            pushIslandToast('mint', '已关闭全部全局世界书', 1500);
+        const qInp = box.querySelector('#isl-wb-ov-q');
+        if (qInp) {
+          qInp.oninput = () => {
+            const pos = qInp.selectionStart ?? qInp.value.length;
+            islUI.wbOverviewQuery = qInp.value;
             refreshPanel();
+            const nextInp = $('#isl-wb-ov-q');
+            if (nextInp) { nextInp.focus({ preventScroll: true }); try { nextInp.setSelectionRange(pos, pos); } catch (_) {} }
+          };
+        }
+        box.onclick = async (e) => {
+          const ovBtn = e.target.closest('[data-wb-ov]');
+          if (!ovBtn) return;
+          const op = ovBtn.dataset.wbOv;
+          const bName = ovBtn.dataset.bname;
+          if (op === 'fold' && bName) {
+            if (expSet.has(bName)) expSet.delete(bName);
+            else expSet.add(bName);
+            islUI.wbExpandedBooks = Array.from(expSet);
+            if (bName !== '__vault__' && !wbBooksCache.has(bName)) {
+              loadWbBookCached(bName).then(() => openMenu === 'world' && schedulePanel());
+            }
+            refreshPanel();
+          } else if (op === 'add-book') {
+            const inactive = allBooks.filter((b) => !seenAct.has(b));
+            if (!inactive.length) return pushIslandToast('mint', '全部世界书均已处于开启状态', 1600);
+            const renderPickList = (kw = '') => {
+              const lq = kw.trim().toLowerCase();
+              const hits = lq ? inactive.filter((b) => b.toLowerCase().includes(lq)) : inactive;
+              return hits.map((b) => `<button type="button" data-ov-enable-wb="${E(b)}"><span class="wb-pop-l">${gpIcon('book')}<span>${E(b)}</span></span><span class="wb-mac-tag">启用</span></button>`).join('') || '<div class="gp-empty">无匹配世界书</div>';
+            };
+            showFlyout(ovBtn, `<input type="search" class="wb-book-pop-q" placeholder="搜索并启用世界书..."><div data-ov-add-list>${renderPickList()}</div>`, true);
+            const pop = $('.island-pop');
+            if (pop) {
+              pop.classList.add('wb-book-pop');
+              const sInp = pop.querySelector('.wb-book-pop-q');
+              const lBox = pop.querySelector('[data-ov-add-list]');
+              sInp?.addEventListener('input', () => { if (lBox) lBox.innerHTML = renderPickList(sInp.value); });
+              pop.addEventListener('click', async (ev) => {
+                const pick = ev.target.closest('[data-ov-enable-wb]');
+                if (!pick) return;
+                const targetBook = pick.dataset.ovEnableWb;
+                closeFlyout();
+                if (prof.mutedWorld === targetBook) await saveCharacterEdits({ world: targetBook, mutedWorld: '' });
+                else setGlobalWorldBookEnabled(targetBook, true);
+                if (!islUI.wbExpandedBooks.includes(targetBook)) islUI.wbExpandedBooks.push(targetBook);
+                loadWbBookCached(targetBook).then(() => openMenu === 'world' && schedulePanel());
+                pushIslandToast('mint', `已启用《${targetBook}》`, 1500);
+                refreshPanel();
+              });
+            }
+          } else if (op === 'jump' && bName) {
+            islUI.activeBookName = bName;
+            islUI.sub.world = 2;
+            islUI.editingLoreUid = '';
+            islUI.worldSortBook = '';
+            islUI.worldSortOrder = [];
+            ensureWorldBookLoaded(bName).then(() => openMenu === 'world' && schedulePanel());
+            refreshPanel();
+          } else if (op === 'tog-entry' && bName) {
+            const uid = ovBtn.dataset.uid;
+            const bData = wbBooksCache.get(bName);
+            if (!bData?.entries?.[uid]) return;
+            const draft = structuredClone(bData);
+            const en = draft.entries[uid];
+            en.disable = !en.disable;
+            cachedWorldInfoMod?.setWIOriginalDataValue?.(draft, en.uid, 'enabled', !en.disable);
+            await saveWbBookCached(bName, draft);
+            refreshPanel();
+          } else if (op === 'edit-entry' && bName) {
+            const uid = ovBtn.dataset.uid;
+            islUI.activeBookName = bName;
+            islUI.wbEditReturnSub = 0;
+            islUI.editingLoreUid = uid;
+            await ensureWorldBookLoaded(bName);
+            refreshPanel();
+          } else if (op === 'vault-tog') {
+            const list = getLoreVault(x).slice();
+            const it = list.find((v) => v.id === ovBtn.dataset.vid);
+            if (it) { it.enabled = !it.enabled; saveLoreVault(x, list); refreshPanel(); }
+          } else if (op === 'vault-edit') {
+            islUI.editingVaultId = ovBtn.dataset.vid;
+            refreshPanel();
+          }
+        };
+        return;
+      }
+
+      // =======================================================================
+      // SUB 1: 书库 (Top Collapsible Folders & Vault + 图1 Table + P3 Expand Card)
+      // =======================================================================
+      if (sub === 1) {
+        const multi = Boolean(islUI.wbLibMulti);
+        const selSet = new Set(islUI.wbLibSelected);
+        const activeVaultCount = vault.filter((v) => v.enabled).length;
+
+        // Build map of Worldbook Name -> Bound Characters [{ name, thumb }] for 图1 right-side avatars
+        const boundCharsByBook = new Map();
+        const charsArr = Array.isArray(x.c?.characters) ? x.c.characters : [];
+        for (const ch of charsArr) {
+          if (!ch) continue;
+          const wb = String(ch.data?.extensions?.world || ch.world || '').trim();
+          if (!wb) continue;
+          if (!boundCharsByBook.has(wb)) boundCharsByBook.set(wb, []);
+          boundCharsByBook.get(wb).push({
+            name: ch.name || '角色',
+            thumb: ch.avatar ? resolveCharThumbUrl(x.c, ch.avatar) : '',
+          });
+        }
+        if (prof.valid && prof.mutedWorld && !(boundCharsByBook.get(prof.mutedWorld) || []).some((cIt) => cIt.name === prof.name)) {
+          if (!boundCharsByBook.has(prof.mutedWorld)) boundCharsByBook.set(prof.mutedWorld, []);
+          boundCharsByBook.get(prof.mutedWorld).unshift({
+            name: prof.name,
+            thumb: prof.avatar ? resolveCharThumbUrl(x.c, prof.avatar) : '',
+          });
+        }
+
+        // Validate current library filter
+        let libFlt = islUI.wbLibFilter || 'all';
+        if (libFlt.startsWith('folder:') && !folders.some((f) => 'folder:' + f.id === libFlt)) {
+          libFlt = islUI.wbLibFilter = 'all';
+        }
+
+        const isBookActive = (b) => globalActives.includes(b) || prof.world === b || personaWb === b;
+        let visibleBooks = allBooks.slice();
+        if (libFlt === 'active') {
+          visibleBooks = visibleBooks.filter(isBookActive);
+        } else if (libFlt.startsWith('folder:')) {
+          const fObj = folders.find((f) => 'folder:' + f.id === libFlt);
+          const fSet = new Set(fObj?.books || []);
+          visibleBooks = visibleBooks.filter((b) => fSet.has(b));
+        }
+        visibleBooks.sort((a, b) => {
+          const actDiff = Number(isBookActive(b)) - Number(isBookActive(a));
+          if (actDiff !== 0) return actDiff;
+          return a.localeCompare(b, 'zh-Hans-CN', { numeric: true, sensitivity: 'base' });
+        });
+
+        // Preload expanded book entry count in background if needed
+        if (islUI.wbExpandedLibBook && allBooks.includes(islUI.wbExpandedLibBook) && !wbBooksCache.has(islUI.wbExpandedLibBook)) {
+          loadWbBookCached(islUI.wbExpandedLibBook).then((dObj) => {
+            if (dObj && openMenu === 'world' && islUI.sub.world === 1) schedulePanel();
+          });
+        }
+
+        const charThumb = prof.valid && prof.avatar ? resolveCharThumbUrl(x.c, prof.avatar) : '';
+
+        stage.innerHTML = `<div class="wb-shell">
+          ${wbNavBar(1)}
+          <div class="wb-sheet">
+            <div class="wbl-scroll">
+              <div class="wbl-folds">
+                <div class="wbl-fold">
+                  <div class="wbl-fold-hd">
+                    <button type="button" class="wbl-fold-trig" data-wbl-fold="folders">
+                      <svg class="wb2-chev" style="${islUI.wbFoldFolders ? 'transform:rotate(90deg)' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                      ${gpIcon('folder')}
+                      <span>世界书文件夹</span>
+                      <small>· ${folders.length} 个</small>
+                    </button>
+                    <button type="button" class="wb-mac-btn" data-wb-folder="new" style="height:23px;min-height:23px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建</button>
+                  </div>
+                  ${islUI.wbFoldFolders ? `
+                    <div class="wbl-fold-body">
+                      ${folders.length ? folders.map((f) => `
+                        <div class="wb-folder-item" data-fid="${E(f.id)}">
+                          <div class="wb-folder-top">
+                            <span class="wb-folder-name">${gpIcon('folder')}<span>${E(f.name)}</span><small style="color:var(--isl-muted);font-weight:450">(${(f.books || []).length})</small></span>
+                            <div class="wb-folder-acts">
+                              <button type="button" class="wb-mini-ico" data-wb-folder="addbook" data-fid="${E(f.id)}" title="添加世界书">${gpIcon('plus')}</button>
+                              <button type="button" class="wb-mini-ico" data-wb-folder="rename" data-fid="${E(f.id)}" title="重命名">${gpIcon('edit')}</button>
+                              <button type="button" class="wb-mini-ico danger" data-wb-folder="del" data-fid="${E(f.id)}" title="删除文件夹">${gpIcon('bin')}</button>
+                            </div>
+                          </div>
+                          <div class="wb-st-chips" style="justify-content:flex-start">
+                            ${(f.books || []).length ? f.books.map((b) => `
+                              <span class="wb-st-chip" style="padding-right:4px">
+                                <button type="button" style="display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;background:none;border:none;padding:0;min-height:0" data-wbl-open-detail="${E(b)}">${gpIcon('book')}<span>${E(b)}</span></button>
+                                <button type="button" data-wb-folder="rmbook" data-fid="${E(f.id)}" data-bname="${E(b)}" title="移出" style="width:16px;height:16px;min-height:16px;border-radius:4px;color:var(--isl-muted);display:grid;place-items:center;margin-left:2px">×</button>
+                              </span>
+                            `).join('') : '<span class="wb-st-empty">暂无世界书，点右上 + 添加或在下方世界书展开栏归类</span>'}
+                          </div>
+                        </div>
+                      `).join('') : '<div class="wb-st-empty">暂未创建文件夹，可按世界观、规则或角色分类管理</div>'}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="wbl-fold">
+                  <div class="wbl-fold-hd">
+                    <button type="button" class="wbl-fold-trig" data-wbl-fold="vault">
+                      <svg class="wb2-chev" style="${islUI.wbFoldVault ? 'transform:rotate(90deg)' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+                      ${gpIcon('star')}
+                      <span>条目收藏库</span>
+                      <small>· 已开 ${activeVaultCount}/${vault.length}</small>
+                    </button>
+                    <div class="wb-folder-acts">
+                      ${vault.length ? `<button type="button" class="wb-mac-btn" data-wb-vault="togall" style="height:23px;min-height:23px;padding:0 8px;font-size:10.5px">${activeVaultCount ? '全停' : '全开'}</button>` : ''}
+                      <button type="button" class="wb-mac-btn" data-wb-vault="new" style="height:23px;min-height:23px;padding:0 8px;font-size:10.6px">${gpIcon('plus')}新建</button>
+                    </div>
+                  </div>
+                  ${islUI.wbFoldVault ? `
+                    <div class="wbl-fold-body">
+                      <div class="wb-vault-list">
+                        ${vault.length ? vault.slice().sort((a, b) => Number(Boolean(b.enabled)) - Number(Boolean(a.enabled))).map((it) => `
+                          <div class="wb-vault-row ${it.enabled ? '' : 'off'}">
+                            <button type="button" class="wb-mac-chk ${it.enabled ? 'on' : ''}" data-wb-vault="tog" data-vid="${E(it.id)}" title="独立开关">${it.enabled ? gpIcon('check') : ''}</button>
+                            <div class="wb-vault-meta" data-wb-vault="edit" data-vid="${E(it.id)}" style="cursor:pointer">
+                              <span class="wb-vault-ttl"><i class="wb-vault-dot ${it.constant ? 'blue' : 'green'}"></i>${E(it.comment || it.key?.[0] || '未命名条目')}</span>
+                              <span class="wb-vault-sub">${it.constant ? '常驻' : it.vectorized ? '向量' : '关键字'}${it.sourceBook ? ' · ' + E(it.sourceBook) : ''} · ${String(it.content || '').length} 字</span>
+                            </div>
+                            <button type="button" class="wb-mini-ico" data-wb-vault="edit" data-vid="${E(it.id)}" title="编辑">${gpIcon('edit')}</button>
+                            <button type="button" class="wb-mini-ico danger" data-wb-vault="del" data-vid="${E(it.id)}" title="移除">${gpIcon('bin')}</button>
+                          </div>
+                        `).join('') : '<div class="wb-st-empty">在任意条目编辑页点「存库」，即可在此独立开关单条设定</div>'}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="wbl-toolbar">
+                <div class="wbl-flt-strip" role="tablist">
+                  <button type="button" class="wbl-flt ${libFlt === 'all' ? 'on' : ''}" data-wbl-flt="all">全部 (${allBooks.length})</button>
+                  <button type="button" class="wbl-flt ${libFlt === 'active' ? 'on' : ''}" data-wbl-flt="active">已开启 (${allBooks.filter(isBookActive).length})</button>
+                  ${folders.map((f) => `<button type="button" class="wbl-flt ${libFlt === 'folder:' + f.id ? 'on' : ''}" data-wbl-flt="folder:${E(f.id)}">${E(f.name)} (${(f.books || []).length})</button>`).join('')}
+                </div>
+                <div class="wb-folder-acts">
+                  <button type="button" class="wb-mac-btn ico" data-act="create-wbook" title="新建世界书">${gpIcon('plus')}</button>
+                  <button type="button" class="wb-mac-btn" data-act="import-wbook" style="height:26px;min-height:26px;padding:0 8px;font-size:11px">导入</button>
+                  <button type="button" class="wb-mac-btn ico ${multi ? 'active' : ''}" data-wb-lib="multi-toggle" title="多选删除" style="width:26px!important;height:26px;min-height:26px">${gpIcon('bin')}</button>
+                </div>
+              </div>
+
+              ${multi ? `<div class="wb-multi-bar" style="margin:0 11px 6px">
+                <span>已选 <b>${selSet.size}</b> 本</span>
+                <div class="wb-multi-acts">
+                  <button type="button" class="wb-mac-btn" data-wb-lib="multi-all">全选</button>
+                  <button type="button" class="wb-mac-btn danger" data-wb-lib="multi-del" ${selSet.size ? '' : 'disabled'}>删除所选</button>
+                  <button type="button" class="wb-mac-btn" data-wb-lib="multi-cancel">取消</button>
+                </div>
+              </div>` : ''}
+
+              <div class="wbl-colhead"><span>Aa 世界书名称</span><span>状态 · 绑定角色</span></div>
+
+              <div>
+                ${visibleBooks.map((b) => {
+                  const gOn = globalActives.includes(b);
+                  const isPrimaryActive = prof.world === b;
+                  const isPrimaryMuted = !isPrimaryActive && prof.mutedWorld === b;
+                  const isPersonaActive = personaWb === b;
+                  const isEnabled = gOn || isPrimaryActive || isPersonaActive;
+                  const isExp = !multi && islUI.wbExpandedLibBook === b;
+                  const delSel = selSet.has(b);
+
+                  const pillCls = isPrimaryActive ? 'blue' : isPersonaActive ? 'purple' : gOn ? 'green' : isPrimaryMuted ? 'amber' : 'gray';
+                  const pillTxt = isPrimaryActive && gOn ? '角色 · 全局' : isPrimaryActive ? '角色主书' : isPrimaryMuted ? '角色·停用' : isPersonaActive ? '人设绑定' : gOn ? '全局开启' : '未启用';
+
+                  const togAttr = (isPrimaryActive || isPrimaryMuted)
+                    ? `data-tog-cbook="${E(b)}" title="${isPrimaryActive ? '停用角色主书（保留绑定）' : '启用角色主书'}"`
+                    : `data-tog-gbook="${E(b)}" title="${gOn ? '关闭全局启用' : '开启全局启用'}"`;
+
+                  const bChars = boundCharsByBook.get(b) || [];
+                  const avsHtml = bChars.length ? `
+                    <span class="wbl-avs" title="已绑定角色：${E(bChars.map((c) => c.name).join('、'))}">
+                      ${bChars.slice(0, 3).map((cIt) => `<span class="wbl-av">${cIt.thumb ? `<img src="${E(cIt.thumb)}" alt="" onerror="this.remove()" />` : E(Array.from(cIt.name)[0] || '·')}</span>`).join('')}
+                      ${bChars.length > 3 ? `<span class="wbl-av">+${bChars.length - 3}</span>` : ''}
+                    </span>
+                  ` : '';
+
+                  const cachedData = wbBooksCache.get(b);
+                  const entryCountTxt = cachedData?.entries ? `共 ${Object.keys(cachedData.entries).length} 条设定` : '点击下方打开详情管理全部设定条目';
+                  const isBoundToCurChar = prof.valid && (prof.world === b || prof.mutedWorld === b);
+
+                  return `
+                    <div class="wbl-item ${isExp ? 'exp' : ''}">
+                      <div class="wbl-row">
+                        ${multi
+                          ? `<button type="button" class="wbl-chk ${delSel ? 'del' : ''}" data-wb-lib="multi-pick" data-bname="${E(b)}">${delSel ? gpIcon('check') : ''}</button>`
+                          : `<button type="button" class="wbl-chk ${isEnabled ? 'on' : ''}" ${togAttr}>${isEnabled ? gpIcon('check') : ''}</button>`}
+                        <button type="button" class="wbl-main" ${multi ? `data-wb-lib="multi-pick" data-bname="${E(b)}"` : `data-wbl-exp="${E(b)}"`}>
+                          <span class="wbl-name">${E(b)}</span>
+                          <span class="wbl-right">
+                            <span class="wbl-pill ${pillCls}"><i></i>${pillTxt}</span>
+                            ${avsHtml}
+                          </span>
+                        </button>
+                      </div>
+                      ${isExp ? `
+                        <div class="wb-p3-wrap">
+                          <div class="wb-p3-card">
+                            <div class="wb-p3-hd">
+                              <div class="wb-p3-htxt">
+                                <strong>${E(b)}</strong>
+                                <small>${E(entryCountTxt)}</small>
+                              </div>
+                              <span class="wbl-pill ${pillCls}"><i></i>${pillTxt}</span>
+                            </div>
+
+                            <div class="wb-p3-props">
+                              <div class="wb-p3-prop">
+                                <span class="wb-p3-pico">${gpIcon('folder')}</span>
+                                <div class="wb-p3-pbody">
+                                  <span class="wb-p3-plbl">添加到文件夹</span>
+                                  <div class="wb-p3-pval">
+                                    ${folders.map((f) => {
+                                      const inF = Array.isArray(f.books) && f.books.includes(b);
+                                      return `<button type="button" class="wb-p3-chip ${inF ? 'on' : ''}" data-wb-p3="tog-folder" data-bname="${E(b)}" data-fid="${E(f.id)}">${inF ? '✓ ' : ''}${E(f.name)}</button>`;
+                                    }).join('')}
+                                    <button type="button" class="wb-p3-chip" data-wb-p3="new-folder" data-bname="${E(b)}">＋ 新文件夹</button>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="wb-p3-prop">
+                                <span class="wb-p3-pico">${gpIcon('userCircle')}</span>
+                                <div class="wb-p3-pbody">
+                                  <span class="wb-p3-plbl">当前角色绑定</span>
+                                  <div class="wb-p3-pval">
+                                    ${prof.valid ? `
+                                      <span class="wb-p3-char">
+                                        <span class="wb-p3-char-av">${charThumb ? `<img src="${E(charThumb)}" alt="" onerror="this.remove()" />` : E(Array.from(prof.name)[0] || '·')}</span>
+                                        <span>${E(prof.name)}</span>
+                                      </span>
+                                      <button type="button" class="wb-p3-chip ${isBoundToCurChar ? 'on' : ''}" data-wb-p3="bind-char" data-bname="${E(b)}">${isBoundToCurChar ? '已绑定 · 点击解绑' : '绑定到当前角色'}</button>
+                                    ` : '<span class="wb-st-empty">未选择对话角色</span>'}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="wb-p3-prop">
+                                <span class="wb-p3-pico">${gpIcon('sliders')}</span>
+                                <div class="wb-p3-pbody">
+                                  <span class="wb-p3-plbl">书本操作</span>
+                                  <div class="wb-p3-links">
+                                    <button type="button" class="wb-p3-link" data-wb-p3="rename" data-bname="${E(b)}">${gpIcon('edit')}<span>重命名</span></button>
+                                    <button type="button" class="wb-p3-link" data-wb-p3="clone" data-bname="${E(b)}">${gpIcon('copy')}<span>复制克隆</span></button>
+                                    <button type="button" class="wb-p3-link" data-wb-p3="export" data-bname="${E(b)}"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 18h16"/></svg><span>导出 JSON</span></button>
+                                    <button type="button" class="wb-p3-link danger" data-wb-p3="delete" data-bname="${E(b)}">${gpIcon('bin')}<span>删除</span></button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <button type="button" class="wb-p3-cta" data-wbl-open-detail="${E(b)}">
+                              <span>打开详情</span>
+                              <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('') || gpEmpty(libFlt === 'active' ? '当前没有已开启的世界书' : '当前分类下暂无世界书')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+        const box = stage.firstElementChild;
+        box.onclick = async (e) => {
+          const foldTrig = e.target.closest('[data-wbl-fold]');
+          if (foldTrig) {
+            if (foldTrig.dataset.wblFold === 'folders') islUI.wbFoldFolders = !islUI.wbFoldFolders;
+            else islUI.wbFoldVault = !islUI.wbFoldVault;
+            refreshPanel();
+            return;
+          }
+          const fltTrig = e.target.closest('[data-wbl-flt]');
+          if (fltTrig) {
+            islUI.wbLibFilter = fltTrig.dataset.wblFlt;
+            refreshPanel();
+            return;
+          }
+          const expTrig = e.target.closest('[data-wbl-exp]');
+          if (expTrig) {
+            const bn = expTrig.dataset.wblExp;
+            islUI.wbExpandedLibBook = islUI.wbExpandedLibBook === bn ? '' : bn;
+            if (islUI.wbExpandedLibBook) {
+              loadWbBookCached(bn).then(() => openMenu === 'world' && schedulePanel());
+            }
+            refreshPanel();
+            return;
+          }
+          const detailTrig = e.target.closest('[data-wbl-open-detail]');
+          if (detailTrig) {
+            const bn = detailTrig.dataset.wblOpenDetail;
+            islUI.activeBookName = bn;
+            islUI.sub.world = 2;
+            islUI.editingLoreUid = '';
+            islUI.worldSortBook = '';
+            islUI.worldSortOrder = [];
+            ensureWorldBookLoaded(bn).then(() => openMenu === 'world' && schedulePanel());
+            refreshPanel();
+            return;
+          }
+          const p3Btn = e.target.closest('[data-wb-p3]');
+          if (p3Btn) {
+            const op = p3Btn.dataset.wbP3;
+            const bn = p3Btn.dataset.bname;
+            if (op === 'tog-folder') {
+              const fid = p3Btn.dataset.fid;
+              const list = getWbFolders(x).slice();
+              const f = list.find((it) => it.id === fid);
+              if (f) {
+                f.books ||= [];
+                if (f.books.includes(bn)) f.books = f.books.filter((b) => b !== bn);
+                else f.books.push(bn);
+                saveWbFolders(x, list);
+                refreshPanel();
+              }
+            } else if (op === 'new-folder') {
+              const nm = w.prompt('输入新文件夹名称（自动加入当前世界书）：');
+              if (nm && nm.trim()) {
+                const list = getWbFolders(x).slice();
+                list.push({ id: 'wbf_' + Date.now().toString(36), name: nm.trim(), books: [bn] });
+                saveWbFolders(x, list);
+                refreshPanel();
+              }
+            } else if (op === 'bind-char' && prof.valid) {
+              const isBound = prof.world === bn || prof.mutedWorld === bn;
+              await saveCharacterEdits({ world: isBound ? '' : bn, mutedWorld: '' });
+              pushIslandToast('mint', isBound ? `已解除绑定《${bn}》` : `已将《${bn}》绑定到 ${prof.name}`, 1600);
+              refreshPanel();
+            } else if (op === 'rename') {
+              const nextNm = await renameWorldBookByName(bn);
+              if (nextNm) {
+                islUI.wbExpandedLibBook = nextNm;
+                refreshPanel();
+              }
+            } else if (op === 'clone') {
+              const clonedNm = await cloneWorldBookByName(bn);
+              if (clonedNm) {
+                islUI.wbExpandedLibBook = clonedNm;
+                refreshPanel();
+              }
+            } else if (op === 'export') {
+              const dObj = await loadWbBookCached(bn, true);
+              if (dObj) {
+                downloadJsonFile(`${bn}.json`, dObj);
+                pushIslandToast('mint', `已导出《${bn}》`, 1500);
+              } else showError('无法读取该世界书');
+            } else if (op === 'delete') {
+              if (w.confirm(`确定永久删除世界书「${bn}」吗？此操作不可恢复。`)) {
+                islUI.wbExpandedLibBook = '';
+                wbBooksCache.delete(bn);
+                await deleteWorldBooks([bn]);
+                refreshPanel();
+              }
+            }
             return;
           }
           const fBtn = e.target.closest('[data-wb-folder]');
@@ -9194,16 +10103,13 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               if (nm && nm.trim()) {
                 list.push({ id: 'wbf_' + Date.now().toString(36), name: nm.trim(), books: [] });
                 saveWbFolders(x, list);
+                islUI.wbFoldFolders = true;
                 refreshPanel();
               }
             } else if (op === 'rename') {
               const f = list.find((it) => it.id === fid);
               const nm = f && w.prompt('重命名文件夹：', f.name);
-              if (f && nm && nm.trim()) {
-                f.name = nm.trim();
-                saveWbFolders(x, list);
-                refreshPanel();
-              }
+              if (f && nm && nm.trim()) { f.name = nm.trim(); saveWbFolders(x, list); refreshPanel(); }
             } else if (op === 'del') {
               if (w.confirm('删除此文件夹？（不会删除世界书本身）')) {
                 saveWbFolders(x, list.filter((it) => it.id !== fid));
@@ -9211,11 +10117,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               }
             } else if (op === 'rmbook') {
               const f = list.find((it) => it.id === fid);
-              if (f) {
-                f.books = (f.books || []).filter((b) => b !== fBtn.dataset.bname);
-                saveWbFolders(x, list);
-                refreshPanel();
-              }
+              if (f) { f.books = (f.books || []).filter((b) => b !== fBtn.dataset.bname); saveWbFolders(x, list); refreshPanel(); }
             } else if (op === 'addbook') {
               const f = list.find((it) => it.id === fid);
               if (!f) return;
@@ -9242,7 +10144,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
             const op = vBtn.dataset.wbVault, vid = vBtn.dataset.vid;
             const list = getLoreVault(x).slice();
             if (op === 'new') {
-              const item = { id: 'lv_' + Date.now().toString(36), sourceBook: '', uid: 0, comment: '新建收藏条目', key: [], keysecondary: [], content: '', constant: true, position: 0, role: 0, depth: 4, order: 100, enabled: true };
+              const item = { id: 'lv_' + Date.now().toString(36), sourceBook: '', uid: 0, comment: '新建收藏条目', key: [], keysecondary: [], content: '', constant: true, vectorized: false, position: 0, role: 0, depth: 4, order: 100, enabled: true };
               list.unshift(item);
               saveLoreVault(x, list);
               islUI.editingVaultId = item.id;
@@ -9254,11 +10156,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               refreshPanel();
             } else if (op === 'tog') {
               const it = list.find((v) => v.id === vid);
-              if (it) {
-                it.enabled = !it.enabled;
-                saveLoreVault(x, list);
-                refreshPanel();
-              }
+              if (it) { it.enabled = !it.enabled; saveLoreVault(x, list); refreshPanel(); }
             } else if (op === 'edit') {
               islUI.editingVaultId = vid;
               refreshPanel();
@@ -9268,115 +10166,36 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
                 refreshPanel();
               }
             }
+            return;
+          }
+          const libBtn = e.target.closest('[data-wb-lib]');
+          if (libBtn) {
+            const op = libBtn.dataset.wbLib;
+            if (op === 'multi-toggle') { islUI.wbLibMulti = !islUI.wbLibMulti; islUI.wbLibSelected = []; refreshPanel(); }
+            else if (op === 'multi-cancel') { islUI.wbLibMulti = false; islUI.wbLibSelected = []; refreshPanel(); }
+            else if (op === 'multi-all') { islUI.wbLibSelected = selSet.size === visibleBooks.length ? [] : visibleBooks.slice(); refreshPanel(); }
+            else if (op === 'multi-pick') {
+              const bn = libBtn.dataset.bname;
+              if (selSet.has(bn)) selSet.delete(bn); else selSet.add(bn);
+              islUI.wbLibSelected = Array.from(selSet);
+              refreshPanel();
+            } else if (op === 'multi-del' && selSet.size) {
+              const names = Array.from(selSet);
+              if (!w.confirm(`确定永久删除选中的 ${names.length} 本世界书？`)) return;
+              islUI.wbLibMulti = false;
+              islUI.wbLibSelected = [];
+              for (const nm of names) wbBooksCache.delete(nm);
+              await deleteWorldBooks(names);
+              refreshPanel();
+            }
           }
         };
         return;
       }
 
-      // Sub 1: Worldbook Library (Fixed Active Checkmark, Status + Edit Columns, Multi-Select Delete, Clean Wrap)
-      if (sub === 1) {
-        const multi = Boolean(islUI.wbLibMulti);
-        const selSet = new Set(islUI.wbLibSelected);
-        stage.innerHTML = `<div class="wb-shell">
-          ${wbNavBar(1)}
-          <div class="wb-sheet">
-            <div class="wb-sheet-tools">
-              <div class="wb-mac-top">
-                <input id="isl-new-wb-name" type="text" placeholder="输入新世界书名称..." />
-                <button type="button" class="wb-mac-btn ico pri" data-act="create-wbook" title="新建世界书" aria-label="新建">${gpIcon('plus')}</button>
-                <button type="button" class="wb-mac-btn" data-act="import-wbook">导入</button>
-                <button type="button" class="wb-mac-btn ico ${multi ? 'active' : ''}" data-wb-lib="multi-toggle" title="多选删除世界书" aria-label="删除世界书">${gpIcon('bin')}</button>
-              </div>
-              ${multi ? `<div class="wb-multi-bar">
-                <span>已选 <b>${selSet.size}</b> 本</span>
-                <div class="wb-multi-acts">
-                  <button type="button" class="wb-mac-btn" data-wb-lib="multi-all">全选</button>
-                  <button type="button" class="wb-mac-btn danger" data-wb-lib="multi-del" ${selSet.size ? '' : 'disabled'}>删除所选</button>
-                  <button type="button" class="wb-mac-btn" data-wb-lib="multi-cancel">取消</button>
-                </div>
-              </div>` : ''}
-            </div>
-            <div class="wb-mac-thead lib"><span>世界书名称</span><span>状态</span><span>编辑</span></div>
-            <div class="wb-mac-list">
-              ${sections.map(([heading, names]) => `<div class="wb-mac-sec">${E(heading)}</div>` + names.map((b) => {
-                const gOn = globalActives.includes(b);
-                const isPrimaryActive = prof.world === b;
-                const isPrimaryMuted = !isPrimaryActive && prof.mutedWorld === b;
-                const isPersonaActive = personaWb === b;
-                const isEnabled = gOn || isPrimaryActive || isPersonaActive;
-                const isCur = b === curBook;
-                const delSel = selSet.has(b);
-                const statusHtml = isPrimaryActive && gOn
-                  ? '<span class="wb-mac-tag on">全局·角</span>'
-                  : isPrimaryActive
-                    ? '<span class="wb-mac-tag on">角色书</span>'
-                    : isPrimaryMuted
-                      ? '<span class="wb-mac-tag">角色·关</span>'
-                      : isPersonaActive
-                        ? '<span class="wb-mac-tag on">人设书</span>'
-                        : gOn
-                          ? '<span class="wb-mac-tag on">已开启</span>'
-                          : '—';
-                const togAttr = (isPrimaryActive || isPrimaryMuted)
-                  ? `data-tog-cbook="${E(b)}" title="${isPrimaryActive ? '停用角色主书（保留绑定）' : '启用角色主书'}"`
-                  : `data-tog-gbook="${E(b)}" title="${gOn ? '关闭全局启用' : '全局启用'}"`;
-                return `
-                  <div class="wb-mac-row lib ${(multi ? delSel : isCur) ? 'selected' : ''}">
-                    <div class="wb-mac-namecell">
-                      ${multi
-                        ? `<button type="button" class="wb-mac-chk ${delSel ? 'del-on' : ''}" data-wb-lib="multi-pick" data-bname="${E(b)}" title="选择删除">${delSel ? gpIcon('check') : ''}</button>`
-                        : `<button type="button" class="wb-mac-chk ${isEnabled ? 'on' : ''}" ${togAttr}>${isEnabled ? gpIcon('check') : ''}</button>`
-                      }
-                      <button type="button" class="wb-mac-title" ${multi ? `data-wb-lib="multi-pick" data-bname="${E(b)}"` : `data-fm-act="pick-wbook" data-fm-val="${E(b)}"`}>${gpIcon('book')}<span>${E(b)}</span></button>
-                    </div>
-                    <div class="wb-mac-col">${statusHtml}</div>
-                    <div class="wb-mac-col">
-                      <button type="button" class="wb-mac-editbtn" data-fm-act="pick-wbook" data-fm-val="${E(b)}">编辑</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')).join('') || gpEmpty('暂无世界书')}
-            </div>
-            <div class="wb-mac-foot">
-              <span>${allBooks.length} 本世界书 · 全局已开 ${globalActives.length} 本</span>
-              <span>${multi ? '勾选要删除的世界书' : '左勾开关启用（角色主书保留绑定）'}</span>
-            </div>
-          </div>
-        </div>`;
-
-        const box = stage.firstElementChild;
-        box.addEventListener('click', async (e) => {
-          const btn = e.target.closest('[data-wb-lib]');
-          if (!btn) return;
-          const op = btn.dataset.wbLib;
-          if (op === 'multi-toggle') {
-            islUI.wbLibMulti = !islUI.wbLibMulti;
-            islUI.wbLibSelected = [];
-            refreshPanel();
-          } else if (op === 'multi-cancel') {
-            islUI.wbLibMulti = false;
-            islUI.wbLibSelected = [];
-            refreshPanel();
-          } else if (op === 'multi-all') {
-            islUI.wbLibSelected = selSet.size === allBooks.length ? [] : allBooks.slice();
-            refreshPanel();
-          } else if (op === 'multi-pick') {
-            const bn = btn.dataset.bname;
-            if (selSet.has(bn)) selSet.delete(bn); else selSet.add(bn);
-            islUI.wbLibSelected = Array.from(selSet);
-            refreshPanel();
-          } else if (op === 'multi-del' && selSet.size) {
-            const names = Array.from(selSet);
-            if (!w.confirm(`确定永久删除选中的 ${names.length} 本世界书？`)) return;
-            islUI.wbLibMulti = false;
-            islUI.wbLibSelected = [];
-            await deleteWorldBooks(names);
-            refreshPanel();
-          }
-        });
-        return;
-      }
-
+      // =======================================================================
+      // SUB 2: 条目 (Category Filter Tabs + 常驻 / 关键字 / 向量)
+      // =======================================================================
       renderWorldEntries(stage, x, curBook, sections, globalActives);
     }
 
@@ -10090,7 +10909,26 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       );
     }
 
+    let origViewportContent = null;
+    function syncFullBleedViewport() {
+      const vp = d.querySelector('meta[name="viewport"]');
+      if (vp) {
+        if (origViewportContent === null) origViewportContent = vp.getAttribute('content') || '';
+        if (cfg.fullBleed) {
+          const cur = vp.getAttribute('content') || 'width=device-width, initial-scale=1.0';
+          if (!/viewport-fit\s*=\s*cover/i.test(cur)) {
+            vp.setAttribute('content', cur.replace(/,?\s*viewport-fit\s*=\s*[^,]+/gi, '').replace(/\s*$/, '') + ', viewport-fit=cover');
+          }
+        } else if (origViewportContent !== null && vp.getAttribute('content') !== origViewportContent) {
+          vp.setAttribute('content', origViewportContent);
+        }
+      }
+      root.toggleAttribute('data-grid-fullbleed', Boolean(cfg.fullBleed));
+      host.toggleAttribute('fullbleed', Boolean(cfg.fullBleed));
+    }
+
     function syncSystemTint() {
+      syncFullBleedViewport();
       const isDay = resolveMode() === 'day';
       const onHome = root.hasAttribute('data-grid-home');
       let tint = isDay ? '#f5f5f7' : '#161618';
@@ -10099,12 +10937,22 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         root.style.setProperty('background-color', tint, 'important');
         d.body?.style.setProperty('background-color', tint, 'important');
       } else {
-        root.style.removeProperty('background-color');
-        d.body?.style.removeProperty('background-color');
         if (cfg.chatStyle === 'minimal') tint = isDay ? '#f6f7f9' : '#16171a';
         else if (cfg.chatStyle === 'snow') tint = isDay ? '#f7f8fa' : '#0b0c10';
+        if (cfg.fullBleed && cfg.wallpaper !== 'tt') {
+          root.style.setProperty('background-color', tint, 'important');
+          d.body?.style.setProperty('background-color', tint, 'important');
+        } else {
+          root.style.removeProperty('background-color');
+          d.body?.style.removeProperty('background-color');
+        }
       }
-      const meta = d.querySelector('meta[name="theme-color"]');
+      let meta = d.querySelector('meta[name="theme-color"]');
+      if (!meta && d.head) {
+        meta = d.createElement('meta');
+        meta.name = 'theme-color';
+        d.head.appendChild(meta);
+      }
       if (meta && meta.content !== tint) meta.content = tint;
     }
 
@@ -10825,7 +11673,7 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
           } else if (act === 'pick-wbook') {
             wiLimit=40;wiScroll=0;islUI.worldQuery='';
             islUI.activeBookName = val;
-            islUI.sub.world = 0;
+            islUI.sub.world = 2;
             islUI.editingLoreUid = '';
             await ensureWorldBookLoaded(val);
             refreshPanel();
@@ -11332,7 +12180,8 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
         } else if(act==='create-persona') {
           startPersona();
         } else if (act === 'create-wbook') {
-          const nm = $('#isl-new-wb-name')?.value?.trim();
+          const inpVal = $('#isl-new-wb-name')?.value?.trim();
+          const nm = inpVal || (w.prompt('输入新世界书名称：') || '').trim();
           if (nm) {
             const mod = await primeWorldInfoMod();
             if(listWorldBookNames(current()).includes(nm)) return showError('存在同名世界书');
@@ -11343,8 +12192,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               const headers = current().c?.getRequestHeaders?.() || { 'Content-Type': 'application/json' };
               await w.fetch('/api/worldinfo/edit', { method: 'POST', headers, body: JSON.stringify({ name: nm, data: empty }) });
             }
+            wbBooksCache.set(nm, empty);
             await mod?.updateWorldInfoList?.();
-            islUI.activeBookName = nm; islUI.loadedBookName = nm; islUI.loadedBookData = empty; islUI.sub.world = 0;
+            islUI.activeBookName = nm; islUI.loadedBookName = nm; islUI.loadedBookData = empty; islUI.sub.world = 2;
+            pushIslandToast('mint', `已创建《${nm}》`, 1600);
             refreshPanel();
           }
         } else if (act === 'export-wbook' && islUI.loadedBookData) {
@@ -11359,9 +12210,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
               const mod = await primeWorldInfoMod();
               if (Array.isArray(mod?.world_names) && !mod.world_names.includes(nm)) mod.world_names.unshift(nm);
               islUI.activeBookName = nm; islUI.loadedBookName = nm; islUI.loadedBookData = data;
+              wbBooksCache.set(nm, data);
               await persistLoadedWorldBook();
               await mod?.updateWorldInfoList?.();
-              islUI.sub.world = 0;
+              islUI.sub.world = 2;
               pushIslandToast('mint', `已导入《${nm}》`, 2000);
               refreshPanel();
             } catch (_) { showError('世界书 JSON 格式错误'); }
@@ -13574,6 +14426,10 @@ input[type="range"]:disabled{opacity:.36;pointer-events:none}
       root.style.removeProperty('--grid-blur');
       root.style.removeProperty('background-color');
       d.body?.style.removeProperty('background-color');
+      root.removeAttribute('data-grid-fullbleed');
+      if (origViewportContent !== null) {
+        d.querySelector('meta[name="viewport"]')?.setAttribute('content', origViewportContent);
+      }
       root.removeAttribute('data-grid-material');
       root.removeAttribute('data-grid-wallpaper');
       root.removeAttribute('data-grid-library');

@@ -6588,7 +6588,7 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #nonQRFormItems {
   position: relative !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-end !important;
   gap: 10px !important;
   height: auto !important;
   min-height: 46px !important;
@@ -6599,7 +6599,10 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-/* 独立胶囊外壳层（杜绝 WebKit <textarea> 裁切缺口） */
+html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #nonQRFormItems > :not(#leftSendForm):not(#send_textarea):not(#rightSendForm) {
+  display: none !important;
+}
+/* 独立胶囊外壳层（圆角固定为 23px 而非 999px，彻底解决多行变高后半圆切角导致文字溢出胶囊外的问题） */
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #nonQRFormItems::after {
   content: '' !important;
   position: absolute !important;
@@ -6607,7 +6610,7 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   right: 0 !important;
   top: 0 !important;
   bottom: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 23px !important;
   background: var(--g3-pill) !important;
   border: 1px solid var(--g3-pill-bd) !important;
   box-shadow: none !important;
@@ -6657,17 +6660,18 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   -webkit-mask: var(--g3-ic-clip) center / contain no-repeat !important;
   mask: var(--g3-ic-clip) center / contain no-repeat !important;
 }
-/* 中间透明输入框（强制左对齐，修正酒馆原生居中） */
+/* 中间透明输入框（强制左对齐 + 上下各留 7px 安全滚动边距，多行滚动绝不贴顶或溢出胶囊） */
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form #send_textarea {
   order: 2 !important;
   flex: 1 1 auto !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
-  height: 46px;
-  min-height: 46px !important;
-  max-height: 120px !important;
-  padding: 12px 90px 12px 18px !important;
-  margin: 0 !important;
+  height: 32px;
+  min-height: 32px !important;
+  max-height: 112px !important;
+  padding: 5px 92px 5px 18px !important;
+  margin: 7px 0 !important;
+  overflow-y: auto !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -6691,12 +6695,13 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
   color: var(--g3-ico) !important;
   opacity: 0.85 !important;
 }
-/* 胶囊内部右侧：竖条声纹按钮 + 细竖分割线 */
+/* 胶囊内部右侧：竖条声纹按钮 + 细竖分割线（锚定底边，多行输入稳定对齐） */
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #leftSendForm #extensionsMenuButton {
   position: absolute !important;
   right: 46px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
+  top: auto !important;
+  bottom: 6px !important;
+  transform: none !important;
   width: 34px !important;
   height: 34px !important;
   min-width: 34px !important;
@@ -6752,8 +6757,9 @@ html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) bod
 html[data-grid-mode]:is([data-grid-input='float'], [data-grid-input='dock']) body #sheld #send_form :is(#send_but, #mes_stop) {
   position: absolute !important;
   right: 8px !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
+  top: auto !important;
+  bottom: 6px !important;
+  transform: none !important;
   width: 34px !important;
   height: 34px !important;
   min-width: 34px !important;
@@ -6859,7 +6865,7 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form {
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFormItems {
   position: relative !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: flex-end !important;
   gap: 10px !important;
   height: auto !important;
   min-height: 48px !important;
@@ -6870,6 +6876,9 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFor
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFormItems > :not(#leftSendForm):not(#send_textarea):not(#rightSendForm) {
+  display: none !important;
+}
 html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFormItems::after {
   content: '' !important;
   position: absolute !important;
@@ -6877,7 +6886,7 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #nonQRFor
   right: 58px !important;
   top: 0 !important;
   bottom: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 24px !important;
   background: var(--min-pill) !important;
   border: 1px solid var(--min-ring) !important;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06) !important;
@@ -6896,11 +6905,12 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_tex
   flex: 1 1 auto !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
-  height: 48px;
-  min-height: 48px !important;
-  max-height: 120px !important;
-  padding: 13px 80px 13px 18px !important;
-  margin: 0 !important;
+  height: 34px;
+  min-height: 34px !important;
+  max-height: 112px !important;
+  padding: 6px 82px 6px 18px !important;
+  margin: 7px 0 !important;
+  overflow-y: auto !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -6928,8 +6938,9 @@ html[data-grid-mode][data-grid-input='minimal'] body #sheld #send_form #send_tex
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #options_button,
 html[data-grid-mode][data-grid-input='minimal'] body #leftSendForm #extensionsMenuButton {
   position: absolute !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
+  top: auto !important;
+  bottom: 8px !important;
+  transform: none !important;
   width: 32px !important;
   height: 32px !important;
   min-width: 32px !important;
@@ -7509,5 +7520,41 @@ html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messag
   html[data-grid-mode][data-grid-home]:has(#chat > .welcomePanel > .gm-home-messages) .gm-home-messages {
     max-width: 720px !important;
     margin-inline: auto !important;
+  }
+}
+
+/* =====================================================================
+   Grid Minimal v3.12.0 · iOS 沉浸全屏延伸（突破安全区上下白边，对齐图5 GPT 无边穿透体验）
+   ===================================================================== */
+html[data-grid-mode][data-grid-fullbleed],
+html[data-grid-mode][data-grid-fullbleed] body {
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 100dvh !important;
+  background-color: var(--gm-surf, var(--gray-900)) !important;
+}
+html[data-grid-mode][data-grid-fullbleed] body::before,
+html[data-grid-mode][data-grid-fullbleed] body::after,
+html[data-grid-mode][data-grid-fullbleed] :is(.tt-safe-area-top, .tt-safe-area-bottom, #tt-safe-top, #tt-safe-bottom) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+@media (max-width: 1000px) {
+  html[data-grid-mode][data-grid-fullbleed]:not([data-grid-island-kb]):not(:has(#send_textarea:focus)):not(:has(#chat[data-tt-text-focus]:focus-within)) body #sheld {
+    top: 0 !important;
+    bottom: 0 !important;
+    height: 100dvh !important;
+    min-height: -webkit-fill-available !important;
+    max-height: none !important;
+  }
+  html[data-grid-mode][data-grid-fullbleed]:not([data-grid-home]) body #sheld #chat {
+    padding-top: calc(var(--grid-top, 68px) + env(safe-area-inset-top, 0px) + 6px) !important;
+  }
+  html[data-grid-mode][data-grid-fullbleed][data-grid-chat='minimal']:not([data-grid-home]) body #sheld #chat {
+    padding-top: calc(80px + env(safe-area-inset-top, 0px)) !important;
+  }
+  html[data-grid-mode][data-grid-fullbleed][data-grid-chat='snow']:not([data-grid-home]) body #sheld #chat {
+    padding-top: calc(54px + env(safe-area-inset-top, 0px)) !important;
   }
 }
